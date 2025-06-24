@@ -42,8 +42,6 @@ slf4j = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 guice = { module = "com.google.inject:guice", version.ref = "guice" }
 caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
 amqp-client = { module = "com.rabbitmq:amqp-client", version.ref = "amqp-client" }
-test-containers = { module = "org.testcontainers:testcontainers", version.ref = "test-containers" }
-test-containers-rabbitmq = { module = "org.testcontainers:rabbitmq", version.ref = "test-containers-rabbitmq" }
 
 # Project-specific dependencies
 proto = { module = "com.goneworlds:proto", version.ref = "proto" }
