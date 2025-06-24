@@ -1,0 +1,44 @@
+package com.goneworlds.core.agora.hero.selection.select.primary;
+
+import com.goneworlds.core.agora.hero.Hero;
+import com.goneworlds.core.agora.hero.selection.HeroSelection;
+import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
+import com.goneworlds.core.agora.hero.selection.confirm.HeroSelectionConfirmService;
+import com.goneworlds.core.agora.hero.selection.confirm.HeroSelectionWaitConfirmButton;
+import com.goneworlds.core.bukkit.menu.Menu;
+import com.goneworlds.core.bukkit.menu.MenuButton;
+import com.google.inject.Inject;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+/**
+ * Created by Violetow9 on 1/20/25
+ */
+
+public class SelectPrimaryHeroEventListener implements Listener {
+    private final HeroSelectionConfirmService heroSelectionConfirmService;
+
+    @Inject
+    public SelectPrimaryHeroEventListener(HeroSelectionConfirmService heroSelectionConfirmService) {
+        this.heroSelectionConfirmService = heroSelectionConfirmService;
+    }
+
+    @EventHandler
+    public void onSelectPrimary(SelectPrimaryHeroEvent event) {
+        HeroSelectionQueueEntryMember queueEntryMember = event.getQueueEntryMember();
+        Menu menu = event.getMenu();
+        Hero hero = event.getHero();
+        HeroSelection heroSelection = event.getHeroSelection();
+
+        menu.set(queueEntryMember.getRow(), 1, MenuButton.of(hero::icon));
+
+        if (queueEntryMember.isReady()) {
+            menu.set(queueEntryMember.getRow(), 3, new HeroSelectionWaitConfirmButton(
+                    this.heroSelectionConfirmService,
+                    menu,
+                    heroSelection,
+                    queueEntryMember
+            ));
+        }
+    }
+}

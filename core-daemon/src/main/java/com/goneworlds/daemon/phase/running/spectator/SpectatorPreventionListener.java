@@ -1,0 +1,59 @@
+package com.goneworlds.daemon.phase.running.spectator;
+
+import com.google.inject.Inject;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+
+import java.util.UUID;
+
+/**
+ * Created by Violetow9 on 1/28/25
+ */
+
+public class SpectatorPreventionListener implements Listener {
+    private final SpectatorRepository spectatorRepository;
+
+    @Inject
+    public SpectatorPreventionListener(SpectatorRepository spectatorRepository) {
+        this.spectatorRepository = spectatorRepository;
+    }
+
+    @EventHandler
+    public void onDamage(EntityDamageEvent event) {
+        UUID playerId = event.getEntity().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            Bukkit.broadcast(Component.text("Spectator " + playerId + " tried to take damage"));
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockBreak(BlockBreakEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+}

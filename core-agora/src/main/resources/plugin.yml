@@ -1,0 +1,10 @@
+main: com.goneworlds.core.agora.AgoraPlugin
+name: agora
+version: ${version}
+description: GoneWorlds lobby core plugin
+api-version: '1.21.4'
+load: POSTWORLD
+authors: [ violetow9 ]
+website: https://goneworlds.com
+
+

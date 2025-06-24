@@ -1,0 +1,33 @@
+package com.goneworlds.daemon.phase.running.revive.display;
+
+import lombok.RequiredArgsConstructor;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Created by Violetow9 on 17/02/2025
+ */
+
+@RequiredArgsConstructor
+public class ReviveDisplayRepository {
+    private final Map<UUID, ReviveDisplayEntry> reviveDisplayEntries;
+
+    public @NotNull Optional<ReviveDisplayEntry> findByPlayerId(@NotNull UUID playerId) {
+        return Optional.ofNullable(this.reviveDisplayEntries.get(playerId));
+    }
+
+    public void save(@NotNull UUID playerId, @NotNull ReviveDisplayEntry reviveDisplayEntry) {
+        this.reviveDisplayEntries.put(playerId, reviveDisplayEntry);
+    }
+
+    public void remove(@NotNull UUID playerId) {
+        this.reviveDisplayEntries.remove(playerId);
+    }
+
+    public @NotNull Map<UUID, ReviveDisplayEntry> getAll() {
+        return this.reviveDisplayEntries;
+    }
+}

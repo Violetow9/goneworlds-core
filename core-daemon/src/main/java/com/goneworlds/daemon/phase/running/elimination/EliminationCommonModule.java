@@ -1,0 +1,37 @@
+package com.goneworlds.daemon.phase.running.elimination;
+
+import com.goneworlds.daemon.phase.running.RunningBinding;
+import com.goneworlds.daemon.phase.running.eliminated.EliminatedRepository;
+import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
+import com.google.inject.multibindings.Multibinder;
+import org.bukkit.event.Listener;
+
+/**
+ * Created by Violetow9 on 02/11/2024
+ */
+
+public class EliminationCommonModule extends AbstractModule {
+
+    @Override
+    protected void configure() {
+        bind(EliminatedRepository.class)
+                .in(Singleton.class);
+        bind(EliminationService.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(
+                binder(),
+                EliminationObserver.class
+        );
+
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
+                binder(),
+                Listener.class,
+                RunningBinding.class
+        );
+        listenerMultibinder.addBinding()
+                .to(EliminationListener.class)
+                .in(Singleton.class);
+    }
+}

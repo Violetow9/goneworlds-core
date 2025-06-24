@@ -1,0 +1,10 @@
+main: com.goneworlds.core.daemon.DaemonPlugin
+name: daemon
+version: ${version}
+description: GoneWorlds game core plugin
+api-version: '1.21.4'
+load: POSTWORLD
+authors: [ violetow9 ]
+website: https://goneworlds.com
+
+

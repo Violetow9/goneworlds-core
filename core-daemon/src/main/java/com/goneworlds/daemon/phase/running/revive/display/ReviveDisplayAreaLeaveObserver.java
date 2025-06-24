@@ -1,0 +1,37 @@
+package com.goneworlds.daemon.phase.running.revive.display;
+
+import com.goneworlds.daemon.phase.running.revive.area.ReviveArea;
+import com.goneworlds.daemon.phase.running.revive.area.ReviveAreaLeaveObserver;
+import com.google.inject.Inject;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
+
+/**
+ * Created by Violetow9 on 2/25/25
+ */
+
+public class ReviveDisplayAreaLeaveObserver implements ReviveAreaLeaveObserver {
+    private final ReviveDisplayRepository reviveDisplayRepository;
+
+    @Inject
+    public ReviveDisplayAreaLeaveObserver(ReviveDisplayRepository reviveDisplayRepository) {
+        this.reviveDisplayRepository = reviveDisplayRepository;
+    }
+
+    @Override
+    public void onLeave(@NotNull ReviveArea area, @NotNull UUID playerId) {
+        ReviveDisplayEntry reviveDisplayEntry = this.reviveDisplayRepository
+                .findByPlayerId(playerId)
+                .orElse(null);
+        if (reviveDisplayEntry == null) {
+            return;
+        }
+
+        for (ReviveDisplay display : reviveDisplayEntry.displays().values()) {
+            display.removeHandler().handleRemove();
+        }
+
+        this.reviveDisplayRepository.remove(playerId);
+    }
+}

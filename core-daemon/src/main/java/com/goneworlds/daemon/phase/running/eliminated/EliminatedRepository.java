@@ -1,0 +1,32 @@
+package com.goneworlds.daemon.phase.running.eliminated;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Created by Violetow9 on 03/01/2025
+ */
+
+public class EliminatedRepository {
+    private final Map<UUID, Eliminated> eliminatedMap = new HashMap<>();
+
+    public void add(@NotNull Eliminated eliminated) {
+        this.eliminatedMap.put(eliminated.playerId(), eliminated);
+    }
+
+    public void remove(@NotNull UUID playerId) {
+        this.eliminatedMap.remove(playerId);
+    }
+
+    public boolean contains(@NotNull UUID playerId) {
+        return this.eliminatedMap.containsKey(playerId);
+    }
+
+    public @NotNull Optional<Eliminated> get(@NotNull UUID playerId) {
+        return Optional.ofNullable(this.eliminatedMap.get(playerId));
+    }
+}
