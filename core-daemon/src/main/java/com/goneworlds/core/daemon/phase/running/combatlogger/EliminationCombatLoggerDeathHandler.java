@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.phase.running.combatlogger;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.phase.running.elimination.*;
-import com.goneworlds.daemon.phase.running.elimination.*;
+import com.goneworlds.core.daemon.phase.running.elimination.*;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.google.inject.Inject;
 import org.bukkit.plugin.Plugin;

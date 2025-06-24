@@ -5,7 +5,7 @@ import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.daemon.phase.*;
+import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerCheckTask;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerModule;
 import com.goneworlds.core.daemon.phase.waiting.teleportation.WaitingTeleportationModule;

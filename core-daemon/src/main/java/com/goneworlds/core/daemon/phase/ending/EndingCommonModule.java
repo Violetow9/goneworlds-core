@@ -3,7 +3,6 @@ package com.goneworlds.core.daemon.phase.ending;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.daemon.phase.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;

@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.phase.running.world;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.running.world.spawn.*;
-import com.goneworlds.daemon.phase.running.world.spawn.*;
+import com.goneworlds.core.daemon.phase.running.world.spawn.*;
 import com.goneworlds.core.daemon.world.WorldCuboid;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;

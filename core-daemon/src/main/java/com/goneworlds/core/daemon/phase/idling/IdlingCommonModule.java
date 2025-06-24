@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.phase.idling;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.daemon.phase.*;
+import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.ProvidesIntoMap;
