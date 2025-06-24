@@ -1,10 +1,11 @@
+# .github/workflows/build-deploy.yml
 name: Build and deploy
 
 on:
   workflow_dispatch:
     inputs:
-      app:
-        description: 'Application to build and deploy'
+      module:
+        description: 'Module to deploy (core-<name>)'
         required: true
         type: choice
         options:
@@ -21,7 +22,7 @@ on:
           - 'preprod-bravo'
           - 'preprod-charlie'
       deploy-type:
-        description: 'Type of deployment (All deployments types results in a new image being built)'
+        description: 'Type of deployment (toujours construit une nouvelle image)'
         required: true
         type: choice
         options:
@@ -31,35 +32,35 @@ on:
 
 env:
   REGISTRY: ${{ vars.REGISTRY }}
-  ASTRAEUS_CI_PROJECT_NAME: daemon
-  ASTRAEUS_DEPLOY_URL: ${{ vars.ASTRAEUS_BASE_URL }}/cicd/deploy/${{ env.ASTRAEUS_CI_PROJECT_NAME }}
-  IMAGE_NAME: daemon
+  ASTRAEUS_BASE_URL: ${{ vars.ASTRAEUS_BASE_URL }}
 
 jobs:
   set-params:
     runs-on: ubuntu-latest
     outputs:
+      MODULE: ${{ steps.params.outputs.MODULE }}
       FULL_ENVIRONMENT: ${{ steps.params.outputs.FULL_ENVIRONMENT }}
       ENVIRONMENT: ${{ steps.params.outputs.ENVIRONMENT }}
-      VERSION: ${{ steps.params.outputs.VERSION }}
     steps:
-      - name: Set Deployment Parameters
+      - name: Set parameters
         id: params
         run: |
+          echo "MODULE=${{ github.event.inputs.module }}" >> $GITHUB_OUTPUT
           echo "FULL_ENVIRONMENT=${{ github.event.inputs.environment }}" >> $GITHUB_OUTPUT
-          # Environment is just prod or preprod depending on the FULL_ENVIRONMENT
           if [[ "${{ github.event.inputs.environment }}" == "prod" ]]; then
             echo "ENVIRONMENT=prod" >> $GITHUB_OUTPUT
           else
             echo "ENVIRONMENT=preprod" >> $GITHUB_OUTPUT
           fi
 
-      - name: Display Deployment Info
+      - name: Display deployment info
         run: |
+          echo "Module: ${{ steps.params.outputs.MODULE }}"
           echo "Deploying to environment: ${{ steps.params.outputs.FULL_ENVIRONMENT }} (${{ steps.params.outputs.ENVIRONMENT }})"
 
   build-test:
     runs-on: ubuntu-latest
+    needs: set-params
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -71,24 +72,25 @@ jobs:
           distribution: 'corretto'
           cache: 'gradle'
 
-      - name: Set gradlew permissions
+      - name: Grant execute on Gradlew
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew shadowJar
+      - name: Build JAR for module
+        run: ./gradlew :core-${{ needs.set-params.outputs.MODULE }}:shadowJar
         env:
           GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
 
-      #      - name: Test with Gradle
-      #        run: ./gradlew test
-      #        env:
-      #          GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
+      # optionnel : tester
+      # - name: Test module
+      #   run: ./gradlew :core-${{ needs.set-params.outputs.MODULE }}:test
+      #   env:
+      #     GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
 
-      - uses: christopherhx/gitea-upload-artifact@v4
+      - name: Upload build artifact
+        uses: christopherhx/gitea-upload-artifact@v4
         with:
           name: build-artifact
-          path: build/libs/
-
+          path: core-${{ needs.set-params.outputs.MODULE }}/build/libs/
 
   build-image:
     runs-on: ubuntu-latest
@@ -99,10 +101,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - uses: christopherhx/gitea-download-artifact@v4
+      - name: Download JAR artifact
+        uses: christopherhx/gitea-download-artifact@v4
         with:
           name: build-artifact
-          path: build/libs/
+          path: core-${{ needs.set-params.outputs.MODULE }}/build/libs/
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -111,14 +114,14 @@ jobs:
             [registry."${{ env.REGISTRY }}"]
               http = true
 
-      - name: Log in to Docker Registry
+      - name: Log in to Registry
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ secrets.PUBLISH_DOCKER_IMAGE_USERNAME }}
           password: ${{ secrets.PUBLISH_DOCKER_IMAGE_TOKEN }}
 
-      - name: Build and Push Docker Image
+      - name: Build & push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -127,17 +130,21 @@ jobs:
             GIT_TOKEN=${{ secrets.READ_PACKAGE_TOKEN }}
           push: true
           tags: |
-            ${{ env.REGISTRY }}/goneworlds/${{ env.IMAGE_NAME }}:${{ needs.set-params.outputs.FULL_ENVIRONMENT }}
+            ${{ env.REGISTRY }}/goneworlds/${{ needs.set-params.outputs.MODULE }}:${{ needs.set-params.outputs.FULL_ENVIRONMENT }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   deploy:
-    if: false # This job is disabled because Astraeus is not yet ready to receive deployment requests
+    if: false # désactivé tant qu'Astraeus n'est pas prêt
     runs-on: ubuntu-latest
     needs:
       - set-params
       - build-image
     steps:
-      - name: Send deploy type to Astraeus
+      - name: Trigger Astraeus deploy
         run: |
-          curl -X POST -H "Content-Type: application/json" -H "api-key: ${{ secrets.ASTRAEUS_CI_API_KEY }}" -d "{\"deployType\": \"${{ github.event.inputs.deploy-type }}\"}" ${{ env.ASTRAEUS_DEPLOY_URL }}
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -H "api-key: ${{ secrets.ASTRAEUS_CI_API_KEY }}" \
+            -d "{\"deployType\": \"${{ github.event.inputs.deploy-type }}\"}" \
+            ${{ env.ASTRAEUS_BASE_URL }}/cicd/deploy/${{ needs.set-params.outputs.MODULE }}

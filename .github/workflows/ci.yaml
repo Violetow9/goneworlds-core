@@ -1,13 +1,10 @@
-name: Detect Push on a Branch with an Open PR
+# .github/workflows/ci.yml
+name: CI – Pull Request
 
 on:
   pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize  # Quand une PR reçoit de nouveaux commits
-    branches:
-      - 'main'
+    types: [opened, reopened, synchronize]
+    branches: [main]
 
 jobs:
   test:
@@ -23,42 +20,52 @@ jobs:
           distribution: 'corretto'
           cache: 'gradle'
 
-      - name: Set gradlew permissions
+      - name: Grant execute on Gradlew
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew shadowJar
+      - name: Build all modules
+        run: |
+          ./gradlew :core-daemon:shadowJar \
+                    :core-agora:shadowJar \
+                    :core-hermes:shadowJar
         env:
           GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
 
-      #      - name: Test with Gradle
-      #        run: ./gradlew test
-      #        env:
-      #          GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
+      - name: Run tests
+        run: |
+          ./gradlew :core-daemon:test \
+                    :core-agora:test \
+                    :core-hermes:test
+        env:
+          GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
 
-      - name: Set head commit message
-        if: always() # Always execute this step to allow getting the head commit message even if the build fails
-        id: get_head_commit_message
-        run: echo "HEAD_COMMIT_MESSAGE=$(git log -1 --pretty=%B)" >> $GITHUB_OUTPUT
+      - name: Capture head commit message
+        if: always()
+        id: get_head
+        run: echo "HEAD_MSG=$(git log -1 --pretty=%B)" >> $GITHUB_OUTPUT
 
-      - name: Notify on Discord
+      - name: Notify success on Discord
         if: success()
         uses: tsickert/discord-webhook@v6.0.0
         with:
           webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
           embed-title: "PR #${{ github.event.pull_request.number }}: ${{ github.event.pull_request.title }}"
-          embed-description: "A new PR has been opened/synchronized on the main branch.\n\n${{ github.actor }}: ${{ steps.get_head_commit_message.outputs.HEAD_COMMIT_MESSAGE }}"
+          embed-description: |
+            Build succeeded on main branch.
+            ${{ github.actor }}: ${{ steps.get_head.outputs.HEAD_MSG }}
           embed-color: "2616099"
-          embed-author-name: "View job on Gitea"
-          embed-author-url: "https://git.goneworlds.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}"
+          embed-author-name: "Voir sur Gitea"
+          embed-author-url: https://git.goneworlds.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}
 
-      - name: Notify on Discord that the build failed
+      - name: Notify failure on Discord
         if: failure()
         uses: tsickert/discord-webhook@v6.0.0
         with:
           webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
           embed-title: "PR #${{ github.event.pull_request.number }}: ${{ github.event.pull_request.title }}"
-          embed-description: "The build failed on the main branch.\n\n${{ github.actor }}: ${{ steps.get_head_commit_message.outputs.HEAD_COMMIT_MESSAGE }}"
+          embed-description: |
+            Build failed on main branch.
+            ${{ github.actor }}: ${{ steps.get_head.outputs.HEAD_MSG }}
           embed-color: "16711680"
-          embed-author-name: "View job on Gitea"
-          embed-author-url: "https://git.goneworlds.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}"
+          embed-author-name: "Voir sur Gitea"
+          embed-author-url: https://git.goneworlds.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}
