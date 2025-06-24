@@ -76,7 +76,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build JAR for module
-        run: ./gradlew :core-${{ needs.set-params.outputs.MODULE }}:shadowJar
+        run: ./gradlew -p core-${{ needs.set-params.outputs.MODULE }} shadowJar
         env:
           GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
 
