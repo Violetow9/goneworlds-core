@@ -1,0 +1,7 @@
+# core-hermes/.docker/Dockerfile.preprod-alpha
+FROM harbor-core:80/goneworlds/hermes-base:preprod-alpha
+
+ARG APP_NAME
+ENV APP_ENV="preprod"
+
+COPY build/libs/hermes.jar plugins/hermes.jar
