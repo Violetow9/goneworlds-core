@@ -19,6 +19,8 @@ public class PlayerCommonModule extends AbstractModule {
         install(new InitialServerCommonModule());
         install(new PlayerDisconnectCommonModule());
         install(new PlayerServerJoinCommonModule());
-        bind(PlayerAdapter.class).in(Singleton.class);
+
+        bind(PlayerAdapter.class)
+                .in(Singleton.class);
     }
 }

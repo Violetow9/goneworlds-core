@@ -22,8 +22,10 @@ public class AstraeusPlayerConnectService implements PlayerConnectService {
     private final PlayerServiceGrpc.PlayerServiceBlockingStub playerServiceBlockingStub;
 
     @Inject
-    public AstraeusPlayerConnectService(@ServerId String serverId,
-                                        PlayerServiceGrpc.PlayerServiceBlockingStub playerServiceBlockingStub) {
+    public AstraeusPlayerConnectService(
+            @ServerId String serverId,
+            PlayerServiceGrpc.PlayerServiceBlockingStub playerServiceBlockingStub
+    ) {
         this.serverId = serverId;
         this.playerServiceBlockingStub = playerServiceBlockingStub;
     }

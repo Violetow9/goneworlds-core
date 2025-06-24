@@ -19,8 +19,10 @@ public class VelocityBukkitServerService implements BukkitServerService {
     private final BukkitServerMapper bukkitServerMapper;
 
     @Inject
-    public VelocityBukkitServerService(ProxyServer proxyServer,
-                                       BukkitServerMapper bukkitServerMapper) {
+    public VelocityBukkitServerService(
+            ProxyServer proxyServer,
+            BukkitServerMapper bukkitServerMapper
+    ) {
         this.proxyServer = proxyServer;
         this.bukkitServerMapper = bukkitServerMapper;
     }
@@ -29,7 +31,9 @@ public class VelocityBukkitServerService implements BukkitServerService {
     public void registerServer(@NotNull BukkitServer server) {
         ServerInfo serverInfo = this.bukkitServerMapper.toServerInfo(server);
         this.proxyServer.registerServer(serverInfo);
-        LOGGER.info("Server {} registered at address {} and port {}", server.name(), server.address(), server.port());
+        LOGGER.info("Server {} registered at address {} and port {}",
+                server.name(), server.address(), server.port()
+        );
     }
 
     @Override

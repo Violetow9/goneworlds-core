@@ -11,6 +11,8 @@ public class InitialServerDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(InitialServerService.class).to(RandomInitialServerService.class).in(Singleton.class);
+        bind(InitialServerService.class)
+                .to(RandomInitialServerService.class)
+                .in(Singleton.class);
     }
 }

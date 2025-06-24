@@ -13,7 +13,9 @@ public class PlayerConnectCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder<Object> eventListeners = Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
-        eventListeners.addBinding().to(PlayerConnectEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
+                .addBinding()
+                .to(PlayerConnectEventListener.class)
+                .in(Singleton.class);
     }
 }

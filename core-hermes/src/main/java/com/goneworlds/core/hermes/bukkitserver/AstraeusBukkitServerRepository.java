@@ -19,9 +19,11 @@ public class AstraeusBukkitServerRepository implements BukkitServerRepository {
     private final BukkitServerMapper bukkitServerMapper;
 
     @Inject
-    public AstraeusBukkitServerRepository(GrpcService grpcService,
-                                          ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyServiceBlockingStub,
-                                          BukkitServerMapper bukkitServerMapper) {
+    public AstraeusBukkitServerRepository(
+            GrpcService grpcService,
+            ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyServiceBlockingStub,
+            BukkitServerMapper bukkitServerMapper
+    ) {
         this.grpcService = grpcService;
         this.proxyServiceBlockingStub = proxyServiceBlockingStub;
         this.bukkitServerMapper = bukkitServerMapper;

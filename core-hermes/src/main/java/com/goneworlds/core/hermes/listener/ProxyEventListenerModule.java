@@ -15,7 +15,9 @@ public class ProxyEventListenerModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
 
-        Multibinder<PostLoadTask> postLoadTaskMultibinder = Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        postLoadTaskMultibinder.addBinding().to(ProxyEventListenerPostLoadTask.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(ProxyEventListenerPostLoadTask.class)
+                .in(Singleton.class);
     }
 }

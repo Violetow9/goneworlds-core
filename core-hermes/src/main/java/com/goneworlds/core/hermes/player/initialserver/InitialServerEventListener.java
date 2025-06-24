@@ -25,7 +25,10 @@ public class InitialServerEventListener {
     private final InitialServerService initialServerService;
 
     @Inject
-    public InitialServerEventListener(ProxyServer proxyServer, InitialServerService initialServerService) {
+    public InitialServerEventListener(
+            ProxyServer proxyServer,
+            InitialServerService initialServerService
+    ) {
         this.proxyServer = proxyServer;
         this.initialServerService = initialServerService;
     }

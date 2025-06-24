@@ -11,6 +11,8 @@ public class PlayerServerJoinDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerServerJoinStrategy.class).to(FakePlayerServerJoinStrategy.class).in(Singleton.class);
+        bind(PlayerServerJoinStrategy.class)
+                .to(FakePlayerServerJoinStrategy.class)
+                .in(Singleton.class);
     }
 }

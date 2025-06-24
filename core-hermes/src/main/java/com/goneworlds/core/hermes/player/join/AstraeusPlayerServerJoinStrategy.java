@@ -25,6 +25,10 @@ public class AstraeusPlayerServerJoinStrategy implements PlayerServerJoinStrateg
                 .setPlayerId(playerId.toString())
                 .setBukkitServerId(serverId)
                 .build();
-        this.rabbitPublisher.publishMessage("", "player_bukkit_server_join", serverJoinMessage.toByteArray());
+        this.rabbitPublisher.publishMessage(
+                "",
+                "player_bukkit_server_join",
+                serverJoinMessage.toByteArray()
+        );
     }
 }

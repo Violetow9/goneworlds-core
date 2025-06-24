@@ -12,7 +12,11 @@ import java.util.UUID;
 public class AllowedPlayerConnectService implements PlayerConnectService {
 
     @Override
-    public @NotNull ResultedEvent.ComponentResult connect(@NotNull UUID playerId, @NotNull String playerName, @NotNull String address) {
+    public @NotNull ResultedEvent.ComponentResult connect(
+            @NotNull UUID playerId,
+            @NotNull String playerName,
+            @NotNull String address
+    ) {
         return ResultedEvent.ComponentResult.allowed();
     }
 }

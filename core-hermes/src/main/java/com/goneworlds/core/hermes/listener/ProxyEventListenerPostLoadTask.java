@@ -21,7 +21,11 @@ public class ProxyEventListenerPostLoadTask implements PostLoadTask {
     private final Set<Object> listeners;
 
     @Inject
-    public ProxyEventListenerPostLoadTask(HermesPlugin plugin, ProxyServer proxyServer, @ProxyEventListener Set<Object> listeners) {
+    public ProxyEventListenerPostLoadTask(
+            HermesPlugin plugin,
+            ProxyServer proxyServer,
+            @ProxyEventListener Set<Object> listeners
+    ) {
         this.plugin = plugin;
         this.proxyServer = proxyServer;
         this.listeners = listeners;

@@ -11,6 +11,8 @@ public class FallbackServerProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(FallbackServerService.class).to(AstraeusFallbackServerService.class).in(Singleton.class);
+        bind(FallbackServerService.class)
+                .to(AstraeusFallbackServerService.class)
+                .in(Singleton.class);
     }
 }

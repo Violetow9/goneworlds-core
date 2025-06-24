@@ -11,6 +11,8 @@ public class PlayerServerJoinProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerServerJoinStrategy.class).to(AstraeusPlayerServerJoinStrategy.class).in(Singleton.class);
+        bind(PlayerServerJoinStrategy.class)
+                .to(AstraeusPlayerServerJoinStrategy.class)
+                .in(Singleton.class);
     }
 }

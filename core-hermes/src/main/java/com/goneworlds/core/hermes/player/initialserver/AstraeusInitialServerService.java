@@ -22,8 +22,10 @@ public class AstraeusInitialServerService implements InitialServerService {
     private final ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub;
 
     @Inject
-    public AstraeusInitialServerService(InitialServerMapper initialServerMapper,
-                                        ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub) {
+    public AstraeusInitialServerService(
+            InitialServerMapper initialServerMapper,
+            ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub
+    ) {
         this.initialServerMapper = initialServerMapper;
         this.proxyBukkitServiceBlockingStub = proxyBukkitServiceBlockingStub;
     }

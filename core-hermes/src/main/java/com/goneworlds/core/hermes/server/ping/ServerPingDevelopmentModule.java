@@ -18,13 +18,13 @@ import java.util.concurrent.TimeUnit;
 
 public class ServerPingDevelopmentModule extends AbstractModule {
 
-
     @Provides
     @Singleton
     public ServerPingConfig provideServerPingConfig() {
         ProtocolVersion lowestSupportedVersion = ProtocolVersion.MINECRAFT_1_20_3;
         ProtocolVersion highestSupportedVersion = ProtocolVersion.MINECRAFT_1_21;
-        ServerPing.Version version = new ServerPing.Version(highestSupportedVersion.getProtocol(), lowestSupportedVersion.getVersionIntroducedIn() + "-" + highestSupportedVersion.getMostRecentSupportedVersion());
+        ServerPing.Version version = new ServerPing.Version(
+                highestSupportedVersion.getProtocol(), lowestSupportedVersion.getVersionIntroducedIn() + "-" + highestSupportedVersion.getMostRecentSupportedVersion());
         return new ServerPingConfig(lowestSupportedVersion, highestSupportedVersion, version);
     }
 

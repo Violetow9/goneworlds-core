@@ -11,7 +11,11 @@ public class InitialServerProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(InitialServerMapper.class).in(Singleton.class);
-        bind(InitialServerService.class).to(AstraeusInitialServerService.class).in(Singleton.class);
+        bind(InitialServerMapper.class)
+                .in(Singleton.class);
+
+        bind(InitialServerService.class)
+                .to(AstraeusInitialServerService.class)
+                .in(Singleton.class);
     }
 }

@@ -12,7 +12,10 @@ public class BukkitServerFetchPostLoadTask implements PostLoadTask {
     private final BukkitServerRepository bukkitServerRepository;
 
     @Inject
-    public BukkitServerFetchPostLoadTask(BukkitServerService bukkitServerService, BukkitServerRepository bukkitServerRepository) {
+    public BukkitServerFetchPostLoadTask(
+            BukkitServerService bukkitServerService,
+            BukkitServerRepository bukkitServerRepository
+    ) {
         this.bukkitServerService = bukkitServerService;
         this.bukkitServerRepository = bukkitServerRepository;
     }

@@ -20,7 +20,8 @@ public class RandomFallbackServerService implements FallbackServerService {
 
     @Override
     public @NotNull String findFallbackServer(@NotNull UUID playerId) {
-        return this.proxyServer.getAllServers().stream().findFirst()
+        return this.proxyServer.getAllServers().stream()
+                .findFirst()
                 .map(registeredServer -> registeredServer.getServerInfo().getName())
                 .orElseThrow();
     }

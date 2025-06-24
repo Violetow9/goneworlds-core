@@ -16,16 +16,30 @@ public class BukkitServerProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(BukkitServerRepository.class).to(AstraeusBukkitServerRepository.class).in(Singleton.class);
+        bind(BukkitServerRepository.class)
+                .to(AstraeusBukkitServerRepository.class)
+                .in(Singleton.class);
 
-        MapBinder<String, RabbitMessageConsumer> rabbitMessageHandlerMapBinder = MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class);
-        rabbitMessageHandlerMapBinder.addBinding("register_bukkit_server").to(BukkitServerRegisterRabbitMessageConsumer.class);
-        rabbitMessageHandlerMapBinder.addBinding("unregister_bukkit_server").to(BukkitServerUnregisterRabbitMessageConsumer.class);
+        MapBinder<String, RabbitMessageConsumer> rabbitMessageHandlerMapBinder = MapBinder.newMapBinder(
+                binder(),
+                String.class,
+                RabbitMessageConsumer.class
+        );
+        rabbitMessageHandlerMapBinder
+                .addBinding("register_bukkit_server")
+                .to(BukkitServerRegisterRabbitMessageConsumer.class)
+                .in(Singleton.class);
+        rabbitMessageHandlerMapBinder
+                .addBinding("unregister_bukkit_server")
+                .to(BukkitServerUnregisterRabbitMessageConsumer.class)
+                .in(Singleton.class);
     }
 
     @Provides
     @Singleton
-    public ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub provideProxyBukkitServiceBlockingStub(Channel channel) {
+    public ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub provideProxyBukkitServiceBlockingStub(
+            Channel channel
+    ) {
         return ProxyBukkitServiceGrpc.newBlockingStub(channel);
     }
 }

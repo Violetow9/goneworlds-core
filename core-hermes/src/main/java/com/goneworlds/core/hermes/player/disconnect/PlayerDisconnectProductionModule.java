@@ -11,6 +11,8 @@ public class PlayerDisconnectProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerDisconnectStrategy.class).to(AstraeusPlayerDisconnectStrategy.class).in(Singleton.class);
+        bind(PlayerDisconnectStrategy.class)
+                .to(AstraeusPlayerDisconnectStrategy.class)
+                .in(Singleton.class);
     }
 }

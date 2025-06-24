@@ -13,9 +13,12 @@ public class ServerPingCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder<Object> eventListenerBinder = Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
-        eventListenerBinder.addBinding().to(ServerPingEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
+                .addBinding()
+                .to(ServerPingEventListener.class)
+                .in(Singleton.class);
 
-        bind(ServerPingService.class).in(Singleton.class);
+        bind(ServerPingService.class)
+                .in(Singleton.class);
     }
 }

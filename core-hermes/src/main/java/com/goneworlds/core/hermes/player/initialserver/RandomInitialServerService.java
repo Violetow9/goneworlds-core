@@ -21,7 +21,14 @@ public class RandomInitialServerService implements InitialServerService {
 
     @Override
     public @NotNull InitialServer findInitialServer(@NotNull UUID playerId) throws IllegalArgumentException {
-        RegisteredServer server = this.proxyServer.getAllServers().stream().findFirst().orElseThrow(() -> new IllegalArgumentException("No servers available"));
-        return new InitialServer(server.getServerInfo().getName(), server.getServerInfo().getAddress().getHostString(), server.getServerInfo().getAddress().getPort());
+        RegisteredServer server = this.proxyServer.getAllServers().stream()
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No servers available"));
+        
+        return new InitialServer(
+                server.getServerInfo().getName(),
+                server.getServerInfo().getAddress().getHostString(),
+                server.getServerInfo().getAddress().getPort()
+        );
     }
 }

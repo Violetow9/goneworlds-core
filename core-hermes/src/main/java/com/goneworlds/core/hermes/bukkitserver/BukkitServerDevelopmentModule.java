@@ -11,6 +11,8 @@ public class BukkitServerDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(BukkitServerRepository.class).to(InMemoryBukkitServerRepository.class).in(Singleton.class);
+        bind(BukkitServerRepository.class)
+                .to(InMemoryBukkitServerRepository.class)
+                .in(Singleton.class);
     }
 }

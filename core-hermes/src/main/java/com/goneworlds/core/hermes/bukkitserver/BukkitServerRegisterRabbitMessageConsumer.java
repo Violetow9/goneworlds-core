@@ -15,8 +15,10 @@ public class BukkitServerRegisterRabbitMessageConsumer implements RabbitMessageC
     private final BukkitServerMapper bukkitServerMapper;
 
     @Inject
-    public BukkitServerRegisterRabbitMessageConsumer(BukkitServerService bukkitServerService,
-                                                     BukkitServerMapper bukkitServerMapper) {
+    public BukkitServerRegisterRabbitMessageConsumer(
+            BukkitServerService bukkitServerService,
+            BukkitServerMapper bukkitServerMapper
+    ) {
         this.bukkitServerService = bukkitServerService;
         this.bukkitServerMapper = bukkitServerMapper;
     }

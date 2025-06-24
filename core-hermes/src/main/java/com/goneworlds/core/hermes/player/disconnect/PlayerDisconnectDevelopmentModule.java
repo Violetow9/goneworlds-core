@@ -11,6 +11,8 @@ public class PlayerDisconnectDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerDisconnectStrategy.class).to(FakePlayerDisconnectStrategy.class).in(Singleton.class);
+        bind(PlayerDisconnectStrategy.class)
+                .to(FakePlayerDisconnectStrategy.class)
+                .in(Singleton.class);
     }
 }

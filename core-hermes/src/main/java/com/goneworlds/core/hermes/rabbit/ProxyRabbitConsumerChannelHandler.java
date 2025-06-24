@@ -26,9 +26,11 @@ public class ProxyRabbitConsumerChannelHandler implements RabbitChannelHandler {
     private final IncomingMessageController incomingMessageController;
 
     @Inject
-    public ProxyRabbitConsumerChannelHandler(RabbitConfig rabbitConfig,
-                                             CancelCallback cancelCallback,
-                                             IncomingMessageController incomingMessageController) {
+    public ProxyRabbitConsumerChannelHandler(
+            RabbitConfig rabbitConfig,
+            CancelCallback cancelCallback,
+            IncomingMessageController incomingMessageController
+    ) {
         this.rabbitConfig = rabbitConfig;
         this.cancelCallback = cancelCallback;
         this.incomingMessageController = incomingMessageController;

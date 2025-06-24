@@ -13,7 +13,9 @@ public class FallbackServerCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder<Object> eventListenerBinder = Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
-        eventListenerBinder.addBinding().to(FallbackServerEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
+                .addBinding()
+                .to(FallbackServerEventListener.class)
+                .in(Singleton.class);
     }
 }

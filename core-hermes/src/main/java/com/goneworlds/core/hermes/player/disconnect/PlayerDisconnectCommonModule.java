@@ -13,9 +13,13 @@ public class PlayerDisconnectCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerDisconnectService.class).to(DefaultPlayerDisconnectService.class).in(Singleton.class);
+        bind(PlayerDisconnectService.class)
+                .to(DefaultPlayerDisconnectService.class)
+                .in(Singleton.class);
 
-        Multibinder<Object> eventListenersMultibinder = Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
-        eventListenersMultibinder.addBinding().to(PlayerDisconnectEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
+                .addBinding()
+                .to(PlayerDisconnectEventListener.class)
+                .in(Singleton.class);
     }
 }

@@ -15,9 +15,11 @@ public class InMemoryBukkitServerRepository implements BukkitServerRepository {
 
     @Override
     public @NotNull CompletableFuture<BukkitServer> findById(@NotNull String serverId) {
-        return CompletableFuture.completedFuture(this.servers.stream().filter(server ->
-                server.name().equals(serverId)).findFirst().orElseThrow(() -> new IllegalArgumentException("Server not found")
-        ));
+        return CompletableFuture.completedFuture(this.servers.stream()
+                .filter(server -> server.name().equals(serverId))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Server not found"))
+        );
     }
 
     @Override

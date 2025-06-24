@@ -13,9 +13,13 @@ public class PlayerServerJoinCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(PlayerServerJoinService.class).to(DefaultPlayerServerJoinService.class).in(Singleton.class);
+        bind(PlayerServerJoinService.class)
+                .to(DefaultPlayerServerJoinService.class)
+                .in(Singleton.class);
 
-        Multibinder<Object> eventListeners = Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class);
-        eventListeners.addBinding().to(PlayerServerJoinEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
+                .addBinding()
+                .to(PlayerServerJoinEventListener.class)
+                .in(Singleton.class);
     }
 }

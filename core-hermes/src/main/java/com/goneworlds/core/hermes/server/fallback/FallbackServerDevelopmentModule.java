@@ -11,6 +11,8 @@ public class FallbackServerDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(FallbackServerService.class).to(RandomFallbackServerService.class).in(Singleton.class);
+        bind(FallbackServerService.class)
+                .to(RandomFallbackServerService.class)
+                .in(Singleton.class);
     }
 }

@@ -16,7 +16,9 @@ public class AstraeusFallbackServerService implements FallbackServerService {
     private final ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub;
 
     @Inject
-    public AstraeusFallbackServerService(ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub) {
+    public AstraeusFallbackServerService(
+            ProxyBukkitServiceGrpc.ProxyBukkitServiceBlockingStub proxyBukkitServiceBlockingStub
+    ) {
         this.proxyBukkitServiceBlockingStub = proxyBukkitServiceBlockingStub;
     }
 
