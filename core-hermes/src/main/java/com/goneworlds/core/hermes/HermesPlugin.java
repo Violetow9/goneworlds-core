@@ -4,8 +4,8 @@ import com.goneworlds.core.common.bootstrap.CoreBootstrapException;
 import com.goneworlds.core.common.bootstrap.CoreBootstrapper;
 import com.goneworlds.core.common.bootstrap.GuiceCoreBootstrapper;
 import com.goneworlds.core.common.bootstrap.LoggingCoreBootstrapper;
-import com.goneworlds.core.common.environment.EnvPluginEnvironmentProvider;
 import com.google.inject.Inject;
+import com.google.inject.Module;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
@@ -40,11 +40,12 @@ public class HermesPlugin {
 
     @Subscribe
     public void onStart(ProxyInitializeEvent event) {
+        Module module = new HermesModule(
+                this,
+                this.server
+        );
         this.bootstrapper = new LoggingCoreBootstrapper(
-                new GuiceCoreBootstrapper(
-                        new EnvPluginEnvironmentProvider(),
-                        new HermesGuiceAdapter(this, this.server)
-                )
+                new GuiceCoreBootstrapper(module)
         );
 
         try {

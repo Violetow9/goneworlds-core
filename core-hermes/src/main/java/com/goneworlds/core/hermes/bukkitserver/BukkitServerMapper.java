@@ -14,11 +14,18 @@ import java.net.InetSocketAddress;
 public class BukkitServerMapper {
 
     public @NotNull BukkitServer fromProtoBukkitServer(@NotNull Server bukkitServer) {
-        return new BukkitServer(bukkitServer.getId(), bukkitServer.getAddress(), bukkitServer.getPort());
+        return new BukkitServer(
+                bukkitServer.getId(),
+                bukkitServer.getAddress(),
+                bukkitServer.getPort()
+        );
     }
 
     public @NotNull ServerInfo toServerInfo(@NotNull BukkitServer server) {
-        return new ServerInfo(server.name(), InetSocketAddress.createUnresolved(server.address(), server.port()));
+        return new ServerInfo(
+                server.name(),
+                InetSocketAddress.createUnresolved(server.address(), server.port())
+        );
     }
 
     public @NotNull BukkitServer fromProtoRegisterServerPayload(@NotNull RegisterMessage registerMessage) {

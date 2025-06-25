@@ -9,10 +9,13 @@ import com.google.inject.multibindings.Multibinder;
  * Created by Violetow9 on 05/01/2025
  */
 
-public class FallbackServerCommonModule extends AbstractModule {
+public class FallbackServerProxyModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(FallbackServerService.class)
+                .in(Singleton.class);
+
         Multibinder.newSetBinder(binder(), Object.class, ProxyEventListener.class)
                 .addBinding()
                 .to(FallbackServerEventListener.class)

@@ -27,7 +27,11 @@ public class UpdateGlobalPlayerCountRabbitConsumer implements RabbitMessageConsu
             throw new IllegalArgumentException(e);
         }
 
-        this.globalPlayerCountService.maximumPlayerCount(updateGlobalPlayerCountMessage.getMax());
-        this.globalPlayerCountService.playerCount(updateGlobalPlayerCountMessage.getCount());
+        this.globalPlayerCountService.maximumPlayerCount(
+                updateGlobalPlayerCountMessage.getMax()
+        );
+        this.globalPlayerCountService.playerCount(
+                updateGlobalPlayerCountMessage.getCount()
+        );
     }
 }

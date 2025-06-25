@@ -1,23 +1,35 @@
 package com.goneworlds.core.hermes.bukkitserver;
 
+import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.astraeus.server.proxy.bukkit.ProxyBukkitServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
+import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 
 /**
  * Created by Violetow9 on 12/24/24
  */
 
-public class BukkitServerProductionModule extends AbstractModule {
+public class BukkitServerModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(BukkitServerMapper.class)
+                .in(Singleton.class);
+
         bind(BukkitServerRepository.class)
-                .to(AstraeusBukkitServerRepository.class)
+                .in(Singleton.class);
+
+        bind(BukkitServerService.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(BukkitServerFetchPostLoadTask.class)
                 .in(Singleton.class);
 
         MapBinder<String, RabbitMessageConsumer> rabbitMessageHandlerMapBinder = MapBinder.newMapBinder(

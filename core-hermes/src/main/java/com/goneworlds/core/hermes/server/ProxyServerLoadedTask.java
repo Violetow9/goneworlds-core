@@ -15,7 +15,10 @@ public class ProxyServerLoadedTask implements PostLoadTask {
     private final AstraeusRabbitPublisher rabbitPublisher;
 
     @Inject
-    public ProxyServerLoadedTask(@ServerId String serverId, AstraeusRabbitPublisher rabbitPublisher) {
+    public ProxyServerLoadedTask(
+            @ServerId String serverId,
+            AstraeusRabbitPublisher rabbitPublisher
+    ) {
         this.serverId = serverId;
         this.rabbitPublisher = rabbitPublisher;
     }
@@ -23,6 +26,10 @@ public class ProxyServerLoadedTask implements PostLoadTask {
     @Override
     public void run() {
         LoadedMessage loadedMessage = LoadedMessage.newBuilder().setId(this.serverId).build();
-        this.rabbitPublisher.publishMessage("", "proxy_load", loadedMessage.toByteArray());
+        this.rabbitPublisher.publishMessage(
+                "",
+                "proxy_load",
+                loadedMessage.toByteArray()
+        );
     }
 }

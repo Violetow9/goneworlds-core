@@ -1,7 +1,6 @@
 package com.goneworlds.core.bukkit;
 
 import com.goneworlds.core.bukkit.group.GroupDevelopmentModule;
-import com.goneworlds.core.common.CoreDevelopmentModule;
 import com.google.inject.AbstractModule;
 
 /**

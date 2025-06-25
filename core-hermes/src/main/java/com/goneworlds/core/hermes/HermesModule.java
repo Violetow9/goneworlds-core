@@ -1,10 +1,11 @@
 package com.goneworlds.core.hermes;
 
 import com.goneworlds.core.common.CoreCommonModule;
-import com.goneworlds.core.hermes.bukkitserver.BukkitServerCommonModule;
+import com.goneworlds.core.hermes.bukkitserver.BukkitServerModule;
 import com.goneworlds.core.hermes.listener.ProxyEventListenerModule;
-import com.goneworlds.core.hermes.player.PlayerCommonModule;
-import com.goneworlds.core.hermes.server.ProxyServerCommonModule;
+import com.goneworlds.core.hermes.player.PlayerModule;
+import com.goneworlds.core.hermes.rabbit.ProxyRabbitModule;
+import com.goneworlds.core.hermes.server.ProxyServerModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -12,11 +13,11 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Created by Violetow9 on 12/24/24
+ * Created by Violetow9 on 6/25/25
  */
 
 @RequiredArgsConstructor
-public class HermesCommonModule extends AbstractModule {
+public class HermesModule extends AbstractModule {
     private final HermesPlugin plugin;
     private final ProxyServer proxyServer;
 
@@ -26,10 +27,12 @@ public class HermesCommonModule extends AbstractModule {
         install(new CoreCommonModule());
 
         // Proxy modules
-        install(new BukkitServerCommonModule());
+        install(new BukkitServerModule());
         install(new ProxyEventListenerModule());
-        install(new ProxyServerCommonModule());
-        install(new PlayerCommonModule());
+        install(new ProxyServerModule());
+        install(new PlayerModule());
+        install(new ProxyRabbitModule());
+        install(new BukkitServerModule());
     }
 
     @Provides
