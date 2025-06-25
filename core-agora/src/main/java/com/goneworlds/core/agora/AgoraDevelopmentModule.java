@@ -5,7 +5,6 @@ import com.goneworlds.core.agora.hero.HeroDevelopmentModule;
 import com.goneworlds.core.agora.lobbyselector.LobbySelectorDevelopmentModule;
 import com.goneworlds.core.agora.player.LobbyPlayerDevelopmentModule;
 import com.goneworlds.core.agora.queue.QueueDevelopmentModule;
-import com.goneworlds.core.bukkit.CoreBukkitDevelopmentModule;
 import com.google.inject.AbstractModule;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.plugin.Plugin;

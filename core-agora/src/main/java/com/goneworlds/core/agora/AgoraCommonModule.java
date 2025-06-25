@@ -8,7 +8,7 @@ import com.goneworlds.core.agora.match.MatchCommonModule;
 import com.goneworlds.core.agora.player.LobbyPlayerCommonModule;
 import com.goneworlds.core.agora.queue.QueueCommonModule;
 import com.goneworlds.core.agora.scoreboard.LobbyScoreboardModule;
-import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
+import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -26,7 +26,7 @@ public class AgoraCommonModule extends AbstractModule {
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreBukkitCommonModule(this.plugin));
+        install(new CoreBukkitModule(this.plugin));
 
         // Lobby modules
         install(new LobbyPlayerCommonModule());

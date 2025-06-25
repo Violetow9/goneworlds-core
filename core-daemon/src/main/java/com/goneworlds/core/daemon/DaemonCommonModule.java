@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon;
 
-import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
+import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
 import com.goneworlds.core.daemon.phase.PhaseCommonModule;
@@ -25,7 +25,7 @@ public class DaemonCommonModule extends AbstractModule {
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreBukkitCommonModule(this.plugin));
+        install(new CoreBukkitModule(this.plugin));
 
         // Game Modules
         install(new PhaseCommonModule());

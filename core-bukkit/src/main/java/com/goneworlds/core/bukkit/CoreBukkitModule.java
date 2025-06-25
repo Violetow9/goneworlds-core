@@ -1,7 +1,7 @@
 package com.goneworlds.core.bukkit;
 
 import com.goneworlds.core.bukkit.command.CommandModule;
-import com.goneworlds.core.bukkit.group.GroupCommonModule;
+import com.goneworlds.core.bukkit.group.GroupModule;
 import com.goneworlds.core.bukkit.hotbar.HotbarModule;
 import com.goneworlds.core.bukkit.item.ItemModule;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationModule;
@@ -26,7 +26,7 @@ import org.bukkit.scheduler.BukkitScheduler;
  */
 
 @RequiredArgsConstructor
-public class CoreBukkitCommonModule extends AbstractModule {
+public class CoreBukkitModule extends AbstractModule {
     private final Plugin plugin;
 
     @Override
@@ -40,7 +40,7 @@ public class CoreBukkitCommonModule extends AbstractModule {
         install(new ListenerRegistrationModule());
         install(new ItemModule());
         install(new HotbarModule());
-        install(new GroupCommonModule());
+        install(new GroupModule());
         install(new CommandModule());
         install(new MenuModule());
         install(new TitleModule());

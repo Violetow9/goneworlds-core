@@ -20,7 +20,10 @@ public class RegisterCommandsPostLoadTask implements PostLoadTask {
     private final Set<Command> commands;
 
     @Inject
-    public RegisterCommandsPostLoadTask(Plugin plugin, Set<Command> commands) {
+    public RegisterCommandsPostLoadTask(
+            Plugin plugin,
+            Set<Command> commands
+    ) {
         this.plugin = plugin;
         this.commands = commands;
     }

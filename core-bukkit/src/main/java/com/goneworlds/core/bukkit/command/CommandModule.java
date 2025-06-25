@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.command;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.command.Command;
 
@@ -15,7 +16,9 @@ public class CommandModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Command.class);
 
-        Multibinder<PostLoadTask> postLoadTaskMultibinder = Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        postLoadTaskMultibinder.addBinding().to(RegisterCommandsPostLoadTask.class).asEagerSingleton();
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(RegisterCommandsPostLoadTask.class)
+                .in(Singleton.class);
     }
 }

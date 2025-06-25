@@ -1,6 +1,5 @@
 package com.goneworlds.core.daemon;
 
-import com.goneworlds.core.bukkit.CoreBukkitProductionModule;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.daemon.cancel.CancelProductionModule;
 import com.goneworlds.core.daemon.phase.PhaseProductionModule;

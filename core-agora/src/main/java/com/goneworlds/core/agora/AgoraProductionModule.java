@@ -9,7 +9,6 @@ import com.goneworlds.core.agora.player.LobbyPlayerProductionModule;
 import com.goneworlds.core.agora.queue.QueueProductionModule;
 import com.goneworlds.core.agora.rabbit.LobbyRabbitModule;
 import com.goneworlds.core.agora.server.LobbyServerModule;
-import com.goneworlds.core.bukkit.CoreBukkitProductionModule;
 import com.google.inject.AbstractModule;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.plugin.Plugin;

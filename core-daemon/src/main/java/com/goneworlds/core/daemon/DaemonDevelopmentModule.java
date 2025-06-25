@@ -1,6 +1,5 @@
 package com.goneworlds.core.daemon;
 
-import com.goneworlds.core.bukkit.CoreBukkitDevelopmentModule;
 import com.goneworlds.core.daemon.phase.PhaseDevelopmentModule;
 import com.google.inject.AbstractModule;
 import lombok.RequiredArgsConstructor;
