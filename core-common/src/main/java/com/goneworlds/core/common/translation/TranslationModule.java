@@ -1,14 +1,16 @@
 package com.goneworlds.core.common.translation;
 
+import com.goneworlds.proto.astraeus.translation.message.MessageServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
+import io.grpc.Channel;
 
 /**
  * Created by Violetow9 on 12/24/24
  */
 
-public class TranslationCommonModule extends AbstractModule {
+public class TranslationModule extends AbstractModule {
 
     @Override
     protected void configure() {
@@ -19,8 +21,13 @@ public class TranslationCommonModule extends AbstractModule {
                 .to(InMemoryTranslationCache.class)
                 .in(Singleton.class);
 
+        bind(TranslationRepository.class)
+                .to(AstraeusTranslationRepository.class)
+                .in(Singleton.class);
+
         bind(Translator.class)
                 .in(Singleton.class);
+
 
         bind(TranslationService.class)
                 .in(Singleton.class);
@@ -30,5 +37,13 @@ public class TranslationCommonModule extends AbstractModule {
     @Singleton
     public ArgumentApplier provideArgumentApplier() {
         return new ArgumentApplier("%");
+    }
+
+    @Provides
+    @Singleton
+    public MessageServiceGrpc.MessageServiceBlockingStub provideMessageServiceGrpc(
+            Channel channel
+    ) {
+        return MessageServiceGrpc.newBlockingStub(channel);
     }
 }
