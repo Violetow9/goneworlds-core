@@ -1,6 +1,7 @@
 package com.goneworlds.core.common.shutdownhook;
 
 import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 
 /**
@@ -12,6 +13,8 @@ public class ShutdownHookModule extends AbstractModule {
     @Override
     protected void configure() {
         Multibinder.newSetBinder(binder(), ShutdownHook.class);
-        bind(ShutdownHookService.class).asEagerSingleton();
+        
+        bind(ShutdownHookService.class)
+                .in(Singleton.class);
     }
 }
