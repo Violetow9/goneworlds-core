@@ -21,7 +21,9 @@ public class TranslationProductionModule extends AbstractModule {
 
     @Provides
     @Singleton
-    public MessageServiceGrpc.MessageServiceBlockingStub provideMessageServiceGrpc(Channel channel) {
+    public MessageServiceGrpc.MessageServiceBlockingStub provideMessageServiceGrpc(
+            Channel channel
+    ) {
         return MessageServiceGrpc.newBlockingStub(channel);
     }
 }

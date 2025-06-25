@@ -11,8 +11,9 @@ import java.util.Map;
  * Created by Violetow9 (Paquito) on 02/03/2024
  */
 
-public record TranslatableArguments(@NotNull List<TranslatableArgument> arguments)
-        implements Iterable<TranslatableArgument> {
+public record TranslatableArguments(
+        @NotNull List<TranslatableArgument> arguments
+) implements Iterable<TranslatableArgument> {
 
     private static final TranslatableArguments EMPTY = new TranslatableArguments(List.of());
 

@@ -11,6 +11,8 @@ public class TranslationDevelopmentModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(TranslationRepository.class).to(FakeTranslationRepository.class).in(Singleton.class);
+        bind(TranslationRepository.class)
+                .to(FakeTranslationRepository.class)
+                .in(Singleton.class);
     }
 }

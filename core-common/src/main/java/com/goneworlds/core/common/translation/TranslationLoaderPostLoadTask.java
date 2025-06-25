@@ -14,8 +14,10 @@ public class TranslationLoaderPostLoadTask implements PostLoadTask {
     private final TranslationCache translationCache;
 
     @Inject
-    public TranslationLoaderPostLoadTask(TranslationRepository translationRepository,
-                                         TranslationCache translationCache) {
+    public TranslationLoaderPostLoadTask(
+            TranslationRepository translationRepository,
+            TranslationCache translationCache
+    ) {
         this.translationRepository = translationRepository;
         this.translationCache = translationCache;
     }

@@ -6,7 +6,11 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 (Paquito) on 31/05/2024
  */
 
-public record Translatable(@NotNull String messageKey, @NotNull TranslatableArguments arguments) {
+public record Translatable(
+        @NotNull String messageKey,
+        @NotNull TranslatableArguments arguments
+) {
+    
     private static final Translatable EMPTY = new Translatable("", TranslatableArguments.empty());
 
     public static @NotNull Translatable empty() {

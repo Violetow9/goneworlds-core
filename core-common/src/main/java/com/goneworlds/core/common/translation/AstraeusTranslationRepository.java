@@ -23,8 +23,10 @@ public class AstraeusTranslationRepository implements TranslationRepository {
     private final LanguageMapper languageMapper;
 
     @Inject
-    public AstraeusTranslationRepository(MessageServiceGrpc.MessageServiceBlockingStub messageServiceGrpc,
-                                         LanguageMapper languageMapper) {
+    public AstraeusTranslationRepository(
+            MessageServiceGrpc.MessageServiceBlockingStub messageServiceGrpc,
+            LanguageMapper languageMapper
+    ) {
         this.messageServiceGrpc = messageServiceGrpc;
         this.languageMapper = languageMapper;
     }

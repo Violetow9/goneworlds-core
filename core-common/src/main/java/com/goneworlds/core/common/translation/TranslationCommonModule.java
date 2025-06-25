@@ -12,10 +12,18 @@ public class TranslationCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(LanguageMapper.class).in(Singleton.class);
-        bind(TranslationCache.class).to(InMemoryTranslationCache.class).in(Singleton.class);
-        bind(Translator.class).in(Singleton.class);
-        bind(TranslationService.class).in(Singleton.class);
+        bind(LanguageMapper.class)
+                .in(Singleton.class);
+
+        bind(TranslationCache.class)
+                .to(InMemoryTranslationCache.class)
+                .in(Singleton.class);
+
+        bind(Translator.class)
+                .in(Singleton.class);
+
+        bind(TranslationService.class)
+                .in(Singleton.class);
     }
 
     @Provides

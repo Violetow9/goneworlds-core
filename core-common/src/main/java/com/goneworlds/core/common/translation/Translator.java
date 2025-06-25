@@ -18,12 +18,17 @@ public class Translator {
         this.argumentApplier = argumentApplier;
     }
 
-    public @NotNull String translate(@NotNull Map<Language, String> translations,
-                                     @NotNull TranslatableArguments arguments,
-                                     @NotNull Language language) {
+    public @NotNull String translate(
+            @NotNull Map<Language, String> translations,
+            @NotNull TranslatableArguments arguments,
+            @NotNull Language language
+    ) {
         String translation = translations.get(language);
         if (translation != null) {
-            translation = this.argumentApplier.applyArguments(translation, arguments);
+            translation = this.argumentApplier.applyArguments(
+                    translation,
+                    arguments
+            );
             return translation;
         }
 

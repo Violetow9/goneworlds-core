@@ -17,7 +17,9 @@ public class LanguageMapper {
             Language.SPANISH, com.goneworlds.proto.astraeus.translation.Language.LANGUAGE_ES
     );
 
-    public Optional<Language> fromProtoLanguage(@NotNull com.goneworlds.proto.astraeus.translation.Language language) {
+    public Optional<Language> fromProtoLanguage(
+            @NotNull com.goneworlds.proto.astraeus.translation.Language language
+    ) {
         return languageToProtoMap.entrySet().stream()
                 .filter(entry -> entry.getValue().equals(language))
                 .map(Map.Entry::getKey)
