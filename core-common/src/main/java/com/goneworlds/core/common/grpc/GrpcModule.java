@@ -23,7 +23,8 @@ public class GrpcModule extends AbstractModule {
         install(new GrpcClientModule());
         install(new GrpcServerModule());
 
-        bind(GrpcService.class).to(DefaultGrpcService.class).in(Singleton.class);
+        bind(GrpcService.class)
+                .in(Singleton.class);
     }
 
     @Provides
@@ -35,7 +36,10 @@ public class GrpcModule extends AbstractModule {
     @Provides
     @Singleton
     @GrpcBinding
-    public ThreadPoolExecutor provideThreadPoolExecutor(GrpcThreadFactory grpcThreadFactory, GrpcClientConfig clientConfig) {
+    public ThreadPoolExecutor provideThreadPoolExecutor(
+            GrpcThreadFactory grpcThreadFactory,
+            GrpcClientConfig clientConfig
+    ) {
         GrpcClientThreadPoolConfig threadPoolConfig = clientConfig.threadPoolConfig();
         return new ThreadPoolExecutor(
                 threadPoolConfig.corePoolSize(),

@@ -13,8 +13,12 @@ public class GrpcClientModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GrpcClientConfigFactory.class).to(EnvGrpcClientConfigFactory.class).in(Singleton.class);
-        bind(GrpcClientFactory.class).in(Singleton.class);
+        bind(GrpcClientConfigFactory.class)
+                .to(EnvGrpcClientConfigFactory.class)
+                .in(Singleton.class);
+        
+        bind(GrpcClientFactory.class)
+                .in(Singleton.class);
     }
 
     @Provides

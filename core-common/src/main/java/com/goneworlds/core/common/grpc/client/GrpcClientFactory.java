@@ -23,7 +23,9 @@ public class GrpcClientFactory {
     }
 
     public @NotNull Channel newChannel(@NotNull GrpcClientConfig clientConfig) {
-        ManagedChannelBuilder<?> channelBuilder = ManagedChannelBuilder.forTarget(clientConfig.connectionConfig().address());
+        ManagedChannelBuilder<?> channelBuilder = ManagedChannelBuilder.forTarget(
+                clientConfig.connectionConfig().address()
+        );
 
         if (clientConfig.connectionConfig().usePlainText()) {
             channelBuilder.usePlaintext();
@@ -46,7 +48,9 @@ public class GrpcClientFactory {
         return ClientInterceptors.intercept(originalChannel, interceptor);
     }
 
-    private @NotNull String createServiceConfig(@NotNull GrpcClientConnectionConfig connectionConfig) {
+    private @NotNull String createServiceConfig(
+            @NotNull GrpcClientConnectionConfig connectionConfig
+    ) {
         return String.format("""
                         {
                           "loadBalancingConfig": [
@@ -77,7 +81,10 @@ public class GrpcClientFactory {
                 connectionConfig.retryInitialBackoff(),
                 connectionConfig.retryMaxBackoff(),
                 connectionConfig.retryBackoffMultiplier(),
-                this.serializationService.toString(connectionConfig.retryableStatusCodes(), String[].class)
+                this.serializationService.toString(
+                        connectionConfig.retryableStatusCodes(),
+                        String[].class
+                )
         );
     }
 }

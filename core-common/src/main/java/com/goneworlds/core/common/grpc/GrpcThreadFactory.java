@@ -21,7 +21,12 @@ public class GrpcThreadFactory implements ThreadFactory {
 
     @Override
     public Thread newThread(@NotNull Runnable r) {
-        Thread thread = new Thread(null, r, this.namePrefix + this.threadNumber.getAndIncrement(), 0);
+        Thread thread = new Thread(
+                null,
+                r,
+                this.namePrefix + this.threadNumber.getAndIncrement(),
+                0
+        );
         thread.setDaemon(true);
         return thread;
     }

@@ -6,6 +6,8 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 18/01/2025
  */
 
-public record GrpcClientConfig(@NotNull GrpcClientConnectionConfig connectionConfig,
-                               @NotNull GrpcClientThreadPoolConfig threadPoolConfig) {
+public record GrpcClientConfig(
+        @NotNull GrpcClientConnectionConfig connectionConfig,
+        @NotNull GrpcClientThreadPoolConfig threadPoolConfig
+) {
 }

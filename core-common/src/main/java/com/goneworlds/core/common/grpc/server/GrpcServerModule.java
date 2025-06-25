@@ -19,10 +19,13 @@ public class GrpcServerModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), ServerServiceDefinition.class);
 
-        bind(GrpcServerFactory.class).in(Singleton.class);
+        bind(GrpcServerFactory.class)
+                .in(Singleton.class);
 
-        Multibinder<PostLoadTask> postLoadTasks = Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        postLoadTasks.addBinding().to(StartGrpcServerPostLoadTask.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(StartGrpcServerPostLoadTask.class)
+                .in(Singleton.class);
     }
 
     @Provides
