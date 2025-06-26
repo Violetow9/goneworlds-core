@@ -6,6 +6,8 @@ import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToGameServerMessage;
 import com.google.inject.Inject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
@@ -14,6 +16,8 @@ import java.util.List;
  */
 
 public class AstraeusWaitingPhaseObserver implements PhaseObserver {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AstraeusWaitingPhaseObserver.class);
+
     private final String serverId;
     private final AstraeusRabbitPublisher rabbitPublisher;
     private final TeamService teamService;
@@ -35,6 +39,7 @@ public class AstraeusWaitingPhaseObserver implements PhaseObserver {
                 .flatMap(team -> team.players().toList().stream()
                         .map(gamePlayer -> gamePlayer.id().toString()))
                 .toList();
+        LOGGER.info("Sending players to game server: {}", playerIds);
 
         SendPlayersToGameServerMessage sendPlayersToGameServerMessage = SendPlayersToGameServerMessage.newBuilder()
                 .setServerId(this.serverId)
