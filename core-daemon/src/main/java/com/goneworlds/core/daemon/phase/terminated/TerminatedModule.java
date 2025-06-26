@@ -1,7 +1,6 @@
-package com.goneworlds.core.daemon.phase.idling;
+package com.goneworlds.core.daemon.phase.terminated;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
-import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
@@ -12,34 +11,34 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Violetow9 on 21/05/2025
+ * Created by Violetow9 on 26/01/2025
  */
 
-public class IdlingCommonModule extends AbstractModule {
+public class TerminatedModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(IdlingPreventionListener.class)
+        bind(TerminatedPreventionListener.class)
                 .in(Singleton.class);
     }
 
     @ProvidesIntoSet
     @Singleton
-    @IdlingBinding
+    @TerminatedBinding
     public PhaseObserver provideListenerObserver(
             ListenerRegistrationService listenerRegistrationService,
-            IdlingPreventionListener idlingPreventionListener
+            TerminatedPreventionListener terminatedPreventionListener
     ) {
         return new PhaseListenerObserver(
                 listenerRegistrationService,
-                List.of(idlingPreventionListener)
+                List.of(terminatedPreventionListener)
         );
     }
 
     @ProvidesIntoMap
-    @PhaseKey(Phase.IDLING)
+    @PhaseKey(Phase.TERMINATED)
     public PhaseObserver provideIdlingPhaseObserver(
-            @IdlingBinding Set<PhaseObserver> endingPhaseObservers
+            @TerminatedBinding Set<PhaseObserver> endingPhaseObservers
     ) {
         return new CompositePhaseObserver(endingPhaseObservers);
     }

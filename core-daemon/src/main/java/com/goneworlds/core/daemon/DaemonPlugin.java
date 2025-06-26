@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon;
 
 import com.goneworlds.core.bukkit.CoreBukkitPlugin;
-import com.goneworlds.core.common.environment.CoreEnvironmentGuiceAdapter;
+import com.google.inject.Module;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 public class DaemonPlugin extends CoreBukkitPlugin {
 
     @Override
-    public @NotNull CoreEnvironmentGuiceAdapter getEnvironmentAdapter() {
-        return new DaemonGuiceAdapter(this);
+    public @NotNull Module getPluginModule() {
+        return new DaemonModule(this);
     }
 }

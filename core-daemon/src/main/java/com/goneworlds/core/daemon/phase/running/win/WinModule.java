@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 05/09/2024
  */
 
-public class WinCommonModule extends AbstractModule {
+public class WinModule extends AbstractModule {
 
     @Override
     protected void configure() {

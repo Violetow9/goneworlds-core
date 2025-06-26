@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 02/11/2024
  */
 
-public class EliminationCommonModule extends AbstractModule {
+public class EliminationModule extends AbstractModule {
 
     @Override
     protected void configure() {
@@ -25,13 +25,14 @@ public class EliminationCommonModule extends AbstractModule {
                 EliminationObserver.class
         );
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
-                binder(),
-                Listener.class,
-                RunningBinding.class
-        );
-        listenerMultibinder.addBinding()
+        Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class)
+                .addBinding()
                 .to(EliminationListener.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), EliminationObserver.class)
+                .addBinding()
+                .to(AstraeusTeamEliminationObserver.class)
                 .in(Singleton.class);
     }
 }

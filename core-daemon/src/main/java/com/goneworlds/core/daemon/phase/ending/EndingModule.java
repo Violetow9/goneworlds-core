@@ -1,6 +1,8 @@
 package com.goneworlds.core.daemon.phase.ending;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
+import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.scheduler.Timer;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
@@ -21,19 +23,18 @@ import java.util.Set;
  * Created by Violetow9 on 23/06/2024
  */
 
-public class EndingCommonModule extends AbstractModule {
+public class EndingModule extends AbstractModule {
 
     @Override
     protected void configure() {
         bind(EndingPreventionListener.class)
                 .in(Singleton.class);
 
-        Multibinder<PhaseObserver> endingObserverBinder = Multibinder.newSetBinder(
-                binder(),
-                PhaseObserver.class,
-                EndingBinding.class
-        );
-        endingObserverBinder.addBinding()
+        bind(SendToHubEndingCountdownTask.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), PhaseObserver.class, EndingBinding.class)
+                .addBinding()
                 .to(EndingPhaseObserver.class)
                 .in(Singleton.class);
     }
@@ -47,6 +48,22 @@ public class EndingCommonModule extends AbstractModule {
         File file = new File(plugin.getDataFolder(), "ending_phase.json");
         FileReader fileReader = new FileReader(file);
         return gsonSerializationService.fromReader(fileReader, EndingConfig.class);
+    }
+
+    @ProvidesIntoSet
+    @Singleton
+    @EndingBinding
+    public PhaseObserver provideEndingPhaseObserver(
+            TaskService taskService,
+            EndingConfig endingConfig,
+            SendToHubEndingCountdownTask endingGameTask
+    ) {
+        Timer timer = taskService.newTimer(
+                endingGameTask,
+                20,
+                endingConfig.secondsBeforeTeleportationToLobbyServer()
+        );
+        return new TimerPhaseObserver(timer);
     }
 
     @ProvidesIntoSet

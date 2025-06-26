@@ -9,10 +9,13 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 05/01/2025
  */
 
-public class CancelProductionModule extends AbstractModule {
+public class CancelModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(CancelService.class)
+                .in(Singleton.class);
+
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(AstraeusCancelEventListener.class)

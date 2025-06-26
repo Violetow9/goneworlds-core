@@ -5,7 +5,6 @@ import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarCountdownHandler;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarModule;
 import com.goneworlds.core.daemon.phase.starting.countdown.StartingCountdownHandler;
@@ -30,7 +29,7 @@ import java.util.Set;
  * Created by Violetow9 on 22/06/2024
  */
 
-public class StartingCommonModule extends AbstractModule {
+public class StartingModule extends AbstractModule {
 
     @Override
     protected void configure() {

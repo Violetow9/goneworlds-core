@@ -3,7 +3,10 @@ package com.goneworlds.core.daemon;
 import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
-import com.goneworlds.core.daemon.phase.PhaseCommonModule;
+import com.goneworlds.core.common.postloadtask.PostLoadTask;
+import com.goneworlds.core.daemon.cancel.CancelModule;
+import com.goneworlds.core.daemon.phase.PhaseModule;
+import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
 import com.goneworlds.core.daemon.scoreboard.ScoreboardModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -19,7 +22,7 @@ import org.bukkit.plugin.Plugin;
  */
 
 @RequiredArgsConstructor
-public class DaemonCommonModule extends AbstractModule {
+public class DaemonModule extends AbstractModule {
     private final Plugin plugin;
 
     @Override
@@ -28,12 +31,21 @@ public class DaemonCommonModule extends AbstractModule {
         install(new CoreBukkitModule(this.plugin));
 
         // Game Modules
-        install(new PhaseCommonModule());
+        install(new PhaseModule());
         install(new ScoreboardModule());
+
+        install(new DaemonModule(this.plugin));
+        install(new DaemonRabbitModule());
+        install(new CancelModule());
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(DaemonGeneralListener.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(DaemonLoadTask.class)
                 .in(Singleton.class);
     }
 

@@ -1,10 +1,11 @@
-package com.goneworlds.core.daemon.phase.terminated;
+package com.goneworlds.core.daemon.phase.idling;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
-import com.goneworlds.core.daemon.phase.*;
+import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
+import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
@@ -12,34 +13,39 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Created by Violetow9 on 26/01/2025
+ * Created by Violetow9 on 21/05/2025
  */
 
-public class TerminatedCommonModule extends AbstractModule {
+public class IdlingModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(TerminatedPreventionListener.class)
+        bind(IdlingPreventionListener.class)
+                .in(Singleton.class);
+
+        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
+                .addBinding("game_creation")
+                .to(IdlingRabbitConsumer.class)
                 .in(Singleton.class);
     }
 
     @ProvidesIntoSet
     @Singleton
-    @TerminatedBinding
+    @IdlingBinding
     public PhaseObserver provideListenerObserver(
             ListenerRegistrationService listenerRegistrationService,
-            TerminatedPreventionListener terminatedPreventionListener
+            IdlingPreventionListener idlingPreventionListener
     ) {
         return new PhaseListenerObserver(
                 listenerRegistrationService,
-                List.of(terminatedPreventionListener)
+                List.of(idlingPreventionListener)
         );
     }
 
     @ProvidesIntoMap
-    @PhaseKey(Phase.TERMINATED)
+    @PhaseKey(Phase.IDLING)
     public PhaseObserver provideIdlingPhaseObserver(
-            @TerminatedBinding Set<PhaseObserver> endingPhaseObservers
+            @IdlingBinding Set<PhaseObserver> endingPhaseObservers
     ) {
         return new CompositePhaseObserver(endingPhaseObservers);
     }

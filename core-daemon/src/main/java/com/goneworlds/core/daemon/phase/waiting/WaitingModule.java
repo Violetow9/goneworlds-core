@@ -5,7 +5,6 @@ import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerCheckTask;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerModule;
 import com.goneworlds.core.daemon.phase.waiting.teleportation.WaitingTeleportationModule;
@@ -15,6 +14,7 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
+import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
@@ -27,17 +27,21 @@ import java.util.Set;
  * Created by Violetow9 on 24/01/2025
  */
 
-public class WaitingCommonModule extends AbstractModule {
+public class WaitingModule extends AbstractModule {
 
     @Override
     protected void configure() {
         install(new WaitingTeleportationModule());
         install(new WaitingPlayerModule());
 
-        Multibinder
-                .newSetBinder(binder(), PhaseObserver.class, WaitingBinding.class)
+        Multibinder.newSetBinder(binder(), PhaseObserver.class, WaitingBinding.class)
                 .addBinding()
                 .to(WaitingScoreboardObserver.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), Listener.class, WaitingBinding.class)
+                .addBinding()
+                .to(AstraeusWaitingPhaseListener.class)
                 .in(Singleton.class);
     }
 

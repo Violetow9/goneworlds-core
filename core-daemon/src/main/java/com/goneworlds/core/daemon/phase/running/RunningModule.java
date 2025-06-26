@@ -3,17 +3,16 @@ package com.goneworlds.core.daemon.phase.running;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.running.border.BorderModule;
 import com.goneworlds.core.daemon.phase.running.combatlogger.CombatLoggerModule;
 import com.goneworlds.core.daemon.phase.running.dropout.DropOutModule;
 import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedModule;
-import com.goneworlds.core.daemon.phase.running.elimination.EliminationCommonModule;
+import com.goneworlds.core.daemon.phase.running.elimination.EliminationModule;
 import com.goneworlds.core.daemon.phase.running.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.phase.running.resource.ResourceModule;
 import com.goneworlds.core.daemon.phase.running.revive.ReviveModule;
 import com.goneworlds.core.daemon.phase.running.spectator.SpectatorModule;
-import com.goneworlds.core.daemon.phase.running.win.WinCommonModule;
+import com.goneworlds.core.daemon.phase.running.win.WinModule;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.team.TeamModule;
@@ -34,14 +33,14 @@ import java.util.Set;
  * Created by Violetow9 on 22/06/2024
  */
 
-public class RunningCommonModule extends AbstractModule {
+public class RunningModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        install(new WinCommonModule());
+        install(new WinModule());
         install(new DropOutModule());
         install(new EliminatedModule());
-        install(new EliminationCommonModule());
+        install(new EliminationModule());
         install(new TeamModule());
         install(new GameWorldModule());
         install(new BorderModule());
