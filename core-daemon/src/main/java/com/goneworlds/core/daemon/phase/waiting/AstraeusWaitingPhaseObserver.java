@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase.waiting;
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.core.common.server.ServerId;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
+import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToGameServerMessage;
 import com.google.inject.Inject;
@@ -35,7 +36,9 @@ public class AstraeusWaitingPhaseObserver implements PhaseObserver {
 
     @Override
     public void onStart() {
-        List<String> playerIds = this.teamService.getTeams().toList().stream()
+        List<Team> teams = this.teamService.getTeams().toList();
+        LOGGER.info("Waiting phase started with {} teams", teams.size());
+        List<String> playerIds = teams.stream()
                 .flatMap(team -> team.players().toList().stream()
                         .map(gamePlayer -> gamePlayer.id().toString()))
                 .toList();
