@@ -178,4 +178,14 @@ public class MapTeamPlayers implements TeamPlayers {
     public @NotNull Iterator<GamePlayer> iterator() {
         return this.players.values().iterator();
     }
+
+    @Override
+    public String toString() {
+        return "MapTeamPlayers{" +
+                "playerAdapter=" + playerAdapter +
+                ", eliminatedService=" + eliminatedService +
+                ", leaderId=" + leaderId +
+                ", players=" + players +
+                '}';
+    }
 }
