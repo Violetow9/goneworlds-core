@@ -20,6 +20,7 @@ public class HeroSelectionQueueEntryMember {
     private final int row;
     private @Nullable String primaryHeroId;
     private @Nullable String secondaryHeroId;
+    private @Nullable String tertiaryHeroId;
 
     public boolean hasPrimaryHero() {
         return this.primaryHeroId != null;
@@ -27,6 +28,10 @@ public class HeroSelectionQueueEntryMember {
 
     public boolean hasSecondaryHero() {
         return this.secondaryHeroId != null;
+    }
+
+    public boolean hasTertiaryHero() {
+        return this.tertiaryHeroId != null;
     }
 
     public boolean isReady() {
