@@ -28,10 +28,12 @@ public class UpdateGlobalPlayerCountRabbitConsumer implements RabbitMessageConsu
     private final GlobalPlayerCountService globalPlayerCountService;
 
     @Inject
-    public UpdateGlobalPlayerCountRabbitConsumer(Plugin plugin,
-                                                 TaskService taskService,
-                                                 ScoreboardService scoreboardService,
-                                                 GlobalPlayerCountService globalPlayerCountService) {
+    public UpdateGlobalPlayerCountRabbitConsumer(
+            Plugin plugin,
+            TaskService taskService,
+            ScoreboardService scoreboardService,
+            GlobalPlayerCountService globalPlayerCountService
+    ) {
         this.plugin = plugin;
         this.taskService = taskService;
         this.scoreboardService = scoreboardService;
