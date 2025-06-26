@@ -72,7 +72,7 @@ public class BorderModule extends AbstractModule {
             Border border,
             BorderShrinkCountdownTask borderShrinkCountdownTask
     ) {
-        Timer timer = taskService.newAsyncTimer(
+        Timer timer = taskService.newTimer(
                 borderShrinkCountdownTask,
                 20,
                 borderConfig.secondsBeforeStartShrinking()
