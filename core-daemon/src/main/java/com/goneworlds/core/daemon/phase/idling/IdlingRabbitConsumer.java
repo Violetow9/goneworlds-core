@@ -13,6 +13,8 @@ import com.goneworlds.proto.astraeus.game.GameCreationFailedMessage;
 import com.goneworlds.proto.game.CreationMessage;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
@@ -21,6 +23,8 @@ import java.util.List;
  */
 
 public class IdlingRabbitConsumer implements RabbitMessageConsumer {
+    private static final Logger LOGGER = LoggerFactory.getLogger(IdlingRabbitConsumer.class);
+
     private final TaskService taskService;
     private final AstraeusRabbitPublisher rabbitPublisher;
     private final PhaseService phaseService;
@@ -59,6 +63,7 @@ public class IdlingRabbitConsumer implements RabbitMessageConsumer {
                 this.teamRepository.saveAll(teams);
                 this.phaseService.changePhase(Phase.WAITING);
             } catch (Exception e) {
+                LOGGER.error("Failed to create game from message: {}", creationMessage, e);
                 GameCreationFailedMessage gameCreationFailedMessage = GameCreationFailedMessage.newBuilder().build();
                 this.rabbitPublisher.publishMessage(
                         "",
