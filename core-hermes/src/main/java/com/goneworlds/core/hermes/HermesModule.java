@@ -32,7 +32,6 @@ public class HermesModule extends AbstractModule {
         install(new ProxyServerModule());
         install(new PlayerModule());
         install(new ProxyRabbitModule());
-        install(new BukkitServerModule());
     }
 
     @Provides
