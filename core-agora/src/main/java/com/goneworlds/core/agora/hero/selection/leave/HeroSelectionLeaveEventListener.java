@@ -20,9 +20,11 @@ public class HeroSelectionLeaveEventListener implements Listener {
     private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
 
     @Inject
-    public HeroSelectionLeaveEventListener(MenuService menuService,
-                                           HotbarService hotbarService,
-                                           LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter) {
+    public HeroSelectionLeaveEventListener(
+            MenuService menuService,
+            HotbarService hotbarService,
+            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+    ) {
         this.menuService = menuService;
         this.hotbarService = hotbarService;
         this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;

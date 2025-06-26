@@ -17,8 +17,10 @@ public class AstraeusGroupChatStrategy implements GroupChatStrategy {
     private final GroupChatResultMapper groupChatResultMapper;
 
     @Inject
-    public AstraeusGroupChatStrategy(GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                     GroupChatResultMapper groupChatResultMapper) {
+    public AstraeusGroupChatStrategy(
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupChatResultMapper groupChatResultMapper
+    ) {
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupChatResultMapper = groupChatResultMapper;
     }

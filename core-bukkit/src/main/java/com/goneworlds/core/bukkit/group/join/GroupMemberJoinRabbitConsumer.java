@@ -21,9 +21,11 @@ public class GroupMemberJoinRabbitConsumer implements RabbitMessageConsumer {
     private final GroupJoinService groupJoinService;
 
     @Inject
-    public GroupMemberJoinRabbitConsumer(TaskService taskService,
-                                         PlayerAdapter playerAdapter,
-                                         GroupJoinService groupJoinService) {
+    public GroupMemberJoinRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupJoinService groupJoinService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupJoinService = groupJoinService;

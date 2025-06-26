@@ -18,8 +18,10 @@ public class HeroSelectionJoinEventListener implements Listener {
     private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
 
     @Inject
-    public HeroSelectionJoinEventListener(HotbarService hotbarService,
-                                          LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter) {
+    public HeroSelectionJoinEventListener(
+            HotbarService hotbarService,
+            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+    ) {
         this.hotbarService = hotbarService;
         this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
     }

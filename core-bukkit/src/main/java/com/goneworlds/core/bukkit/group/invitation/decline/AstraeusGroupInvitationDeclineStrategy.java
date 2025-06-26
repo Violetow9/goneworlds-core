@@ -20,9 +20,11 @@ public class AstraeusGroupInvitationDeclineStrategy implements GroupInvitationDe
     private final GroupInvitationDeclineResultMapper groupInvitationDeclineResultMapper;
 
     @Inject
-    public AstraeusGroupInvitationDeclineStrategy(GrpcService grpcService,
-                                                  GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                                  GroupInvitationDeclineResultMapper groupInvitationDeclineResultMapper) {
+    public AstraeusGroupInvitationDeclineStrategy(
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupInvitationDeclineResultMapper groupInvitationDeclineResultMapper
+    ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupInvitationDeclineResultMapper = groupInvitationDeclineResultMapper;

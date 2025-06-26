@@ -15,8 +15,10 @@ public class RegisterEventListenersTask implements PostLoadTask {
     private final Set<Listener> listeners;
 
     @Inject
-    public RegisterEventListenersTask(ListenerRegistrationService listenerRegistrationService,
-                                      Set<Listener> listeners) {
+    public RegisterEventListenersTask(
+            ListenerRegistrationService listenerRegistrationService,
+            Set<Listener> listeners
+    ) {
         this.listenerRegistrationService = listenerRegistrationService;
         this.listeners = listeners;
     }

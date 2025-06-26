@@ -21,9 +21,11 @@ public class QueueEntryMemberConfirmRabbitConsumer implements RabbitMessageConsu
     private final HeroSelectionConfirmService heroSelectionConfirmService;
 
     @Inject
-    public QueueEntryMemberConfirmRabbitConsumer(TaskService taskService,
-                                                 PlayerAdapter playerAdapter,
-                                                 HeroSelectionConfirmService heroSelectionConfirmService) {
+    public QueueEntryMemberConfirmRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            HeroSelectionConfirmService heroSelectionConfirmService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroSelectionConfirmService = heroSelectionConfirmService;

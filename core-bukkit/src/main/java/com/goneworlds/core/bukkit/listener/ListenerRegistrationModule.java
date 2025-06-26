@@ -17,15 +17,21 @@ public class ListenerRegistrationModule extends AbstractModule {
     @Override
     protected void configure() {
         Multibinder.newSetBinder(binder(), Listener.class);
-        bind(ListenerRegistrationService.class).in(Singleton.class);
 
-        Multibinder<PostLoadTask> postLoadTaskMultibinder = Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        postLoadTaskMultibinder.addBinding().to(RegisterEventListenersTask.class).in(Singleton.class);
+        bind(ListenerRegistrationService.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(RegisterEventListenersTask.class)
+                .in(Singleton.class);
     }
 
     @Provides
     @Singleton
-    public ListenerRegistrationStrategy listenerRegistrationStrategy(Plugin plugin) {
+    public ListenerRegistrationStrategy listenerRegistrationStrategy(
+            Plugin plugin
+    ) {
         return new LoggingRegistrationStrategy(new BukkitListenerRegistrationStrategy(plugin));
     }
 }

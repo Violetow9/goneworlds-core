@@ -13,7 +13,9 @@ public class LobbyServerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder<PostLoadTask> postLoadTasks = Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        postLoadTasks.addBinding().to(LobbyServerLoadTask.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), PostLoadTask.class)
+                .addBinding()
+                .to(LobbyServerLoadTask.class)
+                .in(Singleton.class);
     }
 }

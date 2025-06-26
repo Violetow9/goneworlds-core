@@ -22,12 +22,21 @@ public class TitleService {
     private final PlayerAdapter playerAdapter;
 
     @Inject
-    public TitleService(TranslationService translationService, PlayerAdapter playerAdapter) {
+    public TitleService(
+            TranslationService translationService,
+            PlayerAdapter playerAdapter
+    ) {
         this.translationService = translationService;
         this.playerAdapter = playerAdapter;
     }
 
-    public void sendTranslatedTitle(@NotNull Player player, @NotNull Translatable title, @NotNull Translatable subtitle, @NotNull Title.Times times, @NotNull Language language) {
+    public void sendTranslatedTitle(
+            @NotNull Player player,
+            @NotNull Translatable title,
+            @NotNull Translatable subtitle,
+            @NotNull Title.Times times,
+            @NotNull Language language
+    ) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(title);
@@ -40,7 +49,13 @@ public class TitleService {
         this.sendTitle(player, Title.title(translatedTitle, translatedSubtitle, times));
     }
 
-    public void sendTranslatedTitle(@NotNull UUID playerId, @NotNull Translatable title, @NotNull Translatable subtitle, @NotNull Title.Times times, @NotNull Language language) {
+    public void sendTranslatedTitle(
+            @NotNull UUID playerId,
+            @NotNull Translatable title,
+            @NotNull Translatable subtitle,
+            @NotNull Title.Times times,
+            @NotNull Language language
+    ) {
         Preconditions.checkNotNull(playerId);
         Preconditions.checkNotNull(title);
         Preconditions.checkNotNull(subtitle);

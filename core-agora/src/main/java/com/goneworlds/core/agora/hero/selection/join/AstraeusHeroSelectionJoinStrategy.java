@@ -20,9 +20,11 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
     private final HeroSelectionJoinResultMapper heroSelectionJoinResultMapper;
 
     @Inject
-    public AstraeusHeroSelectionJoinStrategy(GrpcService grpcService,
-                                             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub heroSelectionServiceBlockingStub,
-                                             HeroSelectionJoinResultMapper heroSelectionJoinResultMapper) {
+    public AstraeusHeroSelectionJoinStrategy(
+            GrpcService grpcService,
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub heroSelectionServiceBlockingStub,
+            HeroSelectionJoinResultMapper heroSelectionJoinResultMapper
+    ) {
         this.grpcService = grpcService;
         this.heroSelectionServiceBlockingStub = heroSelectionServiceBlockingStub;
         this.heroSelectionJoinResultMapper = heroSelectionJoinResultMapper;

@@ -21,9 +21,11 @@ public class GroupKickRabbitConsumer implements RabbitMessageConsumer {
     private final GroupKickService groupKickService;
 
     @Inject
-    public GroupKickRabbitConsumer(TaskService taskService,
-                                   PlayerAdapter playerAdapter,
-                                   GroupKickService groupKickService) {
+    public GroupKickRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupKickService groupKickService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupKickService = groupKickService;

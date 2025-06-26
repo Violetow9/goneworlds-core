@@ -17,8 +17,10 @@ public class AstraeusGroupLeaveStrategy implements GroupLeaveStrategy {
     private final GroupLeaveResultMapper groupLeaveResultMapper;
 
     @Inject
-    public AstraeusGroupLeaveStrategy(GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                      GroupLeaveResultMapper groupLeaveResultMapper) {
+    public AstraeusGroupLeaveStrategy(
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupLeaveResultMapper groupLeaveResultMapper
+    ) {
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupLeaveResultMapper = groupLeaveResultMapper;
     }

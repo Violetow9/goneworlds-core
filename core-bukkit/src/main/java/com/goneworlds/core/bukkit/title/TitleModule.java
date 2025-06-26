@@ -11,6 +11,7 @@ public class TitleModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(TitleService.class).in(Singleton.class);
+        bind(TitleService.class)
+                .in(Singleton.class);
     }
 }

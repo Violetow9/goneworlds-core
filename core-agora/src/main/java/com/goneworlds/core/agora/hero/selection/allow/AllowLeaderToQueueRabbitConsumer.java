@@ -21,9 +21,11 @@ public class AllowLeaderToQueueRabbitConsumer implements RabbitMessageConsumer {
     private final AllowLeaderToQueueService allowLeaderToQueueService;
 
     @Inject
-    public AllowLeaderToQueueRabbitConsumer(TaskService taskService,
-                                            PlayerAdapter playerAdapter,
-                                            AllowLeaderToQueueService allowLeaderToQueueService) {
+    public AllowLeaderToQueueRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            AllowLeaderToQueueService allowLeaderToQueueService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.allowLeaderToQueueService = allowLeaderToQueueService;

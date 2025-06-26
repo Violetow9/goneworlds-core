@@ -24,9 +24,11 @@ public class GroupInvitationExpiredRabbitConsumer implements RabbitMessageConsum
     private final GroupMessageSender groupMessageSender;
 
     @Inject
-    public GroupInvitationExpiredRabbitConsumer(TaskService taskService,
-                                                PlayerAdapter playerAdapter,
-                                                GroupMessageSender groupMessageSender) {
+    public GroupInvitationExpiredRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupMessageSender groupMessageSender
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupMessageSender = groupMessageSender;

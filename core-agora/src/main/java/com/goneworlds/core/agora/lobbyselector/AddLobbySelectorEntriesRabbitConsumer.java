@@ -15,8 +15,10 @@ public class AddLobbySelectorEntriesRabbitConsumer implements RabbitMessageConsu
     private final LobbySelectorEntryMapper lobbySelectorEntryMapper;
 
     @Inject
-    public AddLobbySelectorEntriesRabbitConsumer(LobbySelectorRepository lobbySelectorRepository,
-                                                 LobbySelectorEntryMapper lobbySelectorEntryMapper) {
+    public AddLobbySelectorEntriesRabbitConsumer(
+            LobbySelectorRepository lobbySelectorRepository,
+            LobbySelectorEntryMapper lobbySelectorEntryMapper
+    ) {
         this.lobbySelectorRepository = lobbySelectorRepository;
         this.lobbySelectorEntryMapper = lobbySelectorEntryMapper;
     }

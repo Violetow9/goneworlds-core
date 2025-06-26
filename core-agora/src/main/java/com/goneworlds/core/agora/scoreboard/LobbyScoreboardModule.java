@@ -13,9 +13,12 @@ public class LobbyScoreboardModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(LobbyScoreboardAdapter.class).in(Singleton.class);
+        bind(LobbyScoreboardAdapter.class)
+                .in(Singleton.class);
 
-        Multibinder<Listener> listenerBinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerBinder.addBinding().to(LobbyScoreboardEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(LobbyScoreboardEventListener.class)
+                .in(Singleton.class);
     }
 }

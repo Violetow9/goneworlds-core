@@ -38,10 +38,12 @@ public class LobbyPlayerEventListener implements Listener {
     private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
 
     @Inject
-    public LobbyPlayerEventListener(Plugin plugin,
-                                    TaskService taskService,
-                                    HotbarService hotbarService,
-                                    LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter) {
+    public LobbyPlayerEventListener(
+            Plugin plugin,
+            TaskService taskService,
+            HotbarService hotbarService,
+            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+    ) {
         this.plugin = plugin;
         this.taskService = taskService;
         this.hotbarService = hotbarService;

@@ -21,9 +21,11 @@ public class GroupMemberLeaveRabbitConsumer implements RabbitMessageConsumer {
     private final GroupLeaveService groupLeaveService;
 
     @Inject
-    public GroupMemberLeaveRabbitConsumer(TaskService taskService,
-                                          PlayerAdapter playerAdapter,
-                                          GroupLeaveService groupLeaveService) {
+    public GroupMemberLeaveRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupLeaveService groupLeaveService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupLeaveService = groupLeaveService;

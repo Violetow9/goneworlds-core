@@ -21,9 +21,11 @@ public class QueueEntryMemberLeaveRabbitConsumer implements RabbitMessageConsume
     private final HeroSelectionLeaveService heroSelectionLeaveService;
 
     @Inject
-    public QueueEntryMemberLeaveRabbitConsumer(TaskService taskService,
-                                               PlayerAdapter playerAdapter,
-                                               HeroSelectionLeaveService heroSelectionLeaveService) {
+    public QueueEntryMemberLeaveRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            HeroSelectionLeaveService heroSelectionLeaveService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroSelectionLeaveService = heroSelectionLeaveService;

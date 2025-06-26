@@ -16,8 +16,10 @@ public class LobbyScoreboardEventListener implements Listener {
     private final LobbyScoreboardAdapter lobbyScoreboardAdapter;
 
     @Inject
-    public LobbyScoreboardEventListener(ScoreboardService scoreboardService,
-                                        LobbyScoreboardAdapter lobbyScoreboardAdapter) {
+    public LobbyScoreboardEventListener(
+            ScoreboardService scoreboardService,
+            LobbyScoreboardAdapter lobbyScoreboardAdapter
+    ) {
         this.scoreboardService = scoreboardService;
         this.lobbyScoreboardAdapter = lobbyScoreboardAdapter;
     }

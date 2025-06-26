@@ -23,10 +23,12 @@ public class QueueEntryLeaderJoinRabbitConsumer implements RabbitMessageConsumer
     private final HeroSelectionEntryMapper heroSelectionEntryMapper;
 
     @Inject
-    public QueueEntryLeaderJoinRabbitConsumer(TaskService taskService,
-                                              PlayerAdapter playerAdapter,
-                                              HeroSelectionJoinService heroSelectionJoinService,
-                                              HeroSelectionEntryMapper heroSelectionEntryMapper) {
+    public QueueEntryLeaderJoinRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            HeroSelectionJoinService heroSelectionJoinService,
+            HeroSelectionEntryMapper heroSelectionEntryMapper
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroSelectionJoinService = heroSelectionJoinService;

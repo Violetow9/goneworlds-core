@@ -16,8 +16,10 @@ public class GroupInvitationCommandExecutor implements GroupCommandExecutor {
     private final GroupInvitationDeclineService groupInvitationDeclineService;
 
     @Inject
-    public GroupInvitationCommandExecutor(GroupInvitationAcceptService groupInvitationAcceptService,
-                                          GroupInvitationDeclineService groupInvitationDeclineService) {
+    public GroupInvitationCommandExecutor(
+            GroupInvitationAcceptService groupInvitationAcceptService,
+            GroupInvitationDeclineService groupInvitationDeclineService
+    ) {
         this.groupInvitationAcceptService = groupInvitationAcceptService;
         this.groupInvitationDeclineService = groupInvitationDeclineService;
     }

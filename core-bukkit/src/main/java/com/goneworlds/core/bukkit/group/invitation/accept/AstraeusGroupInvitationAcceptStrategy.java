@@ -20,16 +20,21 @@ public class AstraeusGroupInvitationAcceptStrategy implements GroupInvitationAcc
     private final GroupInvitationAcceptResultMapper groupInvitationAcceptResultMapper;
 
     @Inject
-    public AstraeusGroupInvitationAcceptStrategy(GrpcService grpcService,
-                                                 GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                                 GroupInvitationAcceptResultMapper groupInvitationAcceptResultMapper) {
+    public AstraeusGroupInvitationAcceptStrategy(
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupInvitationAcceptResultMapper groupInvitationAcceptResultMapper
+    ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupInvitationAcceptResultMapper = groupInvitationAcceptResultMapper;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupInvitationAcceptResult> acceptInvitation(@NotNull UUID playerId, @NotNull String targetName) {
+    public @NotNull CompletableFuture<GroupInvitationAcceptResult> acceptInvitation(
+            @NotNull UUID playerId,
+            @NotNull String targetName
+    ) {
         AcceptInvitationRequest request = AcceptInvitationRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setInviterName(targetName)

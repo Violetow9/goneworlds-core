@@ -10,5 +10,8 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupInviteStrategy {
-    @NotNull CompletableFuture<GroupInviteResult> invite(@NotNull UUID senderId, @NotNull String targetName);
+    @NotNull CompletableFuture<GroupInviteResult> invite(
+            @NotNull UUID senderId,
+            @NotNull String targetName
+    );
 }

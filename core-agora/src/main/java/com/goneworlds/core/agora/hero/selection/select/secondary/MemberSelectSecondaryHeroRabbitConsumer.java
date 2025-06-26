@@ -24,10 +24,12 @@ public class MemberSelectSecondaryHeroRabbitConsumer implements RabbitMessageCon
     private final SelectSecondaryHeroService selectSecondaryHeroService;
 
     @Inject
-    public MemberSelectSecondaryHeroRabbitConsumer(TaskService taskService,
-                                                   PlayerAdapter playerAdapter,
-                                                   HeroService heroService,
-                                                   SelectSecondaryHeroService selectSecondaryHeroService) {
+    public MemberSelectSecondaryHeroRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            HeroService heroService,
+            SelectSecondaryHeroService selectSecondaryHeroService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroService = heroService;

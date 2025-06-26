@@ -21,7 +21,10 @@ public class LobbySelectorHotbarButtonAdapter implements HotbarButtonAdapter {
     private final LobbySelectorMenuAdapter lobbySelectorMenuAdapter;
 
     @Inject
-    public LobbySelectorHotbarButtonAdapter(MenuService menuService, LobbySelectorMenuAdapter lobbySelectorMenuAdapter) {
+    public LobbySelectorHotbarButtonAdapter(
+            MenuService menuService,
+            LobbySelectorMenuAdapter lobbySelectorMenuAdapter
+    ) {
         this.menuService = menuService;
         this.lobbySelectorMenuAdapter = lobbySelectorMenuAdapter;
     }

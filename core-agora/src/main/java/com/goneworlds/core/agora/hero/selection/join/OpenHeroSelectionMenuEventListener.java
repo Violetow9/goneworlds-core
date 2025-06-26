@@ -24,11 +24,13 @@ public class OpenHeroSelectionMenuEventListener implements Listener {
     private final SelectSecondaryHeroService selectSecondaryHeroService;
 
     @Inject
-    public OpenHeroSelectionMenuEventListener(MenuService menuService,
-                                              HeroService heroService,
-                                              HeroSelectionLeaveService heroSelectionLeaveService,
-                                              SelectPrimaryHeroService selectPrimaryHeroService,
-                                              SelectSecondaryHeroService selectSecondaryHeroService) {
+    public OpenHeroSelectionMenuEventListener(
+            MenuService menuService,
+            HeroService heroService,
+            HeroSelectionLeaveService heroSelectionLeaveService,
+            SelectPrimaryHeroService selectPrimaryHeroService,
+            SelectSecondaryHeroService selectSecondaryHeroService
+    ) {
         this.menuService = menuService;
         this.heroService = heroService;
         this.heroSelectionLeaveService = heroSelectionLeaveService;

@@ -21,9 +21,11 @@ public class GroupInvitationReceivedRabbitMessage implements RabbitMessageConsum
     private final GroupInviteService groupInviteService;
 
     @Inject
-    public GroupInvitationReceivedRabbitMessage(TaskService taskService,
-                                                PlayerAdapter playerAdapter,
-                                                GroupInviteService groupInviteService) {
+    public GroupInvitationReceivedRabbitMessage(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupInviteService groupInviteService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupInviteService = groupInviteService;

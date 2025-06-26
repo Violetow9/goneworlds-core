@@ -20,9 +20,11 @@ public class AstraeusGroupInviteStrategy implements GroupInviteStrategy {
     private final GroupInviteResultMapper groupInviteResultMapper;
 
     @Inject
-    public AstraeusGroupInviteStrategy(GrpcService grpcService,
-                                       GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                       GroupInviteResultMapper groupInviteResultMapper) {
+    public AstraeusGroupInviteStrategy(
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupInviteResultMapper groupInviteResultMapper
+    ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupInviteResultMapper = groupInviteResultMapper;

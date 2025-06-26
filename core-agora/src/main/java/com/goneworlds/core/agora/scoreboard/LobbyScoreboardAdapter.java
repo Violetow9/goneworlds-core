@@ -22,7 +22,10 @@ public class LobbyScoreboardAdapter implements ScoreboardAdapter {
     private final GlobalPlayerCountService globalPlayerCountService;
 
     @Inject
-    public LobbyScoreboardAdapter(@LobbyName String lobbyName, GlobalPlayerCountService globalPlayerCountService) {
+    public LobbyScoreboardAdapter(
+            @LobbyName String lobbyName,
+            GlobalPlayerCountService globalPlayerCountService
+    ) {
         this.lobbyName = lobbyName;
         this.globalPlayerCountService = globalPlayerCountService;
     }

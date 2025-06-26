@@ -20,9 +20,11 @@ public class AstraeusGroupKickStrategy implements GroupKickStrategy {
     private final GroupKickResultMapper groupKickResultMapper;
 
     @Inject
-    public AstraeusGroupKickStrategy(GrpcService grpcService,
-                                     GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-                                     GroupKickResultMapper groupKickResultMapper) {
+    public AstraeusGroupKickStrategy(
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
+            GroupKickResultMapper groupKickResultMapper
+    ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
         this.groupKickResultMapper = groupKickResultMapper;

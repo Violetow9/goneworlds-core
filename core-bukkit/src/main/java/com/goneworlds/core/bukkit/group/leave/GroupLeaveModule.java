@@ -1,0 +1,37 @@
+package com.goneworlds.core.bukkit.group.leave;
+
+import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
+import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
+import com.google.inject.multibindings.MapBinder;
+
+/**
+ * Created by Violetow9 on 1/14/25
+ */
+
+public class GroupLeaveModule extends AbstractModule {
+
+    @Override
+    protected void configure() {
+        bind(GroupLeaveResultMapper.class)
+                .in(Singleton.class);
+
+        bind(GroupLeaveService.class)
+                .in(Singleton.class);
+
+        bind(GroupLeaveStrategy.class)
+                .to(AstraeusGroupLeaveStrategy.class)
+                .in(Singleton.class);
+
+        MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
+                .addBinding("leave")
+                .to(GroupLeaveCommandExecutor.class)
+                .in(Singleton.class);
+
+        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
+                .addBinding("group_member_leave_message")
+                .to(GroupMemberLeaveRabbitConsumer.class)
+                .in(Singleton.class);
+    }
+}

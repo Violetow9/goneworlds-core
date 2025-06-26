@@ -13,11 +13,20 @@ public class ScoreboardModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ScoreboardFactory.class).to(FastBoardScoreboardFactory.class).in(Singleton.class);
-        bind(ScoreboardRepository.class).to(InMemoryScoreboardRepository.class).in(Singleton.class);
-        bind(ScoreboardService.class).to(DefaultScoreboardService.class).in(Singleton.class);
+        bind(ScoreboardFactory.class)
+                .to(FastBoardScoreboardFactory.class)
+                .in(Singleton.class);
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder.addBinding().to(ScoreboardEventListener.class).asEagerSingleton();
+        bind(ScoreboardRepository.class)
+                .to(InMemoryScoreboardRepository.class)
+                .in(Singleton.class);
+
+        bind(ScoreboardService.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(ScoreboardEventListener.class)
+                .in(Singleton.class);
     }
 }

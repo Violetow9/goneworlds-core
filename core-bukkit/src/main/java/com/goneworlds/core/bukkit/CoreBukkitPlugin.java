@@ -3,8 +3,7 @@ package com.goneworlds.core.bukkit;
 import com.goneworlds.core.common.bootstrap.CoreBootstrapper;
 import com.goneworlds.core.common.bootstrap.GuiceCoreBootstrapper;
 import com.goneworlds.core.common.bootstrap.LoggingCoreBootstrapper;
-import com.goneworlds.core.common.environment.CoreEnvironmentGuiceAdapter;
-import com.goneworlds.core.common.environment.EnvPluginEnvironmentProvider;
+import com.google.inject.Module;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -19,10 +18,7 @@ public abstract class CoreBukkitPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         this.bootstrapper = new LoggingCoreBootstrapper(
-                new GuiceCoreBootstrapper(
-                        new EnvPluginEnvironmentProvider(),
-                        this.getEnvironmentAdapter()
-                )
+                new GuiceCoreBootstrapper(this.getPluginModule())
         );
 
         try {
@@ -42,5 +38,5 @@ public abstract class CoreBukkitPlugin extends JavaPlugin {
         this.bootstrapper.stop();
     }
 
-    public abstract @NotNull CoreEnvironmentGuiceAdapter getEnvironmentAdapter();
+    public abstract @NotNull Module getPluginModule();
 }

@@ -24,10 +24,12 @@ public class MemberSelectPrimaryHeroRabbitConsumer implements RabbitMessageConsu
     private final SelectPrimaryHeroService selectPrimaryHeroService;
 
     @Inject
-    public MemberSelectPrimaryHeroRabbitConsumer(TaskService taskService,
-                                                 PlayerAdapter playerAdapter,
-                                                 HeroService heroService,
-                                                 SelectPrimaryHeroService selectPrimaryHeroService) {
+    public MemberSelectPrimaryHeroRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            HeroService heroService,
+            SelectPrimaryHeroService selectPrimaryHeroService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroService = heroService;

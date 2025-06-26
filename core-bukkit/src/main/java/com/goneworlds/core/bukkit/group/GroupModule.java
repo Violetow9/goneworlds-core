@@ -1,11 +1,11 @@
 package com.goneworlds.core.bukkit.group;
 
 import com.goneworlds.core.bukkit.group.chat.GroupChatModule;
-import com.goneworlds.core.bukkit.group.invitation.GroupInvitationCommonModule;
-import com.goneworlds.core.bukkit.group.invite.GroupInviteCommonModule;
-import com.goneworlds.core.bukkit.group.join.GroupJoinCommonModule;
-import com.goneworlds.core.bukkit.group.kick.GroupKickCommonModule;
-import com.goneworlds.core.bukkit.group.leave.GroupLeaveCommonModule;
+import com.goneworlds.core.bukkit.group.invitation.GroupInvitationModule;
+import com.goneworlds.core.bukkit.group.invite.GroupInviteModule;
+import com.goneworlds.core.bukkit.group.join.GroupJoinModule;
+import com.goneworlds.core.bukkit.group.kick.GroupKickModule;
+import com.goneworlds.core.bukkit.group.leave.GroupLeaveModule;
 import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -25,12 +25,12 @@ public class GroupModule extends AbstractModule {
     protected void configure() {
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class);
 
-        install(new GroupInviteCommonModule());
-        install(new GroupLeaveCommonModule());
+        install(new GroupInviteModule());
+        install(new GroupLeaveModule());
         install(new GroupChatModule());
-        install(new GroupJoinCommonModule());
-        install(new GroupInvitationCommonModule());
-        install(new GroupKickCommonModule());
+        install(new GroupJoinModule());
+        install(new GroupInvitationModule());
+        install(new GroupKickModule());
 
         Multibinder.newSetBinder(binder(), Command.class)
                 .addBinding()

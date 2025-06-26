@@ -10,6 +10,11 @@ import org.jetbrains.annotations.NotNull;
 public class LobbySelectorEntryMapper {
 
     public @NotNull LobbySelectorEntry fromProto(@NotNull AddEntriesMessage.Entry proto) {
-        return new LobbySelectorEntry(proto.getId(), proto.getName(), proto.getMaxPlayerCount(), proto.getPlayerCount());
+        return new LobbySelectorEntry(
+                proto.getId(),
+                proto.getName(),
+                proto.getMaxPlayerCount(),
+                proto.getPlayerCount()
+        );
     }
 }

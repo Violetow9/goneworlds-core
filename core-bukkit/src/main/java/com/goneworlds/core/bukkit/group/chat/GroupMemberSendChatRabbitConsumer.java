@@ -21,9 +21,11 @@ public class GroupMemberSendChatRabbitConsumer implements RabbitMessageConsumer 
     private final GroupChatService groupChatService;
 
     @Inject
-    public GroupMemberSendChatRabbitConsumer(TaskService taskService,
-                                             PlayerAdapter playerAdapter,
-                                             GroupChatService groupChatService) {
+    public GroupMemberSendChatRabbitConsumer(
+            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupChatService groupChatService
+    ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupChatService = groupChatService;

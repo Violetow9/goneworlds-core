@@ -16,7 +16,9 @@ public class AstraeusLobbySelectorJoinStrategy implements LobbySelectorJoinStrat
     private final LobbySelectorServiceGrpc.LobbySelectorServiceBlockingStub lobbySelectorServiceBlockingStub;
 
     @Inject
-    public AstraeusLobbySelectorJoinStrategy(LobbySelectorServiceGrpc.LobbySelectorServiceBlockingStub lobbySelectorServiceBlockingStub) {
+    public AstraeusLobbySelectorJoinStrategy(
+            LobbySelectorServiceGrpc.LobbySelectorServiceBlockingStub lobbySelectorServiceBlockingStub
+    ) {
         this.lobbySelectorServiceBlockingStub = lobbySelectorServiceBlockingStub;
     }
 
