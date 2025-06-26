@@ -33,8 +33,6 @@ public class DaemonModule extends AbstractModule {
         // Game Modules
         install(new PhaseModule());
         install(new ScoreboardModule());
-
-        install(new DaemonModule(this.plugin));
         install(new DaemonRabbitModule());
         install(new CancelModule());
 
