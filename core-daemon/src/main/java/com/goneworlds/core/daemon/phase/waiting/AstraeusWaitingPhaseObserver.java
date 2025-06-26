@@ -37,7 +37,7 @@ public class AstraeusWaitingPhaseObserver implements PhaseObserver {
     @Override
     public void onStart() {
         List<Team> teams = this.teamService.getTeams().toList();
-        LOGGER.info("Waiting phase started with {} teams", teams.size());
+        LOGGER.info("Waiting phase started with teams {}", teams);
         List<String> playerIds = teams.stream()
                 .flatMap(team -> team.players().toList().stream()
                         .map(gamePlayer -> gamePlayer.id().toString()))
