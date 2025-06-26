@@ -2,12 +2,10 @@ package com.goneworlds.core.daemon.phase.waiting;
 
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.core.common.server.ServerId;
-import com.goneworlds.core.daemon.phase.PhaseStartEvent;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToGameServerMessage;
 import com.google.inject.Inject;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 
 import java.util.List;
 
@@ -15,13 +13,13 @@ import java.util.List;
  * Created by Violetow9 on 5/27/25
  */
 
-public class AstraeusWaitingPhaseListener implements Listener {
+public class AstraeusWaitingPhaseObserver implements PhaseObserver {
     private final String serverId;
     private final AstraeusRabbitPublisher rabbitPublisher;
     private final TeamService teamService;
 
     @Inject
-    public AstraeusWaitingPhaseListener(
+    public AstraeusWaitingPhaseObserver(
             @ServerId String serverId,
             AstraeusRabbitPublisher rabbitPublisher,
             TeamService teamService
@@ -31,8 +29,8 @@ public class AstraeusWaitingPhaseListener implements Listener {
         this.teamService = teamService;
     }
 
-    @EventHandler
-    public void onStart(PhaseStartEvent event) {
+    @Override
+    public void onStart() {
         List<String> playerIds = this.teamService.getTeams().toList().stream()
                 .flatMap(team -> team.players().toList().stream()
                         .map(gamePlayer -> gamePlayer.id().toString()))
@@ -47,5 +45,10 @@ public class AstraeusWaitingPhaseListener implements Listener {
                 "send_players_to_game_server",
                 sendPlayersToGameServerMessage.toByteArray()
         );
+    }
+
+    @Override
+    public void onEnd() {
+
     }
 }

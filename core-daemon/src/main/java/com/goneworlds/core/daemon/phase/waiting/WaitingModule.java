@@ -14,7 +14,6 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
-import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
@@ -34,14 +33,14 @@ public class WaitingModule extends AbstractModule {
         install(new WaitingTeleportationModule());
         install(new WaitingPlayerModule());
 
-        Multibinder.newSetBinder(binder(), PhaseObserver.class, WaitingBinding.class)
+        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(binder(), PhaseObserver.class, WaitingBinding.class);
+        phaseObserverMultibinder
                 .addBinding()
                 .to(WaitingScoreboardObserver.class)
                 .in(Singleton.class);
-
-        Multibinder.newSetBinder(binder(), Listener.class, WaitingBinding.class)
+        phaseObserverMultibinder
                 .addBinding()
-                .to(AstraeusWaitingPhaseListener.class)
+                .to(AstraeusWaitingPhaseObserver.class)
                 .in(Singleton.class);
     }
 
