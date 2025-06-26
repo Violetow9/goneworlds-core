@@ -25,6 +25,10 @@ public class AstraeusChatStrategy implements ChatStrategy {
                 .setPlayerId(chat.playerId().toString())
                 .setContent(chat.message())
                 .build();
-        return this.rabbitPublisher.publishMessage("", "player_lobby_chat", lobbyChatMessage.toByteArray());
+        return this.rabbitPublisher.publishMessage(
+                "",
+                "player_lobby_chat",
+                lobbyChatMessage.toByteArray()
+        );
     }
 }
