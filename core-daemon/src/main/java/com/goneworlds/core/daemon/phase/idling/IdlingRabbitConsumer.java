@@ -60,7 +60,6 @@ public class IdlingRabbitConsumer implements RabbitMessageConsumer {
                         .stream()
                         .map(this.teamMapper::fromCreation)
                         .toList();
-                LOGGER.info("Creating teams: {}", teams);
                 this.teamRepository.saveAll(teams);
                 this.phaseService.changePhase(Phase.WAITING);
             } catch (Exception e) {

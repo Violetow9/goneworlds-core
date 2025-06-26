@@ -171,7 +171,7 @@ public class MapTeamPlayers implements TeamPlayers {
 
     @Override
     public @NotNull List<GamePlayer> toList() {
-        return List.of();
+        return this.players.values().stream().toList();
     }
 
     @Override
