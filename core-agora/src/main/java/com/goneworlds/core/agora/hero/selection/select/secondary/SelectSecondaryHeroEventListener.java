@@ -33,7 +33,7 @@ public class SelectSecondaryHeroEventListener implements Listener {
         menu.set(queueEntryMember.getRow(), 2, MenuButton.of(hero::icon));
 
         if (queueEntryMember.isReady()) {
-            menu.set(queueEntryMember.getRow(), 3, new HeroSelectionWaitConfirmButton(
+            menu.set(queueEntryMember.getRow(), 4, new HeroSelectionWaitConfirmButton(
                     this.heroSelectionConfirmService,
                     menu,
                     heroSelection,

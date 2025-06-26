@@ -26,7 +26,7 @@ public class SelectTertiaryHeroButtonAdapter implements MenuButtonAdapter {
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.WARPED_SIGN);
+        ItemStack itemStack = new ItemStack(Material.CHERRY_SIGN);
         ItemMeta itemMeta = itemStack.getItemMeta();
         itemMeta.displayName(Component.text("Set tertiary hero", NamedTextColor.WHITE));
         itemStack.setItemMeta(itemMeta);

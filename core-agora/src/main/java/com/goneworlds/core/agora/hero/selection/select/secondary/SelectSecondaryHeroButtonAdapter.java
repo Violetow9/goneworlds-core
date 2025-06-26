@@ -42,6 +42,9 @@ public class SelectSecondaryHeroButtonAdapter implements MenuButtonAdapter {
         if (member.getSecondaryHeroId() != null && member.getSecondaryHeroId().equals(this.hero.id())) {
             return;
         }
+        if (member.getTertiaryHeroId() != null && member.getTertiaryHeroId().equals(this.hero.id())) {
+            return;
+        }
 
         this.selectSecondaryHeroService.playerSelectSecondaryHero(this.heroSelection, this.hero);
     }

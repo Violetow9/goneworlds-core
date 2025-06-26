@@ -25,6 +25,10 @@ public class AstraeusHeroSelectionConfirmStrategy implements HeroSelectionConfir
         ConfirmMessage confirmMessage = ConfirmMessage.newBuilder()
                 .setPlayerId(playerId.toString())
                 .build();
-        return this.rabbitPublisher.publishMessage("", "confirm_hero_selection", confirmMessage.toByteArray());
+        return this.rabbitPublisher.publishMessage(
+                "",
+                "confirm_hero_selection",
+                confirmMessage.toByteArray()
+        );
     }
 }
