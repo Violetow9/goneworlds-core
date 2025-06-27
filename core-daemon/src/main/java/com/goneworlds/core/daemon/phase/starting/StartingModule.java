@@ -49,6 +49,11 @@ public class StartingModule extends AbstractModule {
 
         bind(StartingCountdownTask.class)
                 .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), PhaseObserver.class, StartingBinding.class)
+                .addBinding()
+                .to(TeamSpawnStartingPhaseObserver.class)
+                .in(Singleton.class);
     }
 
     @Provides
@@ -83,12 +88,11 @@ public class StartingModule extends AbstractModule {
     @StartingBinding
     public PhaseObserver provideListenerObserver(
             ListenerRegistrationService listenerRegistrationService,
-            TeamSpawnStartingPhaseListener teamSpawnStartingPhaseListener,
             StartingPreventionListener startingPreventionListener
     ) {
         return new PhaseListenerObserver(
                 listenerRegistrationService,
-                List.of(teamSpawnStartingPhaseListener, startingPreventionListener)
+                List.of(startingPreventionListener)
         );
     }
 

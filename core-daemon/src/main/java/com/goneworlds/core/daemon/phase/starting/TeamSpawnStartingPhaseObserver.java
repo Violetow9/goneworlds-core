@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.phase.starting;
 
-import com.goneworlds.core.daemon.phase.PhaseEndEvent;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldConfig;
 import com.goneworlds.core.daemon.phase.running.world.spawn.SpawnRandomizer;
@@ -11,8 +11,6 @@ import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 
 import java.util.Random;
 
@@ -20,7 +18,7 @@ import java.util.Random;
  * Created by Violetow9 on 5/27/25
  */
 
-public class TeamSpawnStartingPhaseListener implements Listener {
+public class TeamSpawnStartingPhaseObserver implements PhaseObserver {
     private static final Random RANDOM = new Random();
 
     private final GameWorldConfig gameWorldConfig;
@@ -30,7 +28,7 @@ public class TeamSpawnStartingPhaseListener implements Listener {
     private final TeamSpawnRepository teamSpawnRepository;
 
     @Inject
-    public TeamSpawnStartingPhaseListener(
+    public TeamSpawnStartingPhaseObserver(
             GameWorldConfig gameWorldConfig,
             @GameWorldBinding World world,
             SpawnRandomizer spawnRandomizer,
@@ -44,8 +42,13 @@ public class TeamSpawnStartingPhaseListener implements Listener {
         this.teamSpawnRepository = teamSpawnRepository;
     }
 
-    @EventHandler
-    public void onEnd(PhaseEndEvent event) {
+    @Override
+    public void onStart() {
+
+    }
+
+    @Override
+    public void onEnd() {
         for (Team team : this.teamService.getTeams().alive()) {
             WorldPosition randomSpawn = this.gameWorldConfig.spawns()
                     .get(RANDOM.nextInt(this.gameWorldConfig.spawns().size()));
