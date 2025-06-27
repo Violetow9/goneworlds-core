@@ -15,14 +15,19 @@ public class WinModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(WinService.class).in(Singleton.class);
+        bind(WinService.class).
+                in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), EliminationObserver.class)
                 .addBinding()
                 .to(WinCheckEliminationObserver.class)
                 .in(Singleton.class);
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class);
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
+                binder(),
+                Listener.class,
+                RunningBinding.class
+        );
         listenerMultibinder.addBinding()
                 .to(ChangePhaseWinListener.class)
                 .in(Singleton.class);

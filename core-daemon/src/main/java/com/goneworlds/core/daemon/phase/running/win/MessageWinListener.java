@@ -5,7 +5,6 @@ import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
-import net.kyori.adventure.title.TitlePart;
 import org.bukkit.Server;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -28,20 +27,16 @@ public class MessageWinListener implements Listener {
     public void onWin(WinEvent event) {
         Team winningTeam = event.getWinner();
 
-        this.server.sendTitlePart(TitlePart.TIMES, Title.Times.times(
-                Duration.ofMillis(1),
-                Duration.ofSeconds(5),
-                Duration.ofMillis(1)
-        ));
-        this.server.sendTitlePart(
-                TitlePart.SUBTITLE,
-                Component.text("Congratulations !", NamedTextColor.AQUA)
-        );
-        this.server.sendTitlePart(
-                TitlePart.TITLE,
+        this.server.showTitle(Title.title(
                 winningTeam.name()
-                        .append(Component.space())
-                        .append(Component.text("WINS !", NamedTextColor.YELLOW))
+                        .appendSpace()
+                        .append(Component.text("WINS !", NamedTextColor.YELLOW)),
+                Component.text("Congratulations !", NamedTextColor.AQUA),
+                Title.Times.times(
+                        Duration.ofMillis(1),
+                        Duration.ofSeconds(5),
+                        Duration.ofMillis(1)
+                ))
         );
         this.server.sendMessage(
                 winningTeam.name()
