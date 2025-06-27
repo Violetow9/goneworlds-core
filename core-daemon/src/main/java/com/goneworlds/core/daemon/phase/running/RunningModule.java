@@ -1,10 +1,8 @@
 package com.goneworlds.core.daemon.phase.running;
 
+import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
-import com.goneworlds.core.daemon.phase.CompositePhaseObserver;
-import com.goneworlds.core.daemon.phase.Phase;
-import com.goneworlds.core.daemon.phase.PhaseKey;
-import com.goneworlds.core.daemon.phase.PhaseObserver;
+import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.running.border.BorderModule;
 import com.goneworlds.core.daemon.phase.running.combatlogger.CombatLoggerModule;
 import com.goneworlds.core.daemon.phase.running.dropout.DropOutModule;
@@ -23,11 +21,14 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
+import com.google.inject.multibindings.ProvidesIntoSet;
+import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.util.ArrayList;
 import java.util.Set;
 
 /**
@@ -77,6 +78,19 @@ public class RunningModule extends AbstractModule {
         File file = new File(plugin.getDataFolder(), "running_phase.json");
         FileReader fileReader = new FileReader(file);
         return gsonSerializationService.fromReader(fileReader, RunningConfig.class);
+    }
+
+    @ProvidesIntoSet
+    @Singleton
+    @RunningBinding
+    public PhaseObserver provideEventListenerPhaseObserver(
+            ListenerRegistrationService listenerRegistrationService,
+            @RunningBinding Set<Listener> listeners
+    ) {
+        return new PhaseListenerObserver(
+                listenerRegistrationService,
+                new ArrayList<>(listeners)
+        );
     }
 
     @ProvidesIntoMap

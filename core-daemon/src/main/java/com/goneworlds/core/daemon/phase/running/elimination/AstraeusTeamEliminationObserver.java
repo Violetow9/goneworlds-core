@@ -43,6 +43,10 @@ public class AstraeusTeamEliminationObserver implements EliminationObserver {
         TeamEliminationMessage teamEliminationMessage = TeamEliminationMessage.newBuilder()
                 .setTeamId(team.id())
                 .build();
-        this.rabbitPublisher.publishMessage("", "team_eliminated", teamEliminationMessage.toByteArray());
+        this.rabbitPublisher.publishMessage(
+                "",
+                "team_eliminated",
+                teamEliminationMessage.toByteArray()
+        );
     }
 }
