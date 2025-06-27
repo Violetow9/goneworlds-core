@@ -6,7 +6,6 @@ import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
-import net.kyori.adventure.title.TitlePart;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
@@ -27,22 +26,15 @@ public class BroadcastMessageRunningPhaseListener implements Listener {
 
     @EventHandler
     public void onStart(PhaseStartEvent event) {
-        this.plugin.getServer().sendTitlePart(
-                TitlePart.TIMES,
+        this.plugin.getServer().showTitle(Title.title(
+                Component.text("GO !", NamedTextColor.GREEN),
+                Component.text("Good luck !", NamedTextColor.GRAY),
                 Title.Times.times(
                         Duration.ofMillis(1),
                         Duration.ofSeconds(3),
                         Duration.ofMillis(1)
                 )
-        );
-        this.plugin.getServer().sendTitlePart(
-                TitlePart.SUBTITLE,
-                Component.text("Good luck !", NamedTextColor.GRAY)
-        );
-        this.plugin.getServer().sendTitlePart(
-                TitlePart.TITLE,
-                Component.text("GO !", NamedTextColor.GREEN)
-        );
+        ));
         this.plugin.getServer().sendMessage(
                 Component.text("The game has", NamedTextColor.WHITE)
                         .append(Component.space())
