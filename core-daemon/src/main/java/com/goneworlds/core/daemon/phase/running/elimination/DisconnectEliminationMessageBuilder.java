@@ -14,7 +14,7 @@ public class DisconnectEliminationMessageBuilder implements EliminationMessageBu
     @Override
     public @NotNull Component createEliminationMessage(@NotNull GamePlayer gamePlayer) {
         return gamePlayer.teamPrefixDisplayName()
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("died (Disconnected)", NamedTextColor.WHITE));
     }
 }

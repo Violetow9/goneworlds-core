@@ -28,11 +28,12 @@ public class CombatLoggerModule extends AbstractModule {
     protected void configure() {
         bind(CombatLoggerRepository.class)
                 .in(Singleton.class);
+        
         bind(CombatLoggerEntityFactory.class)
                 .to(ZombieCombatLoggerEntityFactory.class)
                 .in(Singleton.class);
+
         bind(CombatLoggerService.class)
-                .to(DefaultCombatLoggerService.class)
                 .in(Singleton.class);
 
         Multibinder<CombatLoggerExpireHandler> expireHandlerMultibinder = Multibinder.newSetBinder(

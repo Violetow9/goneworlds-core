@@ -53,12 +53,9 @@ public class RunningModule extends AbstractModule {
         install(new SpectatorModule());
         install(new GracePeriodModule());
 
-        bind(BroadcastMessageRunningPhaseObserver.class)
-                .in(Singleton.class);
-        bind(PreparePlayerRunningPhaseObserver.class)
-                .in(Singleton.class);
-
-        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(binder(), PhaseObserver.class, RunningBinding.class);
+        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(
+                binder(), PhaseObserver.class, RunningBinding.class
+        );
         phaseObserverMultibinder
                 .addBinding()
                 .to(BroadcastMessageRunningPhaseObserver.class)
