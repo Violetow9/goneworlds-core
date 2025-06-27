@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Scoreboard;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -15,6 +16,7 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public class PlayerCombatLoggerRestorer implements CombatLoggerRestorer {
     private final Player player;
+    private final Scoreboard scoreboard;
 
     @Override
     public void restore(@NotNull CombatLogger combatLogger) {
@@ -42,5 +44,7 @@ public class PlayerCombatLoggerRestorer implements CombatLoggerRestorer {
 
         this.player.updateInventory();
         this.player.sendMessage(Component.text("You have been restored!"));
+
+        this.player.setScoreboard(this.scoreboard);
     }
 }
