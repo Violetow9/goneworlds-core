@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.scoreboard.Scoreboard;
 
 /**
  * Created by Violetow9 on 1/29/25
@@ -18,18 +19,21 @@ public class CombatLoggerRejoinListener implements Listener {
     private final EliminatedService eliminatedService;
     private final CombatLoggerRepository combatLoggerRepository;
     private final CombatLoggerService combatLoggerService;
+    private final Scoreboard scoreboard;
 
     @Inject
     public CombatLoggerRejoinListener(
             GamePlayerService gamePlayerService,
             EliminatedService eliminatedService,
             CombatLoggerRepository combatLoggerRepository,
-            CombatLoggerService combatLoggerService
+            CombatLoggerService combatLoggerService,
+            Scoreboard scoreboard
     ) {
         this.gamePlayerService = gamePlayerService;
         this.eliminatedService = eliminatedService;
         this.combatLoggerRepository = combatLoggerRepository;
         this.combatLoggerService = combatLoggerService;
+        this.scoreboard = scoreboard;
     }
 
     @EventHandler
@@ -54,7 +58,7 @@ public class CombatLoggerRejoinListener implements Listener {
         }
 
         this.combatLoggerService.removeCombatLogger(
-                new PlayerCombatLoggerRestorer(player),
+                new PlayerCombatLoggerRestorer(player, this.scoreboard),
                 combatLogger
         );
     }
