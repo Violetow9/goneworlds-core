@@ -8,7 +8,11 @@ import java.util.UUID;
  * Created by Violetow9 on 06/01/2025
  */
 
-public record HeroSelection(@NotNull UUID playerId, @NotNull HeroSelectionQueueEntry queueEntry) {
+public record HeroSelection(
+        @NotNull UUID playerId,
+        @NotNull HeroSelectionQueueEntry queueEntry
+) {
+    
     public @NotNull HeroSelectionQueueEntryMember getMember() {
         return this.queueEntry.members().get(this.playerId);
     }

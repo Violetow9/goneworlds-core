@@ -15,8 +15,10 @@ import java.util.function.Supplier;
  * Created by Violetow9 on 08/01/2025
  */
 
-public record MenuButton(@NotNull Supplier<ItemStack> itemSupplier,
-                         @NotNull Consumer<MenuButtonClickContext> clickConsumer) {
+public record MenuButton(
+        @NotNull Supplier<ItemStack> itemSupplier,
+        @NotNull Consumer<MenuButtonClickContext> clickConsumer
+) {
 
     public static final @NotNull MenuButton CLOSE_BUTTON = new MenuButton(() -> {
         ItemStack itemStack = new ItemStack(Material.BARRIER);

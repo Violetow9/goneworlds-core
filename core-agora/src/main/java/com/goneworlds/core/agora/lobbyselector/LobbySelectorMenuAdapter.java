@@ -24,8 +24,10 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
     private final LobbySelectorService lobbySelectorService;
 
     @Inject
-    public LobbySelectorMenuAdapter(@ServerId String serverId,
-                                    LobbySelectorService lobbySelectorService) {
+    public LobbySelectorMenuAdapter(
+            @ServerId String serverId,
+            LobbySelectorService lobbySelectorService
+    ) {
         this.serverId = serverId;
         this.lobbySelectorService = lobbySelectorService;
     }
@@ -46,6 +48,7 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
             itemStack.setItemMeta(itemMeta);
             return itemStack;
         }));
+
         menu.set(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.PAPER);
             ItemMeta itemMeta = itemStack.getItemMeta();
@@ -53,6 +56,7 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
             itemStack.setItemMeta(itemMeta);
             return itemStack;
         }, context -> onOpen(player, menu)));
+
         menu.set(8, MenuButton.CLOSE_BUTTON);
 
         for (LobbySelectorEntry lobby : this.lobbySelectorService.getLobbies()) {
