@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.phase.running;
 
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.PhaseStartEvent;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
@@ -15,8 +15,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.slf4j.Logger;
@@ -28,8 +26,8 @@ import java.util.Objects;
  * Created by Violetow9 on 5/27/25
  */
 
-public class PreparePlayerRunningPhaseListener implements Listener {
-    private static final Logger LOGGER = LoggerFactory.getLogger(PreparePlayerRunningPhaseListener.class);
+public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PreparePlayerRunningPhaseObserver.class);
 
     private final PlayerAdapter playerAdapter;
     private final MenuService menuService;
@@ -37,7 +35,7 @@ public class PreparePlayerRunningPhaseListener implements Listener {
     private final TeamSpawnRepository teamSpawnRepository;
 
     @Inject
-    public PreparePlayerRunningPhaseListener(
+    public PreparePlayerRunningPhaseObserver(
             PlayerAdapter playerAdapter,
             MenuService menuService,
             TeamService teamService,
@@ -49,8 +47,8 @@ public class PreparePlayerRunningPhaseListener implements Listener {
         this.teamSpawnRepository = teamSpawnRepository;
     }
 
-    @EventHandler
-    public void onStart(PhaseStartEvent event) {
+    @Override
+    public void onStart() {
         for (Team team : this.teamService.getTeams().alive()) {
             Location spawnLocation = this.teamSpawnRepository
                     .spawn(team.id())
@@ -101,5 +99,10 @@ public class PreparePlayerRunningPhaseListener implements Listener {
                 player.getInventory().addItem(itemStack);
             }
         }
+    }
+
+    @Override
+    public void onEnd() {
+
     }
 }

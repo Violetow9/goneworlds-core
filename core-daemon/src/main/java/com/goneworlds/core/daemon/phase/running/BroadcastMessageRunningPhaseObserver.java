@@ -1,13 +1,10 @@
 package com.goneworlds.core.daemon.phase.running;
 
-import com.goneworlds.core.daemon.phase.PhaseEndEvent;
-import com.goneworlds.core.daemon.phase.PhaseStartEvent;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.time.Duration;
@@ -16,16 +13,16 @@ import java.time.Duration;
  * Created by Violetow9 on 22/01/2025
  */
 
-public class BroadcastMessageRunningPhaseListener implements Listener {
+public class BroadcastMessageRunningPhaseObserver implements PhaseObserver {
     private final Plugin plugin;
 
     @Inject
-    public BroadcastMessageRunningPhaseListener(Plugin plugin) {
+    public BroadcastMessageRunningPhaseObserver(Plugin plugin) {
         this.plugin = plugin;
     }
 
-    @EventHandler
-    public void onStart(PhaseStartEvent event) {
+    @Override
+    public void onStart() {
         this.plugin.getServer().showTitle(Title.title(
                 Component.text("GO !", NamedTextColor.GREEN),
                 Component.text("Good luck !", NamedTextColor.GRAY),
@@ -42,8 +39,8 @@ public class BroadcastMessageRunningPhaseListener implements Listener {
         );
     }
 
-    @EventHandler
-    public void onEnd(PhaseEndEvent event) {
+    @Override
+    public void onEnd() {
         this.plugin.getServer().sendMessage(
                 Component.text("The game has", NamedTextColor.WHITE)
                         .append(Component.space())
