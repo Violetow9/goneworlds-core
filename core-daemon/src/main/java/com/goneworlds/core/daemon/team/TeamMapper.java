@@ -44,8 +44,8 @@ public class TeamMapper {
                     playerId,
                     playerName,
                     coloredName,
-                    coloredName
-                            .append(Component.space())
+                    teamColoredName
+                            .appendSpace()
                             .append(coloredName)
             );
             playerMap.put(playerId, gamePlayer);

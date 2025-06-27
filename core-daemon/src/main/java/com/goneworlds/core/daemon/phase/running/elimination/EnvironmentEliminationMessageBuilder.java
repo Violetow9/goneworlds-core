@@ -14,7 +14,7 @@ public class EnvironmentEliminationMessageBuilder implements EliminationMessageB
     @Override
     public @NotNull Component createEliminationMessage(@NotNull GamePlayer gamePlayer) {
         return gamePlayer.teamPrefixDisplayName()
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("died", NamedTextColor.WHITE));
     }
 }
