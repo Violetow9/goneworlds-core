@@ -19,7 +19,7 @@ public class CompositePhaseObserver implements PhaseObserver {
     @Override
     public void onStart() {
         for (PhaseObserver observer : this.observers) {
-            LOGGER.debug("Notifying start observer: {}", observer.getClass().getSimpleName());
+            LOGGER.info("Notifying start observer: {}", observer.getClass().getSimpleName());
             observer.onStart();
         }
     }
@@ -27,7 +27,7 @@ public class CompositePhaseObserver implements PhaseObserver {
     @Override
     public void onEnd() {
         for (PhaseObserver observer : this.observers) {
-            LOGGER.debug("Notifying end observer: {}", observer.getClass().getSimpleName());
+            LOGGER.info("Notifying end observer: {}", observer.getClass().getSimpleName());
             observer.onEnd();
         }
     }
