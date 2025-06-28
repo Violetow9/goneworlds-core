@@ -27,7 +27,12 @@ public class HeroSelectionEntryMapper {
         Map<UUID, HeroSelectionQueueEntryMember> members = new HashMap<>();
         for (LeaderJoinMessage.QueueEntry.Member protoMember : proto.getMembersList()) {
             UUID memberId = UUID.fromString(protoMember.getId());
-            HeroSelectionQueueEntryMember member = new HeroSelectionQueueEntryMember(memberId, protoMember.getName(), protoMember.getOrder());
+            HeroSelectionQueueEntryMember member = new HeroSelectionQueueEntryMember(
+                    memberId,
+                    protoMember.getName(),
+                    protoMember.getOrder(),
+                    new HashMap<>()
+            );
             members.put(memberId, member);
         }
 

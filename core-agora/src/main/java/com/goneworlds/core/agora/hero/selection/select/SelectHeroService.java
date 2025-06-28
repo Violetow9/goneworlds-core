@@ -4,7 +4,6 @@ import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
-import com.goneworlds.core.agora.hero.selection.select.primary.SelectPrimaryHeroEvent;
 import com.goneworlds.core.bukkit.menu.MenuEntry;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
@@ -66,11 +65,12 @@ public class SelectHeroService {
 
                         queueEntryMember.selectHero(priority, hero.id());
 
-                        this.plugin.getServer().getPluginManager().callEvent(new SelectPrimaryHeroEvent(
+                        this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
                                 queueEntryMember,
                                 menuEntry.menu(),
                                 heroSelection,
-                                hero
+                                hero,
+                                priority
                         ));
                     }).execute();
                 });
