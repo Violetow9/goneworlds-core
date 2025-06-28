@@ -48,7 +48,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
     @Override
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
         menu.set(5, 3, new HeroSelectionLeaveButton());
-        menu.set(5, 6, new HeroSelectionJoinQueueButtonAdapter(
+        menu.set(5, 5, new HeroSelectionJoinQueueButtonAdapter(
                 this.menuService,
                 this.queueJoinService,
                 this.heroSelectionRepository,

@@ -45,7 +45,7 @@ public class SelectHeroService {
         menu.set(priority.getRow(), member.column(), MenuButton.of(hero::icon));
 
         if (queueEntry.isEveryoneReady()) {
-            menu.set(5, 6, new HeroSelectionJoinQueueButtonAdapter(
+            menu.set(5, 5, new HeroSelectionJoinQueueButtonAdapter(
                     this.menuService,
                     this.queueJoinService,
                     this.heroSelectionRepository,
