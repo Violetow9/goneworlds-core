@@ -62,14 +62,11 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
         int heroStartingSlot = 54;
         for (Hero hero : this.heroService.getAllHeroes()) {
-            menu.set(heroStartingSlot++, MenuButton.of(
-                    hero::icon,
-                    context -> menu.set(24, new SelectHeroButtonAdapter(
-                            this.selectHeroService,
-                            this.heroSelection,
-                            hero
-                    )))
-            );
+            menu.set(heroStartingSlot++, new SelectHeroButtonAdapter(
+                    this.selectHeroService,
+                    this.heroSelection,
+                    hero
+            ));
         }
     }
 }
