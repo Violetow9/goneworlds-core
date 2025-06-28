@@ -77,13 +77,13 @@ public class HeroSelectionJoinService {
         );
 
         this.heroSelectionRepository.save(heroSelection);
+        this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionJoinEvent(player));
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.heroRepository,
                 this.heroSelectionLeaveService,
                 this.selectHeroService,
                 heroSelection
         ));
-        this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionJoinEvent(player));
     }
 
     public void leaderJoinHeroSelection(@NotNull Player player, @NotNull HeroSelection heroSelection) {
