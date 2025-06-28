@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.hero.selection;
 
 import com.goneworlds.core.agora.hero.Hero;
-import com.goneworlds.core.agora.hero.HeroService;
+import com.goneworlds.core.agora.hero.HeroRepository;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroButtonAdapter;
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 public class HeroSelectionMenuAdapter implements MenuAdapter {
-    private final HeroService heroService;
+    private final HeroRepository heroRepository;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
     private final SelectHeroService selectHeroService;
     private final HeroSelection heroSelection;
@@ -61,7 +61,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
         }
 
         int heroStartingSlot = 54;
-        for (Hero hero : this.heroService.getAllHeroes()) {
+        for (Hero hero : this.heroRepository.getAll()) {
             menu.set(heroStartingSlot++, new SelectHeroButtonAdapter(
                     this.selectHeroService,
                     this.heroSelection,

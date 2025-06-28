@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
-import com.goneworlds.core.agora.hero.HeroService;
+import com.goneworlds.core.agora.hero.HeroRepository;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
@@ -20,7 +20,7 @@ import java.util.UUID;
 public class MemberSelectHeroRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
-    private final HeroService heroService;
+    private final HeroRepository heroRepository;
     private final SelectHeroService selectHeroService;
     private final SelectHeroPriorityMapper selectHeroPriorityMapper;
 
@@ -28,13 +28,13 @@ public class MemberSelectHeroRabbitConsumer implements RabbitMessageConsumer {
     public MemberSelectHeroRabbitConsumer(
             TaskService taskService,
             PlayerAdapter playerAdapter,
-            HeroService heroService,
+            HeroRepository heroRepository,
             SelectHeroService selectHeroService,
             SelectHeroPriorityMapper selectHeroPriorityMapper
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
-        this.heroService = heroService;
+        this.heroRepository = heroRepository;
         this.selectHeroService = selectHeroService;
         this.selectHeroPriorityMapper = selectHeroPriorityMapper;
     }
@@ -51,7 +51,7 @@ public class MemberSelectHeroRabbitConsumer implements RabbitMessageConsumer {
         this.taskService.newSyncTask(() -> {
             UUID playerId = UUID.fromString(memberSelectHeroMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            Hero hero = this.heroService.getById(memberSelectHeroMessage.getHeroId()).orElseThrow();
+            Hero hero = this.heroRepository.getById(memberSelectHeroMessage.getHeroId()).orElseThrow();
             UUID memberId = UUID.fromString(memberSelectHeroMessage.getMemberId());
             SelectHeroPriority priority = this.selectHeroPriorityMapper
                     .fromProto(memberSelectHeroMessage.getPriority())

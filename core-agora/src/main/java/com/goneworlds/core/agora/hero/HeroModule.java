@@ -23,9 +23,6 @@ public class HeroModule extends AbstractModule {
                 .to(InMemoryHeroRepository.class)
                 .in(Singleton.class);
 
-        bind(HeroService.class)
-                .in(Singleton.class);
-
         Multibinder.newSetBinder(binder(), PostLoadTask.class)
                 .addBinding()
                 .to(HeroRemoteFetchTask.class)
