@@ -41,17 +41,17 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
-        menu.set(8, new HeroSelectionLeaveButton());
+        menu.set(5, 0, new HeroSelectionLeaveButton());
 
         for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members().values()) {
-            menu.set(member.row(), 0, MenuButton.of(() -> {
+            menu.set(0, member.column(), MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
                 ItemMeta itemMeta = itemStack.getItemMeta();
                 itemMeta.displayName(Component.text(member.name(), NamedTextColor.WHITE));
                 itemStack.setItemMeta(itemMeta);
                 return itemStack;
             }));
-            menu.set(member.row(), 4, MenuButton.of(() -> {
+            menu.set(4, member.column(), MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.RED_CONCRETE);
                 ItemMeta itemMeta = itemStack.getItemMeta();
                 itemMeta.displayName(Component.text("Hero selection empty (2 required)", NamedTextColor.RED));

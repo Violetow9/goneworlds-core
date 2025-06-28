@@ -45,16 +45,16 @@ public class HeroSelectionWaitConfirmButton implements MenuButtonAdapter {
             return;
         }
 
-        for (int row = 1; row <= 6; row++) {
-            for (int column = 4; column <= 8; column++) {
-                this.menu.remove(row, column);
-            }
-        }
-        for (int row = 6; row <= 9; row++) {
-            for (int column = 0; column <= 8; column++) {
-                this.menu.remove(row, column);
-            }
-        }
+//        for (int row = 1; row <= 6; row++) {
+//            for (int column = 4; column <= 8; column++) {
+//                this.menu.remove(row, column);
+//            }
+//        }
+//        for (int row = 6; row <= 9; row++) {
+//            for (int column = 0; column <= 8; column++) {
+//                this.menu.remove(row, column);
+//            }
+//        }
 
         this.heroSelectionConfirmService.playerConfirmHeroSelection(this.heroSelection);
     }

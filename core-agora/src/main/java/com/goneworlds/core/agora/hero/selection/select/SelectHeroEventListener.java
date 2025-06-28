@@ -31,13 +31,13 @@ public class SelectHeroEventListener implements Listener {
         HeroSelection heroSelection = event.getHeroSelection();
 
         menu.set(
-                queueEntryMember.row(),
+                queueEntryMember.column(),
                 event.getPriority().getColumn(),
                 MenuButton.of(hero::icon)
         );
 
         if (queueEntryMember.isReady()) {
-            menu.set(queueEntryMember.row(), 4, new HeroSelectionWaitConfirmButton(
+            menu.set(queueEntryMember.column(), 4, new HeroSelectionWaitConfirmButton(
                     this.heroSelectionConfirmService,
                     menu,
                     heroSelection,

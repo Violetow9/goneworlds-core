@@ -13,7 +13,7 @@ import java.util.UUID;
 public record HeroSelectionQueueEntryMember(
         @NotNull UUID id,
         @NotNull String name,
-        int row,
+        int column,
         @NotNull Map<SelectHeroPriority, String> heroSelectionPriorities
 ) {
 
