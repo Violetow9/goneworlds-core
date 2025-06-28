@@ -18,7 +18,12 @@ public class HeroSelectionLeaveModule extends AbstractModule {
         bind(HeroSelectionLeaveService.class)
                 .in(Singleton.class);
 
-        Multibinder.newSetBinder(binder(), Listener.class)
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
+        listenerMultibinder
+                .addBinding()
+                .to(PlayerHeroSelectionLeaveListener.class)
+                .in(Singleton.class);
+        listenerMultibinder
                 .addBinding()
                 .to(AstraeusHeroSelectionLeaveListener.class)
                 .in(Singleton.class);

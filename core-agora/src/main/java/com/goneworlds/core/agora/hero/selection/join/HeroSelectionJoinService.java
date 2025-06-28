@@ -5,7 +5,6 @@ import com.goneworlds.core.agora.hero.selection.*;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
-import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -26,7 +25,6 @@ import java.util.UUID;
 
 public class HeroSelectionJoinService {
     private final Plugin plugin;
-    private final HotbarService hotbarService;
     private final MenuService menuService;
     private final HeroRepository heroRepository;
     private final HeroSelectionRepository heroSelectionRepository;
@@ -36,7 +34,6 @@ public class HeroSelectionJoinService {
     @Inject
     public HeroSelectionJoinService(
             Plugin plugin,
-            HotbarService hotbarService,
             MenuService menuService,
             HeroRepository heroRepository,
             HeroSelectionRepository heroSelectionRepository,
@@ -44,7 +41,6 @@ public class HeroSelectionJoinService {
             SelectHeroService selectHeroService
     ) {
         this.plugin = plugin;
-        this.hotbarService = hotbarService;
         this.menuService = menuService;
         this.heroRepository = heroRepository;
         this.heroSelectionRepository = heroSelectionRepository;
@@ -81,14 +77,12 @@ public class HeroSelectionJoinService {
         );
 
         this.heroSelectionRepository.save(heroSelection);
-        this.hotbarService.removeHotbar(player);
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.heroRepository,
                 this.heroSelectionLeaveService,
                 this.selectHeroService,
                 heroSelection
         ));
-
         this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionJoinEvent(player));
     }
 
@@ -98,7 +92,6 @@ public class HeroSelectionJoinService {
         Preconditions.checkArgument(player.isConnected());
 
         this.heroSelectionRepository.save(heroSelection);
-        this.hotbarService.removeHotbar(player);
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.heroRepository,
                 this.heroSelectionLeaveService,

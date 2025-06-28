@@ -18,7 +18,12 @@ public class HeroSelectionJoinModule extends AbstractModule {
         bind(HeroSelectionJoinService.class)
                 .in(Singleton.class);
 
-        Multibinder.newSetBinder(binder(), Listener.class)
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
+        listenerMultibinder
+                .addBinding()
+                .to(PlayerHeroSelectionJoinListener.class)
+                .in(Singleton.class);
+        listenerMultibinder
                 .addBinding()
                 .to(AstraeusHeroSelectionJoinListener.class)
                 .in(Singleton.class);
