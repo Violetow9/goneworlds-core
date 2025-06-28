@@ -13,6 +13,6 @@ public enum SelectHeroPriority {
     PRIMARY(1),
     SECONDARY(2),
     TERTIARY(3);
-    
-    private final int column;
+
+    private final int row;
 }
