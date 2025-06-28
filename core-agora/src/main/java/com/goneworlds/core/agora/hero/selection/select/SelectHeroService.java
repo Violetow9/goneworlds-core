@@ -52,6 +52,10 @@ public class SelectHeroService {
     ) {
         HeroSelectionQueueEntryMember member = heroSelection.getMember();
 
+        if (member.isHeroSelected(hero)) {
+            return;
+        }
+
         SelectHeroPriority priority = SelectHeroPriorityUtils
                 .getNextPriority(member.heroSelectionPriorities())
                 .orElse(null);
@@ -73,7 +77,7 @@ public class SelectHeroService {
                         MenuEntry menuEntry = this.menuService
                                 .getMenuEntry(heroSelection.playerId())
                                 .orElseThrow();
-                        member.selectHero(priority, hero.id());
+                        member.selectHero(priority, hero);
 
                         this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
                                 member,
@@ -99,7 +103,7 @@ public class SelectHeroService {
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         HeroSelectionQueueEntryMember member = heroSelection.queueEntry().member(memberId).orElseThrow();
 
-        member.selectHero(priority, hero.id());
+        member.selectHero(priority, hero);
 
         this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
                 member,

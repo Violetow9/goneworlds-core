@@ -1,5 +1,6 @@
 package com.goneworlds.core.agora.hero.selection;
 
+import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,8 +15,12 @@ public record HeroSelectionQueueEntryMember(
         @NotNull UUID id,
         @NotNull String name,
         int column,
-        @NotNull Map<SelectHeroPriority, String> heroSelectionPriorities
+        @NotNull Map<SelectHeroPriority, Hero> heroSelectionPriorities
 ) {
+
+    public boolean isHeroSelected(@NotNull Hero hero) {
+        return this.heroSelectionPriorities.containsValue(hero);
+    }
 
     public boolean hasHeroSelectionPriority(@NotNull SelectHeroPriority priority) {
         return this.heroSelectionPriorities.containsKey(priority);
@@ -23,9 +28,9 @@ public record HeroSelectionQueueEntryMember(
 
     public void selectHero(
             @NotNull SelectHeroPriority priority,
-            @NotNull String heroId
+            @NotNull Hero hero
     ) {
-        this.heroSelectionPriorities.put(priority, heroId);
+        this.heroSelectionPriorities.put(priority, hero);
     }
 
     public boolean isReady() {
