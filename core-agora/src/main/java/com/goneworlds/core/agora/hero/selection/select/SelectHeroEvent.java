@@ -1,4 +1,4 @@
-package com.goneworlds.core.agora.hero.selection.select.tertiary;
+package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class SelectTertiaryHeroEvent extends Event {
+public class SelectHeroEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
     @Getter
     private final HeroSelectionQueueEntryMember queueEntryMember;
@@ -28,6 +28,9 @@ public class SelectTertiaryHeroEvent extends Event {
 
     @Getter
     private final Hero hero;
+
+    @Getter
+    private final SelectHeroPriority priority;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

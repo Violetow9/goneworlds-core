@@ -1,4 +1,4 @@
-package com.goneworlds.core.agora.hero.selection.select.primary;
+package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
@@ -19,16 +19,22 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class SelectPrimaryHeroButtonAdapter implements MenuButtonAdapter {
-    private final SelectPrimaryHeroService selectPrimaryHeroService;
+public class SelectHeroButtonAdapter implements MenuButtonAdapter {
+    private final SelectHeroService selectHeroService;
     private final HeroSelection heroSelection;
     private final Hero hero;
+    private final SelectHeroPriority priority;
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.BAMBOO_SIGN);
         ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Set primary hero", NamedTextColor.WHITE));
+        itemMeta.displayName(Component.text("Set", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(Component.text(this.priority.name().toLowerCase(), NamedTextColor.YELLOW))
+                .appendSpace()
+                .append(Component.text(" ", NamedTextColor.WHITE))
+        );
         itemStack.setItemMeta(itemMeta);
         return itemStack;
     }
@@ -36,16 +42,10 @@ public class SelectPrimaryHeroButtonAdapter implements MenuButtonAdapter {
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
         HeroSelectionQueueEntryMember member = this.heroSelection.getMember();
-        if (member.getPrimaryHeroId() != null && member.getPrimaryHeroId().equals(this.hero.id())) {
-            return;
-        }
-        if (member.getSecondaryHeroId() != null && member.getSecondaryHeroId().equals(this.hero.id())) {
-            return;
-        }
-        if (member.getTertiaryHeroId() != null && member.getTertiaryHeroId().equals(this.hero.id())) {
+        if (member.hasHeroSelectionPriority(this.priority)) {
             return;
         }
 
-        this.selectPrimaryHeroService.playerSelectPrimaryHero(this.heroSelection, this.hero);
+        this.selectHeroService.playerSelectHero(this.heroSelection, this.hero, this.priority);
     }
 }

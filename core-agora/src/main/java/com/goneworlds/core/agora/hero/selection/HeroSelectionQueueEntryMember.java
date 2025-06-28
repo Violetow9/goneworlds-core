@@ -1,40 +1,38 @@
 package com.goneworlds.core.agora.hero.selection;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import org.jetbrains.annotations.Nullable;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
+import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
 import java.util.UUID;
 
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
-@RequiredArgsConstructor
-@Getter
-@Setter
-public class HeroSelectionQueueEntryMember {
-    private final UUID id;
-    private final String name;
-    private final int row;
-    private @Nullable String primaryHeroId;
-    private @Nullable String secondaryHeroId;
-    private @Nullable String tertiaryHeroId;
+public record HeroSelectionQueueEntryMember(
+        @NotNull UUID id,
+        @NotNull String name,
+        int row,
+        @NotNull Map<SelectHeroPriority, String> heroSelectionPriorities
+) {
 
-    public boolean hasPrimaryHero() {
-        return this.primaryHeroId != null;
+    public boolean hasHeroSelectionPriority(@NotNull SelectHeroPriority priority) {
+        return this.heroSelectionPriorities.containsKey(priority);
     }
 
-    public boolean hasSecondaryHero() {
-        return this.secondaryHeroId != null;
-    }
-
-    public boolean hasTertiaryHero() {
-        return this.tertiaryHeroId != null;
+    public void selectHero(
+            @NotNull SelectHeroPriority priority,
+            @NotNull String heroId
+    ) {
+        this.heroSelectionPriorities.put(priority, heroId);
     }
 
     public boolean isReady() {
-        return this.hasPrimaryHero() && this.hasSecondaryHero();
+        if (this.heroSelectionPriorities.isEmpty()) {
+            return false;
+        }
+
+        return this.heroSelectionPriorities.size() == SelectHeroPriority.values().length;
     }
 }

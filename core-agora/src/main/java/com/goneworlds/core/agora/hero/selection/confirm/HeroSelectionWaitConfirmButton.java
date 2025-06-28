@@ -36,12 +36,12 @@ public class HeroSelectionWaitConfirmButton implements MenuButtonAdapter {
 
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
-        boolean isCurrentPlayer = this.queueEntryMember.getId().equals(this.heroSelection.playerId());
+        boolean isCurrentPlayer = this.queueEntryMember.id().equals(this.heroSelection.playerId());
         if (!isCurrentPlayer) {
             return;
         }
 
-        if (!this.heroSelection.isReady()) {
+        if (!this.heroSelection.getMember().isReady()) {
             return;
         }
 

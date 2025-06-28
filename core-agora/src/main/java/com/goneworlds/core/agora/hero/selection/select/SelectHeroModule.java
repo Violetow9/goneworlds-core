@@ -1,6 +1,5 @@
-package com.goneworlds.core.agora.hero.selection.select.tertiary;
+package com.goneworlds.core.agora.hero.selection.select;
 
-import com.goneworlds.core.agora.hero.selection.select.secondary.SelectSecondaryHeroService;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
@@ -12,25 +11,28 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class SelectTertiaryHeroModule extends AbstractModule {
+public class SelectHeroModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(SelectTertiaryHeroStrategy.class)
-                .to(AstraeusSelectTertiaryHeroStrategy.class)
+        bind(SelectHeroPriorityMapper.class)
                 .in(Singleton.class);
 
-        bind(SelectSecondaryHeroService.class)
+        bind(SelectHeroStrategy.class)
+                .to(AstraeusSelectHeroStrategy.class)
+                .in(Singleton.class);
+
+        bind(SelectHeroService.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(SelectTertiaryHeroEventListener.class)
+                .to(SelectHeroEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("queue_entry_member_select_tertiary_hero")
-                .to(MemberSelectTertiaryHeroRabbitConsumer.class)
+                .addBinding("queue_entry_member_select_hero")
+                .to(MemberSelectHeroRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

@@ -1,4 +1,4 @@
-package com.goneworlds.core.agora.hero.selection.select.primary;
+package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
@@ -15,25 +15,29 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 1/20/25
  */
 
-public class SelectPrimaryHeroEventListener implements Listener {
+public class SelectHeroEventListener implements Listener {
     private final HeroSelectionConfirmService heroSelectionConfirmService;
 
     @Inject
-    public SelectPrimaryHeroEventListener(HeroSelectionConfirmService heroSelectionConfirmService) {
+    public SelectHeroEventListener(HeroSelectionConfirmService heroSelectionConfirmService) {
         this.heroSelectionConfirmService = heroSelectionConfirmService;
     }
 
     @EventHandler
-    public void onSelectPrimary(SelectPrimaryHeroEvent event) {
+    public void onSelectHero(SelectHeroEvent event) {
         HeroSelectionQueueEntryMember queueEntryMember = event.getQueueEntryMember();
         Menu menu = event.getMenu();
         Hero hero = event.getHero();
         HeroSelection heroSelection = event.getHeroSelection();
 
-        menu.set(queueEntryMember.getRow(), 1, MenuButton.of(hero::icon));
+        menu.set(
+                queueEntryMember.row(),
+                event.getPriority().getColumn(),
+                MenuButton.of(hero::icon)
+        );
 
         if (queueEntryMember.isReady()) {
-            menu.set(queueEntryMember.getRow(), 4, new HeroSelectionWaitConfirmButton(
+            menu.set(queueEntryMember.row(), 4, new HeroSelectionWaitConfirmButton(
                     this.heroSelectionConfirmService,
                     menu,
                     heroSelection,

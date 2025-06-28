@@ -4,9 +4,7 @@ import com.goneworlds.core.agora.hero.selection.allow.AllowLeaderToQueueModule;
 import com.goneworlds.core.agora.hero.selection.confirm.HeroSelectionConfirmModule;
 import com.goneworlds.core.agora.hero.selection.join.HeroSelectionJoinModule;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveModule;
-import com.goneworlds.core.agora.hero.selection.select.primary.SelectPrimaryHeroModule;
-import com.goneworlds.core.agora.hero.selection.select.secondary.SelectSecondaryHeroModule;
-import com.goneworlds.core.agora.hero.selection.select.tertiary.SelectTertiaryHeroModule;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroModule;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -27,9 +25,7 @@ public class HeroSelectionModule extends AbstractModule {
 
         install(new HeroSelectionJoinModule());
         install(new HeroSelectionLeaveModule());
-        install(new SelectPrimaryHeroModule());
-        install(new SelectSecondaryHeroModule());
-        install(new SelectTertiaryHeroModule());
+        install(new SelectHeroModule());
         install(new HeroSelectionConfirmModule());
         install(new AllowLeaderToQueueModule());
     }

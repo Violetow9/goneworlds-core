@@ -28,6 +28,6 @@ public class HeroSelectionConfirmEventListener implements Listener {
     public void onConfirm(HeroSelectionConfirmEvent event) {
         HeroSelectionQueueEntryMember queueEntryMember = event.getQueueEntryMember();
         Menu menu = event.getMenu();
-        menu.set(queueEntryMember.getRow(), 4, MenuButton.of(() -> CONFIRMED_ITEM));
+        menu.set(queueEntryMember.row(), 4, MenuButton.of(() -> CONFIRMED_ITEM));
     }
 }

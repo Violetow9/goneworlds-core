@@ -4,9 +4,7 @@ import com.goneworlds.core.agora.hero.HeroService;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionMenuAdapter;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
-import com.goneworlds.core.agora.hero.selection.select.primary.SelectPrimaryHeroService;
-import com.goneworlds.core.agora.hero.selection.select.secondary.SelectSecondaryHeroService;
-import com.goneworlds.core.agora.hero.selection.select.tertiary.SelectTertiaryHeroService;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -21,25 +19,19 @@ public class OpenHeroSelectionMenuEventListener implements Listener {
     private final MenuService menuService;
     private final HeroService heroService;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
-    private final SelectPrimaryHeroService selectPrimaryHeroService;
-    private final SelectSecondaryHeroService selectSecondaryHeroService;
-    private final SelectTertiaryHeroService selectTertiaryHeroService;
+    private final SelectHeroService selectHeroService;
 
     @Inject
     public OpenHeroSelectionMenuEventListener(
             MenuService menuService,
             HeroService heroService,
             HeroSelectionLeaveService heroSelectionLeaveService,
-            SelectPrimaryHeroService selectPrimaryHeroService,
-            SelectSecondaryHeroService selectSecondaryHeroService,
-            SelectTertiaryHeroService selectTertiaryHeroService
+            SelectHeroService selectHeroService
     ) {
         this.menuService = menuService;
         this.heroService = heroService;
         this.heroSelectionLeaveService = heroSelectionLeaveService;
-        this.selectPrimaryHeroService = selectPrimaryHeroService;
-        this.selectSecondaryHeroService = selectSecondaryHeroService;
-        this.selectTertiaryHeroService = selectTertiaryHeroService;
+        this.selectHeroService = selectHeroService;
     }
 
     @EventHandler
@@ -50,9 +42,7 @@ public class OpenHeroSelectionMenuEventListener implements Listener {
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.heroService,
                 this.heroSelectionLeaveService,
-                this.selectPrimaryHeroService,
-                this.selectSecondaryHeroService,
-                this.selectTertiaryHeroService,
+                this.selectHeroService,
                 heroSelection
         ));
     }

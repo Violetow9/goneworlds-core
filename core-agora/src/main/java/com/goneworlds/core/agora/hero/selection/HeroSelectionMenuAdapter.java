@@ -4,12 +4,9 @@ import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.HeroService;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
-import com.goneworlds.core.agora.hero.selection.select.primary.SelectPrimaryHeroButtonAdapter;
-import com.goneworlds.core.agora.hero.selection.select.primary.SelectPrimaryHeroService;
-import com.goneworlds.core.agora.hero.selection.select.secondary.SelectSecondaryHeroButtonAdapter;
-import com.goneworlds.core.agora.hero.selection.select.secondary.SelectSecondaryHeroService;
-import com.goneworlds.core.agora.hero.selection.select.tertiary.SelectTertiaryHeroButtonAdapter;
-import com.goneworlds.core.agora.hero.selection.select.tertiary.SelectTertiaryHeroService;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroButtonAdapter;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButton;
@@ -30,9 +27,7 @@ import org.jetbrains.annotations.NotNull;
 public class HeroSelectionMenuAdapter implements MenuAdapter {
     private final HeroService heroService;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
-    private final SelectPrimaryHeroService selectPrimaryHeroService;
-    private final SelectSecondaryHeroService selectSecondaryHeroService;
-    private final SelectTertiaryHeroService selectTertiaryHeroService;
+    private final SelectHeroService selectHeroService;
     private final HeroSelection heroSelection;
 
     @Override
@@ -58,14 +53,14 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
         }));
 
         for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members().values()) {
-            menu.set(member.getRow(), 0, MenuButton.of(() -> {
+            menu.set(member.row(), 0, MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
                 ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.displayName(Component.text(member.getName(), NamedTextColor.WHITE));
+                itemMeta.displayName(Component.text(member.name(), NamedTextColor.WHITE));
                 itemStack.setItemMeta(itemMeta);
                 return itemStack;
             }));
-            menu.set(member.getRow(), 4, MenuButton.of(() -> {
+            menu.set(member.row(), 4, MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.RED_CONCRETE);
                 ItemMeta itemMeta = itemStack.getItemMeta();
                 itemMeta.displayName(Component.text("Hero selection empty (2 required)", NamedTextColor.RED));
@@ -78,9 +73,24 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
         for (Hero hero : this.heroService.getAllHeroes()) {
             menu.set(heroStartingSlot++, MenuButton.of(hero::icon, context -> {
                 menu.set(24, MenuButton.of(hero::icon));
-                menu.set(42, new SelectPrimaryHeroButtonAdapter(this.selectPrimaryHeroService, this.heroSelection, hero));
-                menu.set(51, new SelectSecondaryHeroButtonAdapter(this.selectSecondaryHeroService, this.heroSelection, hero));
-                menu.set(52, new SelectTertiaryHeroButtonAdapter(this.selectTertiaryHeroService, this.heroSelection, hero));
+                menu.set(42, new SelectHeroButtonAdapter(
+                        this.selectHeroService,
+                        this.heroSelection,
+                        hero,
+                        SelectHeroPriority.PRIMARY
+                ));
+                menu.set(51, new SelectHeroButtonAdapter(
+                        this.selectHeroService,
+                        this.heroSelection,
+                        hero,
+                        SelectHeroPriority.SECONDARY
+                ));
+                menu.set(52, new SelectHeroButtonAdapter(
+                        this.selectHeroService,
+                        this.heroSelection,
+                        hero,
+                        SelectHeroPriority.TERTIARY
+                ));
             }));
         }
     }
