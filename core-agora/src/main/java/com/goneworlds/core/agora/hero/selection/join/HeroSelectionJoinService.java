@@ -5,6 +5,7 @@ import com.goneworlds.core.agora.hero.selection.*;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
+import com.goneworlds.core.agora.queue.join.QueueJoinService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -26,6 +27,7 @@ import java.util.UUID;
 public class HeroSelectionJoinService {
     private final Plugin plugin;
     private final MenuService menuService;
+    private final QueueJoinService queueJoinService;
     private final HeroRepository heroRepository;
     private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
@@ -35,6 +37,7 @@ public class HeroSelectionJoinService {
     public HeroSelectionJoinService(
             Plugin plugin,
             MenuService menuService,
+            QueueJoinService queueJoinService,
             HeroRepository heroRepository,
             HeroSelectionRepository heroSelectionRepository,
             HeroSelectionLeaveService heroSelectionLeaveService,
@@ -42,6 +45,7 @@ public class HeroSelectionJoinService {
     ) {
         this.plugin = plugin;
         this.menuService = menuService;
+        this.queueJoinService = queueJoinService;
         this.heroRepository = heroRepository;
         this.heroSelectionRepository = heroSelectionRepository;
         this.heroSelectionLeaveService = heroSelectionLeaveService;
@@ -79,7 +83,10 @@ public class HeroSelectionJoinService {
         this.heroSelectionRepository.save(heroSelection);
         this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionJoinEvent(player));
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
+                this.menuService,
+                this.queueJoinService,
                 this.heroRepository,
+                this.heroSelectionRepository,
                 this.heroSelectionLeaveService,
                 this.selectHeroService,
                 heroSelection
@@ -93,7 +100,10 @@ public class HeroSelectionJoinService {
 
         this.heroSelectionRepository.save(heroSelection);
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
+                this.menuService,
+                this.queueJoinService,
                 this.heroRepository,
+                this.heroSelectionRepository,
                 this.heroSelectionLeaveService,
                 this.selectHeroService,
                 heroSelection
