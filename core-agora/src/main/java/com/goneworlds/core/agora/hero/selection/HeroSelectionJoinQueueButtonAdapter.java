@@ -31,7 +31,6 @@ public class HeroSelectionJoinQueueButtonAdapter implements MenuButtonAdapter {
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
-        itemStack.setAmount(this.heroSelectionQueueEntry.isEveryoneReady() ? 1 : 0);
         itemStack.editMeta(itemMeta -> {
             itemMeta.displayName(Component.text(
                     "Join queue",
