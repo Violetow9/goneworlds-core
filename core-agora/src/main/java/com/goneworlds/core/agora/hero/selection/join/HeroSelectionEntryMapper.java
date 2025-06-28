@@ -3,9 +3,11 @@ package com.goneworlds.core.agora.hero.selection.join;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntry;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
+import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
 import com.goneworlds.proto.lobby.matchmaking.queue.heroselection.LeaderJoinMessage;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -30,12 +32,21 @@ public class HeroSelectionEntryMapper {
             HeroSelectionQueueEntryMember member = new HeroSelectionQueueEntryMember(
                     memberId,
                     protoMember.getName(),
-                    protoMember.getOrder(),
-                    new HashMap<>()
+                    orderToColumn(protoMember.getOrder()),
+                    new EnumMap<>(SelectHeroPriority.class)
             );
             members.put(memberId, member);
         }
 
         return new HeroSelectionQueueEntry(leaderId, members);
+    }
+
+    private int orderToColumn(int order) {
+        return switch (order) {
+            case 1 -> 2;
+            case 2 -> 4;
+            case 3 -> 6;
+            default -> throw new IllegalArgumentException("Invalid order: " + order);
+        };
     }
 }

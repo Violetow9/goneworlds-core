@@ -36,7 +36,7 @@ public class AllowLeaderToQueueService {
         this.queueJoinService = queueJoinService;
         this.heroSelectionRepository = heroSelectionRepository;
     }
-    
+
     public void allowLeaderToQueue(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
@@ -45,7 +45,7 @@ public class AllowLeaderToQueueService {
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         Preconditions.checkArgument(heroSelection.isLeader());
 
-        menuEntry.menu().set(33, MenuButton.of(() -> {
+        menuEntry.menu().set(5, 8, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.displayName(Component.text("Join queue", NamedTextColor.GREEN, TextDecoration.BOLD));
