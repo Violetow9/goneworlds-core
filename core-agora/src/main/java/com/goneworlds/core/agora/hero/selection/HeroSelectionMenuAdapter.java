@@ -14,8 +14,9 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -31,7 +32,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text("Hero selection", NamedTextColor.GOLD);
+        return Component.text("Hero selection", NamedTextColor.GREEN);
     }
 
     @Override
@@ -41,21 +42,16 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
-        menu.set(5, 0, new HeroSelectionLeaveButton());
+        menu.set(5, 3, new HeroSelectionLeaveButton());
 
-        for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members().values()) {
+        for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members()) {
             menu.set(0, member.column(), MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
-                ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.displayName(Component.text(member.name(), NamedTextColor.WHITE));
-                itemStack.setItemMeta(itemMeta);
-                return itemStack;
-            }));
-            menu.set(4, member.column(), MenuButton.of(() -> {
-                ItemStack itemStack = new ItemStack(Material.RED_CONCRETE);
-                ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.displayName(Component.text("Hero selection empty (2 required)", NamedTextColor.RED));
-                itemStack.setItemMeta(itemMeta);
+                itemStack.editMeta(SkullMeta.class, skullMeta -> {
+                    skullMeta.setPlayerProfile(player.getPlayerProfile());
+                    skullMeta.displayName(Component.text(member.name(), NamedTextColor.GREEN));
+                    skullMeta.addItemFlags(ItemFlag.values());
+                });
                 return itemStack;
             }));
         }
@@ -64,6 +60,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
         for (Hero hero : this.heroRepository.getAll()) {
             menu.set(heroStartingSlot++, new SelectHeroButtonAdapter(
                     this.selectHeroService,
+                    menu,
                     this.heroSelection,
                     hero
             ));

@@ -7,9 +7,11 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 /**
  * Created by Violetow9 on 08/01/2025
@@ -20,9 +22,14 @@ public class HeroSelectionLeaveButton implements MenuButtonAdapter {
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.BARRIER);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Leave hero selection", NamedTextColor.RED));
-        itemStack.setItemMeta(itemMeta);
+        itemStack.editMeta(itemMeta -> {
+            itemMeta.displayName(Component.text("Leave hero selection", NamedTextColor.RED));
+            itemMeta.lore(List.of(
+                    Component.empty(),
+                    Component.text("Click to leave the hero selection queue", NamedTextColor.YELLOW)
+            ));
+            itemMeta.addItemFlags(ItemFlag.values());
+        });
         return itemStack;
     }
 

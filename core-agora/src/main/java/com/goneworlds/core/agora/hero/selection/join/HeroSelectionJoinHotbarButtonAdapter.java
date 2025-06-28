@@ -7,6 +7,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -32,9 +33,10 @@ public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter
                     .append(Component.space())
                     .append(Component.text("(Right Click)", NamedTextColor.GRAY))
             );
+            itemMeta.addItemFlags(ItemFlag.values());
             itemMeta.lore(List.of(
                     Component.empty(),
-                    Component.text("Right-click to join the hero selection queue", NamedTextColor.WHITE)
+                    Component.text("Right-click to join the hero selection queue", NamedTextColor.YELLOW)
             ));
         });
         return itemStack;

@@ -1,93 +1,57 @@
 package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
-import com.goneworlds.core.agora.hero.selection.HeroSelection;
-import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
-import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
+import com.goneworlds.core.agora.hero.selection.*;
+import com.goneworlds.core.agora.queue.join.QueueJoinService;
+import com.goneworlds.core.bukkit.menu.Menu;
+import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuEntry;
 import com.goneworlds.core.bukkit.menu.MenuService;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
 public class SelectHeroService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(SelectHeroService.class);
-
-    private final Plugin plugin;
-    private final TaskService taskService;
     private final MenuService menuService;
+    private final QueueJoinService queueJoinService;
     private final HeroSelectionRepository heroSelectionRepository;
-    private final SelectHeroStrategy selectHeroStrategy;
 
     @Inject
     public SelectHeroService(
-            Plugin plugin,
-            TaskService taskService,
             MenuService menuService,
-            HeroSelectionRepository heroSelectionRepository,
-            SelectHeroStrategy selectHeroStrategy
+            QueueJoinService queueJoinService,
+            HeroSelectionRepository heroSelectionRepository
     ) {
-        this.plugin = plugin;
-        this.taskService = taskService;
         this.menuService = menuService;
+        this.queueJoinService = queueJoinService;
         this.heroSelectionRepository = heroSelectionRepository;
-        this.selectHeroStrategy = selectHeroStrategy;
     }
 
     public void playerSelectHero(
-            @NotNull HeroSelection heroSelection,
-            @NotNull Hero hero
+            @NotNull Menu menu,
+            @NotNull HeroSelectionQueueEntry queueEntry,
+            @NotNull HeroSelectionQueueEntryMember member,
+            @NotNull Hero hero,
+            @NotNull SelectHeroPriority priority
     ) {
-        HeroSelectionQueueEntryMember member = heroSelection.getMember();
+        member.selectHero(priority, hero);
+        menu.set(priority.getRow(), member.column(), MenuButton.of(hero::icon));
 
-        if (member.isHeroSelected(hero)) {
-            return;
+        if (queueEntry.isEveryoneReady()) {
+            menu.set(5, 6, new HeroSelectionJoinQueueButtonAdapter(
+                    this.menuService,
+                    this.queueJoinService,
+                    this.heroSelectionRepository,
+                    queueEntry
+            ));
         }
-
-        SelectHeroPriority priority = SelectHeroPriorityUtils
-                .getNextPriority(member.heroSelectionPriorities())
-                .orElse(null);
-        if (priority == null) {
-            return;
-        }
-
-        this.selectHeroStrategy.selectHero(heroSelection.playerId(), hero.id(), priority)
-                .orTimeout(10, TimeUnit.SECONDS)
-                .whenComplete((unused, throwable) -> {
-                    if (throwable != null) {
-                        LOGGER.warn("An error occurred while selecting the primary hero for player: {}",
-                                heroSelection.playerId(), throwable
-                        );
-                        return;
-                    }
-
-                    this.taskService.newSyncTask(() -> {
-                        MenuEntry menuEntry = this.menuService
-                                .getMenuEntry(heroSelection.playerId())
-                                .orElseThrow();
-                        member.selectHero(priority, hero);
-
-                        this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
-                                member,
-                                menuEntry.menu(),
-                                heroSelection,
-                                hero,
-                                priority
-                        ));
-                    }).execute();
-                });
     }
 
     public void groupMemberSelectHero(
@@ -99,18 +63,14 @@ public class SelectHeroService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        MenuEntry menuEntry = this.menuService.getMenuEntry(player.getUniqueId()).orElseThrow();
-        HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
-        HeroSelectionQueueEntryMember member = heroSelection.queueEntry().member(memberId).orElseThrow();
+        UUID playerId = player.getUniqueId();
+        MenuEntry menuEntry = this.menuService.getMenuEntry(playerId)
+                .orElseThrow();
+        HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(playerId)
+                .orElseThrow();
+        HeroSelectionQueueEntryMember member = heroSelection.queueEntry().member(memberId)
+                .orElseThrow();
 
-        member.selectHero(priority, hero);
-
-        this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
-                member,
-                menuEntry.menu(),
-                heroSelection,
-                hero,
-                priority
-        ));
+        playerSelectHero(menuEntry.menu(), heroSelection.queueEntry(), member, hero, priority);
     }
 }

@@ -18,9 +18,6 @@ public class HeroSelectionJoinEvent extends Event {
     @Getter
     private final Player player;
 
-    @Getter
-    private final HeroSelectionJoinResult result;
-
     public static HandlerList getHandlerList() {
         return HANDLERS;
     }

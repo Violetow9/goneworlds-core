@@ -18,16 +18,12 @@ public class SelectHeroModule extends AbstractModule {
         bind(SelectHeroPriorityMapper.class)
                 .in(Singleton.class);
 
-        bind(SelectHeroStrategy.class)
-                .to(AstraeusSelectHeroStrategy.class)
-                .in(Singleton.class);
-
         bind(SelectHeroService.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(SelectHeroEventListener.class)
+                .to(AstraeusSelectHeroEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

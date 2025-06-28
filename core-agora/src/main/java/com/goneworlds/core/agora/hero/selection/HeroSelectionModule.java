@@ -1,7 +1,5 @@
 package com.goneworlds.core.agora.hero.selection;
 
-import com.goneworlds.core.agora.hero.selection.allow.AllowLeaderToQueueModule;
-import com.goneworlds.core.agora.hero.selection.confirm.HeroSelectionConfirmModule;
 import com.goneworlds.core.agora.hero.selection.join.HeroSelectionJoinModule;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveModule;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroModule;
@@ -26,8 +24,6 @@ public class HeroSelectionModule extends AbstractModule {
         install(new HeroSelectionJoinModule());
         install(new HeroSelectionLeaveModule());
         install(new SelectHeroModule());
-        install(new HeroSelectionConfirmModule());
-        install(new AllowLeaderToQueueModule());
     }
 
     @Provides

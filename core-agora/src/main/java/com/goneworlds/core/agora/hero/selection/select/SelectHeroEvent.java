@@ -1,11 +1,9 @@
 package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
-import com.goneworlds.core.agora.hero.selection.HeroSelection;
-import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
-import com.goneworlds.core.bukkit.menu.Menu;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
@@ -17,14 +15,9 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public class SelectHeroEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
-    @Getter
-    private final HeroSelectionQueueEntryMember queueEntryMember;
 
     @Getter
-    private final Menu menu;
-
-    @Getter
-    private final HeroSelection heroSelection;
+    private final Player player;
 
     @Getter
     private final Hero hero;

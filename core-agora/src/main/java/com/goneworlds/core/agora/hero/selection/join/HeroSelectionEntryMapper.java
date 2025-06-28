@@ -8,8 +8,7 @@ import com.goneworlds.proto.lobby.matchmaking.queue.heroselection.LeaderJoinMess
 import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -25,20 +24,18 @@ public class HeroSelectionEntryMapper {
 
     private @NotNull HeroSelectionQueueEntry fromProto(@NotNull LeaderJoinMessage.QueueEntry proto) {
         UUID leaderId = UUID.fromString(proto.getLeaderId());
-
-        Map<UUID, HeroSelectionQueueEntryMember> members = new HashMap<>();
-        for (LeaderJoinMessage.QueueEntry.Member protoMember : proto.getMembersList()) {
-            UUID memberId = UUID.fromString(protoMember.getId());
-            HeroSelectionQueueEntryMember member = new HeroSelectionQueueEntryMember(
-                    memberId,
-                    protoMember.getName(),
-                    orderToColumn(protoMember.getOrder()),
-                    new EnumMap<>(SelectHeroPriority.class)
-            );
-            members.put(memberId, member);
-        }
-
+        List<HeroSelectionQueueEntryMember> members = proto.getMembersList().stream().map(this::fromProto).toList();
         return new HeroSelectionQueueEntry(leaderId, members);
+    }
+
+    private @NotNull HeroSelectionQueueEntryMember fromProto(@NotNull LeaderJoinMessage.QueueEntry.Member proto) {
+        UUID memberId = UUID.fromString(proto.getId());
+        return new HeroSelectionQueueEntryMember(
+                memberId,
+                proto.getName(),
+                orderToColumn(proto.getOrder()),
+                new EnumMap<>(SelectHeroPriority.class)
+        );
     }
 
     private int orderToColumn(int order) {

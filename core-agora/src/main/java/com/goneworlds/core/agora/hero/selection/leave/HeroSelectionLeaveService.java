@@ -1,8 +1,10 @@
 package com.goneworlds.core.agora.hero.selection.leave;
 
 import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
+import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
 import com.goneworlds.core.agora.queue.QueueMessageSender;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.hotbar.HotbarService;
+import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -10,56 +12,45 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
 public class HeroSelectionLeaveService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(HeroSelectionLeaveService.class);
-
     private final Plugin plugin;
-    private final TaskService taskService;
+    private final HotbarService hotbarService;
+    private final MenuService menuService;
+    private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
     private final QueueMessageSender queueMessageSender;
     private final HeroSelectionRepository heroSelectionRepository;
-    private final HeroSelectionLeaveStrategy heroSelectionLeaveStrategy;
 
     @Inject
     public HeroSelectionLeaveService(
             Plugin plugin,
-            TaskService taskService,
+            HotbarService hotbarService,
+            MenuService menuService,
+            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter,
             QueueMessageSender queueMessageSender,
-            HeroSelectionRepository heroSelectionRepository,
-            HeroSelectionLeaveStrategy heroSelectionLeaveStrategy
+            HeroSelectionRepository heroSelectionRepository
     ) {
         this.plugin = plugin;
-        this.taskService = taskService;
+        this.hotbarService = hotbarService;
+        this.menuService = menuService;
+        this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
         this.queueMessageSender = queueMessageSender;
         this.heroSelectionRepository = heroSelectionRepository;
-        this.heroSelectionLeaveStrategy = heroSelectionLeaveStrategy;
     }
 
     public void leaveHeroSelection(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        this.heroSelectionLeaveStrategy.leave(player.getUniqueId())
-                .orTimeout(10, TimeUnit.SECONDS)
-                .whenComplete(((unused, throwable) -> this.taskService.newSyncTask(() -> {
-                    this.heroSelectionRepository.deleteByPlayerId(player.getUniqueId());
+        this.heroSelectionRepository.deleteByPlayerId(player.getUniqueId());
+        this.menuService.closeMenu(player);
+        this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
 
-                    if (throwable != null) {
-                        LOGGER.warn("An error occurred while leaving the hero selection for player: {}", player.getUniqueId(), throwable);
-                        this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionLeaveEvent(player, HeroSelectionLeaveResult.INTERNAL_ERROR));
-                        return;
-                    }
-
-                    this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionLeaveEvent(player, HeroSelectionLeaveResult.SUCCESS));
-                }).execute()));
+        this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionLeaveEvent(player));
     }
 
     public void groupMemberLeaveHeroSelection(@NotNull Player player, @NotNull String memberName) {
@@ -68,9 +59,13 @@ public class HeroSelectionLeaveService {
         Preconditions.checkArgument(player.isConnected());
 
         this.heroSelectionRepository.deleteByPlayerId(player.getUniqueId());
-        this.queueMessageSender.sendMessage(player, Component.text(memberName, NamedTextColor.GRAY)
-                .append(Component.space())
-                .append(Component.text("has left the hero selection.", NamedTextColor.RED)));
-        this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionLeaveEvent(player, HeroSelectionLeaveResult.SUCCESS));
+        this.menuService.closeMenu(player);
+        this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+        this.queueMessageSender.sendMessage(
+                player,
+                Component.text(memberName, NamedTextColor.GRAY)
+                        .appendSpace()
+                        .append(Component.text("has left the hero selection.", NamedTextColor.RED))
+        );
     }
 }

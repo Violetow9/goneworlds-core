@@ -14,7 +14,7 @@ public record HeroSelection(
 ) {
 
     public @NotNull HeroSelectionQueueEntryMember getMember() {
-        return this.queueEntry.members().get(this.playerId);
+        return this.queueEntry.member(this.playerId).orElseThrow();
     }
 
     public boolean isLeader() {

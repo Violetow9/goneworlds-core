@@ -18,9 +18,6 @@ public class HeroSelectionLeaveEvent extends Event {
     @Getter
     private final Player player;
 
-    @Getter
-    private final HeroSelectionLeaveResult result;
-
     public static HandlerList getHandlerList() {
         return HANDLERS;
     }

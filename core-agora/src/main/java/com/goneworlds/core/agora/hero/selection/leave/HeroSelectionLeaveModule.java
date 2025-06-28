@@ -15,16 +15,12 @@ public class HeroSelectionLeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(HeroSelectionLeaveStrategy.class)
-                .to(AstraeusHeroSelectionLeaveStrategy.class)
-                .in(Singleton.class);
-
         bind(HeroSelectionLeaveService.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(HeroSelectionLeaveEventListener.class)
+                .to(AstraeusHeroSelectionLeaveListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
