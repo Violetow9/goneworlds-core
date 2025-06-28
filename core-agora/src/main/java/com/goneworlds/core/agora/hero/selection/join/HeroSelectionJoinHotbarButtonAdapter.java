@@ -8,8 +8,9 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 /**
  * Created by Violetow9 (Paquito) on 12/05/2024
@@ -26,11 +27,16 @@ public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Play", NamedTextColor.GREEN)
-                .append(Component.space())
-                .append(Component.text("(Right Click)", NamedTextColor.GRAY)));
-        itemStack.setItemMeta(itemMeta);
+        itemStack.editMeta(itemMeta -> {
+            itemMeta.displayName(Component.text("Play", NamedTextColor.GREEN)
+                    .append(Component.space())
+                    .append(Component.text("(Right Click)", NamedTextColor.GRAY))
+            );
+            itemMeta.lore(List.of(
+                    Component.empty(),
+                    Component.text("Right-click to join the hero selection queue", NamedTextColor.WHITE)
+            ));
+        });
         return itemStack;
     }
 

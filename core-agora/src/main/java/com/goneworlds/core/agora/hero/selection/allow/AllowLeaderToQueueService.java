@@ -13,9 +13,11 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 /**
  * Created by Violetow9 on 1/9/25
@@ -47,9 +49,18 @@ public class AllowLeaderToQueueService {
 
         menuEntry.menu().set(5, 8, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
-            ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Component.text("Join queue", NamedTextColor.GREEN, TextDecoration.BOLD));
-            itemStack.setItemMeta(itemMeta);
+            itemStack.editMeta(itemMeta -> {
+                itemMeta.displayName(Component.text(
+                        "Join queue",
+                        NamedTextColor.GREEN,
+                        TextDecoration.BOLD)
+                );
+                itemMeta.lore(List.of(
+                        Component.empty(),
+                        Component.text("Click to join matchmaking", NamedTextColor.GREEN)
+                ));
+                itemMeta.addItemFlags(ItemFlag.values());
+            });
             return itemStack;
         }, context -> {
             this.heroSelectionRepository.deleteByPlayerId(player.getUniqueId());
