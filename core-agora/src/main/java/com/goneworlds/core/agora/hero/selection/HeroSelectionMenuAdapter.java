@@ -5,7 +5,6 @@ import com.goneworlds.core.agora.hero.HeroService;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroButtonAdapter;
-import com.goneworlds.core.agora.hero.selection.select.SelectHeroPriority;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
@@ -44,14 +43,6 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
         menu.set(8, new HeroSelectionLeaveButton());
 
-        menu.setRectangle(14, 34, MenuButton.of(() -> {
-            ItemStack itemStack = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
-            ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Component.text(" ", NamedTextColor.WHITE));
-            itemStack.setItemMeta(itemMeta);
-            return itemStack;
-        }));
-
         for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members().values()) {
             menu.set(member.row(), 0, MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
@@ -71,27 +62,14 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
         int heroStartingSlot = 54;
         for (Hero hero : this.heroService.getAllHeroes()) {
-            menu.set(heroStartingSlot++, MenuButton.of(hero::icon, context -> {
-                menu.set(24, MenuButton.of(hero::icon));
-                menu.set(42, new SelectHeroButtonAdapter(
-                        this.selectHeroService,
-                        this.heroSelection,
-                        hero,
-                        SelectHeroPriority.PRIMARY
-                ));
-                menu.set(51, new SelectHeroButtonAdapter(
-                        this.selectHeroService,
-                        this.heroSelection,
-                        hero,
-                        SelectHeroPriority.SECONDARY
-                ));
-                menu.set(52, new SelectHeroButtonAdapter(
-                        this.selectHeroService,
-                        this.heroSelection,
-                        hero,
-                        SelectHeroPriority.TERTIARY
-                ));
-            }));
+            menu.set(heroStartingSlot++, MenuButton.of(
+                    hero::icon,
+                    context -> menu.set(24, new SelectHeroButtonAdapter(
+                            this.selectHeroService,
+                            this.heroSelection,
+                            hero
+                    )))
+            );
         }
     }
 }

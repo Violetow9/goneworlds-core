@@ -48,25 +48,35 @@ public class SelectHeroService {
 
     public void playerSelectHero(
             @NotNull HeroSelection heroSelection,
-            @NotNull Hero hero,
-            @NotNull SelectHeroPriority priority
+            @NotNull Hero hero
     ) {
+        HeroSelectionQueueEntryMember member = heroSelection.getMember();
+
+        SelectHeroPriority priority = SelectHeroPriorityUtils
+                .getNextPriority(member.heroSelectionPriorities())
+                .orElse(null);
+        if (priority == null) {
+            return;
+        }
+
         this.selectHeroStrategy.selectHero(heroSelection.playerId(), hero.id(), priority)
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenComplete((unused, throwable) -> {
                     if (throwable != null) {
-                        LOGGER.warn("An error occurred while selecting the primary hero for player: {}", heroSelection.playerId(), throwable);
+                        LOGGER.warn("An error occurred while selecting the primary hero for player: {}",
+                                heroSelection.playerId(), throwable
+                        );
                         return;
                     }
 
                     this.taskService.newSyncTask(() -> {
-                        MenuEntry menuEntry = this.menuService.getMenuEntry(heroSelection.playerId()).orElseThrow();
-                        HeroSelectionQueueEntryMember queueEntryMember = heroSelection.getMember();
-
-                        queueEntryMember.selectHero(priority, hero.id());
+                        MenuEntry menuEntry = this.menuService
+                                .getMenuEntry(heroSelection.playerId())
+                                .orElseThrow();
+                        member.selectHero(priority, hero.id());
 
                         this.plugin.getServer().getPluginManager().callEvent(new SelectHeroEvent(
-                                queueEntryMember,
+                                member,
                                 menuEntry.menu(),
                                 heroSelection,
                                 hero,

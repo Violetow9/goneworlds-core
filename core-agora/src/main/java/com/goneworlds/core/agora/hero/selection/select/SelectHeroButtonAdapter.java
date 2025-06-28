@@ -2,17 +2,17 @@ package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
-import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
+import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 /**
  * Created by Violetow9 on 08/01/2025
@@ -23,29 +23,30 @@ public class SelectHeroButtonAdapter implements MenuButtonAdapter {
     private final SelectHeroService selectHeroService;
     private final HeroSelection heroSelection;
     private final Hero hero;
-    private final SelectHeroPriority priority;
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.BAMBOO_SIGN);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Set", NamedTextColor.WHITE)
-                .appendSpace()
-                .append(Component.text(this.priority.name().toLowerCase(), NamedTextColor.YELLOW))
-                .appendSpace()
-                .append(Component.text(" ", NamedTextColor.WHITE))
-        );
-        itemStack.setItemMeta(itemMeta);
+        ItemStack itemStack = this.hero.icon().clone();
+        itemStack.editMeta(meta -> meta.lore(List.of(
+                Component.empty(),
+                Component.text("Left-click to select", NamedTextColor.WHITE)
+                        .appendSpace()
+                        .append(Component.text(this.hero.name(), NamedTextColor.GOLD)),
+                Component.text("Right-click to view details", NamedTextColor.WHITE)
+        )));
         return itemStack;
     }
 
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
-        HeroSelectionQueueEntryMember member = this.heroSelection.getMember();
-        if (member.hasHeroSelectionPriority(this.priority)) {
-            return;
+        switch (context.click().clickType()) {
+            case LEFT -> this.selectHeroService.playerSelectHero(this.heroSelection, this.hero);
+            case RIGHT -> {
+                context.menu().removeRectangle(54, 89);
+                context.menu().set(67, MenuButton.of(this.hero.icon()));
+            }
+            default -> {
+            }
         }
-
-        this.selectHeroService.playerSelectHero(this.heroSelection, this.hero, this.priority);
     }
 }

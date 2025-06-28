@@ -32,7 +32,9 @@ public class HeroSelectionModule extends AbstractModule {
 
     @Provides
     @Singleton
-    public HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub provideHeroSelectionServiceBlockingStub(Channel channel) {
+    public HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub provideHeroSelectionServiceBlockingStub(
+            Channel channel
+    ) {
         return HeroSelectionServiceGrpc.newBlockingStub(channel);
     }
 }
