@@ -53,6 +53,10 @@ public class HeroSelectionJoinQueueButtonAdapter implements MenuButtonAdapter {
 
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
+        if (!this.heroSelectionQueueEntry.isEveryoneReady()) {
+            return;
+        }
+
         this.heroSelectionRepository.deleteByPlayerId(context.player().getUniqueId());
         this.menuService.closeMenu(context.player());
         this.queueJoinService.playerJoinQueue(context.player());
