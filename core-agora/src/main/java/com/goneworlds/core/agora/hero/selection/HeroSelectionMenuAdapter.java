@@ -1,10 +1,9 @@
 package com.goneworlds.core.agora.hero.selection;
 
-import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.HeroRepository;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
-import com.goneworlds.core.agora.hero.selection.select.SelectHeroButtonAdapter;
+import com.goneworlds.core.agora.hero.selection.select.HeroSelectionClearButton;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
 import com.goneworlds.core.bukkit.menu.Menu;
@@ -14,6 +13,7 @@ import com.goneworlds.core.bukkit.menu.MenuService;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -37,7 +37,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text("Hero selection", NamedTextColor.GREEN);
+        return Component.text("Hero selection", NamedTextColor.GOLD, TextDecoration.BOLD);
     }
 
     @Override
@@ -48,6 +48,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
     @Override
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
         menu.set(5, 3, new HeroSelectionLeaveButton());
+        menu.set(5, 4, new HeroSelectionClearButton(this.heroSelection.getMember()));
         menu.set(5, 5, new HeroSelectionJoinQueueButtonAdapter(
                 this.menuService,
                 this.queueJoinService,
@@ -65,16 +66,6 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
                 });
                 return itemStack;
             }));
-        }
-
-        int heroStartingSlot = 54;
-        for (Hero hero : this.heroRepository.getAll()) {
-            menu.set(heroStartingSlot++, new SelectHeroButtonAdapter(
-                    this.selectHeroService,
-                    menu,
-                    this.heroSelection,
-                    hero
-            ));
         }
     }
 }

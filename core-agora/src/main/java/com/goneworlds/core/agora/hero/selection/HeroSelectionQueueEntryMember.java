@@ -26,6 +26,10 @@ public record HeroSelectionQueueEntryMember(
         return this.heroSelectionPriorities.containsKey(priority);
     }
 
+    public void clearSelection() {
+        this.heroSelectionPriorities.clear();
+    }
+
     public void selectHero(
             @NotNull SelectHeroPriority priority,
             @NotNull Hero hero

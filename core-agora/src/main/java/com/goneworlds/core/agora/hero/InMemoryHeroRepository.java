@@ -2,9 +2,8 @@ package com.goneworlds.core.agora.hero;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -12,25 +11,27 @@ import java.util.Optional;
  */
 
 public class InMemoryHeroRepository implements HeroRepository {
-    private final Map<String, Hero> heroes = new HashMap<>();
+    private final List<Hero> heroes = new ArrayList<>();
 
     @Override
-    public @NotNull Collection<Hero> getAll() {
-        return this.heroes.values();
+    public @NotNull List<Hero> getAll() {
+        return this.heroes;
     }
 
     @Override
     public @NotNull Optional<Hero> getById(@NotNull String heroId) {
-        return Optional.ofNullable(this.heroes.get(heroId));
+        return this.heroes.stream()
+                .filter(hero -> hero.id().equals(heroId))
+                .findFirst();
     }
 
     @Override
     public void save(@NotNull Hero hero) {
-        this.heroes.put(hero.id(), hero);
+        this.heroes.add(hero);
     }
 
     @Override
     public void delete(@NotNull String heroId) {
-        this.heroes.remove(heroId);
+        this.heroes.removeIf(hero -> hero.id().equals(heroId));
     }
 }
