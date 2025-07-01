@@ -1,6 +1,6 @@
 package com.goneworlds.core.agora.hero;
 
-import com.goneworlds.core.agora.hero.selection.HeroSelectionModule;
+import com.goneworlds.core.agora.heroselection.HeroSelectionModule;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.proto.astraeus.hero.HeroServiceGrpc;
 import com.google.inject.AbstractModule;

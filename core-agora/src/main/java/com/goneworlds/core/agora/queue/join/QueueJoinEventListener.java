@@ -1,6 +1,6 @@
 package com.goneworlds.core.agora.queue.join;
 
-import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
+import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
 import com.goneworlds.core.agora.queue.QueueHotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
