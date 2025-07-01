@@ -1,5 +1,6 @@
 package com.goneworlds.core.agora.heroselection.join;
 
+import com.goneworlds.core.agora.heroselection.HeroSelection;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -17,6 +18,9 @@ public class HeroSelectionJoinEvent extends Event {
 
     @Getter
     private final Player player;
+
+    @Getter
+    private final HeroSelection heroSelection;
 
     public static HandlerList getHandlerList() {
         return HANDLERS;

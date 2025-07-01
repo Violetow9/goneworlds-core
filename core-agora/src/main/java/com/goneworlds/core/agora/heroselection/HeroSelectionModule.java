@@ -9,6 +9,11 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import io.grpc.Channel;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
 /**
  * Created by Violetow9 on 06/01/2025
  */
@@ -28,9 +33,19 @@ public class HeroSelectionModule extends AbstractModule {
 
     @Provides
     @Singleton
+    @HeroSelectionBinding
+    public ExecutorService provideHeroSelectionExecutor() {
+        return Executors.newVirtualThreadPerTaskExecutor();
+    }
+
+    @Provides
+    @Singleton
     public HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub provideHeroSelectionServiceBlockingStub(
-            Channel channel
+            Channel channel,
+            @HeroSelectionBinding Executor executor
     ) {
-        return HeroSelectionServiceGrpc.newBlockingStub(channel);
+        return HeroSelectionServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(10, TimeUnit.SECONDS)
+                .withExecutor(executor);
     }
 }

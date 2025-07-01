@@ -11,6 +11,8 @@ public class PlayerModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        install(new PlayerPendingModule());
+
         bind(PlayerAdapter.class)
                 .in(Singleton.class);
     }

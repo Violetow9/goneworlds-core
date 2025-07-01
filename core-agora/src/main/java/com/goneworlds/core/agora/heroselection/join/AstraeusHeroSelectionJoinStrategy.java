@@ -17,8 +17,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrategy {
     private final GrpcService grpcService;
-    private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub heroSelectionServiceBlockingStub;
-    private final HeroSelectionJoinResultMapper heroSelectionJoinResultMapper;
+
 
     @Inject
     public AstraeusHeroSelectionJoinStrategy(
@@ -41,7 +40,8 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
             JoinResponse response = this.heroSelectionServiceBlockingStub.join(request);
             switch (response.getResponseCase()) {
                 case JOINED -> {
-
+                    JoinResponse.Joined joined = response.getJoined();
+                    return null;
                 }
                 case NOT_GROUP_LEADER -> {
 
