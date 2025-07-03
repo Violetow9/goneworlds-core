@@ -53,6 +53,8 @@ public class HeroSelectionJoinService {
                 NamedTextColor.YELLOW
         ));
 
+        LOGGER.info("Player {} is joining hero selection", playerId);
+
         this.heroSelectionJoinStrategy.join(playerId)
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenComplete((heroSelection, throwable) ->
