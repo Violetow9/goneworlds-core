@@ -25,8 +25,12 @@ public class RabbitPublisherModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(RabbitPublisher.class).to(ChannelPoolBasedRabbitPublisher.class).in(Singleton.class);
-        bind(AstraeusRabbitPublisher.class).in(Singleton.class);
+        bind(RabbitPublisher.class)
+                .to(ChannelPoolBasedRabbitPublisher.class)
+                .in(Singleton.class);
+
+        bind(AstraeusRabbitPublisher.class)
+                .in(Singleton.class);
     }
 
     @Provides

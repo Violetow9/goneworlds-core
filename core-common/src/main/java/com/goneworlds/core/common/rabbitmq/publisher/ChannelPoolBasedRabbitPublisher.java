@@ -29,10 +29,12 @@ public class ChannelPoolBasedRabbitPublisher implements RabbitPublisher {
     private final ThreadPoolExecutor threadPoolExecutor;
 
     @Inject
-    public ChannelPoolBasedRabbitPublisher(RabbitConfig rabbitConfig,
-                                           @RabbitPublisherBinding RabbitChannelPool channelPool,
-                                           @RabbitPublisherBinding RabbitConnection rabbitConnection,
-                                           @RabbitPublisherBinding ThreadPoolExecutor threadPoolExecutor) {
+    public ChannelPoolBasedRabbitPublisher(
+            RabbitConfig rabbitConfig,
+            @RabbitPublisherBinding RabbitChannelPool channelPool,
+            @RabbitPublisherBinding RabbitConnection rabbitConnection,
+            @RabbitPublisherBinding ThreadPoolExecutor threadPoolExecutor
+    ) {
         this.rabbitConfig = rabbitConfig;
         this.channelPool = channelPool;
         this.rabbitConnection = rabbitConnection;
