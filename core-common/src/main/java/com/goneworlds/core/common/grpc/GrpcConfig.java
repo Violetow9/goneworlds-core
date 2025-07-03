@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.grpc.client;
+package com.goneworlds.core.common.grpc;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 18/01/2025
  */
 
-public record GrpcClientConnectionConfig(
+public record GrpcConfig(
         @NotNull String address,
         @NotNull String apiKey,
         boolean usePlainText,

@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.grpc.client;
+package com.goneworlds.core.common.grpc;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.google.inject.Inject;
@@ -14,28 +14,28 @@ import java.util.Map;
  * Created by Violetow9 (Paquito) on 31/07/2023
  */
 
-public class GrpcClientFactory {
+public class GrpcFactory {
     private final GsonSerializationService serializationService;
 
     @Inject
-    public GrpcClientFactory(GsonSerializationService serializationService) {
+    public GrpcFactory(GsonSerializationService serializationService) {
         this.serializationService = serializationService;
     }
 
-    public @NotNull Channel newChannel(@NotNull GrpcClientConfig clientConfig) {
+    public @NotNull Channel newChannel(@NotNull GrpcConfig clientConfig) {
         ManagedChannelBuilder<?> channelBuilder = ManagedChannelBuilder.forTarget(
-                clientConfig.connectionConfig().address()
+                clientConfig.address()
         );
 
-        if (clientConfig.connectionConfig().usePlainText()) {
+        if (clientConfig.usePlainText()) {
             channelBuilder.usePlaintext();
         }
 
-        if (clientConfig.connectionConfig().enableRetry()) {
+        if (clientConfig.enableRetry()) {
             channelBuilder.enableRetry();
         }
 
-        String serviceConfig = createServiceConfig(clientConfig.connectionConfig());
+        String serviceConfig = createServiceConfig(clientConfig);
         @SuppressWarnings("rawtypes")
         Map serviceConfigMap = this.serializationService.fromString(serviceConfig, Map.class);
 
@@ -44,12 +44,12 @@ public class GrpcClientFactory {
 
         ManagedChannel originalChannel = channelBuilder.build();
 
-        ApiKeyClientInterceptor interceptor = new ApiKeyClientInterceptor(clientConfig.connectionConfig().apiKey());
+        GrpcClientInterceptor interceptor = new GrpcClientInterceptor(clientConfig.apiKey());
         return ClientInterceptors.intercept(originalChannel, interceptor);
     }
 
     private @NotNull String createServiceConfig(
-            @NotNull GrpcClientConnectionConfig connectionConfig
+            @NotNull GrpcConfig config
     ) {
         return String.format("""
                         {
@@ -76,13 +76,13 @@ public class GrpcClientFactory {
                             }
                           ]
                         }""",
-                connectionConfig.loadBalancingPolicy(),
-                connectionConfig.retryMaxAttempts(),
-                connectionConfig.retryInitialBackoff(),
-                connectionConfig.retryMaxBackoff(),
-                connectionConfig.retryBackoffMultiplier(),
+                config.loadBalancingPolicy(),
+                config.retryMaxAttempts(),
+                config.retryInitialBackoff(),
+                config.retryMaxBackoff(),
+                config.retryBackoffMultiplier(),
                 this.serializationService.toString(
-                        connectionConfig.retryableStatusCodes(),
+                        config.retryableStatusCodes(),
                         String[].class
                 )
         );

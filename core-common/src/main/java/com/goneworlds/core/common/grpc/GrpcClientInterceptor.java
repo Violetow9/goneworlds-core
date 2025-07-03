@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.grpc.client;
+package com.goneworlds.core.common.grpc;
 
 import io.grpc.*;
 import lombok.RequiredArgsConstructor;
@@ -8,13 +8,20 @@ import lombok.RequiredArgsConstructor;
  */
 
 @RequiredArgsConstructor
-public class ApiKeyClientInterceptor implements ClientInterceptor {
-    private static final Metadata.Key<String> API_KEY_HEADER = Metadata.Key.of("apikey", Metadata.ASCII_STRING_MARSHALLER);
+public class GrpcClientInterceptor implements ClientInterceptor {
+    private static final Metadata.Key<String> API_KEY_HEADER = Metadata.Key.of(
+            "apikey",
+            Metadata.ASCII_STRING_MARSHALLER
+    );
 
     private final String apiKey;
 
     @Override
-    public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel channel) {
+    public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+            MethodDescriptor<ReqT, RespT> method,
+            CallOptions callOptions,
+            Channel channel
+    ) {
         ClientCall<ReqT, RespT> call = channel.newCall(method, callOptions);
 
         return new ForwardingClientCall.SimpleForwardingClientCall<>(call) {
