@@ -17,17 +17,18 @@ import java.util.concurrent.CompletableFuture;
 
 public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrategy {
     private final GrpcService grpcService;
-
+    private final HeroSelectionJoinMapper heroSelectionJoinMapper;
+    private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub;
 
     @Inject
     public AstraeusHeroSelectionJoinStrategy(
             GrpcService grpcService,
-            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub heroSelectionServiceBlockingStub,
-            HeroSelectionJoinResultMapper heroSelectionJoinResultMapper
+            HeroSelectionJoinMapper heroSelectionJoinMapper,
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub
     ) {
         this.grpcService = grpcService;
-        this.heroSelectionServiceBlockingStub = heroSelectionServiceBlockingStub;
-        this.heroSelectionJoinResultMapper = heroSelectionJoinResultMapper;
+        this.heroSelectionJoinMapper = heroSelectionJoinMapper;
+        this.stub = stub;
     }
 
     @Override
@@ -36,24 +37,15 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                 .setPlayerId(playerId.toString())
                 .build();
 
-        return this.grpcService.run(() -> {
-            JoinResponse response = this.heroSelectionServiceBlockingStub.join(request);
-            switch (response.getResponseCase()) {
-                case JOINED -> {
-                    JoinResponse.Joined joined = response.getJoined();
-                    return null;
-                }
-                case NOT_GROUP_LEADER -> {
-
-                }
-                case RESPONSE_NOT_SET -> {
-                    throw new IllegalStateException("Response case is not set in JoinResponse");
-                }
-            }
-
-            return this.heroSelectionJoinResultMapper
-                    .fromProto(response.getResponseCase())
-                    .orElse(HeroSelectionJoinResult.INTERNAL_ERROR);
-        });
+        return this.grpcService.run(() -> this.stub.join(request))
+                .thenApply(joinResponse -> {
+                    JoinResponse.ResponseCase responseCase = joinResponse.getResponseCase();
+                    return switch (responseCase) {
+                        case RESPONSE_NOT_SET -> throw new IllegalStateException("Response not set in JoinResponse");
+                        case NOT_GROUP_LEADER -> throw new HeroSelectionJoinNotLeaderException();
+                        case JOINED -> this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
+                        default -> throw new IllegalStateException("Unexpected response case: " + responseCase);
+                    };
+                });
     }
 }
