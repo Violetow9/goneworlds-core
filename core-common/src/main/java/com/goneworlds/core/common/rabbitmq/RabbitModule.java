@@ -14,8 +14,12 @@ public class RabbitModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(RabbitConfigFactory.class).to(EnvRabbitConfigFactory.class).in(Singleton.class);
-        bind(RabbitConnectionFactory.class).in(Singleton.class);
+        bind(RabbitConfigFactory.class)
+                .to(EnvRabbitConfigFactory.class)
+                .in(Singleton.class);
+
+        bind(RabbitConnectionFactory.class)
+                .in(Singleton.class);
 
         install(new RabbitPublisherModule());
         install(new RabbitConsumerModule());
