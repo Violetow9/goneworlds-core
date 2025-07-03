@@ -48,7 +48,7 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                         case RESPONSE_NOT_SET -> throw new IllegalStateException("Response not set in JoinResponse");
                         case NOT_GROUP_LEADER -> throw new HeroSelectionJoinNotLeaderException();
                         case JOINED -> {
-                            LOGGER.info("Joined: {}", joinResponse.getJoined());
+                            LOGGER.info("LeaderId: {}", joinResponse.getJoined().getLeaderId());
                             yield this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
                         }
                         default -> throw new IllegalStateException("Unexpected response case: " + responseCase);
