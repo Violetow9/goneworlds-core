@@ -21,14 +21,16 @@ public class RabbitConnectionFactory {
         this.rabbitConfig = rabbitConfig;
     }
 
-    public @NotNull ConnectionFactory createConnectionFactory(@NotNull RabbitConnectionConfig clientConfig) throws URISyntaxException, NoSuchAlgorithmException, KeyManagementException {
+    public @NotNull ConnectionFactory createConnectionFactory(
+            @NotNull RabbitClientConfig config
+    ) throws URISyntaxException, NoSuchAlgorithmException, KeyManagementException {
         ConnectionFactory connectionFactory = new ConnectionFactory();
         connectionFactory.setUri(this.rabbitConfig.uri());
-        connectionFactory.setAutomaticRecoveryEnabled(clientConfig.automaticRecoveryEnabled());
-        connectionFactory.setNetworkRecoveryInterval(clientConfig.networkRecoveryInterval());
-        connectionFactory.setConnectionTimeout(clientConfig.connectionTimeout());
+        connectionFactory.setAutomaticRecoveryEnabled(config.automaticRecoveryEnabled());
+        connectionFactory.setNetworkRecoveryInterval(config.networkRecoveryInterval());
+        connectionFactory.setConnectionTimeout(config.connectionTimeout());
         connectionFactory.setRecoveryDelayHandler(new RecoveryDelayHandler.ExponentialBackoffDelayHandler());
-        connectionFactory.setRequestedHeartbeat(clientConfig.requestedHeartbeat());
+        connectionFactory.setRequestedHeartbeat(config.requestedHeartbeat());
         return connectionFactory;
     }
 }

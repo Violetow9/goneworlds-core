@@ -14,8 +14,9 @@ import java.net.URISyntaxException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
 
 /**
  * Created by Violetow9 on 1/15/25
@@ -25,71 +26,85 @@ public class RabbitPublisherModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(RabbitPublisher.class).to(ChannelPoolBasedRabbitPublisher.class).in(Singleton.class);
-        bind(AstraeusRabbitPublisher.class).in(Singleton.class);
+        bind(RabbitPublisher.class)
+                .to(ChannelPoolBasedRabbitPublisher.class)
+                .in(Singleton.class);
+
+        bind(AstraeusRabbitPublisher.class)
+                .in(Singleton.class);
     }
 
     @Provides
     @Singleton
     @RabbitPublisherBinding
-    public RabbitThreadFactory provideThreadFactory() {
-        return new RabbitThreadFactory("Gone-RabbitMQ-Publisher");
+    public ThreadFactory provideGrpcThreadFactory() {
+        return Thread.ofVirtual().name("core-rabbitmq-publisher-virtual", 0).factory();
     }
 
     @Provides
     @Singleton
     @RabbitPublisherBinding
-    public ThreadPoolExecutor provideThreadPoolExecutor(RabbitConfig rabbitConfig,
-                                                        @RabbitPublisherBinding RabbitThreadFactory rabbitThreadFactory) {
-        RabbitThreadingConfig threadingConfig = rabbitConfig.publisherClientConfig().threadingConfig();
-        return new ThreadPoolExecutor(
-                threadingConfig.corePoolSize(),
-                threadingConfig.maximumPoolSize(),
-                threadingConfig.keepAliveTime(),
-                TimeUnit.SECONDS,
-                new ArrayBlockingQueue<>(threadingConfig.workQueueSize()),
-                rabbitThreadFactory,
-                new ThreadPoolExecutor.CallerRunsPolicy()
+    public ExecutorService provideExecutorService(@RabbitPublisherBinding ThreadFactory threadFactory) {
+        return Executors.newThreadPerTaskExecutor(threadFactory);
+    }
+
+    @Provides
+    @Singleton
+    @RabbitPublisherBinding
+    public ConnectionFactory provideConnectionFactory(
+            RabbitConfig rabbitConfig,
+            RabbitConnectionFactory rabbitConnectionFactory
+    ) throws URISyntaxException, NoSuchAlgorithmException, KeyManagementException {
+        return rabbitConnectionFactory.createConnectionFactory(rabbitConfig.publisherClientConfig());
+    }
+
+    @Provides
+    @Singleton
+    @RabbitPublisherBinding
+    public RabbitChannelPool provideChannelPool(
+            RabbitConfig rabbitConfig,
+            @RabbitPublisherBinding RabbitChannelHandler rabbitChannelHandler,
+            @RabbitPublisherBinding ExecutorService executorService
+    ) {
+        int poolSize = rabbitConfig.publisherClientConfig().maxChannelPoolSize();
+        return new BlockingQueueRabbitChannelPool(
+                rabbitChannelHandler,
+                executorService,
+                poolSize,
+                new ArrayBlockingQueue<>(poolSize)
         );
     }
 
     @Provides
     @Singleton
     @RabbitPublisherBinding
-    public ConnectionFactory provideConnectionFactory(RabbitConfig rabbitConfig,
-                                                      RabbitConnectionFactory rabbitConnectionFactory) throws URISyntaxException, NoSuchAlgorithmException, KeyManagementException {
-        return rabbitConnectionFactory.createConnectionFactory(rabbitConfig.publisherClientConfig().connectionConfig());
-    }
-
-    @Provides
-    @Singleton
-    @RabbitPublisherBinding
-    public RabbitChannelPool provideChannelPool(RabbitConfig rabbitConfig,
-                                                @RabbitPublisherBinding RabbitChannelHandler rabbitChannelHandler,
-                                                @RabbitPublisherBinding ThreadPoolExecutor threadPoolExecutor) {
-        int poolSize = rabbitConfig.publisherClientConfig().connectionConfig().maxChannelPoolSize();
-        return new BlockingQueueRabbitChannelPool(rabbitChannelHandler, threadPoolExecutor, poolSize, new ArrayBlockingQueue<>(poolSize));
-    }
-
-    @Provides
-    @Singleton
-    @RabbitPublisherBinding
-    public RabbitConnection provideConnection(@ServerId String serverId,
-                                              @RabbitPublisherBinding ConnectionFactory connectionFactory,
-                                              @RabbitPublisherBinding RabbitChannelPool rabbitChannelPool,
-                                              @RabbitPublisherBinding RabbitChannelHandler rabbitChannelHandler) {
-        return new RabbitConnection(serverId + "publisher", connectionFactory, rabbitChannelPool, rabbitChannelHandler);
+    public RabbitConnection provideConnection(
+            @ServerId String serverId,
+            @RabbitPublisherBinding ConnectionFactory connectionFactory,
+            @RabbitPublisherBinding RabbitChannelPool rabbitChannelPool,
+            @RabbitPublisherBinding RabbitChannelHandler rabbitChannelHandler
+    ) {
+        return new RabbitConnection(
+                serverId + "publisher",
+                connectionFactory,
+                rabbitChannelPool,
+                rabbitChannelHandler
+        );
     }
 
     @ProvidesIntoSet
     @Singleton
-    public PostLoadTask provideConnectionInitializePostLoadTask(@RabbitPublisherBinding RabbitConnection connection) {
+    public PostLoadTask provideConnectionInitializePostLoadTask(
+            @RabbitPublisherBinding RabbitConnection connection
+    ) {
         return new RabbitConnectInitializeTask(connection);
     }
 
     @ProvidesIntoSet
     @Singleton
-    public ShutdownHook provideRabbitPoolShutdownHook(@RabbitPublisherBinding RabbitChannelPool rabbitChannelPool) {
+    public ShutdownHook provideRabbitPoolShutdownHook(
+            @RabbitPublisherBinding RabbitChannelPool rabbitChannelPool
+    ) {
         return new RabbitChannelPoolShutdownHook(rabbitChannelPool);
     }
 }

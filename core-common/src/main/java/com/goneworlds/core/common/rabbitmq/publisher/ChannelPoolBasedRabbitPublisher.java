@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.ExecutorService;
 
 /**
  * Created by Violetow9 (Paquito) on 10/04/2024
@@ -26,17 +26,19 @@ public class ChannelPoolBasedRabbitPublisher implements RabbitPublisher {
     private final RabbitConfig rabbitConfig;
     private final RabbitChannelPool channelPool;
     private final RabbitConnection rabbitConnection;
-    private final ThreadPoolExecutor threadPoolExecutor;
+    private final ExecutorService executorService;
 
     @Inject
-    public ChannelPoolBasedRabbitPublisher(RabbitConfig rabbitConfig,
-                                           @RabbitPublisherBinding RabbitChannelPool channelPool,
-                                           @RabbitPublisherBinding RabbitConnection rabbitConnection,
-                                           @RabbitPublisherBinding ThreadPoolExecutor threadPoolExecutor) {
+    public ChannelPoolBasedRabbitPublisher(
+            RabbitConfig rabbitConfig,
+            @RabbitPublisherBinding RabbitChannelPool channelPool,
+            @RabbitPublisherBinding RabbitConnection rabbitConnection,
+            @RabbitPublisherBinding ExecutorService executorService
+    ) {
         this.rabbitConfig = rabbitConfig;
         this.channelPool = channelPool;
         this.rabbitConnection = rabbitConnection;
-        this.threadPoolExecutor = threadPoolExecutor;
+        this.executorService = executorService;
     }
 
     @Override
@@ -58,7 +60,7 @@ public class ChannelPoolBasedRabbitPublisher implements RabbitPublisher {
             } catch (IOException e) {
                 throw new IllegalStateException(e);
             }
-        }, this.threadPoolExecutor).handle((result, throwable) -> {
+        }, this.executorService).handle((result, throwable) -> {
             if (throwable == null) {
                 channelPool.returnChannel(channel);
                 return null;
