@@ -7,6 +7,8 @@ import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinRequest
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinResponse;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -16,6 +18,8 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrategy {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AstraeusHeroSelectionJoinStrategy.class);
+
     private final GrpcService grpcService;
     private final HeroSelectionJoinMapper heroSelectionJoinMapper;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub;
@@ -43,7 +47,10 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                     return switch (responseCase) {
                         case RESPONSE_NOT_SET -> throw new IllegalStateException("Response not set in JoinResponse");
                         case NOT_GROUP_LEADER -> throw new HeroSelectionJoinNotLeaderException();
-                        case JOINED -> this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
+                        case JOINED -> {
+                            LOGGER.info("Joined: {}", joinResponse.getJoined());
+                            yield this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
+                        }
                         default -> throw new IllegalStateException("Unexpected response case: " + responseCase);
                     };
                 });
