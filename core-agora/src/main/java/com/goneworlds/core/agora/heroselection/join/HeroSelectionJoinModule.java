@@ -40,7 +40,7 @@ public class HeroSelectionJoinModule extends AbstractModule {
                 .in(Singleton.class);
         listenerMultibinder
                 .addBinding()
-                .to(AstraeusHeroSelectionJoinListener.class)
+                .to(HeroSelectionJoinEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
