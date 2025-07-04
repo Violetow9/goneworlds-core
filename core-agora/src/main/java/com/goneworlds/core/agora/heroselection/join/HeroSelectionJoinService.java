@@ -82,6 +82,8 @@ public class HeroSelectionJoinService {
                                 return;
                             }
 
+                            LOGGER.info("Player {} joined hero selection: {}", player.getName(), heroSelection);
+
                             this.pluginManager.callEvent(new HeroSelectionJoinEvent(
                                     player,
                                     heroSelection)
