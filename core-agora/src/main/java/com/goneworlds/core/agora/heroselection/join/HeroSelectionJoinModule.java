@@ -17,7 +17,7 @@ public class HeroSelectionJoinModule extends AbstractModule {
     protected void configure() {
         bind(HeroSelectionJoinMapper.class)
                 .in(Singleton.class);
-        
+
         bind(HeroSelectionJoinStrategy.class)
                 .to(AstraeusHeroSelectionJoinStrategy.class)
                 .in(Singleton.class);
@@ -29,6 +29,14 @@ public class HeroSelectionJoinModule extends AbstractModule {
         listenerMultibinder
                 .addBinding()
                 .to(PlayerHeroSelectionJoinListener.class)
+                .in(Singleton.class);
+        listenerMultibinder
+                .addBinding()
+                .to(AstraeusHeroSelectionJoinListener.class)
+                .in(Singleton.class);
+        listenerMultibinder
+                .addBinding()
+                .to(HeroSelectionJoinFailEventListener.class)
                 .in(Singleton.class);
         listenerMultibinder
                 .addBinding()
