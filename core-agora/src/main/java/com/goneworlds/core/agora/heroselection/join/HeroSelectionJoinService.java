@@ -64,10 +64,10 @@ public class HeroSelectionJoinService {
                             }
 
                             if (throwable instanceof HeroSelectionJoinNotLeaderException) {
-                                this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
-                                        player,
-                                        HeroSelectionJoinFailReason.PLAYER_NOT_GROUP_LEADER)
-                                );
+                                player.sendMessage(Component.text(
+                                        "You must be the group leader to join the hero selection.",
+                                        NamedTextColor.RED
+                                ));
                                 return;
                             }
 
