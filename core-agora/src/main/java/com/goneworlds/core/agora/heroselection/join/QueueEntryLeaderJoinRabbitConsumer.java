@@ -20,19 +20,19 @@ public class QueueEntryLeaderJoinRabbitConsumer implements RabbitMessageConsumer
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
     private final HeroSelectionJoinService heroSelectionJoinService;
-    private final HeroSelectionEntryMapper heroSelectionEntryMapper;
+    private final HeroSelectionLeaderJoinMapper heroSelectionLeaderJoinMapper;
 
     @Inject
     public QueueEntryLeaderJoinRabbitConsumer(
             TaskService taskService,
             PlayerAdapter playerAdapter,
             HeroSelectionJoinService heroSelectionJoinService,
-            HeroSelectionEntryMapper heroSelectionEntryMapper
+            HeroSelectionLeaderJoinMapper heroSelectionLeaderJoinMapper
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.heroSelectionJoinService = heroSelectionJoinService;
-        this.heroSelectionEntryMapper = heroSelectionEntryMapper;
+        this.heroSelectionLeaderJoinMapper = heroSelectionLeaderJoinMapper;
     }
 
     @Override
@@ -47,7 +47,7 @@ public class QueueEntryLeaderJoinRabbitConsumer implements RabbitMessageConsumer
         this.taskService.newSyncTask(() -> {
             UUID playerId = UUID.fromString(leaderJoinMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            HeroSelection heroSelection = this.heroSelectionEntryMapper.fromProto(leaderJoinMessage);
+            HeroSelection heroSelection = this.heroSelectionLeaderJoinMapper.fromProto(leaderJoinMessage);
             this.heroSelectionJoinService.leaderJoinHeroSelection(player, heroSelection);
         }).execute();
     }

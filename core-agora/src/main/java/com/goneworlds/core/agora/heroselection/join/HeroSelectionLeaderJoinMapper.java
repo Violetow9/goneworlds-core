@@ -13,7 +13,7 @@ import java.util.*;
  * Created by Violetow9 on 1/20/25
  */
 
-public class HeroSelectionEntryMapper {
+public class HeroSelectionLeaderJoinMapper {
 
     public @NotNull HeroSelection fromProto(@NotNull LeaderJoinMessage proto) {
         UUID playerId = UUID.fromString(proto.getPlayerId());
@@ -53,7 +53,7 @@ public class HeroSelectionEntryMapper {
 
         return new HeroSelectionQueueEntry(leaderId, members);
     }
-    
+
     private @NotNull List<Integer> determineColumns(int groupSize) {
         return switch (groupSize) {
             case 1 -> Collections.singletonList(4);
