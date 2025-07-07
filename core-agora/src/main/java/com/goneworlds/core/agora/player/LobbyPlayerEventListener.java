@@ -179,6 +179,8 @@ public class LobbyPlayerEventListener implements Listener {
             onlinePlayer.sendPlayerListHeaderAndFooter(header, footer);
         }
 
+        this.hotbarService.createHotbar(player);
+
         this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
         World world = this.plugin.getServer().getWorlds().getFirst();
         Location spawnLocation = world.getSpawnLocation();

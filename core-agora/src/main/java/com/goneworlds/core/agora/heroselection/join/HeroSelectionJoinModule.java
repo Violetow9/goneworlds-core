@@ -1,10 +1,13 @@
 package com.goneworlds.core.agora.heroselection.join;
 
+import com.goneworlds.core.bukkit.hotbar.HotbarService;
+import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
+import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.event.Listener;
 
 /**
@@ -43,5 +46,17 @@ public class HeroSelectionJoinModule extends AbstractModule {
                 .addBinding("queue_entry_leader_join_hero_selection")
                 .to(QueueEntryLeaderJoinRabbitConsumer.class)
                 .in(Singleton.class);
+    }
+
+    @ProvidesIntoSet
+    @Singleton
+    public Listener provideHeroSelectionFailListener(
+            MenuService menuService,
+            HotbarService hotbarService
+    ) {
+        return new HeroSelectionJoinFailEventListener(
+                menuService,
+                hotbarService
+        );
     }
 }

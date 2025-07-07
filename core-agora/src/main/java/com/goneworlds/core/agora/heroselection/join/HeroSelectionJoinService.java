@@ -5,8 +5,6 @@ import com.goneworlds.core.bukkit.player.PlayerPendingService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
@@ -48,11 +46,6 @@ public class HeroSelectionJoinService {
         UUID playerId = player.getUniqueId();
         this.playerPendingService.addPending(playerId);
 
-        player.sendActionBar(Component.text(
-                "Opening hero selection...",
-                NamedTextColor.YELLOW
-        ));
-
         this.heroSelectionJoinStrategy.join(playerId)
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenComplete((heroSelection, throwable) ->
@@ -64,9 +57,9 @@ public class HeroSelectionJoinService {
                             }
 
                             if (throwable instanceof HeroSelectionJoinNotLeaderException) {
-                                player.sendMessage(Component.text(
-                                        "You must be the group leader to join the hero selection.",
-                                        NamedTextColor.RED
+                                this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
+                                        player,
+                                        HeroSelectionJoinFailReason.PLAYER_NOT_GROUP_LEADER
                                 ));
                                 return;
                             }
@@ -77,8 +70,8 @@ public class HeroSelectionJoinService {
                                 );
                                 this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
                                         player,
-                                        HeroSelectionJoinFailReason.INTERNAL_ERROR)
-                                );
+                                        HeroSelectionJoinFailReason.INTERNAL_ERROR
+                                ));
                                 return;
                             }
 

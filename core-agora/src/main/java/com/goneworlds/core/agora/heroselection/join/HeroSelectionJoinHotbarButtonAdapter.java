@@ -44,6 +44,11 @@ public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter
 
     @Override
     public void onClick(@NotNull HotbarButtonClickContext clickContext) {
-        this.heroSelectionJoinService.playerJoinHeroSelection(clickContext.player());
+        Player player = clickContext.player();
+        player.sendActionBar(Component.text(
+                "Opening hero selection...",
+                NamedTextColor.YELLOW
+        ));
+        this.heroSelectionJoinService.playerJoinHeroSelection(player);
     }
 }
