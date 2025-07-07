@@ -15,6 +15,13 @@ public class HeroSelectionJoinModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(HeroSelectionJoinMapper.class)
+                .in(Singleton.class);
+
+        bind(HeroSelectionJoinStrategy.class)
+                .to(AstraeusHeroSelectionJoinStrategy.class)
+                .in(Singleton.class);
+
         bind(HeroSelectionJoinService.class)
                 .in(Singleton.class);
 
@@ -25,7 +32,11 @@ public class HeroSelectionJoinModule extends AbstractModule {
                 .in(Singleton.class);
         listenerMultibinder
                 .addBinding()
-                .to(AstraeusHeroSelectionJoinListener.class)
+                .to(HeroSelectionJoinFailEventListener.class)
+                .in(Singleton.class);
+        listenerMultibinder
+                .addBinding()
+                .to(HeroSelectionJoinEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

@@ -3,10 +3,11 @@ package com.goneworlds.core.agora.heroselection.join;
 import com.goneworlds.core.agora.heroselection.HeroSelection;
 import com.goneworlds.core.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.core.agora.heroselection.HeroSelectionQueueEntryMember;
+import com.goneworlds.core.agora.heroselection.select.SelectHeroPriority;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinResponse;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.UUID;
 
 /**
@@ -37,7 +38,7 @@ public class HeroSelectionJoinMapper {
                 UUID.fromString(member.getId()),
                 member.getName(),
                 0,
-                new HashMap<>()
+                new EnumMap<>(SelectHeroPriority.class)
         );
     }
 }

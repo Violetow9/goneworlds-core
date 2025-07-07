@@ -1,11 +1,10 @@
 package com.goneworlds.core.agora.heroselection.join;
 
-import com.goneworlds.core.agora.hero.HeroRepository;
 import com.goneworlds.core.agora.heroselection.HeroSelection;
+import com.goneworlds.core.agora.heroselection.HeroSelectionFiller;
 import com.goneworlds.core.agora.heroselection.HeroSelectionMenuAdapter;
 import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
-import com.goneworlds.core.agora.heroselection.select.SelectHeroService;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerPendingService;
@@ -22,28 +21,25 @@ public class HeroSelectionJoinEventListener implements Listener {
     private final PlayerPendingService playerPendingService;
     private final MenuService menuService;
     private final QueueJoinService queueJoinService;
-    private final HeroRepository heroRepository;
     private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
-    private final SelectHeroService selectHeroService;
+    private final HeroSelectionFiller heroSelectionFiller;
 
     @Inject
     public HeroSelectionJoinEventListener(
             PlayerPendingService playerPendingService,
             MenuService menuService,
             QueueJoinService queueJoinService,
-            HeroRepository heroRepository,
             HeroSelectionRepository heroSelectionRepository,
             HeroSelectionLeaveService heroSelectionLeaveService,
-            SelectHeroService selectHeroService
+            HeroSelectionFiller heroSelectionFiller
     ) {
         this.playerPendingService = playerPendingService;
         this.menuService = menuService;
         this.queueJoinService = queueJoinService;
-        this.heroRepository = heroRepository;
+        this.heroSelectionFiller = heroSelectionFiller;
         this.heroSelectionRepository = heroSelectionRepository;
         this.heroSelectionLeaveService = heroSelectionLeaveService;
-        this.selectHeroService = selectHeroService;
     }
 
     @EventHandler
@@ -56,10 +52,9 @@ public class HeroSelectionJoinEventListener implements Listener {
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.menuService,
                 this.queueJoinService,
-                this.heroRepository,
                 this.heroSelectionRepository,
                 this.heroSelectionLeaveService,
-                this.selectHeroService,
+                this.heroSelectionFiller,
                 heroSelection
         ));
     }

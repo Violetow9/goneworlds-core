@@ -1,10 +1,8 @@
 package com.goneworlds.core.agora.heroselection;
 
-import com.goneworlds.core.agora.hero.HeroRepository;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.heroselection.select.HeroSelectionClearButton;
-import com.goneworlds.core.agora.heroselection.select.SelectHeroService;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
@@ -29,10 +27,9 @@ import org.jetbrains.annotations.NotNull;
 public class HeroSelectionMenuAdapter implements MenuAdapter {
     private final MenuService menuService;
     private final QueueJoinService queueJoinService;
-    private final HeroRepository heroRepository;
     private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionLeaveService heroSelectionLeaveService;
-    private final SelectHeroService selectHeroService;
+    private final HeroSelectionFiller heroSelectionFiller;
     private final HeroSelection heroSelection;
 
     @Override
@@ -67,5 +64,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
                 return itemStack;
             }));
         }
+
+        this.heroSelectionFiller.fillHeroes(menu, this.heroSelection);
     }
 }
