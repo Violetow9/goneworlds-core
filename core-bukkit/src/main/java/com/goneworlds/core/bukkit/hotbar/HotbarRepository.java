@@ -1,0 +1,33 @@
+package com.goneworlds.core.bukkit.hotbar;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Created by Violetow9 on 7/8/25
+ */
+
+public class HotbarRepository {
+    private final Map<UUID, Hotbar> hotbars = new HashMap<>();
+
+    public @NotNull Optional<Hotbar> getHotbar(@NotNull UUID playerId) {
+        return Optional.ofNullable(this.hotbars.get(playerId));
+    }
+
+    public boolean hasHotbar(@NotNull UUID playerId) {
+        return this.hotbars.containsKey(playerId);
+    }
+
+    public void addHotbar(@NotNull UUID playerId, @NotNull Hotbar hotbar) {
+        this.hotbars.put(playerId, hotbar);
+    }
+
+    public void removeHotbar(@NotNull UUID playerId) {
+        this.hotbars.remove(playerId);
+    }
+
+}

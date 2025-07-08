@@ -1,7 +1,10 @@
 package com.goneworlds.core.agora.queue.leave;
 
+import com.goneworlds.core.bukkit.hotbar.HotbarButtonAdapter;
+import com.goneworlds.core.bukkit.hotbar.RightClickSuffixHotbarButtonAdapter;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
@@ -24,7 +27,7 @@ public class QueueLeaveModule extends AbstractModule {
 
         bind(QueueLeaveHotbarButtonAdapter.class)
                 .in(Singleton.class);
-        
+
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("queue_entry_member_leave")
                 .to(QueueEntryMemberLeaveRabbitConsumer.class)
@@ -34,5 +37,16 @@ public class QueueLeaveModule extends AbstractModule {
                 .addBinding()
                 .to(QueueLeaveEventListener.class)
                 .in(Singleton.class);
+    }
+
+    @Provides
+    @Singleton
+    @QueueLeaveHotbarButtonBinding
+    public HotbarButtonAdapter provideQueueLeaveHotbarButton(
+            QueueLeaveHotbarButtonAdapter queueLeaveHotbarButtonAdapter
+    ) {
+        return new RightClickSuffixHotbarButtonAdapter(
+                queueLeaveHotbarButtonAdapter
+        );
     }
 }

@@ -1,8 +1,10 @@
 package com.goneworlds.core.agora.queue;
 
 import com.goneworlds.core.agora.queue.leave.QueueLeaveHotbarButtonAdapter;
-import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
+import com.goneworlds.core.bukkit.hotbar.HotbarButton;
+import com.goneworlds.core.bukkit.hotbar.HotbarContents;
+import com.goneworlds.core.bukkit.hotbar.HotbarOptions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -22,7 +24,10 @@ public class QueueHotbarAdapter implements HotbarAdapter {
     }
 
     @Override
-    public void execute(@NotNull Player player, @NotNull Hotbar hotbar) {
-        hotbar.set(0, this.queueLeaveHotbarButtonAdapter);
+    public void execute(@NotNull Player player, @NotNull HotbarOptions options, @NotNull HotbarContents contents) {
+        options.setHeldItemSlot(0);
+        options.setAllowItemInteraction(false);
+
+        contents.set(0, HotbarButton.of(player, this.queueLeaveHotbarButtonAdapter));
     }
 }

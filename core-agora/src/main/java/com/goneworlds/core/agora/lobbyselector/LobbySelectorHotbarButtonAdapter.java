@@ -32,8 +32,14 @@ public class LobbySelectorHotbarButtonAdapter implements HotbarButtonAdapter {
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.BEACON);
+        itemStack.editMeta(itemMeta -> itemMeta.displayName(
+                        Component.text("Lobby Selector", NamedTextColor.AQUA)
+                                .appendSpace()
+                                .ap
+                )
+        );
         ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Lobby Selector", NamedTextColor.AQUA));
+
         itemStack.setItemMeta(itemMeta);
         return itemStack;
     }

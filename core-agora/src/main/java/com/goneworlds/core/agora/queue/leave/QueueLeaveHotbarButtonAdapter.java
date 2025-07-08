@@ -8,7 +8,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -26,11 +25,9 @@ public class QueueLeaveHotbarButtonAdapter implements HotbarButtonAdapter {
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.RED_DYE);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Leave queue", NamedTextColor.RED)
-                .append(Component.space())
-                .append(Component.text("(Right Click)", NamedTextColor.GRAY)));
-        itemStack.setItemMeta(itemMeta);
+        itemStack.editMeta(itemMeta -> itemMeta.customName(
+                Component.text("Leave queue", NamedTextColor.RED)
+        ));
         return itemStack;
     }
 

@@ -1,5 +1,7 @@
 package com.goneworlds.core.bukkit.hotbar;
 
+import com.google.common.base.Preconditions;
+import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -7,10 +9,44 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 (Paquito) on 30/05/2024
  */
 
-public interface HotbarService {
-    @NotNull Hotbar createHotbar(@NotNull Player player);
+public class HotbarService {
+    private final HotbarRepository hotbarRepository;
 
-    void openHotbar(@NotNull Player player, @NotNull HotbarAdapter hotbarAdapter);
+    @Inject
+    public HotbarService(HotbarRepository hotbarRepository) {
+        this.hotbarRepository = hotbarRepository;
+    }
 
-    void removeHotbar(@NotNull Player player);
+    public void giveHotbar(@NotNull Player player, @NotNull HotbarAdapter hotbarAdapter) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkNotNull(hotbarAdapter);
+        Preconditions.checkArgument(player.isConnected());
+
+        this.hotbarRepository.removeHotbar(player.getUniqueId());
+        player.getInventory().clear();
+
+        HotbarInventory inventory = new BukkitHotbarInventory(player.getInventory());
+        HotbarOptions options = new HotbarOptions();
+        HotbarContents contents = new HotbarContents(inventory);
+
+        hotbarAdapter.execute(player, options, contents);
+
+        Hotbar hotbar = new Hotbar(options.
+                getHeldItemSlot(),
+                options.isAllowItemInteraction(),
+                contents
+        );
+
+        this.hotbarRepository.addHotbar(player.getUniqueId(), hotbar);
+        player.updateInventory();
+    }
+
+    public void removeHotbar(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+
+        this.hotbarRepository.removeHotbar(player.getUniqueId());
+        player.getInventory().clear();
+        player.updateInventory();
+    }
 }

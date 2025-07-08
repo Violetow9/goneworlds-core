@@ -10,26 +10,30 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.UUID;
-import java.util.function.Consumer;
 
 /**
  * Created by Violetow9 on 08/12/2024
  */
 
 public class HotbarEventListener implements Listener {
-    private final HotbarContentsRepository hotbarContentsRepository;
+    private final HotbarRepository hotbarRepository;
 
     @Inject
-    public HotbarEventListener(HotbarContentsRepository hotbarContentsRepository) {
-        this.hotbarContentsRepository = hotbarContentsRepository;
+    public HotbarEventListener(HotbarRepository hotbarRepository) {
+        this.hotbarRepository = hotbarRepository;
     }
 
     @EventHandler(priority = EventPriority.LOW)
     public void onClick(InventoryClickEvent event) {
         UUID playerId = event.getWhoClicked().getUniqueId();
-        if (this.hotbarContentsRepository.contains(playerId)) {
-            event.setCancelled(true);
+        Hotbar hotbar = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (hotbar == null) {
+            return;
         }
+        if (hotbar.allowItemInteraction()) {
+            return;
+        }
+        event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -39,21 +43,22 @@ public class HotbarEventListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        UUID userId = player.getUniqueId();
+        UUID playerId = player.getUniqueId();
 
-        HotbarContents contents = this.hotbarContentsRepository.get(userId).orElse(null);
-        if (contents == null) {
+        Hotbar hotbar = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (hotbar == null) {
             return;
         }
 
         int itemSlot = player.getInventory().getHeldItemSlot();
-        Consumer<HotbarButtonClickContext> clickConsumer = contents.get(itemSlot).orElse(null);
-        if (clickConsumer == null) {
+        HotbarButton button = hotbar.contents().get(itemSlot).orElse(null);
+
+        if (button == null) {
             return;
         }
 
         HotbarButtonClickContext clickContext = new HotbarButtonClickContext(player, event.getAction());
-        clickConsumer.accept(clickContext);
+        button.clickConsumer().accept(clickContext);
 
         event.setCancelled(true);
 
