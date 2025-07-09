@@ -40,10 +40,10 @@ public class QueueLeaveEventListener implements Listener {
         this.menuService.closeMenu(player);
 
         switch (event.getResult()) {
-            case SUCCESS -> this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+            case SUCCESS -> this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
             case INTERNAL_ERROR -> {
                 player.sendMessage(Component.text("An error occurred while leaving the queue.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.queueHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.queueHotbarAdapter);
             }
             default -> throw new IllegalStateException("Unexpected value: " + event.getResult());
         }
