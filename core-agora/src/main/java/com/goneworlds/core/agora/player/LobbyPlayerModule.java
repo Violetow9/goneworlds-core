@@ -1,8 +1,12 @@
 package com.goneworlds.core.agora.player;
 
+import com.goneworlds.core.agora.hotbar.LobbyHotbar;
+import com.goneworlds.core.agora.hotbar.LobbyHotbarBinding;
+import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
+import com.google.inject.multibindings.ProvidesIntoMap;
 import org.bukkit.event.Listener;
 
 /**
@@ -21,4 +25,11 @@ public class LobbyPlayerModule extends AbstractModule {
                 .to(LobbyPlayerEventListener.class)
                 .in(Singleton.class);
     }
+
+    @ProvidesIntoMap
+    @LobbyHotbarBinding(LobbyHotbar.DEFAULT)
+    public HotbarAdapter provideDefaultLobbyHotbarAdapter() {
+        return lobbyPlayerJoinHotbarAdapter;
+    }
+
 }

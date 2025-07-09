@@ -48,19 +48,19 @@ public class QueueJoinEventListener implements Listener {
         switch (event.getResult()) {
             case SUCCESS -> {
                 player.playSound(player, Sound.BLOCK_LEVER_CLICK, 0.5f, 1f);
-                this.hotbarService.openHotbar(player, this.queueHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.queueHotbarAdapter);
             }
             case ONE_OR_MORE_PLAYERS_NO_HERO_SELECTION -> {
                 player.sendMessage(Component.text("One or more players do not have a hero selection.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
             }
             case TWO_OR_MORE_PLAYERS_SAME_HERO_SELECTION -> {
                 player.sendMessage(Component.text("Two or more players have the same hero selection.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
             }
             case INTERNAL_ERROR -> {
                 player.sendMessage(Component.text("An internal error occurred.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
             }
             default -> throw new IllegalStateException("Unexpected value: " + event.getResult());
         }
