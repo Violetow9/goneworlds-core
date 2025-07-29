@@ -10,11 +10,11 @@ import java.util.UUID;
  */
 
 public interface HotbarContentsRepository {
-    void save(@NotNull UUID userId, @NotNull HotbarContents contents);
+    void save(@NotNull UUID userId, @NotNull HashMapHotbarContents contents);
 
     void remove(@NotNull UUID userId);
 
-    @NotNull Optional<HotbarContents> get(@NotNull UUID userId);
+    @NotNull Optional<HashMapHotbarContents> get(@NotNull UUID userId);
 
     boolean contains(@NotNull UUID userId);
 }

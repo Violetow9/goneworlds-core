@@ -15,7 +15,7 @@ public class HashMapHotbarAdapter implements HotbarAdapter {
     private final Map<Integer, HotbarButton> buttons;
 
     @Override
-    public void execute(@NotNull Player player, @NotNull HotbarOptions options, @NotNull HotbarContents contents) {
+    public void execute(@NotNull Player player, @NotNull HotbarOptions options, @NotNull HashMapHotbarContents contents) {
         this.buttons.forEach(contents::set);
     }
 }

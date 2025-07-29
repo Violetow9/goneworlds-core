@@ -1,9 +1,9 @@
 package com.goneworlds.core.agora.queue;
 
 import com.goneworlds.core.agora.queue.leave.QueueLeaveHotbarButtonAdapter;
+import com.goneworlds.core.bukkit.hotbar.HashMapHotbarContents;
 import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.HotbarButton;
-import com.goneworlds.core.bukkit.hotbar.HotbarContents;
 import com.goneworlds.core.bukkit.hotbar.HotbarOptions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -24,7 +24,7 @@ public class QueueHotbarAdapter implements HotbarAdapter {
     }
 
     @Override
-    public void execute(@NotNull Player player, @NotNull HotbarOptions options, @NotNull HotbarContents contents) {
+    public void execute(@NotNull Player player, @NotNull HotbarOptions options, @NotNull HashMapHotbarContents contents) {
         options.setHeldItemSlot(0);
         options.setAllowItemInteraction(false);
 

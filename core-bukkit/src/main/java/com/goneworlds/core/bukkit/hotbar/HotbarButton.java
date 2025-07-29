@@ -12,12 +12,9 @@ import java.util.function.Supplier;
  */
 
 public record HotbarButton(
-        @NotNull Supplier<ItemStack> itemSupplier,
-        @NotNull Consumer<HotbarButtonClickContext> clickConsumer
+        @NotNull HotbarButtonItemProvider itemProvider,
+        @NotNull HotbarButtonClickHandler clickHandler
 ) {
-
-    private static final @NotNull Consumer<HotbarButtonClickContext> EMPTY_CLICK_CONSUMER = context -> {
-    };
 
     public static @NotNull HotbarButton of(
             @NotNull Player player,
@@ -38,10 +35,10 @@ public record HotbarButton(
     }
 
     public static @NotNull HotbarButton of(@NotNull Supplier<ItemStack> itemSupplier) {
-        return of(itemSupplier, EMPTY_CLICK_CONSUMER);
+        return of(itemSupplier, EMPTY_CLICK_HANDLER);
     }
 
     public static @NotNull HotbarButton of(@NotNull ItemStack itemStack) {
-        return of(() -> itemStack, EMPTY_CLICK_CONSUMER);
+        return of(() -> itemStack, EMPTY_CLICK_HANDLER);
     }
 }

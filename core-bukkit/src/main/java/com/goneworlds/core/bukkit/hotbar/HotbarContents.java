@@ -1,41 +1,27 @@
 package com.goneworlds.core.bukkit.hotbar;
 
-import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
- * Created by Violetow9 on 17/12/2024
+ * Created by Violetow9 on 7/29/25
  */
 
-@RequiredArgsConstructor
-public class HotbarContents {
-    private final HotbarInventory inventory;
-    private final Map<Integer, HotbarButton> buttons = new HashMap<>();
+public interface HotbarContents extends Iterable<HotbarButton> {
+    void set(int slot, @NotNull HotbarButton button);
 
-    public void set(int slot, @NotNull HotbarButton button) {
-        this.buttons.put(slot, button);
-        this.inventory.set(slot, button.itemSupplier().get());
-    }
+    void set(int slot, @NotNull Consumer<HotbarButtonBuilder> buttonBuilderConsumer);
 
-    public void remove(int slot) {
-        this.buttons.remove(slot);
-        this.inventory.remove(slot);
-    }
+    void remove(int slot);
 
-    public @NotNull Optional<HotbarButton> get(int slot) {
-        return Optional.ofNullable(this.buttons.get(slot));
-    }
+    @NotNull Optional<HotbarButton> get(int slot);
 
-    public boolean exists(int slot) {
-        return this.buttons.containsKey(slot);
-    }
+    boolean exists(int slot);
 
-    public void clear() {
-        this.buttons.clear();
-        this.inventory.clear();
-    }
+    void clear();
+
+    @NotNull Map<Integer, HotbarButton> asMap();
 }

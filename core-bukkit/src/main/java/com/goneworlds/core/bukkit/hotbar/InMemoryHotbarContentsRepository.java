@@ -12,10 +12,10 @@ import java.util.UUID;
  */
 
 public class InMemoryHotbarContentsRepository implements HotbarContentsRepository {
-    private final Map<UUID, HotbarContents> hotbars = new HashMap<>();
+    private final Map<UUID, HashMapHotbarContents> hotbars = new HashMap<>();
 
     @Override
-    public void save(@NotNull UUID userId, @NotNull HotbarContents contents) {
+    public void save(@NotNull UUID userId, @NotNull HashMapHotbarContents contents) {
         this.hotbars.put(userId, contents);
     }
 
@@ -25,7 +25,7 @@ public class InMemoryHotbarContentsRepository implements HotbarContentsRepositor
     }
 
     @Override
-    public @NotNull Optional<HotbarContents> get(@NotNull UUID userId) {
+    public @NotNull Optional<HashMapHotbarContents> get(@NotNull UUID userId) {
         return Optional.ofNullable(this.hotbars.get(userId));
     }
 

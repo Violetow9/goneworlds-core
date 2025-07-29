@@ -17,6 +17,10 @@ public class HotbarService {
         this.hotbarRepository = hotbarRepository;
     }
 
+    public @NotNull HotbarBuilder create() {
+        return
+    }
+
     public void giveHotbar(@NotNull Player player, @NotNull HotbarAdapter hotbarAdapter) {
         Preconditions.checkNotNull(player);
         Preconditions.checkNotNull(hotbarAdapter);
@@ -27,7 +31,7 @@ public class HotbarService {
 
         HotbarInventory inventory = new BukkitHotbarInventory(player.getInventory());
         HotbarOptions options = new HotbarOptions();
-        HotbarContents contents = new HotbarContents(inventory);
+        HashMapHotbarContents contents = new HashMapHotbarContents(inventory);
 
         hotbarAdapter.execute(player, options, contents);
 
