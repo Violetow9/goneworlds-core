@@ -2,7 +2,7 @@ package com.goneworlds.core.agora.heroselection.join;
 
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -13,10 +13,18 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 7/1/25
  */
 
-@RequiredArgsConstructor
 public class HeroSelectionJoinFailEventListener implements Listener {
     private final MenuService menuService;
     private final HotbarService hotbarService;
+
+    @Inject
+    public HeroSelectionJoinFailEventListener(
+            MenuService menuService,
+            HotbarService hotbarService
+    ) {
+        this.menuService = menuService;
+        this.hotbarService = hotbarService;
+    }
     //private final HotbarAdapter hotbarAdapter;
 
     @EventHandler
