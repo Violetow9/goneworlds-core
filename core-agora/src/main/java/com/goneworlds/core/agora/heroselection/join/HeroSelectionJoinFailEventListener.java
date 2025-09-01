@@ -1,6 +1,5 @@
 package com.goneworlds.core.agora.heroselection.join;
 
-import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +17,7 @@ import org.bukkit.event.Listener;
 public class HeroSelectionJoinFailEventListener implements Listener {
     private final MenuService menuService;
     private final HotbarService hotbarService;
-    private final HotbarAdapter hotbarAdapter;
+    //private final HotbarAdapter hotbarAdapter;
 
     @EventHandler
     public void onFail(HeroSelectionJoinFailEvent event) {
@@ -39,6 +38,6 @@ public class HeroSelectionJoinFailEventListener implements Listener {
         }
 
         this.menuService.closeMenu(player);
-        this.hotbarService.openHotbar(player, this.hotbarAdapter);
+        //this.hotbarService.openHotbar(player, this.hotbarAdapter);
     }
 }
