@@ -1,12 +1,10 @@
-package com.goneworlds.core.agora.hero.selection.leave;
+package com.goneworlds.core.agora.heroselection.leave;
 
 import com.goneworlds.core.agora.player.LobbyPlayerBinding;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -36,9 +34,5 @@ public class HeroSelectionLeaveEventListener implements Listener {
         Player player = event.getPlayer();
         this.menuService.closeMenu(player);
         this.hotbarService.giveHotbar(player, this.hotbar);
-
-        if (event.getResult() == HeroSelectionLeaveResult.INTERNAL_ERROR) {
-            player.sendMessage(Component.text("An error occurred while leaving the hero selection.", NamedTextColor.RED));
-        }
     }
 }
