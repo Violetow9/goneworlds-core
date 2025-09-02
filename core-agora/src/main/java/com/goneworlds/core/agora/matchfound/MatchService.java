@@ -1,6 +1,7 @@
 package com.goneworlds.core.agora.matchfound;
 
-import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
+import com.goneworlds.core.agora.player.LobbyPlayerBinding;
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
@@ -22,19 +23,19 @@ import java.util.UUID;
 public class MatchService {
     private final PlayerAdapter playerAdapter;
     private final HotbarService hotbarService;
-    private final LobbyPlayerJoinHotbarAdapter hotbarAdapter;
+    private final Hotbar hotbar;
     private final MenuService menuService;
 
     @Inject
     public MatchService(
             PlayerAdapter playerAdapter,
             HotbarService hotbarService,
-            LobbyPlayerJoinHotbarAdapter hotbarAdapter,
+            @LobbyPlayerBinding Hotbar hotbar,
             MenuService menuService
     ) {
         this.playerAdapter = playerAdapter;
         this.hotbarService = hotbarService;
-        this.hotbarAdapter = hotbarAdapter;
+        this.hotbar = hotbar;
         this.menuService = menuService;
     }
 
@@ -65,6 +66,6 @@ public class MatchService {
                 ))
         );
         this.menuService.closeMenu(player);
-        this.hotbarService.openHotbar(player, this.hotbarAdapter);
+        this.hotbarService.giveHotbar(player, this.hotbar);
     }
 }

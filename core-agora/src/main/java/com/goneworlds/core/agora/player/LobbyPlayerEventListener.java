@@ -2,6 +2,7 @@ package com.goneworlds.core.agora.player;
 
 import com.destroystokyo.paper.event.player.PlayerAdvancementCriterionGrantEvent;
 import com.destroystokyo.paper.event.player.PlayerPickupExperienceEvent;
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.inject.Inject;
@@ -35,19 +36,19 @@ public class LobbyPlayerEventListener implements Listener {
     private final Plugin plugin;
     private final TaskService taskService;
     private final HotbarService hotbarService;
-    private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
+    private final Hotbar hotbar;
 
     @Inject
     public LobbyPlayerEventListener(
             Plugin plugin,
             TaskService taskService,
             HotbarService hotbarService,
-            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+            @LobbyPlayerBinding Hotbar hotbar
     ) {
         this.plugin = plugin;
         this.taskService = taskService;
         this.hotbarService = hotbarService;
-        this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
+        this.hotbar = hotbar;
     }
 
     @EventHandler
@@ -179,7 +180,7 @@ public class LobbyPlayerEventListener implements Listener {
             onlinePlayer.sendPlayerListHeaderAndFooter(header, footer);
         }
 
-        this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+        this.hotbarService.giveHotbar(player, this.hotbar);
         World world = this.plugin.getServer().getWorlds().getFirst();
         Location spawnLocation = world.getSpawnLocation();
         player.teleportAsync(spawnLocation, PlayerTeleportEvent.TeleportCause.PLUGIN);
