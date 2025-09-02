@@ -1,8 +1,8 @@
 package com.goneworlds.core.agora.queue.join;
 
 import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
-import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
-import com.goneworlds.core.agora.queue.QueueHotbarAdapter;
+import com.goneworlds.core.agora.queue.QueueBinding;
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
@@ -21,22 +21,22 @@ public class QueueJoinEventListener implements Listener {
     private final HotbarService hotbarService;
     private final MenuService menuService;
     private final HeroSelectionRepository heroSelectionRepository;
-    private final QueueHotbarAdapter queueHotbarAdapter;
-    private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
+    private final Hotbar queueHotbar;
+    private final Hotbar idleHotbar;
 
     @Inject
     public QueueJoinEventListener(
             HotbarService hotbarService,
             MenuService menuService,
             HeroSelectionRepository heroSelectionRepository,
-            QueueHotbarAdapter queueHotbarAdapter,
-            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+            @QueueBinding Hotbar queueHotbar,
+            Hotbar idleHotbar
     ) {
         this.hotbarService = hotbarService;
         this.menuService = menuService;
         this.heroSelectionRepository = heroSelectionRepository;
-        this.queueHotbarAdapter = queueHotbarAdapter;
-        this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
+        this.queueHotbar = queueHotbar;
+        this.idleHotbar = idleHotbar;
     }
 
     @EventHandler
@@ -48,19 +48,19 @@ public class QueueJoinEventListener implements Listener {
         switch (event.getResult()) {
             case SUCCESS -> {
                 player.playSound(player, Sound.BLOCK_LEVER_CLICK, 0.5f, 1f);
-                this.hotbarService.giveHotbar(player, this.queueHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.queueHotbar);
             }
             case ONE_OR_MORE_PLAYERS_NO_HERO_SELECTION -> {
                 player.sendMessage(Component.text("One or more players do not have a hero selection.", NamedTextColor.RED));
-                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.idleHotbar);
             }
             case TWO_OR_MORE_PLAYERS_SAME_HERO_SELECTION -> {
                 player.sendMessage(Component.text("Two or more players have the same hero selection.", NamedTextColor.RED));
-                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.idleHotbar);
             }
             case INTERNAL_ERROR -> {
                 player.sendMessage(Component.text("An internal error occurred.", NamedTextColor.RED));
-                this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.idleHotbar);
             }
             default -> throw new IllegalStateException("Unexpected value: " + event.getResult());
         }

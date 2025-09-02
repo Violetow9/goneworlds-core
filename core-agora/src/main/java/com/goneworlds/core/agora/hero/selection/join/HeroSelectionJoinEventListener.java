@@ -1,6 +1,7 @@
 package com.goneworlds.core.agora.hero.selection.join;
 
-import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
+import com.goneworlds.core.agora.player.LobbyPlayerBinding;
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -15,15 +16,15 @@ import org.bukkit.event.Listener;
 
 public class HeroSelectionJoinEventListener implements Listener {
     private final HotbarService hotbarService;
-    private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
+    private final Hotbar hotbar;
 
     @Inject
     public HeroSelectionJoinEventListener(
             HotbarService hotbarService,
-            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter
+            @LobbyPlayerBinding Hotbar hotbar
     ) {
         this.hotbarService = hotbarService;
-        this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
+        this.hotbar = hotbar;
     }
 
     @EventHandler
@@ -33,11 +34,11 @@ public class HeroSelectionJoinEventListener implements Listener {
         switch (event.getResult()) {
             case PLAYER_NOT_GROUP_LEADER -> {
                 player.sendActionBar(Component.text("You must be the group leader to join the hero selection.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.hotbar);
             }
             case INTERNAL_ERROR -> {
                 player.sendActionBar(Component.text("An error occurred while joining the hero selection.", NamedTextColor.RED));
-                this.hotbarService.openHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.hotbar);
             }
         }
     }

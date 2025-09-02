@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.queue.leave;
 
-import com.goneworlds.core.agora.player.LobbyPlayerJoinHotbarAdapter;
-import com.goneworlds.core.agora.queue.QueueHotbarAdapter;
+import com.goneworlds.core.agora.queue.QueueBinding;
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
@@ -18,20 +18,20 @@ import org.bukkit.event.Listener;
 public class QueueLeaveEventListener implements Listener {
     private final HotbarService hotbarService;
     private final MenuService menuService;
-    private final LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter;
-    private final QueueHotbarAdapter queueHotbarAdapter;
+    private final Hotbar idleHotbar;
+    private final Hotbar queueHotbar;
 
     @Inject
     public QueueLeaveEventListener(
             HotbarService hotbarService,
             MenuService menuService,
-            LobbyPlayerJoinHotbarAdapter lobbyPlayerJoinHotbarAdapter,
-            QueueHotbarAdapter queueHotbarAdapter
+            Hotbar idleHotbar,
+            @QueueBinding Hotbar queueHotbar
     ) {
         this.hotbarService = hotbarService;
         this.menuService = menuService;
-        this.lobbyPlayerJoinHotbarAdapter = lobbyPlayerJoinHotbarAdapter;
-        this.queueHotbarAdapter = queueHotbarAdapter;
+        this.idleHotbar = idleHotbar;
+        this.queueHotbar = queueHotbar;
     }
 
     @EventHandler
@@ -40,10 +40,10 @@ public class QueueLeaveEventListener implements Listener {
         this.menuService.closeMenu(player);
 
         switch (event.getResult()) {
-            case SUCCESS -> this.hotbarService.giveHotbar(player, this.lobbyPlayerJoinHotbarAdapter);
+            case SUCCESS -> this.hotbarService.giveHotbar(player, this.idleHotbar);
             case INTERNAL_ERROR -> {
                 player.sendMessage(Component.text("An error occurred while leaving the queue.", NamedTextColor.RED));
-                this.hotbarService.giveHotbar(player, this.queueHotbarAdapter);
+                this.hotbarService.giveHotbar(player, this.queueHotbar);
             }
             default -> throw new IllegalStateException("Unexpected value: " + event.getResult());
         }

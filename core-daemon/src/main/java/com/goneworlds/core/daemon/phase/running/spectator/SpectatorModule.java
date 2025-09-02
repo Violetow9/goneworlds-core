@@ -2,7 +2,6 @@ package com.goneworlds.core.daemon.phase.running.spectator;
 
 import com.goneworlds.core.bukkit.hotbar.HashMapHotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
-import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
@@ -86,15 +85,8 @@ public class SpectatorModule extends AbstractModule {
     @Provides
     @Singleton
     @SpectatorBinding
-    public HotbarAdapter provideSpectatorHotbarAdapter(@SpectatorBinding Map<Integer, HotbarButtonAdapter> buttons) {
-        return new HashMapHotbarAdapter(buttons);
-    }
-
-    @Provides
-    @Singleton
-    @SpectatorBinding
-    public Hotbar provideSpectatorHotbar(@SpectatorBinding HotbarAdapter hotbarAdapter) {
-        return Hotbar.of(hotbarAdapter);
+    public Hotbar provideSpectatorHotbar(@SpectatorBinding Map<Integer, HotbarButtonAdapter> buttons) {
+        return Hotbar.of(new HashMapHotbarAdapter(buttons));
     }
 
     @ProvidesIntoSet

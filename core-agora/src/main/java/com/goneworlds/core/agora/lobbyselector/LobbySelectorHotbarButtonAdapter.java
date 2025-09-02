@@ -9,7 +9,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -32,15 +31,8 @@ public class LobbySelectorHotbarButtonAdapter implements HotbarButtonAdapter {
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.BEACON);
-        itemStack.editMeta(itemMeta -> itemMeta.displayName(
-                        Component.text("Lobby Selector", NamedTextColor.AQUA)
-                                .appendSpace()
-                                .ap
-                )
-        );
-        ItemMeta itemMeta = itemStack.getItemMeta();
-
-        itemStack.setItemMeta(itemMeta);
+        itemStack.editMeta(itemMeta ->
+                itemMeta.displayName(Component.text("Lobby Selector", NamedTextColor.AQUA)));
         return itemStack;
     }
 
