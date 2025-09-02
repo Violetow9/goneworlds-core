@@ -1,5 +1,6 @@
 package com.goneworlds.core.agora.queue.leave;
 
+import com.goneworlds.core.agora.player.LobbyPlayerBinding;
 import com.goneworlds.core.agora.queue.QueueBinding;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
@@ -25,7 +26,7 @@ public class QueueLeaveEventListener implements Listener {
     public QueueLeaveEventListener(
             HotbarService hotbarService,
             MenuService menuService,
-            Hotbar idleHotbar,
+            @LobbyPlayerBinding Hotbar idleHotbar,
             @QueueBinding Hotbar queueHotbar
     ) {
         this.hotbarService = hotbarService;

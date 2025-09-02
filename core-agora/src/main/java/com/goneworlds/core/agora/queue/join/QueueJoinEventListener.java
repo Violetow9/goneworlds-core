@@ -1,6 +1,7 @@
 package com.goneworlds.core.agora.queue.join;
 
 import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
+import com.goneworlds.core.agora.player.LobbyPlayerBinding;
 import com.goneworlds.core.agora.queue.QueueBinding;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
@@ -30,7 +31,7 @@ public class QueueJoinEventListener implements Listener {
             MenuService menuService,
             HeroSelectionRepository heroSelectionRepository,
             @QueueBinding Hotbar queueHotbar,
-            Hotbar idleHotbar
+            @LobbyPlayerBinding Hotbar idleHotbar
     ) {
         this.hotbarService = hotbarService;
         this.menuService = menuService;
