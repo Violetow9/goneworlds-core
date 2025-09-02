@@ -10,6 +10,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.UUID;
 
@@ -23,6 +24,11 @@ public class HotbarEventListener implements Listener {
     @Inject
     public HotbarEventListener(HotbarRepository hotbarRepository) {
         this.hotbarRepository = hotbarRepository;
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        this.hotbarRepository.removeHotbar(event.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.LOW)

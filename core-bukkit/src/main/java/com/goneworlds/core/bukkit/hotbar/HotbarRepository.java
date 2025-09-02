@@ -18,10 +18,6 @@ public class HotbarRepository {
         return Optional.ofNullable(this.hotbars.get(playerId));
     }
 
-    public boolean hasHotbar(@NotNull UUID playerId) {
-        return this.hotbars.containsKey(playerId);
-    }
-
     public void addHotbar(@NotNull UUID playerId, @NotNull HotbarEntry hotbar) {
         this.hotbars.put(playerId, hotbar);
     }
@@ -29,5 +25,4 @@ public class HotbarRepository {
     public void removeHotbar(@NotNull UUID playerId) {
         this.hotbars.remove(playerId);
     }
-
 }
