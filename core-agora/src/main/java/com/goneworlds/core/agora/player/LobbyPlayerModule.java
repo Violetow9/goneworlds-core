@@ -17,9 +17,6 @@ public class LobbyPlayerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(LobbyPlayerJoinHotbarAdapter.class)
-                .in(Singleton.class);
-
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(LobbyPlayerEventListener.class)
