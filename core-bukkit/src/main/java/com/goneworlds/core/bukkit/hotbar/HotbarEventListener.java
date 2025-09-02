@@ -1,5 +1,7 @@
 package com.goneworlds.core.bukkit.hotbar;
 
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -8,28 +10,38 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.UUID;
-import java.util.function.Consumer;
 
 /**
  * Created by Violetow9 on 08/12/2024
  */
 
 public class HotbarEventListener implements Listener {
-    private final HotbarContentsRepository hotbarContentsRepository;
+    private final HotbarRepository hotbarRepository;
 
     @Inject
-    public HotbarEventListener(HotbarContentsRepository hotbarContentsRepository) {
-        this.hotbarContentsRepository = hotbarContentsRepository;
+    public HotbarEventListener(HotbarRepository hotbarRepository) {
+        this.hotbarRepository = hotbarRepository;
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        this.hotbarRepository.removeHotbar(event.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.LOW)
     public void onClick(InventoryClickEvent event) {
         UUID playerId = event.getWhoClicked().getUniqueId();
-        if (this.hotbarContentsRepository.contains(playerId)) {
-            event.setCancelled(true);
+        HotbarEntry entry = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (entry == null) {
+            return;
         }
+        if (entry.hotbar().allowItemInteraction()) {
+            return;
+        }
+        event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -39,21 +51,22 @@ public class HotbarEventListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        UUID userId = player.getUniqueId();
+        UUID playerId = player.getUniqueId();
 
-        HotbarContents contents = this.hotbarContentsRepository.get(userId).orElse(null);
-        if (contents == null) {
+        HotbarEntry entry = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (entry == null) {
             return;
         }
 
         int itemSlot = player.getInventory().getHeldItemSlot();
-        Consumer<HotbarButtonClickContext> clickConsumer = contents.get(itemSlot).orElse(null);
-        if (clickConsumer == null) {
+        HotbarButtonAdapter button = entry.contents().get(itemSlot).orElse(null);
+
+        if (button == null) {
             return;
         }
 
         HotbarButtonClickContext clickContext = new HotbarButtonClickContext(player, event.getAction());
-        clickConsumer.accept(clickContext);
+        button.onClick(clickContext);
 
         event.setCancelled(true);
 

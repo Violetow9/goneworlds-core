@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.hotbar;
+package com.goneworlds.core.bukkit.hotbar.button;
 
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

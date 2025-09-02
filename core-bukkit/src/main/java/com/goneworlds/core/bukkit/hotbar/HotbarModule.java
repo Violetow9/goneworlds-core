@@ -13,10 +13,14 @@ public class HotbarModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(HotbarContentsRepository.class).to(InMemoryHotbarContentsRepository.class).in(Singleton.class);
-        bind(HotbarService.class).to(DefaultHotbarService.class).in(Singleton.class);
+        bind(HotbarRepository.class)
+                .in(Singleton.class);
+        bind(HotbarService.class)
+                .in(Singleton.class);
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder.addBinding().to(HotbarEventListener.class).in(Singleton.class);
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(HotbarEventListener.class)
+                .in(Singleton.class);
     }
 }

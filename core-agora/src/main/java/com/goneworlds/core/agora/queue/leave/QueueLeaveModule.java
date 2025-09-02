@@ -24,7 +24,7 @@ public class QueueLeaveModule extends AbstractModule {
 
         bind(QueueLeaveHotbarButtonAdapter.class)
                 .in(Singleton.class);
-        
+
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("queue_entry_member_leave")
                 .to(QueueEntryMemberLeaveRabbitConsumer.class)

@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.phase.running.spectator;
 
+import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.google.inject.Inject;
 import org.bukkit.GameMode;
@@ -15,15 +16,15 @@ import org.bukkit.potion.PotionEffectType;
 
 public class SpectatorToggleOnListener implements Listener {
     private final HotbarService hotbarService;
-    private final SpectatorHotbarAdapter spectatorHotbarAdapter;
+    private final Hotbar hotbar;
 
     @Inject
     public SpectatorToggleOnListener(
             HotbarService hotbarService,
-            SpectatorHotbarAdapter spectatorHotbarAdapter
+            @SpectatorBinding Hotbar hotbar
     ) {
         this.hotbarService = hotbarService;
-        this.spectatorHotbarAdapter = spectatorHotbarAdapter;
+        this.hotbar = hotbar;
     }
 
     @EventHandler
@@ -41,6 +42,6 @@ public class SpectatorToggleOnListener implements Listener {
         player.clearTitle();
         player.clearActivePotionEffects();
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, Integer.MAX_VALUE, false, false, false));
-        this.hotbarService.openHotbar(player, this.spectatorHotbarAdapter);
+        this.hotbarService.giveHotbar(player, this.hotbar);
     }
 }

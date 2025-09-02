@@ -6,16 +6,17 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 12/16/24
  */
 
-public interface Hotbar {
-    void add(@NotNull HotbarButton button);
+public record Hotbar(
+        int heldItemSlot,
+        boolean allowItemInteraction,
+        @NotNull HotbarAdapter adapter
+) {
 
-    void add(@NotNull HotbarButtonAdapter buttonAdapter);
+    public static @NotNull Hotbar of(int heldItemSlot, boolean allowItemInteraction, @NotNull HotbarAdapter adapter) {
+        return new Hotbar(heldItemSlot, allowItemInteraction, adapter);
+    }
 
-    void set(int slot, @NotNull HotbarButton button);
-
-    void set(int slot, @NotNull HotbarButtonAdapter buttonAdapter);
-
-    void remove(int slot);
-
-    void clear();
+    public static @NotNull Hotbar of(@NotNull HotbarAdapter adapter) {
+        return of(0, false, adapter);
+    }
 }
