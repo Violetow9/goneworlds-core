@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.hero.selection.join;
 
-import com.goneworlds.core.bukkit.hotbar.HotbarButtonAdapter;
-import com.goneworlds.core.bukkit.hotbar.HotbarButtonClickContext;
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

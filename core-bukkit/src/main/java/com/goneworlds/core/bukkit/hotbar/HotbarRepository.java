@@ -12,9 +12,9 @@ import java.util.UUID;
  */
 
 public class HotbarRepository {
-    private final Map<UUID, Hotbar> hotbars = new HashMap<>();
+    private final Map<UUID, HotbarEntry> hotbars = new HashMap<>();
 
-    public @NotNull Optional<Hotbar> getHotbar(@NotNull UUID playerId) {
+    public @NotNull Optional<HotbarEntry> getHotbar(@NotNull UUID playerId) {
         return Optional.ofNullable(this.hotbars.get(playerId));
     }
 
@@ -22,7 +22,7 @@ public class HotbarRepository {
         return this.hotbars.containsKey(playerId);
     }
 
-    public void addHotbar(@NotNull UUID playerId, @NotNull Hotbar hotbar) {
+    public void addHotbar(@NotNull UUID playerId, @NotNull HotbarEntry hotbar) {
         this.hotbars.put(playerId, hotbar);
     }
 

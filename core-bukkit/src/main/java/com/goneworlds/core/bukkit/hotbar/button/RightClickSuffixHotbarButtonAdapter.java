@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.hotbar;
+package com.goneworlds.core.bukkit.hotbar.button;
 
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;

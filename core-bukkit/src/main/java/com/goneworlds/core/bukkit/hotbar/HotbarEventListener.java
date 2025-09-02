@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.hotbar;
 
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -26,11 +27,11 @@ public class HotbarEventListener implements Listener {
     @EventHandler(priority = EventPriority.LOW)
     public void onClick(InventoryClickEvent event) {
         UUID playerId = event.getWhoClicked().getUniqueId();
-        Hotbar hotbar = this.hotbarRepository.getHotbar(playerId).orElse(null);
-        if (hotbar == null) {
+        HotbarEntry entry = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (entry == null) {
             return;
         }
-        if (hotbar.allowItemInteraction()) {
+        if (entry.hotbar().allowItemInteraction()) {
             return;
         }
         event.setCancelled(true);
@@ -45,20 +46,20 @@ public class HotbarEventListener implements Listener {
         Player player = event.getPlayer();
         UUID playerId = player.getUniqueId();
 
-        Hotbar hotbar = this.hotbarRepository.getHotbar(playerId).orElse(null);
-        if (hotbar == null) {
+        HotbarEntry entry = this.hotbarRepository.getHotbar(playerId).orElse(null);
+        if (entry == null) {
             return;
         }
 
         int itemSlot = player.getInventory().getHeldItemSlot();
-        HotbarButton button = hotbar.contents().get(itemSlot).orElse(null);
+        HotbarButton button = entry.contents().get(itemSlot).orElse(null);
 
         if (button == null) {
             return;
         }
 
         HotbarButtonClickContext clickContext = new HotbarButtonClickContext(player, event.getAction());
-        button.clickConsumer().accept(clickContext);
+        button.clickHandler().accept(clickContext);
 
         event.setCancelled(true);
 

@@ -2,8 +2,6 @@ package com.goneworlds.core.agora.lobbyselector;
 
 import com.goneworlds.core.bukkit.hotbar.HashMapHotbarContents;
 import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
-import com.goneworlds.core.bukkit.hotbar.HotbarButton;
-import com.goneworlds.core.bukkit.hotbar.HotbarOptions;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;

@@ -2,7 +2,10 @@ package com.goneworlds.core.agora.queue.leave;
 
 import com.goneworlds.core.agora.hotbar.LobbyHotbar;
 import com.goneworlds.core.agora.hotbar.LobbyHotbarBinding;
-import com.goneworlds.core.bukkit.hotbar.*;
+import com.goneworlds.core.bukkit.hotbar.HashMapHotbarAdapter;
+import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
+import com.goneworlds.core.bukkit.hotbar.button.RightClickSuffixHotbarButtonAdapter;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;

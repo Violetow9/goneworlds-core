@@ -8,9 +8,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface HotbarAdapter {
-    void execute(
-            @NotNull Player player,
-            @NotNull HotbarOptions options,
-            @NotNull HashMapHotbarContents contents
-    );
+    void execute(@NotNull Player player, @NotNull HotbarContents contents);
 }

@@ -2,7 +2,6 @@ package com.goneworlds.core.daemon.phase.running.spectator;
 
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarAdapter;
-import com.goneworlds.core.bukkit.hotbar.HotbarButton;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

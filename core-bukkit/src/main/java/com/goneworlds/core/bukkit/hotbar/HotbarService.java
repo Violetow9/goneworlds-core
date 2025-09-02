@@ -17,31 +17,21 @@ public class HotbarService {
         this.hotbarRepository = hotbarRepository;
     }
 
-    public @NotNull HotbarBuilder create() {
-        return
-    }
-
-    public void giveHotbar(@NotNull Player player, @NotNull HotbarAdapter hotbarAdapter) {
+    public void giveHotbar(@NotNull Player player, @NotNull Hotbar hotbar) {
         Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(hotbarAdapter);
+        Preconditions.checkNotNull(hotbar);
         Preconditions.checkArgument(player.isConnected());
 
         this.hotbarRepository.removeHotbar(player.getUniqueId());
         player.getInventory().clear();
 
         HotbarInventory inventory = new BukkitHotbarInventory(player.getInventory());
-        HotbarOptions options = new HotbarOptions();
-        HashMapHotbarContents contents = new HashMapHotbarContents(inventory);
+        HotbarContents contents = new HashMapHotbarContents(player, inventory);
+        HotbarEntry entry = new HotbarEntry(player.getUniqueId(), hotbar, contents);
 
-        hotbarAdapter.execute(player, options, contents);
+        this.hotbarRepository.addHotbar(player.getUniqueId(), entry);
 
-        Hotbar hotbar = new Hotbar(options.
-                getHeldItemSlot(),
-                options.isAllowItemInteraction(),
-                contents
-        );
-
-        this.hotbarRepository.addHotbar(player.getUniqueId(), hotbar);
+        hotbar.adapter().execute(player, contents);
         player.updateInventory();
     }
 

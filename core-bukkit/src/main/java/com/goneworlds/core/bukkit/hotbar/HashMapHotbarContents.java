@@ -1,15 +1,17 @@
 package com.goneworlds.core.bukkit.hotbar;
 
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
+import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Consumer;
 
 /**
  * Created by Violetow9 on 17/12/2024
@@ -17,20 +19,18 @@ import java.util.function.Consumer;
 
 @RequiredArgsConstructor
 public class HashMapHotbarContents implements HotbarContents {
+    private final Player player;
     private final HotbarInventory inventory;
-    private final Map<Integer, HotbarButton> buttons = new HashMap<>();
+    private final Map<Integer, HotbarButtonAdapter> buttons = new HashMap<>();
 
     @Override
-    public void set(int slot, @NotNull HotbarButton button) {
-        this.buttons.put(slot, button);
-        this.inventory.set(slot, button.itemSupplier().get());
-    }
+    public void set(int slot, @NotNull HotbarButtonAdapter buttonAdapter) {
+        Preconditions.checkArgument(slot >= 0);
+        Preconditions.checkArgument(slot < this.inventory.size());
+        Preconditions.checkNotNull(buttonAdapter);
 
-    @Override
-    public void set(int slot, @NotNull Consumer<HotbarButtonBuilder> buttonBuilderConsumer) {
-        HotbarButtonBuilder buttonBuilder = null;
-        buttonBuilderConsumer.accept(buttonBuilder);
-        this.set(slot, buttonBuilder.build());
+        this.buttons.put(slot, buttonAdapter);
+        this.inventory.set(slot, buttonAdapter.getItem(this.player));
     }
 
     @Override
@@ -40,7 +40,7 @@ public class HashMapHotbarContents implements HotbarContents {
     }
 
     @Override
-    public @NotNull Optional<HotbarButton> get(int slot) {
+    public @NotNull Optional<HotbarButtonAdapter> get(int slot) {
         return Optional.ofNullable(this.buttons.get(slot));
     }
 
@@ -56,12 +56,12 @@ public class HashMapHotbarContents implements HotbarContents {
     }
 
     @Override
-    public @NotNull Map<Integer, HotbarButton> asMap() {
+    public @NotNull Map<Integer, HotbarButtonAdapter> asMap() {
         return ImmutableMap.copyOf(this.buttons);
     }
 
     @Override
-    public @NotNull Iterator<HotbarButton> iterator() {
+    public @NotNull Iterator<HotbarButtonAdapter> iterator() {
         return ImmutableList.copyOf(this.buttons.values()).iterator();
     }
 }

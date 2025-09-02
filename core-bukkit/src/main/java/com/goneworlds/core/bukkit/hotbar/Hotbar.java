@@ -9,6 +9,14 @@ import org.jetbrains.annotations.NotNull;
 public record Hotbar(
         int heldItemSlot,
         boolean allowItemInteraction,
-        @NotNull HashMapHotbarContents contents
+        @NotNull HotbarAdapter adapter
 ) {
+
+    public static @NotNull Hotbar of(int heldItemSlot, boolean allowItemInteraction, @NotNull HotbarAdapter adapter) {
+        return new Hotbar(heldItemSlot, allowItemInteraction, adapter);
+    }
+
+    public static @NotNull Hotbar of(@NotNull HotbarAdapter adapter) {
+        return of(0, false, adapter);
+    }
 }
