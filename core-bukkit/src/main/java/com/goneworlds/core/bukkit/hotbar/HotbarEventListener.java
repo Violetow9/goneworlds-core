@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.hotbar;
 
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -52,14 +53,14 @@ public class HotbarEventListener implements Listener {
         }
 
         int itemSlot = player.getInventory().getHeldItemSlot();
-        HotbarButton button = entry.contents().get(itemSlot).orElse(null);
+        HotbarButtonAdapter button = entry.contents().get(itemSlot).orElse(null);
 
         if (button == null) {
             return;
         }
 
         HotbarButtonClickContext clickContext = new HotbarButtonClickContext(player, event.getAction());
-        button.clickHandler().accept(clickContext);
+        button.onClick(clickContext);
 
         event.setCancelled(true);
 
