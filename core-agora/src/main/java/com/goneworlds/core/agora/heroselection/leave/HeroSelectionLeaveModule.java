@@ -1,6 +1,5 @@
 package com.goneworlds.core.agora.heroselection.leave;
 
-import com.goneworlds.core.agora.heroselection.join.HeroSelectionJoinEventListener;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
@@ -22,7 +21,7 @@ public class HeroSelectionLeaveModule extends AbstractModule {
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
         listenerMultibinder
                 .addBinding()
-                .to(HeroSelectionJoinEventListener.class)
+                .to(HeroSelectionLeaveEventListener.class)
                 .in(Singleton.class);
         listenerMultibinder
                 .addBinding()
