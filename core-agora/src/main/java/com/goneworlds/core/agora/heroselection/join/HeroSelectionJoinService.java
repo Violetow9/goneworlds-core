@@ -1,6 +1,7 @@
 package com.goneworlds.core.agora.heroselection.join;
 
 import com.goneworlds.core.agora.heroselection.HeroSelection;
+import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.bukkit.player.PlayerPendingService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
@@ -24,6 +25,7 @@ public class HeroSelectionJoinService {
     private final PluginManager pluginManager;
     private final TaskService taskService;
     private final PlayerPendingService playerPendingService;
+    private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionJoinStrategy heroSelectionJoinStrategy;
 
     @Inject
@@ -31,11 +33,13 @@ public class HeroSelectionJoinService {
             PluginManager pluginManager,
             TaskService taskService,
             PlayerPendingService playerPendingService,
+            HeroSelectionRepository heroSelectionRepository,
             HeroSelectionJoinStrategy heroSelectionJoinStrategy
     ) {
         this.pluginManager = pluginManager;
         this.taskService = taskService;
         this.playerPendingService = playerPendingService;
+        this.heroSelectionRepository = heroSelectionRepository;
         this.heroSelectionJoinStrategy = heroSelectionJoinStrategy;
     }
 
@@ -77,10 +81,12 @@ public class HeroSelectionJoinService {
 
                             LOGGER.info("Player {} joined hero selection: {}", player.getName(), heroSelection);
 
+                            this.heroSelectionRepository.save(heroSelection);
                             this.pluginManager.callEvent(new HeroSelectionJoinEvent(
                                     player,
                                     heroSelection)
                             );
+
                         }).execute()
                 );
     }

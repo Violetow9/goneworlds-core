@@ -18,7 +18,6 @@ import org.bukkit.event.Listener;
  */
 
 public class HeroSelectionJoinEventListener implements Listener {
-    private final PlayerPendingService playerPendingService;
     private final MenuService menuService;
     private final QueueJoinService queueJoinService;
     private final HeroSelectionRepository heroSelectionRepository;
@@ -34,7 +33,6 @@ public class HeroSelectionJoinEventListener implements Listener {
             HeroSelectionLeaveService heroSelectionLeaveService,
             HeroSelectionFiller heroSelectionFiller
     ) {
-        this.playerPendingService = playerPendingService;
         this.menuService = menuService;
         this.queueJoinService = queueJoinService;
         this.heroSelectionFiller = heroSelectionFiller;
@@ -47,8 +45,6 @@ public class HeroSelectionJoinEventListener implements Listener {
         Player player = event.getPlayer();
         HeroSelection heroSelection = event.getHeroSelection();
 
-        this.playerPendingService.removePending(player.getUniqueId());
-        this.heroSelectionRepository.save(heroSelection);
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.menuService,
                 this.queueJoinService,
