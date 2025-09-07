@@ -4,8 +4,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
-import com.google.inject.multibindings.Multibinder;
-import org.bukkit.event.Listener;
 
 /**
  * Created by Violetow9 on 08/01/2025
@@ -23,20 +21,6 @@ public class HeroSelectionJoinModule extends AbstractModule {
                 .in(Singleton.class);
 
         bind(HeroSelectionJoinService.class)
-                .in(Singleton.class);
-
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder
-                .addBinding()
-                .to(PlayerHeroSelectionJoinListener.class)
-                .in(Singleton.class);
-        listenerMultibinder
-                .addBinding()
-                .to(HeroSelectionJoinFailEventListener.class)
-                .in(Singleton.class);
-        listenerMultibinder
-                .addBinding()
-                .to(HeroSelectionJoinEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

@@ -63,39 +63,7 @@ public class HeroSelectionJoinService {
 
                             joinHandler.joinHeroSelection(player);
                         }).execute()
-                )
-                .whenComplete((heroSelection, throwable) ->
-                        this.taskService.newSyncTask(() -> {
-
-
-                            if (throwable instanceof HeroSelectionJoinNotLeaderException) {
-                                this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
-                                        player,
-                                        HeroSelectionJoinFailReason.PLAYER_NOT_GROUP_LEADER
-                                ));
-                                return;
-                            }
-
-                            if (throwable != null) {
-                                LOGGER.error("Failed to join hero selection for player {}: {}",
-                                        player.getName(), throwable.getMessage(), throwable
-                                );
-                                this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
-                                        player,
-                                        HeroSelectionJoinFailReason.INTERNAL_ERROR
-                                ));
-                                return;
-                            }
-
-                            LOGGER.info("Player {} joined hero selection: {}", player.getName(), heroSelection);
-
-
-                            this.pluginManager.callEvent(new HeroSelectionJoinEvent(
-                                    player,
-                                    heroSelection)
-                            );
-
-                        }).execute());
+                );
     }
 
     public void leaderJoinHeroSelection(
