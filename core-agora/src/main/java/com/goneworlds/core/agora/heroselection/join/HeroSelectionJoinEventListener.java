@@ -2,7 +2,6 @@ package com.goneworlds.core.agora.heroselection.join;
 
 import com.goneworlds.core.agora.heroselection.HeroSelection;
 import com.goneworlds.core.agora.heroselection.HeroSelectionFiller;
-import com.goneworlds.core.agora.heroselection.HeroSelectionMenuAdapter;
 import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
@@ -18,11 +17,7 @@ import org.bukkit.event.Listener;
  */
 
 public class HeroSelectionJoinEventListener implements Listener {
-    private final MenuService menuService;
-    private final QueueJoinService queueJoinService;
-    private final HeroSelectionRepository heroSelectionRepository;
-    private final HeroSelectionLeaveService heroSelectionLeaveService;
-    private final HeroSelectionFiller heroSelectionFiller;
+
 
     @Inject
     public HeroSelectionJoinEventListener(
@@ -45,13 +40,6 @@ public class HeroSelectionJoinEventListener implements Listener {
         Player player = event.getPlayer();
         HeroSelection heroSelection = event.getHeroSelection();
 
-        this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
-                this.menuService,
-                this.queueJoinService,
-                this.heroSelectionRepository,
-                this.heroSelectionLeaveService,
-                this.heroSelectionFiller,
-                heroSelection
-        ));
+
     }
 }

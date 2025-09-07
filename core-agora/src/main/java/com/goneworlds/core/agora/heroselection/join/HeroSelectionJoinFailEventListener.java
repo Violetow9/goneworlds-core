@@ -31,10 +31,7 @@ public class HeroSelectionJoinFailEventListener implements Listener {
     public void onFail(HeroSelectionJoinFailEvent event) {
         Player player = event.getPlayer();
         switch (event.getReason()) {
-            case PLAYER_NOT_GROUP_LEADER -> player.sendMessage(Component.text(
-                    "You must be the group leader to join the hero selection.",
-                    NamedTextColor.RED
-            ));
+            case PLAYER_NOT_GROUP_LEADER -> ;
             case INTERNAL_ERROR -> player.sendMessage(Component.text(
                     "An internal error occurred while trying to join the hero selection. Please try again later.",
                     NamedTextColor.RED
@@ -45,7 +42,7 @@ public class HeroSelectionJoinFailEventListener implements Listener {
             ));
         }
 
-        this.menuService.closeMenu(player);
+
         //this.hotbarService.openHotbar(player, this.hotbarAdapter);
     }
 }

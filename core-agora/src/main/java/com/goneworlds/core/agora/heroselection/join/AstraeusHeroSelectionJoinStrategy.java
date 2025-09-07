@@ -7,8 +7,6 @@ import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinRequest
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinResponse;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -18,25 +16,29 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrategy {
-    private static final Logger LOGGER = LoggerFactory.getLogger(AstraeusHeroSelectionJoinStrategy.class);
-
     private final GrpcService grpcService;
     private final HeroSelectionJoinMapper heroSelectionJoinMapper;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub;
+    private final InternalErrorHeroSelectionJoinHandler internalErrorHeroSelectionJoinHandler;
+    private final NotGroupLeaderHeroSelectionJoinHandler notGroupLeaderHeroSelectionJoinHandler;
 
     @Inject
     public AstraeusHeroSelectionJoinStrategy(
             GrpcService grpcService,
             HeroSelectionJoinMapper heroSelectionJoinMapper,
-            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub,
+            InternalErrorHeroSelectionJoinHandler internalErrorHeroSelectionJoinHandler,
+            NotGroupLeaderHeroSelectionJoinHandler notGroupLeaderHeroSelectionJoinHandler
     ) {
         this.grpcService = grpcService;
         this.heroSelectionJoinMapper = heroSelectionJoinMapper;
         this.stub = stub;
+        this.internalErrorHeroSelectionJoinHandler = internalErrorHeroSelectionJoinHandler;
+        this.notGroupLeaderHeroSelectionJoinHandler = notGroupLeaderHeroSelectionJoinHandler;
     }
 
     @Override
-    public @NotNull CompletableFuture<HeroSelection> join(@NotNull UUID playerId) {
+    public @NotNull CompletableFuture<HeroSelectionJoinHandler> join(@NotNull UUID playerId) {
         JoinRequest request = JoinRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .build();
@@ -45,11 +47,11 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                 .thenApply(joinResponse -> {
                     JoinResponse.ResponseCase responseCase = joinResponse.getResponseCase();
                     return switch (responseCase) {
-                        case RESPONSE_NOT_SET -> throw new IllegalStateException("Response not set in JoinResponse");
-                        case NOT_GROUP_LEADER -> throw new HeroSelectionJoinNotLeaderException();
+                        case RESPONSE_NOT_SET -> this.internalErrorHeroSelectionJoinHandler;
+                        case NOT_GROUP_LEADER -> this.notGroupLeaderHeroSelectionJoinHandler;
                         case JOINED -> {
-                            LOGGER.info("LeaderId: {}", joinResponse.getJoined().getLeaderId());
-                            yield this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
+                            HeroSelection heroSelection = this.heroSelectionJoinMapper.fromProto(playerId, joinResponse.getJoined());
+                            yield new SuccessHeroSelectionJoinHandler(heroSelection);
                         }
                         default -> throw new IllegalStateException("Unexpected response case: " + responseCase);
                     };

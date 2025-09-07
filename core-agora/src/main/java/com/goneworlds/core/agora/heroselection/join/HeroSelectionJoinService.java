@@ -52,13 +52,21 @@ public class HeroSelectionJoinService {
 
         this.heroSelectionJoinStrategy.join(playerId)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .whenComplete((heroSelection, throwable) ->
+                .exceptionally(throwable -> new InternalErrorHeroSelectionJoinHandler())
+                .thenAccept(joinHandler ->
                         this.taskService.newSyncTask(() -> {
                             this.playerPendingService.removePending(playerId);
 
                             if (!player.isConnected()) {
                                 return;
                             }
+
+                            joinHandler.joinHeroSelection(player);
+                        }).execute()
+                )
+                .whenComplete((heroSelection, throwable) ->
+                        this.taskService.newSyncTask(() -> {
+
 
                             if (throwable instanceof HeroSelectionJoinNotLeaderException) {
                                 this.pluginManager.callEvent(new HeroSelectionJoinFailEvent(
@@ -81,14 +89,13 @@ public class HeroSelectionJoinService {
 
                             LOGGER.info("Player {} joined hero selection: {}", player.getName(), heroSelection);
 
-                            this.heroSelectionRepository.save(heroSelection);
+
                             this.pluginManager.callEvent(new HeroSelectionJoinEvent(
                                     player,
                                     heroSelection)
                             );
 
-                        }).execute()
-                );
+                        }).execute());
     }
 
     public void leaderJoinHeroSelection(

@@ -1,6 +1,5 @@
 package com.goneworlds.core.agora.heroselection.join;
 
-import com.goneworlds.core.agora.heroselection.HeroSelection;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,5 +10,5 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface HeroSelectionJoinStrategy {
-    @NotNull CompletableFuture<HeroSelection> join(@NotNull UUID playerId);
+    @NotNull CompletableFuture<HeroSelectionJoinHandler> join(@NotNull UUID playerId);
 }
