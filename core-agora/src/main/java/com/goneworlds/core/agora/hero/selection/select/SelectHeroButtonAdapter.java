@@ -3,7 +3,6 @@ package com.goneworlds.core.agora.hero.selection.select;
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.bukkit.menu.MenuButton;
-import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -19,7 +18,7 @@ import java.util.List;
  */
 
 @RequiredArgsConstructor
-public class SelectHeroButtonAdapter implements MenuButtonAdapter {
+public class SelectHeroButtonAdapter {
     private final SelectHeroService selectHeroService;
     private final HeroSelection heroSelection;
     private final Hero hero;

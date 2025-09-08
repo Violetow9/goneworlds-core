@@ -15,7 +15,10 @@ public class MenuButtonEventListener implements Listener {
     private final MenuButtonService menuButtonService;
 
     @Inject
-    public MenuButtonEventListener(MenuRepository menuRepository, MenuButtonService menuButtonService) {
+    public MenuButtonEventListener(
+            MenuRepository menuRepository,
+            MenuButtonService menuButtonService
+    ) {
         this.menuRepository = menuRepository;
         this.menuButtonService = menuButtonService;
     }
@@ -34,10 +37,7 @@ public class MenuButtonEventListener implements Listener {
             return;
         }
 
-        MenuButtonClick buttonClick = new MenuButtonClick(event.getClick(),
-                event.getAction(), event.getSlotType(),
-                event.getSlot(), event.getRawSlot(), event.getHotbarButton());
-
+        MenuButtonClick buttonClick = MenuButtonClick.fromEvent(event);
         if (this.menuButtonService.handleClick(player, buttonClick)) {
             event.setCancelled(true);
         }

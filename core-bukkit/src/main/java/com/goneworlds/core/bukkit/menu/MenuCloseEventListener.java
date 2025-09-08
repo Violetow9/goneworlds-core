@@ -16,7 +16,10 @@ public class MenuCloseEventListener implements Listener {
     private final MenuCloseService menuCloseService;
 
     @Inject
-    public MenuCloseEventListener(MenuRepository menuRepository, MenuCloseService menuCloseService) {
+    public MenuCloseEventListener(
+            MenuRepository menuRepository,
+            MenuCloseService menuCloseService
+    ) {
         this.menuRepository = menuRepository;
         this.menuCloseService = menuCloseService;
     }

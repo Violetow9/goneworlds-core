@@ -3,7 +3,6 @@ package com.goneworlds.core.agora.hero.selection.confirm;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
 import com.goneworlds.core.bukkit.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -19,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class HeroSelectionWaitConfirmButton implements MenuButtonAdapter {
+public class HeroSelectionWaitConfirmButton {
     private final HeroSelectionConfirmService heroSelectionConfirmService;
     private final Menu menu;
     private final HeroSelection heroSelection;

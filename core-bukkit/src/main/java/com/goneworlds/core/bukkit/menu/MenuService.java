@@ -21,9 +21,11 @@ public class MenuService {
     private final BukkitInventoryFactory bukkitInventoryFactory;
 
     @Inject
-    public MenuService(MenuSlotConverter menuSlotConverter,
-                       MenuRepository menuRepository,
-                       BukkitInventoryFactory bukkitInventoryFactory) {
+    public MenuService(
+            MenuSlotConverter menuSlotConverter,
+            MenuRepository menuRepository,
+            BukkitInventoryFactory bukkitInventoryFactory
+    ) {
         this.menuSlotConverter = menuSlotConverter;
         this.menuRepository = menuRepository;
         this.bukkitInventoryFactory = bukkitInventoryFactory;
@@ -34,39 +36,35 @@ public class MenuService {
         return this.menuRepository.findByPlayerId(playerId);
     }
 
-    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuConfig menuConfig) {
+    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
-        Preconditions.checkNotNull(menuConfig);
+        Preconditions.checkNotNull(menuAdapter);
 
-        int columns = 9;
-        int rows = menuConfig.rows();
-        Inventory inventory = this.bukkitInventoryFactory.createChestInventory(columns * rows, menuConfig.title());
+        Inventory inventory = this.bukkitInventoryFactory.createChestInventory(
+                9 * menuAdapter.options().rows(),
+                menuAdapter.titleProvider().getTitle(player)
+        );
         InventoryView inventoryView = player.openInventory(inventory);
         if (inventoryView == null) {
             throw new IllegalStateException();
         }
 
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
-        MenuContents menuContents = new DefaultMenuContents();
+        MenuContents menuContents = new HashMapMenuContents();
 
-        Menu menu = new DefaultMenu(player, columns, rows, this.menuSlotConverter, menuInventory, menuContents);
+        Menu menu = new DefaultMenu(
+                player,
+                9,
+                menuAdapter.options().rows(),
+                this.menuSlotConverter,
+                menuInventory,
+                menuContents
+        );
 
         MenuEntry menuEntry = new MenuEntry(player.getUniqueId(), menu, menuContents, menuConfig.isCloseable(), menuConfig.closeHandler(), inventoryView);
         this.menuRepository.save(player.getUniqueId(), menuEntry);
 
-        return menu;
-    }
-
-    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
-        MenuConfig config = new MenuConfig(
-                menuAdapter.getTitle(player),
-                menuAdapter.getRows(),
-                menuAdapter::onClose,
-                menuAdapter.isCloseable()
-        );
-        Menu menu = openMenu(player, config);
-        menuAdapter.onOpen(player, menu);
         return menu;
     }
 

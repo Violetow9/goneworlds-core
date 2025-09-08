@@ -1,26 +1,29 @@
 package com.goneworlds.core.bukkit.menu;
 
-import net.kyori.adventure.text.Component;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
-public interface MenuAdapter {
-    default int getRows() {
-        return 6;
+public record MenuAdapter(
+        @NotNull MenuOptions options,
+        @NotNull MenuTitleProvider titleProvider,
+        @NotNull MenuOpenHandler openHandler
+) {
+
+    public static @NotNull MenuAdapter of(
+            @NotNull MenuOptions options,
+            @NotNull MenuTitleProvider titleProvider,
+            @NotNull MenuOpenHandler openHandler
+    ) {
+        return new MenuAdapter(options, titleProvider, openHandler);
     }
 
-    @NotNull Component getTitle(@NotNull Player player);
-
-    void onOpen(@NotNull Player player, @NotNull Menu menu);
-
-    default void onClose(@NotNull Player player) {
-    }
-
-    default boolean isCloseable() {
-        return true;
+    public static @NotNull MenuAdapter of(
+            @NotNull MenuTitleProvider titleProvider,
+            @NotNull MenuOpenHandler openHandler
+    ) {
+        return new MenuAdapter(MenuOptions.DEFAULT_OPTIONS, titleProvider, openHandler);
     }
 }

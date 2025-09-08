@@ -13,18 +13,32 @@ public class MenuModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(BukkitInventoryFactory.class).in(Singleton.class);
+        bind(BukkitInventoryFactory.class)
+                .in(Singleton.class);
+
         bind(MenuRepository.class)
                 .to(InMemoryMenuRepository.class)
                 .in(Singleton.class);
-        bind(MenuSlotConverter.class).toInstance(new MenuSlotConverter(9));
 
-        bind(MenuButtonService.class).to(DefaultMenuButtonService.class).in(Singleton.class);
-        bind(MenuCloseService.class).in(Singleton.class);
-        bind(MenuService.class).in(Singleton.class);
+        bind(MenuSlotConverter.class)
+                .toInstance(new MenuSlotConverter(9));
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder.addBinding().to(MenuButtonEventListener.class).in(Singleton.class);
-        listenerMultibinder.addBinding().to(MenuCloseEventListener.class).in(Singleton.class);
+        bind(MenuButtonService.class)
+                .in(Singleton.class);
+        bind(MenuCloseService.class)
+                .in(Singleton.class);
+        bind(MenuService.class)
+                .in(Singleton.class);
+
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
+                binder(),
+                Listener.class
+        );
+        listenerMultibinder.addBinding()
+                .to(MenuButtonEventListener.class)
+                .in(Singleton.class);
+        listenerMultibinder.addBinding()
+                .to(MenuCloseEventListener.class)
+                .in(Singleton.class);
     }
 }

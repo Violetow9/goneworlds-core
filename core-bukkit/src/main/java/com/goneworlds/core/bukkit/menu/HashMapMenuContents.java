@@ -10,7 +10,7 @@ import java.util.Optional;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class DefaultMenuContents implements MenuContents {
+public class HashMapMenuContents implements MenuContents {
     private final Map<Integer, MenuButton> buttons = new HashMap<>();
 
     @Override

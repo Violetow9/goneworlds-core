@@ -2,7 +2,6 @@ package com.goneworlds.core.daemon.phase.running.revive.selection;
 
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import com.goneworlds.core.daemon.phase.running.revive.area.ReviveArea;
 import com.goneworlds.core.daemon.player.GamePlayer;
@@ -41,7 +40,7 @@ public class ReviveTargetSelectionMenu implements MenuAdapter {
     }
 
     @RequiredArgsConstructor
-    private class TargetButton implements MenuButtonAdapter {
+    private class TargetButton {
         private final GamePlayer target;
 
         @Override

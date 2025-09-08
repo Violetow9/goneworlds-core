@@ -5,11 +5,9 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Created by Violetow9 on 08/01/2025
+ * Created by Violetow9 on 9/8/25
  */
 
-public interface MenuButtonAdapter {
+public interface MenuButtonItemProvider {
     @NotNull ItemStack getItem(@NotNull Player player);
-
-    void onClick(@NotNull MenuButtonClickContext context);
 }
