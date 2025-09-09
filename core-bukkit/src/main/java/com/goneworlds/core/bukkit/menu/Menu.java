@@ -9,14 +9,9 @@ import org.jetbrains.annotations.NotNull;
 public record Menu(
         int size,
         int columns,
-        int rows
+        int rows,
+        @NotNull MenuContents contents
 ) {
-    void add(@NotNull MenuButton button);
-
-    void set(int row, int column, @NotNull MenuButton button);
-
-    void setRow(int row, @NotNull MenuButton button);
-
     void setColumn(int column, @NotNull MenuButton button);
 
     void setRectangle(int fromSlot, int toSlot, @NotNull MenuButton button);

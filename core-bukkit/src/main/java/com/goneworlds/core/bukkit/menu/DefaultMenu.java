@@ -35,17 +35,8 @@ public class DefaultMenu implements Menu {
     }
 
     @Override
-    public void setRow(int row, @NotNull MenuButton button) {
-        for (int column = 0; column < this.columns; column++) {
-            set(row, column, button);
-        }
-    }
-
-    @Override
     public void setColumn(int column, @NotNull MenuButton button) {
-        for (int row = 0; row < this.rows; row++) {
-            set(row, column, button);
-        }
+
     }
 
     @Override
@@ -139,11 +130,7 @@ public class DefaultMenu implements Menu {
 
     @Override
     public void fillAll(@NotNull MenuButton button) {
-        for (int slot = 0; slot < this.inventory.size(); slot++) {
-            if (!this.contents.contains(slot)) {
-                set(slot, button);
-            }
-        }
+
     }
 
     @Override

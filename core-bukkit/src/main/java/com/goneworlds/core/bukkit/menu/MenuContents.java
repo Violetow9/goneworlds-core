@@ -9,7 +9,11 @@ import java.util.Optional;
  */
 
 public interface MenuContents {
+    void add(@NotNull MenuButton button);
+
     void set(int slot, @NotNull MenuButton button);
+
+    void set(@NotNull MenuSlot slot, @NotNull MenuButton button);
 
     @NotNull
     Optional<MenuButton> get(int slot);
