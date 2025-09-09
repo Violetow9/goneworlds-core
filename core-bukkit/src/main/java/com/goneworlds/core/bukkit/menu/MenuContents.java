@@ -15,6 +15,8 @@ public interface MenuContents {
 
     void set(@NotNull MenuSlot slot, @NotNull MenuButton button);
 
+    void fill(@NotNull MenuFiller filler);
+
     @NotNull
     Optional<MenuButton> get(int slot);
 
