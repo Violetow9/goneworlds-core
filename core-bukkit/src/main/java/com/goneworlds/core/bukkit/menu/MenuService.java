@@ -36,7 +36,7 @@ public class MenuService {
         return this.menuRepository.findByPlayerId(playerId);
     }
 
-    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
+    public void openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(menuAdapter);
@@ -62,10 +62,15 @@ public class MenuService {
                 menuContents
         );
 
-        MenuEntry menuEntry = new MenuEntry(player.getUniqueId(), menu, menuContents, menuConfig.isCloseable(), menuConfig.closeHandler(), inventoryView);
+        MenuEntry menuEntry = new MenuEntry(
+                player.getUniqueId(),
+                menu,
+                menuContents,
+                menuConfig.isCloseable(),
+                menuConfig.closeHandler(),
+                inventoryView
+        );
         this.menuRepository.save(player.getUniqueId(), menuEntry);
-
-        return menu;
     }
 
     public void closeMenu(@NotNull Player player) {
