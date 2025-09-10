@@ -1,6 +1,12 @@
 package com.goneworlds.core.agora.heroselection.join;
 
 import com.goneworlds.core.agora.heroselection.HeroSelection;
+import com.goneworlds.core.agora.heroselection.HeroSelectionFiller;
+import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
+import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
+import com.goneworlds.core.agora.queue.join.QueueJoinService;
+import com.goneworlds.core.bukkit.hotbar.HotbarService;
+import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinRequest;
@@ -21,6 +27,12 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub;
     private final InternalErrorHeroSelectionJoinHandler internalErrorHeroSelectionJoinHandler;
     private final NotGroupLeaderHeroSelectionJoinHandler notGroupLeaderHeroSelectionJoinHandler;
+    private final HotbarService hotbarService;
+    private final MenuService menuService;
+    private final QueueJoinService queueJoinService;
+    private final HeroSelectionRepository heroSelectionRepository;
+    private final HeroSelectionLeaveService heroSelectionLeaveService;
+    private final HeroSelectionFiller heroSelectionFiller;
 
     @Inject
     public AstraeusHeroSelectionJoinStrategy(
@@ -28,13 +40,25 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
             HeroSelectionJoinMapper heroSelectionJoinMapper,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub stub,
             InternalErrorHeroSelectionJoinHandler internalErrorHeroSelectionJoinHandler,
-            NotGroupLeaderHeroSelectionJoinHandler notGroupLeaderHeroSelectionJoinHandler
+            NotGroupLeaderHeroSelectionJoinHandler notGroupLeaderHeroSelectionJoinHandler,
+            HotbarService hotbarService,
+            MenuService menuService,
+            QueueJoinService queueJoinService,
+            HeroSelectionRepository heroSelectionRepository,
+            HeroSelectionLeaveService heroSelectionLeaveService,
+            HeroSelectionFiller heroSelectionFiller
     ) {
         this.grpcService = grpcService;
         this.heroSelectionJoinMapper = heroSelectionJoinMapper;
         this.stub = stub;
         this.internalErrorHeroSelectionJoinHandler = internalErrorHeroSelectionJoinHandler;
         this.notGroupLeaderHeroSelectionJoinHandler = notGroupLeaderHeroSelectionJoinHandler;
+        this.hotbarService = hotbarService;
+        this.menuService = menuService;
+        this.queueJoinService = queueJoinService;
+        this.heroSelectionRepository = heroSelectionRepository;
+        this.heroSelectionLeaveService = heroSelectionLeaveService;
+        this.heroSelectionFiller = heroSelectionFiller;
     }
 
     @Override
@@ -54,7 +78,15 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                                     playerId,
                                     joinResponse.getJoined()
                             );
-                            yield new SuccessHeroSelectionJoinHandler(heroSelection);
+                            yield new SuccessHeroSelectionJoinHandler(
+                                    this.hotbarService,
+                                    this.menuService,
+                                    this.queueJoinService,
+                                    this.heroSelectionRepository,
+                                    this.heroSelectionLeaveService,
+                                    this.heroSelectionFiller,
+                                    heroSelection
+                            );
                         }
                         default -> throw new IllegalStateException("Unexpected response case: " + responseCase);
                     };

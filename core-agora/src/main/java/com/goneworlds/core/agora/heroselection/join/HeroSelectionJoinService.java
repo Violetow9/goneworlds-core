@@ -73,12 +73,5 @@ public class HeroSelectionJoinService {
         Preconditions.checkNotNull(player);
         Preconditions.checkNotNull(heroSelection);
         Preconditions.checkArgument(player.isConnected());
-
-        this.pluginManager.callEvent(
-                new HeroSelectionJoinEvent(
-                        player,
-                        heroSelection
-                )
-        );
     }
 }
