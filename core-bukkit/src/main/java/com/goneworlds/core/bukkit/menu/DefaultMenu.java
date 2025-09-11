@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class DefaultMenu implements Menu {
+public class DefaultMenu {
     private final Player player;
     private final int columns;
     private final int rows;
@@ -32,11 +32,6 @@ public class DefaultMenu implements Menu {
     @Override
     public void set(int row, int column, @NotNull MenuButton button) {
         set(this.slotConverter.convertToSlot(row, column), button);
-    }
-
-    @Override
-    public void setColumn(int column, @NotNull MenuButton button) {
-
     }
 
     @Override

@@ -7,17 +7,13 @@ import lombok.Builder;
  */
 
 @Builder
-public interface MenuOptions(
-        int columns,
+public record MenuOptions(
         int rows,
         boolean isCloseable
 ) {
 
-    MenuOptions DEFAULT_OPTIONS = MenuOptions.builder()
-            .columns(8)
+    public static MenuOptions DEFAULT_OPTIONS = MenuOptions.builder()
             .rows(6)
             .isCloseable(true)
             .build();
-
-
 }

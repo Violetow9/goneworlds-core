@@ -31,7 +31,7 @@ public class MenuService {
         this.bukkitInventoryFactory = bukkitInventoryFactory;
     }
 
-    public @NotNull Optional<MenuEntry> getMenuEntry(@NotNull UUID playerId) {
+    public @NotNull Optional<Menu> getMenuEntry(@NotNull UUID playerId) {
         Preconditions.checkNotNull(playerId);
         return this.menuRepository.findByPlayerId(playerId);
     }
@@ -41,10 +41,13 @@ public class MenuService {
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(menuAdapter);
 
+        int columns = 9;
+
         Inventory inventory = this.bukkitInventoryFactory.createChestInventory(
-                9 * menuAdapter.options().rows(),
+                columns * menuAdapter.options().rows(),
                 menuAdapter.titleProvider().getTitle(player)
         );
+
         InventoryView inventoryView = player.openInventory(inventory);
         if (inventoryView == null) {
             throw new IllegalStateException();
@@ -53,29 +56,22 @@ public class MenuService {
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
         MenuContents menuContents = new HashMapMenuContents();
 
-        Menu menu = new DefaultMenu(
-                player,
-                9,
+        Menu menu = new Menu(
+                inventory.getSize(),
+                columns,
                 menuAdapter.options().rows(),
-                this.menuSlotConverter,
+                menuContents,
                 menuInventory,
-                menuContents
+                menuAdapter
         );
 
-        MenuEntry menuEntry = new MenuEntry(
-                player.getUniqueId(),
-                menu,
-                menuContents,
-                menuConfig.isCloseable(),
-                menuConfig.closeHandler(),
-                inventoryView
-        );
-        this.menuRepository.save(player.getUniqueId(), menuEntry);
+        this.menuRepository.save(player.getUniqueId(), menu);
     }
 
     public void closeMenu(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
+
         this.menuRepository.remove(player.getUniqueId());
         player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
     }

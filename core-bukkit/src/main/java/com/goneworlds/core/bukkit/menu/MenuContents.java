@@ -9,20 +9,14 @@ import java.util.Optional;
  */
 
 public interface MenuContents {
-    void add(@NotNull MenuButton button);
-
     void set(int slot, @NotNull MenuButton button);
 
-    void set(@NotNull MenuSlot slot, @NotNull MenuButton button);
+    void remove(int slot);
 
-    void fill(@NotNull MenuFiller filler);
+    void clear();
 
     @NotNull
     Optional<MenuButton> get(int slot);
 
     boolean contains(int slot);
-
-    void remove(int slot);
-
-    void clear();
 }

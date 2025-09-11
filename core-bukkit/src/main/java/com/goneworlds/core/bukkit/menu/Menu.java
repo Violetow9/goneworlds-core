@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.menu.fill.MenuFillStrategy;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -10,31 +11,21 @@ public record Menu(
         int size,
         int columns,
         int rows,
-        @NotNull MenuContents contents
+        @NotNull MenuContents contents,
+        @NotNull MenuInventory inventory,
+        @NotNull MenuAdapter adapter
 ) {
-    void setColumn(int column, @NotNull MenuButton button);
 
-    void setRectangle(int fromSlot, int toSlot, @NotNull MenuButton button);
+    public void add(@NotNull MenuButton button) {
+        
+    }
 
-    void setRectangle(int fromRow, int fromColumn, int toRow, int toColumn, @NotNull MenuButton button);
+    public void set(int slot, @NotNull MenuButton button) {
+        this.contents.set(slot, button);
+        this.inventory.set(slot, button.ge);
+    }
 
-    void setBorders(@NotNull MenuButton button);
-
-    void set(int slot, @NotNull MenuButton button);
-
-    void setAll(@NotNull MenuButton button);
-
-    void fill(@NotNull MenuFiller filler);
-
-    void fillAll(@NotNull MenuButton button);
-
-    void remove(int slot);
-
-    void remove(int row, int column);
-
-    void removeRectangle(int fromSlot, int toSlot);
-
-    void removeRectangle(int fromRow, int fromColumn, int toRow, int toColumn);
-
-    void clear();
+    public void fill(@NotNull MenuFillStrategy fillStrategy) {
+        fillStrategy.fill(this);
+    }
 }

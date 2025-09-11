@@ -4,7 +4,6 @@ import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
-import com.goneworlds.core.bukkit.menu.MenuEntry;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;

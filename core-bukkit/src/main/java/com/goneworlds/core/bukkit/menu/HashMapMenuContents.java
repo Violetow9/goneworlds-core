@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.menu;
 
+import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -10,6 +11,7 @@ import java.util.Optional;
  * Created by Violetow9 on 08/01/2025
  */
 
+@RequiredArgsConstructor
 public class HashMapMenuContents implements MenuContents {
     private final Map<Integer, MenuButton> buttons = new HashMap<>();
 
