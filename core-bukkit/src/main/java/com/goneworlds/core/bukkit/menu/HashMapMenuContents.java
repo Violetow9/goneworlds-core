@@ -13,6 +13,7 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 public class HashMapMenuContents implements MenuContents {
+    private final int size;
     private final Map<Integer, MenuButton> buttons = new HashMap<>();
 
     @Override
@@ -38,5 +39,15 @@ public class HashMapMenuContents implements MenuContents {
     @Override
     public void clear() {
         this.buttons.clear();
+    }
+
+    @Override
+    public @NotNull Optional<Integer> firstEmptySlot() {
+        for (int i = 0; i < this.size; i++) {
+            if (!this.buttons.containsKey(i)) {
+                return Optional.of(i);
+            }
+        }
+        return Optional.empty();
     }
 }

@@ -47,6 +47,7 @@ public class MenuService {
                 columns * menuAdapter.options().rows(),
                 menuAdapter.titleProvider().getTitle(player)
         );
+        int size = inventory.getSize();
 
         InventoryView inventoryView = player.openInventory(inventory);
         if (inventoryView == null) {
@@ -54,10 +55,10 @@ public class MenuService {
         }
 
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
-        MenuContents menuContents = new HashMapMenuContents();
+        MenuContents menuContents = new HashMapMenuContents(size);
 
         Menu menu = new Menu(
-                inventory.getSize(),
+                size,
                 columns,
                 menuAdapter.options().rows(),
                 menuContents,

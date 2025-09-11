@@ -16,6 +16,9 @@ public interface MenuContents {
     void clear();
 
     @NotNull
+    Optional<Integer> firstEmptySlot();
+
+    @NotNull
     Optional<MenuButton> get(int slot);
 
     boolean contains(int slot);
