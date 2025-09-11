@@ -1,61 +1,58 @@
 package com.goneworlds.core.bukkit.group.leave;
 
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.group.GroupRepository;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 1/14/25
  */
 
 public class GroupLeaveService {
-    private final TaskService taskService;
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupLeaveService.class);
+
+    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final GroupLeaveStrategy groupLeaveStrategy;
 
     @Inject
     public GroupLeaveService(
-            TaskService taskService,
+            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             GroupLeaveStrategy groupLeaveStrategy
     ) {
-        this.taskService = taskService;
+        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupLeaveStrategy = groupLeaveStrategy;
     }
 
-    public void leave(@NotNull Player sender) {
-        Preconditions.checkNotNull(sender);
-        Preconditions.checkArgument(sender.isConnected());
+    public void leave(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
 
-        UUID playerId = sender.getUniqueId();
-        CompletableFuture.supplyAsync(() -> this.groupLeaveStrategy.leave(playerId))
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (!sender.isConnected()) {
-                        return;
+        UUID playerId = player.getUniqueId();
+
+        if (!this.groupRepository.isInGroup(playerId)) {
+            player.sendMessage(Component.text("You are not in a group", NamedTextColor.RED));
+            return;
+        }
+
+        this.groupLeaveStrategy.leave(playerId)
+                .orTimeout(10, TimeUnit.SECONDS)
+                .whenComplete((unused, throwable) -> {
+                    if (throwable != null) {
+                        LOGGER.error("An error occurred while trying to leave the group for player {}", playerId, throwable);
                     }
-                    if (result == GroupLeaveResult.NOT_IN_GROUP) {
-                        this.groupMessageSender.sendGroupMessage(sender, Component.text("You are not in a group", NamedTextColor.RED));
-                    }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> {
-                        if (!sender.isConnected()) {
-                            return;
-                        }
-                        sender.sendMessage(Component.text("An error occurred while leaving the group.", NamedTextColor.RED)
-                                .append(Component.space())
-                                .append(Component.text(throwable.getMessage(), NamedTextColor.RED)));
-                    }).execute();
-                    return null;
                 });
     }
 
@@ -64,11 +61,13 @@ public class GroupLeaveService {
         Preconditions.checkNotNull(groupMemberName);
         Preconditions.checkArgument(receiver.isConnected());
 
-        this.groupMessageSender.sendGroupMessage(receiver, Component.text(groupMemberName, NamedTextColor.RED)
-                .append(Component.space())
-                .append(Component.text("left", NamedTextColor.RED))
-                .append(Component.space())
-                .append(Component.text("the group.", NamedTextColor.WHITE))
+        this.groupMessageSender.sendGroupMessage(
+                receiver,
+                Component.text(groupMemberName, NamedTextColor.RED)
+                        .append(Component.space())
+                        .append(Component.text("left", NamedTextColor.RED))
+                        .append(Component.space())
+                        .append(Component.text("the group.", NamedTextColor.WHITE))
         );
     }
 }

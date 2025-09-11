@@ -14,14 +14,11 @@ public class GroupLeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupLeaveResultMapper.class)
+        bind(GroupLeaveStrategy.class)
+                .to(AstraeusGroupLeaveStrategy.class)
                 .in(Singleton.class);
 
         bind(GroupLeaveService.class)
-                .in(Singleton.class);
-
-        bind(GroupLeaveStrategy.class)
-                .to(AstraeusGroupLeaveStrategy.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)

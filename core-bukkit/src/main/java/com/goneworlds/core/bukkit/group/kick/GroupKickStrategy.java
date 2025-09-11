@@ -10,5 +10,5 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupKickStrategy {
-    @NotNull CompletableFuture<GroupKickResult> playerKickMember(@NotNull UUID playerId, @NotNull String targetName);
+    @NotNull CompletableFuture<Void> playerKickMember(@NotNull UUID playerId, @NotNull String targetName);
 }

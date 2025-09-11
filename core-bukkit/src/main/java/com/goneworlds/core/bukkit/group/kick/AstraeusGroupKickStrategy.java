@@ -1,9 +1,7 @@
 package com.goneworlds.core.bukkit.group.kick;
 
-import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.proto.astraeus.group.KickRequest;
-import com.goneworlds.proto.astraeus.group.KickResponse;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,31 +13,24 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public class AstraeusGroupKickStrategy implements GroupKickStrategy {
-    private final GrpcService grpcService;
-    private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupKickResultMapper groupKickResultMapper;
+    private final AstraeusRabbitPublisher rabbitPublisher;
 
     @Inject
-    public AstraeusGroupKickStrategy(
-            GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupKickResultMapper groupKickResultMapper
-    ) {
-        this.grpcService = grpcService;
-        this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupKickResultMapper = groupKickResultMapper;
+    public AstraeusGroupKickStrategy(AstraeusRabbitPublisher rabbitPublisher) {
+        this.rabbitPublisher = rabbitPublisher;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupKickResult> playerKickMember(@NotNull UUID playerId, @NotNull String targetName) {
+    public @NotNull CompletableFuture<Void> playerKickMember(@NotNull UUID playerId, @NotNull String targetName) {
         KickRequest request = KickRequest.newBuilder()
                 .setSenderId(playerId.toString())
                 .setTargetName(targetName)
                 .build();
 
-        return this.grpcService.run(() -> {
-            KickResponse response = this.groupServiceBlockingStub.kick(request);
-            return this.groupKickResultMapper.fromProto(response.getResponseCase());
-        });
+        return this.rabbitPublisher.publishMessage(
+                "",
+                "group_member_kick",
+                request.toByteArray()
+        );
     }
 }

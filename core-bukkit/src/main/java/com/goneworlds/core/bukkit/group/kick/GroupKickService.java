@@ -1,14 +1,16 @@
 package com.goneworlds.core.bukkit.group.kick;
 
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.group.*;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -16,17 +18,19 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class GroupKickService {
-    private final TaskService taskService;
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupKickService.class);
+
+    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final GroupKickStrategy groupKickStrategy;
 
     @Inject
     public GroupKickService(
-            TaskService taskService,
+            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             GroupKickStrategy groupKickStrategy
     ) {
-        this.taskService = taskService;
+        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupKickStrategy = groupKickStrategy;
     }
@@ -36,34 +40,40 @@ public class GroupKickService {
         Preconditions.checkNotNull(targetName);
         Preconditions.checkArgument(player.isConnected());
 
-        if (player.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(player, Component.text("You cannot kick yourself from the group!", NamedTextColor.RED));
+        UUID playerId = player.getUniqueId();
+        Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
+
+        if (group == null) {
+            this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
             return;
         }
 
-        this.groupKickStrategy.playerKickMember(player.getUniqueId(), targetName)
+        if (player.getName().equalsIgnoreCase(targetName)) {
+            this.groupMessageSender.sendGroupMessage(player, new CannotKickSelfGroupMessage());
+            return;
+        }
+
+        if (!group.isMember(targetName.toLowerCase())) {
+            this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
+            return;
+        }
+
+        if (!group.isLeader(playerId)) {
+            this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
+            return;
+        }
+
+        this.groupKickStrategy.playerKickMember(playerId, targetName)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (result == GroupKickResult.TARGET_NOT_IN_GROUP) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player is not in the group!", NamedTextColor.RED));
-                        return;
+                .whenComplete((unused, throwable) -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while trying to kick member {} from the group for player {}",
+                                targetName,
+                                playerId,
+                                throwable
+                        );
                     }
-
-                    if (result == GroupKickResult.TARGET_NOT_FOUND) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player not found!", NamedTextColor.RED));
-                        return;
-                    }
-
-                    if (result == GroupKickResult.NOT_LEADER) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("You are not the leader of the group!", NamedTextColor.RED));
-                    }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> player.sendMessage(Component.text("An error occurred while kicking the player:", NamedTextColor.RED)
-                            .append(Component.space())
-                            .append(Component.text(throwable.getMessage(), NamedTextColor.RED))
-                    )).execute();
-                    return null;
                 });
     }
 

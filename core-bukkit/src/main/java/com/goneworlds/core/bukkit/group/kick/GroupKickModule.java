@@ -14,14 +14,11 @@ public class GroupKickModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupKickService.class)
-                .in(Singleton.class);
-
-        bind(GroupKickResultMapper.class)
-                .in(Singleton.class);
-
         bind(GroupKickStrategy.class)
                 .to(AstraeusGroupKickStrategy.class)
+                .in(Singleton.class);
+
+        bind(GroupKickService.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
