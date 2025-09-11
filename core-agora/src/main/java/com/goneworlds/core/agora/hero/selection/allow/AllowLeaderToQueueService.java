@@ -42,7 +42,7 @@ public class AllowLeaderToQueueService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        MenuEntry menuEntry = this.menuService.getMenuEntry(player.getUniqueId()).orElseThrow();
+        MenuEntry menuEntry = this.menuService.getMenu(player.getUniqueId()).orElseThrow();
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         Preconditions.checkArgument(heroSelection.isLeader());
 

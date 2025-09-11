@@ -54,7 +54,7 @@ public class HeroSelectionConfirmService {
                         return;
                     }
                     this.taskService.newSyncTask(() -> {
-                        Menu menu = this.menuService.getMenuEntry(heroSelection.playerId()).orElseThrow().menu();
+                        Menu menu = this.menuService.getMenu(heroSelection.playerId()).orElseThrow().menu();
                         HeroSelectionQueueEntryMember queueEntryMember = heroSelection.getMember();
 
                         this.plugin.getServer().getPluginManager().callEvent(new HeroSelectionConfirmEvent(
@@ -69,7 +69,7 @@ public class HeroSelectionConfirmService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        Menu menu = this.menuService.getMenuEntry(player.getUniqueId()).orElseThrow().menu();
+        Menu menu = this.menuService.getMenu(player.getUniqueId()).orElseThrow().menu();
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         HeroSelectionQueueEntryMember queueEntryMember = heroSelection.queueEntry().member(memberId).orElseThrow();
 

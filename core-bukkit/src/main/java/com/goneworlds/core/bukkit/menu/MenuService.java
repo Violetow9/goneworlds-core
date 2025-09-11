@@ -31,7 +31,7 @@ public class MenuService {
         this.bukkitInventoryFactory = bukkitInventoryFactory;
     }
 
-    public @NotNull Optional<Menu> getMenuEntry(@NotNull UUID playerId) {
+    public @NotNull Optional<Menu> getMenu(@NotNull UUID playerId) {
         Preconditions.checkNotNull(playerId);
         return this.menuRepository.findByPlayerId(playerId);
     }
@@ -58,6 +58,7 @@ public class MenuService {
         MenuContents menuContents = new HashMapMenuContents(size);
 
         Menu menu = new Menu(
+                player,
                 size,
                 columns,
                 menuAdapter.options().rows(),

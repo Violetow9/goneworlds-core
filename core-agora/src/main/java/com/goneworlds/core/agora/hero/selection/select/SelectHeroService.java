@@ -74,7 +74,7 @@ public class SelectHeroService {
 
                     this.taskService.newSyncTask(() -> {
                         MenuEntry menuEntry = this.menuService
-                                .getMenuEntry(heroSelection.playerId())
+                                .getMenu(heroSelection.playerId())
                                 .orElseThrow();
                         member.selectHero(priority, hero);
 
@@ -98,7 +98,7 @@ public class SelectHeroService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        MenuEntry menuEntry = this.menuService.getMenuEntry(player.getUniqueId()).orElseThrow();
+        MenuEntry menuEntry = this.menuService.getMenu(player.getUniqueId()).orElseThrow();
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         HeroSelectionQueueEntryMember member = heroSelection.queueEntry().member(memberId).orElseThrow();
 
