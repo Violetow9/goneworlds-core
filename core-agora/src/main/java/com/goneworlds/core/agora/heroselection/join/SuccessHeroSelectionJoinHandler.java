@@ -6,7 +6,6 @@ import com.goneworlds.core.agora.heroselection.HeroSelectionMenuAdapter;
 import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
-import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -18,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 public class SuccessHeroSelectionJoinHandler implements HeroSelectionJoinHandler {
-    private final HotbarService hotbarService;
     private final MenuService menuService;
     private final QueueJoinService queueJoinService;
     private final HeroSelectionRepository heroSelectionRepository;
@@ -28,8 +26,6 @@ public class SuccessHeroSelectionJoinHandler implements HeroSelectionJoinHandler
 
     @Override
     public void joinHeroSelection(@NotNull Player player) {
-        this.hotbarService.removeHotbar(player);
-        this.heroSelectionRepository.save(this.heroSelection);
         this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                 this.menuService,
                 this.queueJoinService,

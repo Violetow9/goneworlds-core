@@ -1,5 +1,6 @@
 package com.goneworlds.core.agora.heroselection.join;
 
+import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
@@ -18,10 +19,15 @@ import java.util.List;
  */
 
 public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter {
+    private final HotbarService hotbarService;
     private final HeroSelectionJoinService heroSelectionJoinService;
 
     @Inject
-    public HeroSelectionJoinHotbarButtonAdapter(HeroSelectionJoinService heroSelectionJoinService) {
+    public HeroSelectionJoinHotbarButtonAdapter(
+            HotbarService hotbarService,
+            HeroSelectionJoinService heroSelectionJoinService
+    ) {
+        this.hotbarService = hotbarService;
         this.heroSelectionJoinService = heroSelectionJoinService;
     }
 
@@ -44,11 +50,7 @@ public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter
 
     @Override
     public void onClick(@NotNull HotbarButtonClickContext clickContext) {
-        Player player = clickContext.player();
-        player.sendActionBar(Component.text(
-                "Opening hero selection...",
-                NamedTextColor.YELLOW
-        ));
-        this.heroSelectionJoinService.playerJoinHeroSelection(player);
+        this.hotbarService.removeHotbar(clickContext.player());
+        this.heroSelectionJoinService.playerJoinHeroSelection(clickContext.player());
     }
 }

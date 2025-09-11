@@ -78,8 +78,8 @@ public class AstraeusHeroSelectionJoinStrategy implements HeroSelectionJoinStrat
                                     playerId,
                                     joinResponse.getJoined()
                             );
+                            this.heroSelectionRepository.save(heroSelection);
                             yield new SuccessHeroSelectionJoinHandler(
-                                    this.hotbarService,
                                     this.menuService,
                                     this.queueJoinService,
                                     this.heroSelectionRepository,
