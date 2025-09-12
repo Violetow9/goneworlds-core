@@ -32,6 +32,10 @@ public class GroupModule extends AbstractModule {
         install(new GroupInvitationModule());
         install(new GroupKickModule());
 
+        bind(GroupRepository.class)
+                .to(InMemoryGroupRepository.class)
+                .in(Singleton.class);
+
         Multibinder.newSetBinder(binder(), Command.class)
                 .addBinding()
                 .to(GroupCommand.class)
