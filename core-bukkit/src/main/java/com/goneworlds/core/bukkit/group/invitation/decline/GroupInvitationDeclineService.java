@@ -1,6 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.decline;
 
+import com.goneworlds.core.bukkit.group.CannotDoThatGroupMessage;
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
+import com.goneworlds.core.bukkit.group.TargetNotFoundGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -37,11 +40,11 @@ public class GroupInvitationDeclineService {
         Preconditions.checkArgument(player.isConnected());
 
         if (player.getName().equalsIgnoreCase(targetName)) {
-            groupMessageSender.sendGroupMessage(player, Component.text("You cannot decline an invitation from yourself!", NamedTextColor.RED));
+            this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        groupInvitationDeclineStrategy.declineInvitation(player.getUniqueId(), targetName)
+        this.groupInvitationDeclineStrategy.declineInvitation(player.getUniqueId(), targetName)
                 .orTimeout(10, TimeUnit.SECONDS)
                 .thenAccept(result -> taskService.newSyncTask(() -> {
                     if (!player.isConnected()) {
@@ -49,14 +52,12 @@ public class GroupInvitationDeclineService {
                     }
 
                     if (result == GroupInvitationDeclineResult.NOT_INVITED) {
-                        groupMessageSender.sendGroupMessage(player, Component.text("You have not been invited to a group", NamedTextColor.RED));
+                        this.groupMessageSender.sendGroupMessage(player, new NotInvitedInGroupMessage());
                         return;
                     }
 
                     if (result == GroupInvitationDeclineResult.TARGET_NOT_FOUND) {
-                        groupMessageSender.sendGroupMessage(player, Component.text("Could not find player with name", NamedTextColor.WHITE)
-                                .append(Component.space())
-                                .append(Component.text(targetName, NamedTextColor.RED)));
+                        this.groupMessageSender.sendGroupMessage(player, new TargetNotFoundGroupMessage());
                     }
                 }).execute())
                 .exceptionally(throwable -> {

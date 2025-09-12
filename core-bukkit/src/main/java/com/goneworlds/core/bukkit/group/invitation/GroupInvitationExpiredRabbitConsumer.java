@@ -47,15 +47,15 @@ public class GroupInvitationExpiredRabbitConsumer implements RabbitMessageConsum
             UUID playerId = UUID.fromString(invitationExpiredMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
             this.groupMessageSender.sendGroupMessage(player, Component.text("Invitation", NamedTextColor.WHITE)
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("request", NamedTextColor.RED))
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("sent to", NamedTextColor.WHITE))
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text(invitationExpiredMessage.getInviterName(), NamedTextColor.RED))
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("has", NamedTextColor.WHITE))
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("expired", NamedTextColor.RED)));
         }).execute();
     }
