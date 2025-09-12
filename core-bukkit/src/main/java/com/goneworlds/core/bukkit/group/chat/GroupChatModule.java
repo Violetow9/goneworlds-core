@@ -14,10 +14,11 @@ public class GroupChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupChatService.class)
+        bind(GroupChatStrategy.class)
+                .to(AstraeusGroupChatStrategy.class)
                 .in(Singleton.class);
 
-        bind(GroupChatResultMapper.class)
+        bind(GroupChatService.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
@@ -25,13 +26,9 @@ public class GroupChatModule extends AbstractModule {
                 .to(GroupChatCommandExecutor.class)
                 .in(Singleton.class);
 
-        bind(GroupChatStrategy.class)
-                .to(AstraeusGroupChatStrategy.class)
-                .in(Singleton.class);
-
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_send_chat_message")
-                .to(GroupMemberSendChatRabbitConsumer.class)
+                .addBinding("group_member_receive_chat")
+                .to(GroupMemberReceiveChatRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

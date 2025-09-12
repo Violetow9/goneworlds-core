@@ -3,6 +3,7 @@ package com.goneworlds.core.bukkit.group;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -26,5 +27,9 @@ public record Group(
     public boolean isMember(@NotNull String playerName) {
         return this.members().values().stream()
                 .anyMatch(member -> member.name().equalsIgnoreCase(playerName));
+    }
+
+    public @NotNull Optional<GroupMember> getMember(@NotNull UUID playerId) {
+        return Optional.ofNullable(this.members().get(playerId));
     }
 }

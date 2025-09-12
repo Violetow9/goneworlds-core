@@ -1,37 +1,37 @@
 package com.goneworlds.core.bukkit.group.chat;
 
-import com.goneworlds.proto.astraeus.group.ChatRequest;
-import com.goneworlds.proto.astraeus.group.ChatResponse;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
+import com.goneworlds.proto.astraeus.group.SendChat;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Created by Violetow9 on 1/14/25
  */
 
 public class AstraeusGroupChatStrategy implements GroupChatStrategy {
-    private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupChatResultMapper groupChatResultMapper;
+    private final AstraeusRabbitPublisher rabbitPublisher;
 
     @Inject
     public AstraeusGroupChatStrategy(
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupChatResultMapper groupChatResultMapper
+            AstraeusRabbitPublisher rabbitPublisher
     ) {
-        this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupChatResultMapper = groupChatResultMapper;
+        this.rabbitPublisher = rabbitPublisher;
     }
 
     @Override
-    public @NotNull GroupChatResult playerChat(@NotNull UUID senderId, @NotNull String message) {
-        ChatRequest request = ChatRequest.newBuilder()
+    public @NotNull CompletableFuture<Void> playerChat(@NotNull UUID senderId, @NotNull String message) {
+        SendChat sendChat = SendChat.newBuilder()
                 .setSenderId(senderId.toString())
                 .setMessage(message)
                 .build();
-        ChatResponse response = this.groupServiceBlockingStub.chat(request);
-        return this.groupChatResultMapper.fromProto(response.getResponseCase());
+        return this.rabbitPublisher.publishMessage(
+                "",
+                "group_member_send_chat",
+                sendChat.toByteArray()
+        );
     }
 }

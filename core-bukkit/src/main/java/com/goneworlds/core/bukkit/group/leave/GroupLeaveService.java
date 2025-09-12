@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.group.leave;
 
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
 import com.goneworlds.core.bukkit.group.GroupRepository;
+import com.goneworlds.core.bukkit.group.NotInGroupMessage;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -43,7 +44,7 @@ public class GroupLeaveService {
         UUID playerId = player.getUniqueId();
 
         if (!this.groupRepository.isInGroup(playerId)) {
-            player.sendMessage(Component.text("You are not in a group", NamedTextColor.RED));
+            this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
             return;
         }
 

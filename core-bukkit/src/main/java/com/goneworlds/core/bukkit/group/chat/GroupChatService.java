@@ -1,33 +1,41 @@
 package com.goneworlds.core.bukkit.group.chat;
 
+import com.goneworlds.core.bukkit.group.Group;
+import com.goneworlds.core.bukkit.group.GroupMember;
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.group.GroupRepository;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 1/14/25
  */
 
 public class GroupChatService {
-    private final TaskService taskService;
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupChatService.class);
+
+    private final PlayerAdapter playerAdapter;
+    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final GroupChatStrategy groupChatStrategy;
 
     @Inject
     public GroupChatService(
-            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             GroupChatStrategy groupChatStrategy
     ) {
-        this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
+        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupChatStrategy = groupChatStrategy;
     }
@@ -41,43 +49,44 @@ public class GroupChatService {
         Preconditions.checkArgument(sender.isConnected());
 
         UUID senderId = sender.getUniqueId();
-        CompletableFuture.supplyAsync(() -> this.groupChatStrategy.playerChat(senderId, message))
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (!sender.isConnected()) {
-                        return;
-                    }
-                    if (result == GroupChatResult.NOT_IN_GROUP) {
-                        this.groupMessageSender.sendGroupMessage(sender, Component.text("You are not in a group.", NamedTextColor.RED));
-                    }
-                }).execute())
+
+        if (!this.groupRepository.isInGroup(senderId)) {
+            throw new IllegalArgumentException("Player is not in a group");
+        }
+
+        this.groupChatStrategy.playerChat(senderId, message)
+                .orTimeout(10, TimeUnit.SECONDS)
                 .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> {
-                        if (!sender.isConnected()) {
-                            return;
-                        }
-                        sender.sendMessage(Component.text("An error occurred while sending the group chat message.", NamedTextColor.RED)
-                                .append(Component.text(throwable.getMessage(), NamedTextColor.RED)));
-                    }).execute();
+                    LOGGER.error(
+                            "An error occurred while trying to send a group chat message for player {}",
+                            senderId,
+                            throwable
+                    );
                     return null;
                 });
     }
 
     public void groupMemberChat(
-            @NotNull Player player,
-            @NotNull String memberName,
+            @NotNull UUID receiverId,
+            @NotNull UUID senderId,
             @NotNull String message
     ) {
-        Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(memberName);
+        Preconditions.checkNotNull(receiverId);
+        Preconditions.checkNotNull(senderId);
         Preconditions.checkNotNull(message);
-        Preconditions.checkArgument(player.isConnected());
+
+        Player player = this.playerAdapter.fromUuid(receiverId)
+                .orElseThrow(() -> new IllegalArgumentException("Player is not online"));
+
+        Group group = this.groupRepository.getByPlayerId(receiverId)
+                .orElseThrow(() -> new IllegalArgumentException("Player is not in a group"));
+
+        GroupMember senderMember = group.getMember(senderId)
+                .orElseThrow(() -> new IllegalArgumentException("Sender is not in a group"));
 
         this.groupMessageSender.sendGroupMessage(
                 player,
-                Component.text(memberName, NamedTextColor.GREEN)
-                        .append(Component.text(":", NamedTextColor.WHITE))
-                        .appendSpace()
-                        .append(Component.text(message, NamedTextColor.WHITE))
+                new ChatGroupMessage(senderMember.name(), message)
         );
     }
 }
