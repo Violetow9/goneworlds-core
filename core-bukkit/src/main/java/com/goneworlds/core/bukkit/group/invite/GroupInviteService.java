@@ -1,6 +1,6 @@
 package com.goneworlds.core.bukkit.group.invite;
 
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -11,6 +11,8 @@ import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -20,17 +22,22 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class GroupInviteService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupInviteService.class);
+
     private final TaskService taskService;
+    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final GroupInviteStrategy groupInviteStrategy;
 
     @Inject
     public GroupInviteService(
             TaskService taskService,
+            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             GroupInviteStrategy groupInviteStrategy
     ) {
         this.taskService = taskService;
+        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupInviteStrategy = groupInviteStrategy;
     }
@@ -40,45 +47,63 @@ public class GroupInviteService {
         Preconditions.checkNotNull(targetName);
         Preconditions.checkArgument(sender.isConnected());
 
+        UUID playerId = sender.getUniqueId();
+
         if (sender.getName().equalsIgnoreCase(targetName)) {
-            sender.sendMessage(Component.text("You cannot invite yourself to the group!", NamedTextColor.RED));
+            this.groupMessageSender.sendGroupMessage(sender, new CannotInviteSelfGroupMessage());
             return;
         }
 
-        UUID playerId = sender.getUniqueId();
+        Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
+        if (group == null) {
+            this.groupMessageSender.sendGroupMessage(sender, new NotInGroupMessage());
+            return;
+        }
+
+        if (group.isMember(targetName)) {
+            this.groupMessageSender.sendGroupMessage(sender, new TargetAlreadyInGroupMessage());
+            return;
+        }
 
         this.groupInviteStrategy.invite(playerId, targetName)
                 .orTimeout(10, TimeUnit.SECONDS)
+                .exceptionally(throwable -> {
+                    LOGGER.error(
+                            "An error occurred while trying to send a group invitation from player {} to target name {}",
+                            playerId,
+                            targetName,
+                            throwable
+                    );
+                    return GroupInviteResult.INTERNAL_ERROR;
+                })
                 .thenAccept(result -> this.taskService.newSyncTask(() -> {
                     if (!sender.isConnected()) {
                         return;
                     }
                     switch (result) {
-                        case TARGET_NOT_FOUND ->
-                                sender.sendMessage(Component.text("Could not find player with name", NamedTextColor.RED)
-                                        .append(Component.space())
-                                        .append(Component.text(targetName, NamedTextColor.GRAY)));
-                        case TARGET_ALREADY_INVITED ->
-                                sender.sendMessage(Component.text("A group invitation has already been sent to", NamedTextColor.RED)
-                                        .append(Component.space())
-                                        .append(Component.text(targetName, NamedTextColor.GRAY)));
-                        case TARGET_ALREADY_IN_GROUP ->
-                                sender.sendMessage(Component.text("Player is already in a group", NamedTextColor.RED));
-                        case GROUP_IS_FULL -> sender.sendMessage(Component.text("Group is full", NamedTextColor.RED));
-                        case TARGET_IN_GAME ->
-                                sender.sendMessage(Component.text("Player is in game", NamedTextColor.RED));
+                        case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
+                                sender,
+                                new TargetNotFoundGroupMessage()
+                        );
+                        case TARGET_ALREADY_INVITED -> this.groupMessageSender.sendGroupMessage(
+                                sender,
+                                new TargetAlreadyInvitedGroupMessage(targetName)
+                        );
+                        case GROUP_IS_FULL -> this.groupMessageSender.sendGroupMessage(
+                                sender,
+                                new AlreadyFullGroupMessage()
+                        );
+                        case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
+                                sender,
+                                new InternalErrorGroupMessage()
+                        );
+                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
+                                sender,
+                                new SuccessfullyInvitedGroupMessage()
+                        );
+                        default -> throw new IllegalStateException("Unexpected value: " + result);
                     }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> {
-                        if (!sender.isConnected()) {
-                            return;
-                        }
-                        sender.sendMessage(Component.text("An error occurred while sending the group invitation. ", NamedTextColor.RED)
-                                .append(Component.text(throwable.getMessage(), NamedTextColor.RED)));
-                    }).execute();
-                    return null;
-                });
+                }).execute());
     }
 
     public void playerReceiveInvitation(@NotNull Player target, @NotNull String senderName) {
