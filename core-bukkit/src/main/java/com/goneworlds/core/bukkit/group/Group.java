@@ -11,7 +11,6 @@ import java.util.UUID;
  */
 
 public record Group(
-        @NotNull UUID id,
         @NotNull GroupMember leader,
         @NotNull Map<UUID, GroupMember> members
 ) {

@@ -6,6 +6,7 @@ import com.goneworlds.core.bukkit.group.invite.GroupInviteModule;
 import com.goneworlds.core.bukkit.group.join.GroupJoinModule;
 import com.goneworlds.core.bukkit.group.kick.GroupKickModule;
 import com.goneworlds.core.bukkit.group.leave.GroupLeaveModule;
+import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -39,6 +40,16 @@ public class GroupModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), Command.class)
                 .addBinding()
                 .to(GroupCommand.class)
+                .in(Singleton.class);
+
+        MapBinder<String, RabbitMessageConsumer> rabbitMessageConsumerMapBinder = MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class);
+        rabbitMessageConsumerMapBinder
+                .addBinding("register_group")
+                .to(RegisterGroupRabbitMessageConsumer.class)
+                .in(Singleton.class);
+        rabbitMessageConsumerMapBinder
+                .addBinding("unregister_group")
+                .to(UnRegisterGroupRabbitMessageConsumer.class)
                 .in(Singleton.class);
     }
 
