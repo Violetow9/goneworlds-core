@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -21,7 +21,7 @@ public class BlockingQueueRabbitChannelPool implements RabbitChannelPool {
     private static final Logger LOGGER = LoggerFactory.getLogger(BlockingQueueRabbitChannelPool.class);
 
     private final RabbitChannelHandler rabbitChannelHandler;
-    private final ThreadPoolExecutor threadPoolExecutor;
+    private final ExecutorService executorService;
     private final int poolSize;
     private final BlockingQueue<Channel> pool;
 
@@ -34,7 +34,7 @@ public class BlockingQueueRabbitChannelPool implements RabbitChannelPool {
                 Thread.currentThread().interrupt();
                 throw new IllegalStateException("Failed to borrow a channel", e);
             }
-        }, this.threadPoolExecutor);
+        }, this.executorService);
     }
 
     @Override

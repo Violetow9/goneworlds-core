@@ -1,0 +1,36 @@
+package com.goneworlds.core.agora.heroselection;
+
+import com.goneworlds.core.agora.heroselection.join.HeroSelectionJoinModule;
+import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveModule;
+import com.goneworlds.core.agora.heroselection.select.SelectHeroModule;
+import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
+import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
+import com.google.inject.Singleton;
+import io.grpc.Channel;
+
+/**
+ * Created by Violetow9 on 06/01/2025
+ */
+
+public class HeroSelectionModule extends AbstractModule {
+
+    @Override
+    protected void configure() {
+        bind(HeroSelectionRepository.class)
+                .to(InMemoryHeroSelectionRepository.class)
+                .in(Singleton.class);
+
+        install(new HeroSelectionJoinModule());
+        install(new HeroSelectionLeaveModule());
+        install(new SelectHeroModule());
+    }
+
+    @Provides
+    @Singleton
+    public HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub provideHeroSelectionServiceBlockingStub(
+            Channel channel
+    ) {
+        return HeroSelectionServiceGrpc.newBlockingStub(channel);
+    }
+}
