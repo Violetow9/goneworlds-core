@@ -55,12 +55,7 @@ public class GroupInviteService {
         }
 
         Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
-        if (group == null) {
-            this.groupMessageSender.sendGroupMessage(sender, new NotInGroupMessage());
-            return;
-        }
-
-        if (group.isMember(targetName)) {
+        if (group != null && group.isMember(targetName)) {
             this.groupMessageSender.sendGroupMessage(sender, new TargetAlreadyInGroupMessage());
             return;
         }
