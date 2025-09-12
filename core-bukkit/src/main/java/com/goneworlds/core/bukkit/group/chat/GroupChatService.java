@@ -1,9 +1,6 @@
 package com.goneworlds.core.bukkit.group.chat;
 
-import com.goneworlds.core.bukkit.group.Group;
-import com.goneworlds.core.bukkit.group.GroupMember;
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.group.GroupRepository;
+import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -51,7 +48,8 @@ public class GroupChatService {
         UUID senderId = sender.getUniqueId();
 
         if (!this.groupRepository.isInGroup(senderId)) {
-            throw new IllegalArgumentException("Player is not in a group");
+            this.groupMessageSender.sendGroupMessage(sender, new NotInGroupMessage());
+            return;
         }
 
         this.groupChatStrategy.playerChat(senderId, message)
