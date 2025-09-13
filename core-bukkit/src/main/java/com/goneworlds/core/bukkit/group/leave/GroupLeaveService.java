@@ -9,32 +9,28 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 1/14/25
  */
 
 public class GroupLeaveService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(GroupLeaveService.class);
-
     private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
-    private final GroupLeaveStrategy groupLeaveStrategy;
+    private final Set<GroupLeaveObserver> groupLeaveObservers;
 
     @Inject
     public GroupLeaveService(
             GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
-            GroupLeaveStrategy groupLeaveStrategy
+            Set<GroupLeaveObserver> groupLeaveObservers
     ) {
         this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
-        this.groupLeaveStrategy = groupLeaveStrategy;
+        this.groupLeaveObservers = groupLeaveObservers;
     }
 
     public void leave(@NotNull Player player) {
@@ -48,19 +44,19 @@ public class GroupLeaveService {
             return;
         }
 
-        this.groupLeaveStrategy.leave(playerId)
-                .orTimeout(10, TimeUnit.SECONDS)
-                .whenComplete((unused, throwable) -> {
-                    if (throwable != null) {
-                        LOGGER.error("An error occurred while trying to leave the group for player {}", playerId, throwable);
-                    }
-                });
+        this.groupRepository.delete(playerId);
+
+        for (GroupLeaveObserver leaveObserver : this.groupLeaveObservers) {
+            leaveObserver.onLeave(playerId);
+        }
     }
 
     public void groupMemberLeave(@NotNull Player receiver, @NotNull String groupMemberName) {
         Preconditions.checkNotNull(receiver);
         Preconditions.checkNotNull(groupMemberName);
         Preconditions.checkArgument(receiver.isConnected());
+
+        this.groupRepository.delete(receiver.getUniqueId());
 
         this.groupMessageSender.sendGroupMessage(
                 receiver,

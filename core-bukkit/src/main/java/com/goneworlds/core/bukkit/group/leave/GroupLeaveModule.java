@@ -15,7 +15,7 @@ public class GroupLeaveModule extends AbstractModule {
     @Override
     protected void configure() {
         bind(GroupLeaveStrategy.class)
-                .to(AstraeusGroupLeaveStrategy.class)
+                .to(AstraeusGroupLeaveObserver.class)
                 .in(Singleton.class);
 
         bind(GroupLeaveService.class)
