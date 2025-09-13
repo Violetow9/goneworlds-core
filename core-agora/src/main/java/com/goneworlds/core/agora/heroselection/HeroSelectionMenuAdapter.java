@@ -33,7 +33,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text("ㇺ");
+        return Component.text(" " + "ㇺ");
     }
 
     @Override
@@ -43,14 +43,14 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public void onOpen(@NotNull Player player, @NotNull Menu menu) {
-        menu.set(5, 3, new HeroSelectionLeaveButton());
-        menu.set(5, 4, new HeroSelectionClearButton(this.heroSelection.getMember()));
-        menu.set(5, 5, new HeroSelectionJoinQueueButtonAdapter(
+        menu.set(5, 2, new HeroSelectionLeaveButton());
+        menu.set(5, 4, new HeroSelectionJoinQueueButtonAdapter(
                 this.menuService,
                 this.queueJoinService,
                 this.heroSelectionRepository,
                 this.heroSelection.queueEntry()
         ));
+        menu.set(5, 6, new HeroSelectionClearButton(this.heroSelection.getMember()));
 
         for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members()) {
             menu.set(0, member.column(), MenuButton.of(() -> {
