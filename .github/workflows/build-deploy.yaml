@@ -62,17 +62,18 @@ jobs:
         env:
           GONE_TOKEN: ${{ secrets.READ_PACKAGE_TOKEN }}
       - name: Upload artifact
-        uses: christopherhx/gitea-upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: build-artifact
           path: core-${{ needs.set-params.outputs.MODULE }}/build/libs/
+          retention-days: 1
 
   build-image:
     runs-on: ubuntu-latest
     needs: [set-params, build-test]
     steps:
       - uses: actions/checkout@v4
-      - uses: christopherhx/gitea-download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: build-artifact
           path: core-${{ needs.set-params.outputs.MODULE }}/build/libs/
