@@ -33,7 +33,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text(" " + "ㇺ");
+        return Component.text("ㇺ");
     }
 
     @Override
