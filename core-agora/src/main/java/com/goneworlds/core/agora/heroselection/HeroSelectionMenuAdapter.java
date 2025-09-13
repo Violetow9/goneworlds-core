@@ -4,11 +4,13 @@ import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveButton;
 import com.goneworlds.core.agora.heroselection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.heroselection.select.HeroSelectionClearButton;
 import com.goneworlds.core.agora.queue.join.QueueJoinService;
-import com.goneworlds.core.bukkit.menu.*;
+import com.goneworlds.core.bukkit.menu.Menu;
+import com.goneworlds.core.bukkit.menu.MenuAdapter;
+import com.goneworlds.core.bukkit.menu.MenuButton;
+import com.goneworlds.core.bukkit.menu.MenuService;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -31,7 +33,7 @@ public class HeroSelectionMenuAdapter implements MenuAdapter {
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text("Hero selection", NamedTextColor.GOLD, TextDecoration.BOLD);
+        return Component.text("七");
     }
 
     @Override
