@@ -35,7 +35,7 @@ public class GroupLeaveModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_leave_message")
+                .addBinding("group_member_leave")
                 .to(GroupMemberLeaveRabbitConsumer.class)
                 .in(Singleton.class);
     }

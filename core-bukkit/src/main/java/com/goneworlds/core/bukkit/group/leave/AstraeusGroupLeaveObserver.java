@@ -1,7 +1,7 @@
 package com.goneworlds.core.bukkit.group.leave;
 
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
-import com.goneworlds.proto.astraeus.group.LeaveRequest;
+import com.goneworlds.proto.astraeus.group.MemberLeave;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -26,10 +26,11 @@ public class AstraeusGroupLeaveObserver implements GroupLeaveObserver {
 
     @Override
     public void onLeave(@NotNull UUID playerId) {
-        LeaveRequest request = LeaveRequest.newBuilder()
+        MemberLeave leave = MemberLeave.newBuilder()
                 .setPlayerId(playerId.toString())
                 .build();
-        this.rabbitPublisher.publishMessage("", "group_member_leave", request.toByteArray())
+
+        this.rabbitPublisher.publishMessage("", "group_member_leave", leave.toByteArray())
                 .orTimeout(10, TimeUnit.SECONDS)
                 .exceptionally(throwable -> {
                     LOGGER.error(

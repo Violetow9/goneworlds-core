@@ -1,8 +1,7 @@
 package com.goneworlds.core.bukkit.group.leave;
 
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.group.GroupRepository;
-import com.goneworlds.core.bukkit.group.NotInGroupMessage;
+import com.goneworlds.core.bukkit.group.*;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -18,16 +17,19 @@ import java.util.UUID;
  */
 
 public class GroupLeaveService {
+    private final PlayerAdapter playerAdapter;
     private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final Set<GroupLeaveObserver> groupLeaveObservers;
 
     @Inject
     public GroupLeaveService(
+            PlayerAdapter playerAdapter,
             GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             Set<GroupLeaveObserver> groupLeaveObservers
     ) {
+        this.playerAdapter = playerAdapter;
         this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupLeaveObservers = groupLeaveObservers;
@@ -51,20 +53,23 @@ public class GroupLeaveService {
         }
     }
 
-    public void groupMemberLeave(@NotNull Player receiver, @NotNull String groupMemberName) {
-        Preconditions.checkNotNull(receiver);
-        Preconditions.checkNotNull(groupMemberName);
-        Preconditions.checkArgument(receiver.isConnected());
+    public void groupMemberLeave(@NotNull UUID playerId, @NotNull UUID leaverId) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(leaverId);
 
-        this.groupRepository.delete(receiver.getUniqueId());
-
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        Group group = this.groupRepository.getByPlayerId(playerId).orElseThrow();
+        GroupMember leaverMember = group.getMember(leaverId).orElseThrow();
+        
         this.groupMessageSender.sendGroupMessage(
-                receiver,
-                Component.text(groupMemberName, NamedTextColor.RED)
+                player,
+                Component.text(leaverMember.name(), NamedTextColor.RED)
                         .append(Component.space())
                         .append(Component.text("left", NamedTextColor.RED))
                         .append(Component.space())
                         .append(Component.text("the group.", NamedTextColor.WHITE))
         );
+
+        group.removeMember(leaverId);
     }
 }
