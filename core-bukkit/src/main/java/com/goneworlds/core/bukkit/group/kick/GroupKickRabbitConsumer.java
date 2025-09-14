@@ -3,7 +3,7 @@ package com.goneworlds.core.bukkit.group.kick;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.bukkit.group.MemberKickMessage;
+import com.goneworlds.proto.bukkit.group.MemberKick;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,15 +28,15 @@ public class GroupKickRabbitConsumer implements RabbitMessageConsumer {
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        MemberKickMessage memberKickMessage;
+        MemberKick memberKick;
         try {
-            memberKickMessage = MemberKickMessage.parseFrom(message.body());
+            memberKick = MemberKick.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
-        UUID playerId = UUID.fromString(memberKickMessage.getPlayerId());
-        UUID kickedPlayerId = UUID.fromString(memberKickMessage.getKickedPlayerId());
+        UUID playerId = UUID.fromString(memberKick.getPlayerId());
+        UUID kickedPlayerId = UUID.fromString(memberKick.getKickedPlayerId());
 
         this.taskService
                 .newSyncTask(() -> this.groupKickService.leaderKickMember(playerId, kickedPlayerId))

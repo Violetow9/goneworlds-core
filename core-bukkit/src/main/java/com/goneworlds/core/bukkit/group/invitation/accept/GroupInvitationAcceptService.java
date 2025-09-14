@@ -4,8 +4,6 @@ import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -35,17 +33,17 @@ public class GroupInvitationAcceptService {
         this.groupInvitationAcceptStrategy = groupInvitationAcceptStrategy;
     }
 
-    public void acceptInvitation(@NotNull Player player, @NotNull String targetName) {
+    public void acceptInvitation(@NotNull Player player, @NotNull String inviterName) {
         Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(targetName);
+        Preconditions.checkNotNull(inviterName);
         Preconditions.checkArgument(player.isConnected());
 
-        if (player.getName().equalsIgnoreCase(targetName)) {
+        if (player.getName().equalsIgnoreCase(inviterName)) {
             this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), targetName)
+        this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), inviterName)
                 .orTimeout(10, TimeUnit.SECONDS)
                 .exceptionally(throwable -> {
                     LOGGER.error(
@@ -75,7 +73,7 @@ public class GroupInvitationAcceptService {
                         );
                         case SUCCESS -> this.groupMessageSender.sendGroupMessage(
                                 player,
-                                Component.text("You have accepted the group invitation!", NamedTextColor.GREEN)
+                                new InvitationAcceptGroupMessage(inviterName)
                         );
                     }
                 }).execute());

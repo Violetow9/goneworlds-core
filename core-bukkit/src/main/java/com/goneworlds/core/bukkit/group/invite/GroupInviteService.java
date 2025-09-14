@@ -1,14 +1,11 @@
 package com.goneworlds.core.bukkit.group.invite;
 
 import com.goneworlds.core.bukkit.group.*;
+import com.goneworlds.core.bukkit.group.invitation.InvitationReceivedGroupMessage;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TextComponent;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -25,6 +22,7 @@ public class GroupInviteService {
     private static final Logger LOGGER = LoggerFactory.getLogger(GroupInviteService.class);
 
     private final TaskService taskService;
+    private final PlayerAdapter playerAdapter;
     private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
     private final GroupInviteStrategy groupInviteStrategy;
@@ -32,11 +30,13 @@ public class GroupInviteService {
     @Inject
     public GroupInviteService(
             TaskService taskService,
+            PlayerAdapter playerAdapter,
             GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
             GroupInviteStrategy groupInviteStrategy
     ) {
         this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
         this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
         this.groupInviteStrategy = groupInviteStrategy;
@@ -101,60 +101,27 @@ public class GroupInviteService {
                 }).execute());
     }
 
-    public void playerReceiveInvitation(@NotNull Player target, @NotNull String senderName) {
-        Preconditions.checkNotNull(target);
+    public void playerReceiveInvitation(@NotNull UUID playerId, @NotNull String senderName) {
+        Preconditions.checkNotNull(playerId);
         Preconditions.checkNotNull(senderName);
-        Preconditions.checkArgument(target.isConnected());
 
-        TextComponent accept = Component.text("[Accept]", NamedTextColor.GREEN)
-                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/group invitation accept " + senderName))
-                .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text("Accept", NamedTextColor.GREEN)
-                        .appendSpace()
-                        .append(Component.text(senderName, NamedTextColor.GRAY))
-                        .appendSpace()
-                        .append(Component.text("'s group invitation!", NamedTextColor.GREEN))
-                ));
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
 
-        TextComponent decline = Component.text("[Decline]", NamedTextColor.RED)
-                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/group invitation decline " + senderName))
-                .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text("Decline", NamedTextColor.RED)
-                        .appendSpace()
-                        .append(Component.text(senderName, NamedTextColor.GRAY))
-                        .appendSpace()
-                        .append(Component.text("'s group invitation", NamedTextColor.RED))
-                ));
-
-        this.groupMessageSender.sendGroupMessage(target, Component.text("Invitation", NamedTextColor.WHITE)
-                .appendSpace()
-                .append(Component.text("request received", NamedTextColor.GREEN))
-                .appendSpace()
-                .append(Component.text("from", NamedTextColor.WHITE))
-                .appendSpace()
-                .append(Component.text(senderName, NamedTextColor.GREEN))
-                .appendSpace()
-                .append(Component.text("Do you want to join?", NamedTextColor.WHITE))
-                .appendSpace()
-                .append(accept)
-                .appendSpace()
-                .append(decline)
-        );
+        this.groupMessageSender.sendGroupMessage(player, new InvitationReceivedGroupMessage(senderName));
     }
 
-    public void groupMemberInvitePlayer(@NotNull Player sender, @NotNull String inviterName, @NotNull String inviteeName) {
-        Preconditions.checkNotNull(sender);
-        Preconditions.checkNotNull(inviterName);
+    public void groupMemberInvitePlayer(@NotNull UUID playerId, @NotNull UUID inviterId, @NotNull String inviteeName) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(inviterId);
         Preconditions.checkNotNull(inviteeName);
-        Preconditions.checkArgument(sender.isConnected());
 
-        this.groupMessageSender.sendGroupMessage(sender, Component.text(inviterName, NamedTextColor.GREEN)
-                .appendSpace()
-                .append(Component.text("has", NamedTextColor.WHITE))
-                .appendSpace()
-                .append(Component.text("invited", NamedTextColor.GREEN))
-                .appendSpace()
-                .append(Component.text(inviteeName, NamedTextColor.GREEN))
-                .appendSpace()
-                .append(Component.text("to join the group", NamedTextColor.WHITE))
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        Group group = this.groupRepository.getByPlayerId(playerId).orElseThrow();
+        GroupMember inviterMember = group.getMember(inviterId).orElseThrow();
+
+        this.groupMessageSender.sendGroupMessage(
+                player,
+                new MemberInviteGroupMessage(inviterMember.name(), inviteeName)
         );
     }
 }

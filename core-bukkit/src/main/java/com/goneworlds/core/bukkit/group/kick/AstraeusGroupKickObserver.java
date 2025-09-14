@@ -1,7 +1,7 @@
 package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
-import com.goneworlds.proto.astraeus.group.Kick;
+import com.goneworlds.proto.astraeus.group.MemberKick;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -26,7 +26,7 @@ public class AstraeusGroupKickObserver implements GroupKickObserver {
 
     @Override
     public void onKick(@NotNull UUID playerId, @NotNull UUID targetId) {
-        Kick kick = Kick.newBuilder()
+        MemberKick kick = MemberKick.newBuilder()
                 .setSenderId(playerId.toString())
                 .setTargetId(targetId.toString())
                 .build();

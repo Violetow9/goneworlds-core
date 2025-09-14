@@ -1,17 +1,15 @@
 package com.goneworlds.core.bukkit.group.invitation.decline;
 
-import com.goneworlds.core.bukkit.group.CannotDoThatGroupMessage;
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
-import com.goneworlds.core.bukkit.group.TargetNotFoundGroupMessage;
+import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -19,6 +17,8 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class GroupInvitationDeclineService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupInvitationDeclineService.class);
+
     private final TaskService taskService;
     private final GroupMessageSender groupMessageSender;
     private final GroupInvitationDeclineStrategy groupInvitationDeclineStrategy;
@@ -34,43 +34,40 @@ public class GroupInvitationDeclineService {
         this.groupInvitationDeclineStrategy = groupInvitationDeclineStrategy;
     }
 
-    public void declineInvitation(@NotNull Player player, @NotNull String targetName) {
+    public void declineInvitation(@NotNull Player player, @NotNull String inviterName) {
         Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(targetName);
+        Preconditions.checkNotNull(inviterName);
         Preconditions.checkArgument(player.isConnected());
 
-        if (player.getName().equalsIgnoreCase(targetName)) {
+        if (player.getName().equalsIgnoreCase(inviterName)) {
             this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        this.groupInvitationDeclineStrategy.declineInvitation(player.getUniqueId(), targetName)
+        UUID playerId = player.getUniqueId();
+        
+        this.groupInvitationDeclineStrategy.declineInvitation(playerId, inviterName)
                 .orTimeout(10, TimeUnit.SECONDS)
+                .exceptionally(throwable -> {
+                    LOGGER.error("Failed to decline group invitation for player {}", playerId, throwable);
+                    return GroupInvitationDeclineResult.INTERNAL_ERROR;
+                })
                 .thenAccept(result -> taskService.newSyncTask(() -> {
                     if (!player.isConnected()) {
                         return;
                     }
 
-                    if (result == GroupInvitationDeclineResult.NOT_INVITED) {
-                        this.groupMessageSender.sendGroupMessage(player, new NotInvitedInGroupMessage());
-                        return;
+                    switch (result) {
+                        case INTERNAL_ERROR ->
+                                this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                        case NOT_INVITED ->
+                                this.groupMessageSender.sendGroupMessage(player, new NotInvitedInGroupMessage());
+                        case TARGET_NOT_FOUND ->
+                                this.groupMessageSender.sendGroupMessage(player, new TargetNotFoundGroupMessage());
+                        case SUCCESS ->
+                                this.groupMessageSender.sendGroupMessage(player, new InvitationDeclineGroupMessage(inviterName));
                     }
-
-                    if (result == GroupInvitationDeclineResult.TARGET_NOT_FOUND) {
-                        this.groupMessageSender.sendGroupMessage(player, new TargetNotFoundGroupMessage());
-                    }
-                }).execute())
-                .exceptionally(throwable -> {
-                    taskService.newSyncTask(() -> {
-                        if (!player.isConnected()) {
-                            return;
-                        }
-                        player.sendMessage(Component.text("Failed to decline group invitation:", NamedTextColor.RED)
-                                .append(Component.space())
-                                .append(Component.text(throwable.getMessage(), NamedTextColor.GRAY)));
-                    }).execute();
-                    return null;
-                });
+                }).execute());
     }
 
 }
