@@ -109,33 +109,33 @@ public class GroupInviteService {
         TextComponent accept = Component.text("[Accept]", NamedTextColor.GREEN)
                 .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/group invitation accept " + senderName))
                 .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text("Accept", NamedTextColor.GREEN)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(senderName, NamedTextColor.GRAY))
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("'s group invitation!", NamedTextColor.GREEN))
                 ));
 
         TextComponent decline = Component.text("[Decline]", NamedTextColor.RED)
                 .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/group invitation decline " + senderName))
                 .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text("Decline", NamedTextColor.RED)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(senderName, NamedTextColor.GRAY))
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("'s group invitation", NamedTextColor.RED))
                 ));
 
         this.groupMessageSender.sendGroupMessage(target, Component.text("Invitation", NamedTextColor.WHITE)
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("request received", NamedTextColor.GREEN))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("from", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text(senderName, NamedTextColor.GREEN))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("Do you want to join?", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(accept)
-                .append(Component.space())
+                .appendSpace()
                 .append(decline)
         );
     }
@@ -147,13 +147,13 @@ public class GroupInviteService {
         Preconditions.checkArgument(sender.isConnected());
 
         this.groupMessageSender.sendGroupMessage(sender, Component.text(inviterName, NamedTextColor.GREEN)
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("has", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("invited", NamedTextColor.GREEN))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text(inviteeName, NamedTextColor.GREEN))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("to join the group", NamedTextColor.WHITE))
         );
     }
