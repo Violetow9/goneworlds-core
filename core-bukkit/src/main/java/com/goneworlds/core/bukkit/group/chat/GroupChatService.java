@@ -9,8 +9,8 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 1/14/25
@@ -22,19 +22,19 @@ public class GroupChatService {
     private final PlayerAdapter playerAdapter;
     private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
-    private final GroupChatStrategy groupChatStrategy;
+    private final Set<GroupChatObserver> groupChatObservers;
 
     @Inject
     public GroupChatService(
             PlayerAdapter playerAdapter,
             GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
-            GroupChatStrategy groupChatStrategy
+            Set<GroupChatObserver> groupChatObservers
     ) {
         this.playerAdapter = playerAdapter;
         this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
-        this.groupChatStrategy = groupChatStrategy;
+        this.groupChatObservers = groupChatObservers;
     }
 
     public void playerChat(
@@ -52,16 +52,17 @@ public class GroupChatService {
             return;
         }
 
-        this.groupChatStrategy.playerChat(senderId, message)
-                .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> {
-                    LOGGER.error(
-                            "An error occurred while trying to send a group chat message for player {}",
-                            senderId,
-                            throwable
-                    );
-                    return null;
-                });
+        this.groupMessageSender.sendGroupMessage(
+                sender,
+                new ChatGroupMessage(
+                        sender.getName(),
+                        message
+                )
+        );
+
+        for (GroupChatObserver chatObserver : this.groupChatObservers) {
+            chatObserver.onChat(senderId, message);
+        }
     }
 
     public void groupMemberChat(
@@ -73,14 +74,9 @@ public class GroupChatService {
         Preconditions.checkNotNull(senderId);
         Preconditions.checkNotNull(message);
 
-        Player player = this.playerAdapter.fromUuid(receiverId)
-                .orElseThrow(() -> new IllegalArgumentException("Player is not online"));
-
-        Group group = this.groupRepository.getByPlayerId(receiverId)
-                .orElseThrow(() -> new IllegalArgumentException("Player is not in a group"));
-
-        GroupMember senderMember = group.getMember(senderId)
-                .orElseThrow(() -> new IllegalArgumentException("Sender is not in a group"));
+        Player player = this.playerAdapter.fromUuid(receiverId).orElseThrow();
+        Group group = this.groupRepository.getByPlayerId(receiverId).orElseThrow();
+        GroupMember senderMember = group.getMember(senderId).orElseThrow();
 
         this.groupMessageSender.sendGroupMessage(
                 player,
