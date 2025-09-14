@@ -20,7 +20,7 @@ public class FriendCommand extends Command {
 
     @Inject
     public FriendCommand(Map<String, FriendCommandExecutor> friendCommandExecutorMap) {
-        super("group");
+        super("friend");
         this.friendCommandExecutorMap = friendCommandExecutorMap;
     }
 
