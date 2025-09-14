@@ -38,6 +38,10 @@ public record Group(
                 .findFirst();
     }
 
+    public void addMember(@NotNull GroupMember member) {
+        this.members().put(member.id(), member);
+    }
+
     public void removeMember(@NotNull UUID playerId) {
         this.members().remove(playerId);
     }
