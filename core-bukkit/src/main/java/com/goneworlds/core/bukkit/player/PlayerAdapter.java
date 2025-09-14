@@ -23,7 +23,12 @@ public class PlayerAdapter {
 
     public @NotNull Optional<Player> fromUuid(@NotNull UUID uuid) {
         Preconditions.checkNotNull(uuid);
-        return Optional.ofNullable(this.plugin.getServer().getPlayer(uuid));
+
+        Player player = this.plugin.getServer().getPlayer(uuid);
+        if (player == null || !player.isConnected()) {
+            return Optional.empty();
+        }
+        return Optional.of(player);
     }
 
     public @NotNull Optional<Player> fromName(@NotNull String name) {

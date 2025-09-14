@@ -16,9 +16,14 @@ public class GroupJoinModule extends AbstractModule {
         bind(GroupJoinService.class)
                 .in(Singleton.class);
 
-        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_join_message")
+        MapBinder<String, RabbitMessageConsumer> routeBinder = MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class);
+        routeBinder
+                .addBinding("group_member_join")
                 .to(GroupMemberJoinRabbitConsumer.class)
+                .in(Singleton.class);
+        routeBinder
+                .addBinding("player_join_group")
+                .to(PlayerJoinGroupRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

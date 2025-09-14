@@ -8,4 +8,5 @@ public enum GroupInvitationDeclineResult {
     SUCCESS,
     NOT_INVITED,
     TARGET_NOT_FOUND,
+    INTERNAL_ERROR
 }

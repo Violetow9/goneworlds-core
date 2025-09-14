@@ -1,34 +1,42 @@
 package com.goneworlds.core.bukkit.group.kick;
 
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.bukkit.group.*;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.util.concurrent.TimeUnit;
+import java.util.Set;
+import java.util.UUID;
 
 /**
  * Created by Violetow9 on 18/01/2025
  */
 
 public class GroupKickService {
-    private final TaskService taskService;
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupKickService.class);
+
+    private final PlayerAdapter playerAdapter;
+    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
-    private final GroupKickStrategy groupKickStrategy;
+    private final Set<GroupKickObserver> groupKickObservers;
 
     @Inject
     public GroupKickService(
-            TaskService taskService,
+            PlayerAdapter playerAdapter,
+            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
-            GroupKickStrategy groupKickStrategy
+            Set<GroupKickObserver> groupKickObservers
     ) {
-        this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
+        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
-        this.groupKickStrategy = groupKickStrategy;
+        this.groupKickObservers = groupKickObservers;
     }
 
     public void playerKickMember(@NotNull Player player, @NotNull String targetName) {
@@ -36,51 +44,61 @@ public class GroupKickService {
         Preconditions.checkNotNull(targetName);
         Preconditions.checkArgument(player.isConnected());
 
-        if (player.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(player, Component.text("You cannot kick yourself from the group!", NamedTextColor.RED));
+        UUID playerId = player.getUniqueId();
+        Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
+
+        if (group == null) {
+            this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
             return;
         }
 
-        this.groupKickStrategy.playerKickMember(player.getUniqueId(), targetName)
-                .orTimeout(10, TimeUnit.SECONDS)
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (result == GroupKickResult.TARGET_NOT_IN_GROUP) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player is not in the group!", NamedTextColor.RED));
-                        return;
-                    }
+        if (!group.isLeader(playerId)) {
+            this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
+            return;
+        }
 
-                    if (result == GroupKickResult.TARGET_NOT_FOUND) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player not found!", NamedTextColor.RED));
-                        return;
-                    }
+        if (player.getName().equalsIgnoreCase(targetName)) {
+            this.groupMessageSender.sendGroupMessage(player, new CannotKickSelfGroupMessage());
+            return;
+        }
 
-                    if (result == GroupKickResult.NOT_LEADER) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("You are not the leader of the group!", NamedTextColor.RED));
-                    }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> player.sendMessage(Component.text("An error occurred while kicking the player:", NamedTextColor.RED)
-                            .append(Component.space())
-                            .append(Component.text(throwable.getMessage(), NamedTextColor.RED))
-                    )).execute();
-                    return null;
-                });
+        GroupMember targetMember = group.getMember(targetName).orElse(null);
+
+        if (targetMember == null) {
+            this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
+            return;
+        }
+
+        group.removeMember(targetMember.id());
+
+        for (GroupKickObserver kickObserver : this.groupKickObservers) {
+            kickObserver.onKick(playerId, targetMember.id());
+        }
     }
 
-    public void leaderKickMember(@NotNull Player player, @NotNull String leaderName, @NotNull String memberName) {
-        Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(leaderName);
-        Preconditions.checkNotNull(memberName);
-        Preconditions.checkArgument(player.isConnected());
+    public void leaderKickMember(@NotNull UUID playerId, @NotNull UUID kickedMemberId) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(kickedMemberId);
 
-        this.groupMessageSender.sendGroupMessage(player, Component.text(leaderName, NamedTextColor.RED)
-                .append(Component.space())
+        Player player = this.playerAdapter.fromUuid(playerId)
+                .orElseThrow(() -> new IllegalStateException("Player not found"));
+
+        Group group = this.groupRepository.getByPlayerId(player.getUniqueId())
+                .orElseThrow(() -> new IllegalStateException("Player is not in a group"));
+
+        GroupMember kickedMember = group.getMember(kickedMemberId)
+                .orElseThrow(() -> new IllegalStateException("Kicked member not found in group"));
+
+        group.removeMember(kickedMemberId);
+
+        this.groupMessageSender.sendGroupMessage(player, Component.text(group.leader().name(), NamedTextColor.RED)
+                .appendSpace()
                 .append(Component.text("has", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("kicked", NamedTextColor.RED))
-                .append(Component.space())
-                .append(Component.text(memberName, NamedTextColor.RED))
-                .append(Component.space())
+                .appendSpace()
+                .append(Component.text(kickedMember.name(), NamedTextColor.RED))
+                .appendSpace()
                 .append(Component.text("from the group!", NamedTextColor.WHITE))
         );
     }
