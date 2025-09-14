@@ -31,4 +31,14 @@ public record Group(
     public @NotNull Optional<GroupMember> getMember(@NotNull UUID playerId) {
         return Optional.ofNullable(this.members().get(playerId));
     }
+
+    public @NotNull Optional<GroupMember> getMember(@NotNull String playerName) {
+        return this.members().values().stream()
+                .filter(member -> member.name().equalsIgnoreCase(playerName))
+                .findFirst();
+    }
+
+    public void removeMember(@NotNull UUID playerId) {
+        this.members().remove(playerId);
+    }
 }

@@ -14,8 +14,8 @@ public class GroupKickModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupKickStrategy.class)
-                .to(AstraeusGroupKickStrategy.class)
+        bind(GroupKickObserver.class)
+                .to(AstraeusGroupKickObserver.class)
                 .in(Singleton.class);
 
         bind(GroupKickService.class)
@@ -27,7 +27,7 @@ public class GroupKickModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_kick_message")
+                .addBinding("group_member_kick")
                 .to(GroupKickRabbitConsumer.class)
                 .in(Singleton.class);
     }
