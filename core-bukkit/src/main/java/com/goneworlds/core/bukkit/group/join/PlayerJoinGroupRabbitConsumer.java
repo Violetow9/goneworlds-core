@@ -54,7 +54,7 @@ public class PlayerJoinGroupRabbitConsumer implements RabbitMessageConsumer {
         }
 
         Group group = new Group(
-                members.get(protoGroup.getLeaderId()),
+                members.get(UUID.fromString(protoGroup.getLeaderId())),
                 members
         );
 
