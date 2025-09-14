@@ -13,12 +13,12 @@ import java.util.UUID;
  * Created by Violetow9 on 1/14/25
  */
 
-public class GroupMemberReceiveChatRabbitConsumer implements RabbitMessageConsumer {
+public class ReceiveChatRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final GroupChatService groupChatService;
 
     @Inject
-    public GroupMemberReceiveChatRabbitConsumer(
+    public ReceiveChatRabbitConsumer(
             TaskService taskService,
             GroupChatService groupChatService
     ) {
