@@ -4,8 +4,6 @@ import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -70,6 +68,10 @@ public class GroupKickService {
         }
 
         group.removeMember(targetMember.id());
+        this.groupMessageSender.sendGroupMessage(
+                player,
+                new GroupKickMessage(group.leader().name(), targetMember.name())
+        );
 
         for (GroupKickObserver kickObserver : this.groupKickObservers) {
             kickObserver.onKick(playerId, targetMember.id());
@@ -89,17 +91,11 @@ public class GroupKickService {
         GroupMember kickedMember = group.getMember(kickedMemberId)
                 .orElseThrow(() -> new IllegalStateException("Kicked member not found in group"));
 
-        group.removeMember(kickedMemberId);
-
-        this.groupMessageSender.sendGroupMessage(player, Component.text(group.leader().name(), NamedTextColor.RED)
-                .appendSpace()
-                .append(Component.text("has", NamedTextColor.WHITE))
-                .appendSpace()
-                .append(Component.text("kicked", NamedTextColor.RED))
-                .appendSpace()
-                .append(Component.text(kickedMember.name(), NamedTextColor.RED))
-                .appendSpace()
-                .append(Component.text("from the group!", NamedTextColor.WHITE))
+        this.groupMessageSender.sendGroupMessage(
+                player,
+                new GroupKickMessage(group.leader().name(), kickedMember.name())
         );
+
+        group.removeMember(kickedMemberId);
     }
 }
