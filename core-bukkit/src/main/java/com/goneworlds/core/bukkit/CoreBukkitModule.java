@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit;
 
 import com.goneworlds.core.bukkit.command.CommandModule;
+import com.goneworlds.core.bukkit.friend.FriendModule;
 import com.goneworlds.core.bukkit.group.GroupModule;
 import com.goneworlds.core.bukkit.hotbar.HotbarModule;
 import com.goneworlds.core.bukkit.item.ItemModule;
@@ -41,6 +42,7 @@ public class CoreBukkitModule extends AbstractModule {
         install(new ItemModule());
         install(new HotbarModule());
         install(new GroupModule());
+        install(new FriendModule());
         install(new CommandModule());
         install(new MenuModule());
         install(new TitleModule());
