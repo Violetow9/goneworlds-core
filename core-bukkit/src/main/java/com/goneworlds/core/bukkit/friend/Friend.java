@@ -12,6 +12,7 @@ import java.util.UUID;
 public record Friend(
         @NotNull UUID id,
         @NotNull String name,
+        boolean online,
         Instant since
 ) {
 }

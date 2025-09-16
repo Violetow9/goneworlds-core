@@ -27,14 +27,14 @@ public class FriendListMessage implements FriendMessage {
             for (Friend friend : this.friendList) {
                 message = message.append(Component.text("-", NamedTextColor.WHITE))
                         .appendSpace()
-                        .append(Component.text(friend.name(), NamedTextColor.GREEN))
+                        .append(Component.text(friend.name(), friend.online() ? NamedTextColor.GREEN : NamedTextColor.RED))
                         .appendSpace()
                         .append(Component.text("since", NamedTextColor.WHITE))
                         .appendSpace()
                         .append(Component.text(friend.since().toString(), NamedTextColor.GREEN))
                         .appendNewline();
             }
-            message = (TextComponent) message.children().getFirst();
+            message = message.append(Component.text("Total Friends: " + this.friendList.size(), NamedTextColor.YELLOW));
         }
 
         return message;

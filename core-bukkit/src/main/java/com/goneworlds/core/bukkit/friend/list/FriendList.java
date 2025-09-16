@@ -29,6 +29,10 @@ public record FriendList(@NotNull Map<UUID, Friend> friends) implements Iterable
         return this.friends.isEmpty();
     }
 
+    public int size() {
+        return this.friends.size();
+    }
+
     @Override
     public @NotNull Iterator<Friend> iterator() {
         return this.friends.values().iterator();

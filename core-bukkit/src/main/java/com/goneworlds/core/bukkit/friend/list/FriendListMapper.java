@@ -23,10 +23,11 @@ public class FriendListMapper {
         for (ListResponse.Success.Player protoFriend : protoFriends) {
             UUID friendId = UUID.fromString(protoFriend.getPlayerId());
             String friendName = protoFriend.getPlayerName();
+            boolean isOnline = protoFriend.getStatus().equalsIgnoreCase("online");
             Timestamp since = protoFriend.getSince();
 
             Instant instant = Instant.ofEpochSecond(since.getSeconds(), since.getNanos());
-            friends.put(friendId, new Friend(friendId, friendName, instant));
+            friends.put(friendId, new Friend(friendId, friendName, isOnline, instant));
         }
 
         return new FriendList(friends);
