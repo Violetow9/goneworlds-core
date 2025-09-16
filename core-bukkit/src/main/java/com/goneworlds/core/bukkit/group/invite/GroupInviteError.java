@@ -8,5 +8,6 @@ public enum GroupInviteError {
     GROUP_IS_FULL,
     TARGET_NOT_FOUND,
     TARGET_ALREADY_INVITED,
+    TARGET_IN_GAME,
     INTERNAL_ERROR
 }

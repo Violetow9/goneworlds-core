@@ -98,6 +98,10 @@ public class GroupInviteService {
                                         sender,
                                         new AlreadyFullGroupMessage()
                                 );
+                                case TARGET_IN_GAME -> this.groupMessageSender.sendGroupMessage(
+                                        sender,
+                                        new TargetInGameGroupMessage()
+                                );
                                 case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
                                         sender,
                                         new InternalErrorGroupMessage()
