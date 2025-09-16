@@ -39,7 +39,7 @@ public class GroupInviteModule extends AbstractModule {
                 .to(GroupMemberInviteRabbitConsumer.class)
                 .in(Singleton.class);
         rabbitMessageConsumerMapBinder
-                .addBinding("group_invitation_received")
+                .addBinding("group_member_invite_received")
                 .to(GroupInvitationReceivedRabbitMessage.class)
                 .in(Singleton.class);
     }
