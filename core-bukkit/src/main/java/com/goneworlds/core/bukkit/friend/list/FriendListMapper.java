@@ -1,9 +1,11 @@
 package com.goneworlds.core.bukkit.friend.list;
 
 import com.goneworlds.core.bukkit.friend.Friend;
-import com.goneworlds.proto.astraeus.player.friend.ListFriendshipsResponse;
+import com.goneworlds.proto.astraeus.player.friend.ListResponse;
+import com.google.protobuf.Timestamp;
 import org.jetbrains.annotations.NotNull;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,15 +17,16 @@ import java.util.UUID;
 
 public class FriendListMapper {
 
-    public @NotNull FriendList fromProto(@NotNull List<ListFriendshipsResponse.Success.Player> protoFriends) {
+    public @NotNull FriendList fromProto(@NotNull List<ListResponse.Success.Player> protoFriends) {
         Map<UUID, Friend> friends = new HashMap<>();
 
-        for (ListFriendshipsResponse.Success.Player protoFriend : protoFriends) {
+        for (ListResponse.Success.Player protoFriend : protoFriends) {
             UUID friendId = UUID.fromString(protoFriend.getPlayerId());
             String friendName = protoFriend.getPlayerName();
-            long since = protoFriend.getSince();
+            Timestamp since = protoFriend.getSince();
 
-            friends.put(friendId, new Friend(friendId, friendName, since));
+            Instant instant = Instant.ofEpochSecond(since.getSeconds(), since.getNanos());
+            friends.put(friendId, new Friend(friendId, friendName, instant));
         }
 
         return new FriendList(friends);

@@ -9,8 +9,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Date;
-
 /**
  * Created by Violetow9 on 14/09/2025
  */
@@ -33,7 +31,7 @@ public class FriendListMessage implements FriendMessage {
                         .appendSpace()
                         .append(Component.text("since", NamedTextColor.WHITE))
                         .appendSpace()
-                        .append(Component.text(new Date(friend.since()).toString(), NamedTextColor.GREEN))
+                        .append(Component.text(friend.since().toString(), NamedTextColor.GREEN))
                         .appendNewline();
             }
             message = (TextComponent) message.children().getFirst();

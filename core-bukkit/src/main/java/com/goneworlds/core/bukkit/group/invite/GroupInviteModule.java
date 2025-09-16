@@ -3,11 +3,8 @@ package com.goneworlds.core.bukkit.group.invite;
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
-
-import java.util.List;
 
 /**
  * Created by Violetow9 on 1/14/25
@@ -45,17 +42,5 @@ public class GroupInviteModule extends AbstractModule {
                 .addBinding("group_invitation_received")
                 .to(GroupInvitationReceivedRabbitMessage.class)
                 .in(Singleton.class);
-    }
-
-    @Provides
-    @Singleton
-    public GroupInviteController provideGroupInviteController(
-            PreventSelfGroupInviteController preventSelfGroupInviteController,
-            TargetAlreadyInGroupInviteController targetAlreadyInGroupInviteController
-    ) {
-        return new CompositeGroupInviteController(List.of(
-                preventSelfGroupInviteController,
-                targetAlreadyInGroupInviteController
-        ));
     }
 }

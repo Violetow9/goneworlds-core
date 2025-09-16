@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.friend;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -11,6 +12,6 @@ import java.util.UUID;
 public record Friend(
         @NotNull UUID id,
         @NotNull String name,
-        long since
+        Instant since
 ) {
 }

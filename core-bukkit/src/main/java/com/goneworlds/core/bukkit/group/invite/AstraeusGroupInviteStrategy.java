@@ -17,21 +17,18 @@ import java.util.concurrent.CompletableFuture;
 public class AstraeusGroupInviteStrategy implements GroupInviteStrategy {
     private final GrpcService grpcService;
     private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupInviteResponseMapper groupInviteResponseMapper;
 
     @Inject
     public AstraeusGroupInviteStrategy(
             GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupInviteResponseMapper groupInviteResponseMapper
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub
     ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupInviteResponseMapper = groupInviteResponseMapper;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupInviteResult> invite(
+    public @NotNull CompletableFuture<InviteResponse> invite(
             @NotNull UUID senderId,
             @NotNull String targetName
     ) {
@@ -40,9 +37,6 @@ public class AstraeusGroupInviteStrategy implements GroupInviteStrategy {
                 .setInviteeName(targetName)
                 .build();
 
-        return this.grpcService.run(() -> {
-            InviteResponse response = this.groupServiceBlockingStub.invite(request);
-            return this.groupInviteResponseMapper.fromProto(response);
-        });
+        return this.grpcService.run(() -> this.groupServiceBlockingStub.invite(request));
     }
 }

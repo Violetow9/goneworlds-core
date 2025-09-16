@@ -4,6 +4,7 @@ import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.group.invitation.InvitationReceivedGroupMessage;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.proto.astraeus.group.InviteResponse;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -24,25 +25,25 @@ public class GroupInviteService {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
     private final GroupRepository groupRepository;
-    private final GroupInviteController groupInviteController;
     private final GroupMessageSender groupMessageSender;
     private final GroupInviteStrategy groupInviteStrategy;
+    private final GroupInviteResponseMapper groupInviteResponseMapper;
 
     @Inject
     public GroupInviteService(
             TaskService taskService,
             PlayerAdapter playerAdapter,
             GroupRepository groupRepository,
-            GroupInviteController groupInviteController,
             GroupMessageSender groupMessageSender,
-            GroupInviteStrategy groupInviteStrategy
+            GroupInviteStrategy groupInviteStrategy,
+            GroupInviteResponseMapper groupInviteResponseMapper
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupRepository = groupRepository;
-        this.groupInviteController = groupInviteController;
         this.groupMessageSender = groupMessageSender;
         this.groupInviteStrategy = groupInviteStrategy;
+        this.groupInviteResponseMapper = groupInviteResponseMapper;
     }
 
     public void playerSendInvitation(@NotNull Player sender, @NotNull String targetName) {
@@ -52,54 +53,64 @@ public class GroupInviteService {
 
         UUID playerId = sender.getUniqueId();
 
-        if (!this.groupInviteController.canInvite(sender, targetName)) {
+        if (sender.getName().equalsIgnoreCase(targetName)) {
+            this.groupMessageSender.sendGroupMessage(sender, new CannotInviteSelfGroupMessage());
             return;
         }
 
         this.groupInviteStrategy.invite(playerId, targetName)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> {
-                    LOGGER.error(
-                            "An error occurred while trying to send a group invitation from player {} to target name {}",
-                            playerId,
-                            targetName,
-                            throwable
-                    );
-                    return new GroupInviteResult(null, GroupInviteError.INTERNAL_ERROR);
-                })
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (!sender.isConnected()) {
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while trying to send a group invitation from player {} to target name {}",
+                                playerId,
+                                targetName,
+                                throwable
+                        );
                         return;
                     }
 
-                    if (result.error() != null) {
-                        switch (result.error()) {
-                            case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
+                    switch (response.getResponseCase()) {
+                        case SUCCESS -> {
+                            InviteResponse.Success success = response.getSuccess();
+                            Group group = this.groupInviteResponseMapper.fromProtoSuccess(success);
+
+                            this.groupRepository.save(playerId, group);
+                            this.groupMessageSender.sendGroupMessage(
                                     sender,
-                                    new TargetNotFoundGroupMessage()
+                                    new SuccessfullyInvitedGroupMessage()
                             );
-                            case TARGET_ALREADY_INVITED -> this.groupMessageSender.sendGroupMessage(
-                                    sender,
-                                    new TargetAlreadyInvitedGroupMessage(targetName)
-                            );
-                            case GROUP_IS_FULL -> this.groupMessageSender.sendGroupMessage(
-                                    sender,
-                                    new AlreadyFullGroupMessage()
-                            );
-                            case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
+                        }
+                        case ERROR -> {
+                            InviteResponse.Error error = response.getError();
+                            GroupInviteError inviteError = this.groupInviteResponseMapper.fromProtoError(error);
+                            switch (inviteError) {
+                                case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
+                                        sender,
+                                        new TargetNotFoundGroupMessage()
+                                );
+                                case TARGET_ALREADY_INVITED -> this.groupMessageSender.sendGroupMessage(
+                                        sender,
+                                        new TargetAlreadyInvitedGroupMessage(targetName)
+                                );
+                                case GROUP_IS_FULL -> this.groupMessageSender.sendGroupMessage(
+                                        sender,
+                                        new AlreadyFullGroupMessage()
+                                );
+                                case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
+                                        sender,
+                                        new InternalErrorGroupMessage()
+                                );
+                            }
+                        }
+                        case RESPONSE_NOT_SET -> {
+                            LOGGER.error("No response set when player {} tried to invite target name {}", playerId, targetName);
+                            this.groupMessageSender.sendGroupMessage(
                                     sender,
                                     new InternalErrorGroupMessage()
                             );
                         }
-                        return;
-                    }
-
-                    if (result.group() != null) {
-                        this.groupRepository.save(playerId, result.group());
-                        this.groupMessageSender.sendGroupMessage(
-                                sender,
-                                new SuccessfullyInvitedGroupMessage()
-                        );
                     }
                 }).execute());
     }
