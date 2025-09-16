@@ -24,6 +24,7 @@ public class GroupInviteService {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
     private final GroupRepository groupRepository;
+    private final GroupInviteController groupInviteController;
     private final GroupMessageSender groupMessageSender;
     private final GroupInviteStrategy groupInviteStrategy;
 
@@ -32,12 +33,14 @@ public class GroupInviteService {
             TaskService taskService,
             PlayerAdapter playerAdapter,
             GroupRepository groupRepository,
+            GroupInviteController groupInviteController,
             GroupMessageSender groupMessageSender,
             GroupInviteStrategy groupInviteStrategy
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.groupRepository = groupRepository;
+        this.groupInviteController = groupInviteController;
         this.groupMessageSender = groupMessageSender;
         this.groupInviteStrategy = groupInviteStrategy;
     }
@@ -49,14 +52,7 @@ public class GroupInviteService {
 
         UUID playerId = sender.getUniqueId();
 
-        if (sender.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(sender, new CannotInviteSelfGroupMessage());
-            return;
-        }
-
-        Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
-        if (group != null && group.isMember(targetName)) {
-            this.groupMessageSender.sendGroupMessage(sender, new TargetAlreadyInGroupMessage());
+        if (!this.groupInviteController.canInvite(sender, targetName)) {
             return;
         }
 
@@ -69,34 +65,41 @@ public class GroupInviteService {
                             targetName,
                             throwable
                     );
-                    return GroupInviteResult.INTERNAL_ERROR;
+                    return new GroupInviteResult(null, GroupInviteError.INTERNAL_ERROR);
                 })
                 .thenAccept(result -> this.taskService.newSyncTask(() -> {
                     if (!sender.isConnected()) {
                         return;
                     }
-                    switch (result) {
-                        case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
-                                sender,
-                                new TargetNotFoundGroupMessage()
-                        );
-                        case TARGET_ALREADY_INVITED -> this.groupMessageSender.sendGroupMessage(
-                                sender,
-                                new TargetAlreadyInvitedGroupMessage(targetName)
-                        );
-                        case GROUP_IS_FULL -> this.groupMessageSender.sendGroupMessage(
-                                sender,
-                                new AlreadyFullGroupMessage()
-                        );
-                        case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
-                                sender,
-                                new InternalErrorGroupMessage()
-                        );
-                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
+
+                    if (result.error() != null) {
+                        switch (result.error()) {
+                            case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
+                                    sender,
+                                    new TargetNotFoundGroupMessage()
+                            );
+                            case TARGET_ALREADY_INVITED -> this.groupMessageSender.sendGroupMessage(
+                                    sender,
+                                    new TargetAlreadyInvitedGroupMessage(targetName)
+                            );
+                            case GROUP_IS_FULL -> this.groupMessageSender.sendGroupMessage(
+                                    sender,
+                                    new AlreadyFullGroupMessage()
+                            );
+                            case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
+                                    sender,
+                                    new InternalErrorGroupMessage()
+                            );
+                        }
+                        return;
+                    }
+
+                    if (result.group() != null) {
+                        this.groupRepository.save(playerId, result.group());
+                        this.groupMessageSender.sendGroupMessage(
                                 sender,
                                 new SuccessfullyInvitedGroupMessage()
                         );
-                        default -> throw new IllegalStateException("Unexpected value: " + result);
                     }
                 }).execute());
     }

@@ -1,13 +1,14 @@
 package com.goneworlds.core.bukkit.group.invite;
 
+import com.goneworlds.core.bukkit.group.Group;
+import org.jetbrains.annotations.Nullable;
+
 /**
- * Created by Violetow9 on 1/14/25
+ * Created by Violetow9 on 9/16/25
  */
 
-public enum GroupInviteResult {
-    SUCCESS,
-    GROUP_IS_FULL,
-    TARGET_NOT_FOUND,
-    TARGET_ALREADY_INVITED,
-    INTERNAL_ERROR
+public record GroupInviteResult(
+        @Nullable Group group,
+        @Nullable GroupInviteError error
+) {
 }
