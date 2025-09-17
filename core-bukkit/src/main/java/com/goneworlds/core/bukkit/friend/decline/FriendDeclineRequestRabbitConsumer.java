@@ -3,7 +3,7 @@ package com.goneworlds.core.bukkit.friend.decline;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.astraeus.player.friend.DeclineRequest;
+import com.goneworlds.proto.bukkit.friend.DeclinedRequest;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,15 +28,15 @@ public class FriendDeclineRequestRabbitConsumer implements RabbitMessageConsumer
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        DeclineRequest declineRequest;
+        DeclinedRequest declinedRequest;
         try {
-            declineRequest = DeclineRequest.parseFrom(message.body());
+            declinedRequest = DeclinedRequest.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException("Failed to parse DeclineRequest from message body", e);
         }
 
-        UUID playerId = UUID.fromString(declineRequest.getPlayerId());
-        String targetName = declineRequest.getTargetName();
+        UUID playerId = UUID.fromString(declinedRequest.getInviteeId());
+        String targetName = declinedRequest.getInviterName();
 
         this.taskService.newSyncTask(() -> this.friendDeclineService.friendDeclined(
                 playerId,
