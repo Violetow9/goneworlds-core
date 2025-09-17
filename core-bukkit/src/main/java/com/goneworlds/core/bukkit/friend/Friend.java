@@ -13,6 +13,6 @@ public record Friend(
         @NotNull UUID id,
         @NotNull String name,
         boolean online,
-        Instant since
+        @NotNull Instant since
 ) {
 }
