@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.group;
 
 import com.goneworlds.core.bukkit.group.chat.GroupChatModule;
 import com.goneworlds.core.bukkit.group.disband.GroupDisbandModule;
+import com.goneworlds.core.bukkit.group.info.GroupInfoModule;
 import com.goneworlds.core.bukkit.group.invitation.GroupInvitationModule;
 import com.goneworlds.core.bukkit.group.invite.GroupInviteModule;
 import com.goneworlds.core.bukkit.group.join.GroupJoinModule;
@@ -33,6 +34,7 @@ public class GroupModule extends AbstractModule {
         install(new GroupJoinModule());
         install(new GroupInvitationModule());
         install(new GroupKickModule());
+        install(new GroupInfoModule());
 
         bind(GroupRepository.class)
                 .to(InMemoryGroupRepository.class)
