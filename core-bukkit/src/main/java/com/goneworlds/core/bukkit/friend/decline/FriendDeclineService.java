@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend.decline;
 
 import com.goneworlds.core.bukkit.friend.*;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.proto.astraeus.player.friend.DeclineResponse;
 import com.google.common.base.Preconditions;
@@ -10,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -20,16 +22,19 @@ public class FriendDeclineService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendDeclineService.class);
 
     private final TaskService taskService;
+    private final PlayerAdapter playerAdapter;
     private final FriendMessageSender friendMessageSender;
     private final FriendDeclineStrategy friendDeclineStrategy;
 
     @Inject
     public FriendDeclineService(
             TaskService taskService,
+            PlayerAdapter playerAdapter,
             FriendMessageSender friendMessageSender,
             FriendDeclineStrategy friendDeclineStrategy
     ) {
         this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
         this.friendMessageSender = friendMessageSender;
         this.friendDeclineStrategy = friendDeclineStrategy;
     }
@@ -92,5 +97,13 @@ public class FriendDeclineService {
                     }
                 }).execute());
 
+    }
+
+    public void friendDeclined(@NotNull UUID playerId, @NotNull String targetName) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(targetName);
+
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        this.friendMessageSender.sendFriendMessage(player, new FriendDeclineReceiveMessage(targetName));
     }
 }

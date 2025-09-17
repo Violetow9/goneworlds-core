@@ -3,6 +3,7 @@ package com.goneworlds.core.bukkit.friend.remove;
 import com.goneworlds.core.bukkit.friend.FriendMessageSender;
 import com.goneworlds.core.bukkit.friend.InternalErrorFriendMessage;
 import com.goneworlds.core.bukkit.friend.TargetNotFriendMessage;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -11,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -21,16 +23,19 @@ public class FriendRemoveService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendRemoveService.class);
 
     private final TaskService taskService;
+    private final PlayerAdapter playerAdapter;
     private final FriendMessageSender friendMessageSender;
     private final FriendRemoveStrategy friendRemoveStrategy;
 
     @Inject
     public FriendRemoveService(
             TaskService taskService,
+            PlayerAdapter playerAdapter,
             FriendMessageSender friendMessageSender,
             FriendRemoveStrategy friendRemoveStrategy
     ) {
         this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
         this.friendMessageSender = friendMessageSender;
         this.friendRemoveStrategy = friendRemoveStrategy;
     }
@@ -83,5 +88,16 @@ public class FriendRemoveService {
                         }
                     }
                 }).execute());
+    }
+
+    public void friendRemoved(@NotNull UUID playerId, @NotNull String removerName) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(removerName);
+
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        this.friendMessageSender.sendFriendMessage(
+                player,
+                new FriendRemovedNotificationMessage(removerName)
+        );
     }
 }

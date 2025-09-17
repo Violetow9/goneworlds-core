@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend.add;
 
 import com.goneworlds.core.bukkit.friend.*;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -9,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -19,16 +21,19 @@ public class FriendAddService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendAddService.class);
 
     private final TaskService taskService;
+    private final PlayerAdapter playerAdapter;
     private final FriendMessageSender friendMessageSender;
     private final FriendAddStrategy friendAddStrategy;
 
     @Inject
     public FriendAddService(
             TaskService taskService,
+            PlayerAdapter playerAdapter,
             FriendMessageSender friendMessageSender,
             FriendAddStrategy friendAddStrategy
     ) {
         this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
         this.friendMessageSender = friendMessageSender;
         this.friendAddStrategy = friendAddStrategy;
     }
@@ -65,7 +70,7 @@ public class FriendAddService {
                         }
                         case ERROR -> {
                             switch (response.getError().getErrorCase()) {
-                                case ALREADY_FRIEND -> this.friendMessageSender.sendFriendMessage(
+                                case IS_ALREADY_FRIEND -> this.friendMessageSender.sendFriendMessage(
                                         player,
                                         new TargetAlreadyFriendMessage(targetName)
                                 );
@@ -93,5 +98,13 @@ public class FriendAddService {
                     }
                 }).execute());
 
+    }
+
+    public void receiveFriendRequest(@NotNull UUID playerId, @NotNull String targetName) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(targetName);
+
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        this.friendMessageSender.sendFriendMessage(player, new FriendAddReceiveMessage(targetName));
     }
 }

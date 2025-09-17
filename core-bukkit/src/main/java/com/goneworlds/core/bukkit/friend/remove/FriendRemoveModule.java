@@ -1,8 +1,6 @@
 package com.goneworlds.core.bukkit.friend.remove;
 
 import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
-import com.goneworlds.core.bukkit.group.invite.GroupInvitationReceivedRabbitMessage;
-import com.goneworlds.core.bukkit.group.invite.GroupMemberInviteRabbitConsumer;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
@@ -34,12 +32,8 @@ public class FriendRemoveModule extends AbstractModule {
                 RabbitMessageConsumer.class
         );
         rabbitMessageConsumerMapBinder
-                .addBinding("group_member_invite")
-                .to(GroupMemberInviteRabbitConsumer.class)
-                .in(Singleton.class);
-        rabbitMessageConsumerMapBinder
-                .addBinding("group_member_invite_received")
-                .to(GroupInvitationReceivedRabbitMessage.class)
+                .addBinding("friend_removed")
+                .to(FriendRemovedRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

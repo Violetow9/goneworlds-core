@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend.add;
 
 import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
+import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -23,6 +24,16 @@ public class FriendAddModule extends AbstractModule {
         MapBinder.newMapBinder(binder(), String.class, FriendCommandExecutor.class)
                 .addBinding("add")
                 .to(FriendAddCommandExecutor.class)
+                .in(Singleton.class);
+
+        MapBinder<String, RabbitMessageConsumer> rabbitMessageConsumerMapBinder = MapBinder.newMapBinder(
+                binder(),
+                String.class,
+                RabbitMessageConsumer.class
+        );
+        rabbitMessageConsumerMapBinder
+                .addBinding("friend_request_received")
+                .to(FriendAddRequestRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }
