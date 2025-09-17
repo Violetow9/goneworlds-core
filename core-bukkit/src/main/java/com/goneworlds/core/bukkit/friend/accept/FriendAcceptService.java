@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend.accept;
 
 import com.goneworlds.core.bukkit.friend.*;
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -9,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -19,16 +21,19 @@ public class FriendAcceptService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendAcceptService.class);
 
     private final TaskService taskService;
+    private final PlayerAdapter playerAdapter;
     private final FriendMessageSender friendMessageSender;
     private final FriendAcceptStrategy friendAcceptStrategy;
 
     @Inject
     public FriendAcceptService(
             TaskService taskService,
+            PlayerAdapter playerAdapter,
             FriendMessageSender friendMessageSender,
             FriendAcceptStrategy friendAcceptStrategy
     ) {
         this.taskService = taskService;
+        this.playerAdapter = playerAdapter;
         this.friendMessageSender = friendMessageSender;
         this.friendAcceptStrategy = friendAcceptStrategy;
     }
@@ -86,6 +91,13 @@ public class FriendAcceptService {
                         }
                     }
                 }).execute());
+    }
 
+    public void receiveFriendAcceptedNotification(@NotNull UUID playerId, @NotNull String targetName) {
+        Preconditions.checkNotNull(playerId);
+        Preconditions.checkNotNull(targetName);
+
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+        this.friendMessageSender.sendFriendMessage(player, new FriendAcceptRequestNotificationMessage(targetName));
     }
 }
