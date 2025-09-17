@@ -2,7 +2,7 @@ package com.goneworlds.core.bukkit.group.info;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
+import com.goneworlds.core.bukkit.group.NotInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -36,7 +36,7 @@ public class GroupInfoCommandExecutor implements GroupCommandExecutor {
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((group, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {
-                        this.groupMessageSender.sendGroupMessage(sender, new InternalErrorGroupMessage());
+                        this.groupMessageSender.sendGroupMessage(sender, new NotInGroupMessage());
                         return;
                     }
 
