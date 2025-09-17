@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend.list;
 
 import com.goneworlds.core.bukkit.friend.FriendMessageSender;
+import com.goneworlds.core.bukkit.friend.InternalErrorFriendMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -19,17 +20,20 @@ public class FriendListService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendListService.class);
 
     private final TaskService taskService;
-    private final FriendListProvider friendListProvider;
+    private final FriendListMapper friendListMapper;
+    private final FriendListStrategy friendListStrategy;
     private final FriendMessageSender friendMessageSender;
 
     @Inject
     public FriendListService(
             TaskService taskService,
-            FriendListProvider friendListProvider,
+            FriendListMapper friendListMapper,
+            FriendListStrategy friendListStrategy,
             FriendMessageSender friendMessageSender
     ) {
         this.taskService = taskService;
-        this.friendListProvider = friendListProvider;
+        this.friendListMapper = friendListMapper;
+        this.friendListStrategy = friendListStrategy;
         this.friendMessageSender = friendMessageSender;
     }
 
@@ -37,19 +41,34 @@ public class FriendListService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        this.friendListProvider.fetchFriendList(player.getUniqueId())
+        this.friendListStrategy.listFriends(player.getUniqueId())
                 .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> {
-                    LOGGER.error("Error fetching friend list for player {}", player.getUniqueId(), throwable);
-                    return null;
-                })
-                .thenAccept(friendList ->
-                        this.taskService.newSyncTask(() ->
-                                this.friendMessageSender.sendFriendMessage(
-                                        player,
-                                        new FriendListMessage(friendList)
-                                )
-                        ).execute()
-                );
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while player {} was trying to list their friends",
+                                player.getUniqueId(),
+                                throwable
+                        );
+                        return;
+                    }
+
+                    switch (response.getResponseCase()) {
+                        case SUCCESS -> {
+                            FriendList friendList = this.friendListMapper.fromProto(response.getSuccess().getPlayersList());
+                            this.friendMessageSender.sendFriendMessage(player, new FriendListMessage(friendList));
+                        }
+                        case RESPONSE_NOT_SET -> {
+                            LOGGER.error(
+                                    "Received a RESPONSE_NOT_SET while player {} was trying to list their friends",
+                                    player.getUniqueId()
+                            );
+                            this.friendMessageSender.sendFriendMessage(
+                                    player,
+                                    new InternalErrorFriendMessage()
+                            );
+                        }
+                    }
+                }).execute());
     }
 }

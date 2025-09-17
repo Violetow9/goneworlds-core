@@ -16,8 +16,8 @@ public class FriendListModule extends AbstractModule {
         bind(FriendListMapper.class)
                 .in(Singleton.class);
 
-        bind(FriendListProvider.class)
-                .to(AstraeusFriendListProvider.class)
+        bind(FriendListStrategy.class)
+                .to(AstraeusFriendListStrategy.class)
                 .in(Singleton.class);
 
         bind(FriendListService.class)
