@@ -4,6 +4,8 @@ import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
+import com.google.inject.multibindings.Multibinder;
+import org.bukkit.event.Listener;
 
 /**
  * Created by Violetow9 on 14/09/2025
@@ -16,11 +18,9 @@ public class FriendListModule extends AbstractModule {
         bind(FriendListMapper.class)
                 .in(Singleton.class);
 
-        bind(FriendListStrategy.class)
-                .to(AstraeusFriendListStrategy.class)
-                .in(Singleton.class);
-
-        bind(FriendListService.class)
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(FriendListEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, FriendCommandExecutor.class)

@@ -3,7 +3,6 @@ package com.goneworlds.core.bukkit.group.kick;
 import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
-import com.goneworlds.proto.astraeus.group.KickResponse;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -63,33 +62,30 @@ public class GroupKickService {
                         );
                     }
 
-                    if (response.hasSuccess()) {
-                        this.groupMessageSender.sendGroupMessage(
+                    switch (response.getResponseCase()) {
+                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
                                 player,
                                 new SuccessGroupKickMessage(targetName)
                         );
-                        return;
-                    }
-
-                    if (response.hasError()) {
-                        KickResponse.Error error = response.getError();
-                        switch (error.getErrorCase()) {
-                            case NOT_IN_GROUP ->
-                                    this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
-                            case NOT_GROUP_LEADER ->
-                                    this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
-                            case TARGET_NOT_IN_GROUP ->
-                                    this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
-                            case ERROR_NOT_SET -> {
-                                LOGGER.error("Received ERROR_NOT_SET from group kick strategy for player {}", player.getUniqueId());
-                                this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                        case ERROR -> {
+                            switch (response.getError().getErrorCase()) {
+                                case NOT_IN_GROUP ->
+                                        this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
+                                case NOT_GROUP_LEADER ->
+                                        this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
+                                case TARGET_NOT_IN_GROUP ->
+                                        this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
+                                case ERROR_NOT_SET -> {
+                                    LOGGER.error("Received ERROR_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                                }
                             }
                         }
-                        return;
+                        case RESPONSE_NOT_SET -> {
+                            LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                            this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                        }
                     }
-
-                    LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
-                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
                 }).execute());
     }
 

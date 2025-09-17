@@ -2,7 +2,6 @@ package com.goneworlds.core.bukkit.group.info;
 
 import com.goneworlds.core.bukkit.group.Group;
 import com.goneworlds.core.bukkit.group.GroupMapper;
-import com.goneworlds.proto.astraeus.group.GetFromPlayerResponse;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
@@ -46,10 +45,7 @@ public class GroupInfoService {
                     return null;
                 })
                 .thenApplyAsync(response -> switch (response.getResponseCase()) {
-                    case SUCCESS -> {
-                        GetFromPlayerResponse.Success success = response.getSuccess();
-                        yield this.groupMapper.fromProto(success.getGroup());
-                    }
+                    case SUCCESS -> this.groupMapper.fromProto(response.getSuccess().getGroup());
                     case ERROR ->
                             throw new IllegalStateException("Failed to get group info: " + response.getError().getErrorCase());
                     case RESPONSE_NOT_SET -> throw new IllegalStateException("Response not set");

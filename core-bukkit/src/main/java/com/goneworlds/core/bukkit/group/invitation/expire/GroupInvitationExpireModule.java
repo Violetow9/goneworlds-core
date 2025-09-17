@@ -1,6 +1,8 @@
 package com.goneworlds.core.bukkit.group.invitation.expire;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.core.GroupInvitationExpiredEvent;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -17,7 +19,8 @@ public class GroupInvitationExpireModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_invitation_expired")
+                .addBinding(GroupInvitationExpiredEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
                 .to(GroupInvitationExpireRabbitConsumer.class)
                 .in(Singleton.class);
     }

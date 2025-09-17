@@ -1,6 +1,6 @@
 package com.goneworlds.core.bukkit.group.info;
 
-import com.goneworlds.proto.astraeus.group.GetFromPlayerResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupGetFromPlayerResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,5 +11,5 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupInfoStrategy {
-    @NotNull CompletableFuture<GetFromPlayerResponse> getGroup(@NotNull UUID playerId);
+    @NotNull CompletableFuture<GroupGetFromPlayerResponse> getGroup(@NotNull UUID playerId);
 }

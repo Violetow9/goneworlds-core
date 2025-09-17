@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.leave;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
-import com.goneworlds.proto.astraeus.group.LeaveRequest;
-import com.goneworlds.proto.astraeus.group.LeaveResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupLeaveRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupLeaveResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,10 +28,10 @@ public class AstraeusGroupLeaveStrategy implements GroupLeaveStrategy {
     }
 
     @Override
-    public @NotNull CompletableFuture<LeaveResponse> leave(@NotNull UUID playerId) {
-        LeaveRequest request = LeaveRequest.newBuilder()
+    public @NotNull CompletableFuture<GroupLeaveResponse> leave(@NotNull UUID playerId) {
+        GroupLeaveRequest request = GroupLeaveRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .build();
-        return this.grpcService.run(() -> this.blockingStub.leave(request));
+        return this.grpcService.run(() -> this.blockingStub.groupLeave(request));
     }
 }

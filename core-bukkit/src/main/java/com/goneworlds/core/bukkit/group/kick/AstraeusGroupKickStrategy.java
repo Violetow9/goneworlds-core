@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
-import com.goneworlds.proto.astraeus.group.KickRequest;
-import com.goneworlds.proto.astraeus.group.KickResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,11 +28,11 @@ public class AstraeusGroupKickStrategy implements GroupKickStrategy {
     }
 
     @Override
-    public @NotNull CompletableFuture<KickResponse> kick(@NotNull UUID playerId, @NotNull String targetName) {
-        KickRequest request = KickRequest.newBuilder()
+    public @NotNull CompletableFuture<GroupMemberKickResponse> kick(@NotNull UUID playerId, @NotNull String targetName) {
+        GroupMemberKickRequest request = GroupMemberKickRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setTargetName(targetName)
                 .build();
-        return this.grpcService.run(() -> this.blockingStub.kick(request));
+        return this.grpcService.run(() -> this.blockingStub.groupMemberKick(request));
     }
 }

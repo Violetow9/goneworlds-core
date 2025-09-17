@@ -8,7 +8,7 @@ import com.goneworlds.core.bukkit.group.invite.GroupInviteModule;
 import com.goneworlds.core.bukkit.group.join.GroupJoinModule;
 import com.goneworlds.core.bukkit.group.kick.GroupKickModule;
 import com.goneworlds.core.bukkit.group.leave.GroupLeaveModule;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;

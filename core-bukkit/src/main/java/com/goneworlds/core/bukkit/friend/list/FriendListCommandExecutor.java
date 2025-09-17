@@ -3,6 +3,7 @@ package com.goneworlds.core.bukkit.friend.list;
 import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -10,16 +11,16 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class FriendListCommandExecutor implements FriendCommandExecutor {
-    private final FriendListService friendListService;
+    private final PluginManager pluginManager;
 
     @Inject
-    public FriendListCommandExecutor(FriendListService friendListService) {
-        this.friendListService = friendListService;
+    public FriendListCommandExecutor(PluginManager pluginManager) {
+        this.pluginManager = pluginManager;
     }
 
     @Override
     public boolean execute(@NotNull Player sender, @NotNull String[] arguments) {
-        this.friendListService.listFriends(sender);
+        this.pluginManager.callEvent(new FriendListEvent(sender));
         return true;
     }
 }

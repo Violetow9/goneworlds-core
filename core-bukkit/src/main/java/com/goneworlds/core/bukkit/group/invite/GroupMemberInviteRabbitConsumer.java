@@ -3,7 +3,7 @@ package com.goneworlds.core.bukkit.group.invite;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.bukkit.group.MemberInvite;
+import com.goneworlds.proto.core.GroupMemberInvitedEvent;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,16 +28,16 @@ public class GroupMemberInviteRabbitConsumer implements RabbitMessageConsumer {
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        MemberInvite memberInvite;
+        GroupMemberInvitedEvent event;
         try {
-            memberInvite = MemberInvite.parseFrom(message.body());
+            event = GroupMemberInvitedEvent.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
-        UUID playerId = UUID.fromString(memberInvite.getPlayerId());
-        String inviterName = memberInvite.getInviterName();
-        String inviteeName = memberInvite.getInviteeName();
+        UUID playerId = UUID.fromString(event.getPlayerId());
+        String inviterName = event.getInviterName();
+        String inviteeName = event.getInviteeName();
 
         this.taskService.newSyncTask(() -> this.groupInviteService.groupMemberInvitePlayer(
                 playerId, inviterName, inviteeName)

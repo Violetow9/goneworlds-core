@@ -2,6 +2,8 @@ package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.core.GroupMemberKickedEvent;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -27,7 +29,8 @@ public class GroupKickModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_kick")
+                .addBinding(GroupMemberKickedEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
                 .to(GroupKickRabbitConsumer.class)
                 .in(Singleton.class);
     }

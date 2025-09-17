@@ -2,6 +2,8 @@ package com.goneworlds.core.bukkit.group.leave;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.core.GroupMemberLeftEvent;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -34,7 +36,8 @@ public class GroupLeaveModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_leave")
+                .addBinding(GroupMemberLeftEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
                 .to(GroupMemberLeaveRabbitConsumer.class)
                 .in(Singleton.class);
     }

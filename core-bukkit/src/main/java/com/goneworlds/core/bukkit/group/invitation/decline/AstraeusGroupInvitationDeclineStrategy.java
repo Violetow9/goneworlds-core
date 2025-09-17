@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.decline;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.DeclineInvitationRequest;
-import com.goneworlds.proto.astraeus.group.DeclineInvitationResponse;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationDeclineRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationDeclineResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,14 +28,14 @@ public class AstraeusGroupInvitationDeclineStrategy implements GroupInvitationDe
     }
 
     @Override
-    public @NotNull CompletableFuture<DeclineInvitationResponse> declineInvitation(
+    public @NotNull CompletableFuture<GroupInvitationDeclineResponse> declineInvitation(
             @NotNull UUID playerId,
             @NotNull String targetName
     ) {
-        DeclineInvitationRequest request = DeclineInvitationRequest.newBuilder()
+        GroupInvitationDeclineRequest request = GroupInvitationDeclineRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setInviterName(targetName)
                 .build();
-        return this.grpcService.run(() -> this.blockingStub.declineInvitation(request));
+        return this.grpcService.run(() -> this.blockingStub.groupInvitationDecline(request));
     }
 }

@@ -3,7 +3,7 @@ package com.goneworlds.core.bukkit.group.invitation.expire;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.bukkit.group.InvitationExpired;
+import com.goneworlds.proto.core.GroupInvitationExpiredEvent;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,15 +28,15 @@ public class GroupInvitationExpireRabbitConsumer implements RabbitMessageConsume
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        InvitationExpired invitationExpired;
+        GroupInvitationExpiredEvent event;
         try {
-            invitationExpired = InvitationExpired.parseFrom(message.body());
+            event = GroupInvitationExpiredEvent.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
-        UUID playerId = UUID.fromString(invitationExpired.getPlayerId());
-        String inviteeName = invitationExpired.getInviteeName();
+        UUID playerId = UUID.fromString(event.getPlayerId());
+        String inviteeName = event.getInviteeName();
         this.taskService
                 .newSyncTask(() -> this.groupInvitationExpireService.invitationExpire(playerId, inviteeName))
                 .execute();

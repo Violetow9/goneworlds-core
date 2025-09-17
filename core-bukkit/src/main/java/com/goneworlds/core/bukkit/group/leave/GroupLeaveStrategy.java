@@ -1,6 +1,6 @@
 package com.goneworlds.core.bukkit.group.leave;
 
-import com.goneworlds.proto.astraeus.group.LeaveResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupLeaveResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,5 +11,5 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupLeaveStrategy {
-    @NotNull CompletableFuture<LeaveResponse> leave(@NotNull UUID playerId);
+    @NotNull CompletableFuture<GroupLeaveResponse> leave(@NotNull UUID playerId);
 }

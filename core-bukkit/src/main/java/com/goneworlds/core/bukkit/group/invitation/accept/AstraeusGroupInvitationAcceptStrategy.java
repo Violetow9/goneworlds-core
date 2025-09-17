@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.accept;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.AcceptInvitationRequest;
-import com.goneworlds.proto.astraeus.group.AcceptInvitationResponse;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationAcceptRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationAcceptResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,15 +28,15 @@ public class AstraeusGroupInvitationAcceptStrategy implements GroupInvitationAcc
     }
 
     @Override
-    public @NotNull CompletableFuture<AcceptInvitationResponse> acceptInvitation(
+    public @NotNull CompletableFuture<GroupInvitationAcceptResponse> acceptInvitation(
             @NotNull UUID playerId,
             @NotNull String targetName
     ) {
-        AcceptInvitationRequest request = AcceptInvitationRequest.newBuilder()
+        GroupInvitationAcceptRequest request = GroupInvitationAcceptRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setInviterName(targetName)
                 .build();
 
-        return this.grpcService.run(() -> this.blockingStub.acceptInvitation(request));
+        return this.grpcService.run(() -> this.blockingStub.groupInvitationAccept(request));
     }
 }

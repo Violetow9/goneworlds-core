@@ -13,17 +13,17 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 public class WinEvent extends Event {
-    private static final HandlerList HANDLERS = new HandlerList();
+    private static final HandlerList HANDLER_LIST = new HandlerList();
 
     @Getter
     private final Team winner;
 
     public static HandlerList getHandlerList() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 }

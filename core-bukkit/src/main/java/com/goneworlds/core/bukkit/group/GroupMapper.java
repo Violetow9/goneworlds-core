@@ -12,9 +12,9 @@ import java.util.UUID;
 
 public class GroupMapper {
 
-    public @NotNull Group fromProto(@NotNull com.goneworlds.proto.astraeus.group.Group protoGroup) {
+    public @NotNull Group fromProto(@NotNull com.goneworlds.proto.astraeus.player.group.Group protoGroup) {
         Map<UUID, GroupMember> members = new HashMap<>();
-        for (com.goneworlds.proto.astraeus.group.Group.Member protoMember : protoGroup.getMembersList()) {
+        for (com.goneworlds.proto.astraeus.player.group.Group.Member protoMember : protoGroup.getMembersList()) {
             GroupMember member = new GroupMember(
                     UUID.fromString(protoMember.getId()),
                     protoMember.getName()

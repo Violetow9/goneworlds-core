@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.info;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GetFromPlayerRequest;
-import com.goneworlds.proto.astraeus.group.GetFromPlayerResponse;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.proto.astraeus.player.group.GroupGetFromPlayerRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupGetFromPlayerResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,10 +28,10 @@ public class AstraeusGroupInfoStrategy implements GroupInfoStrategy {
     }
 
     @Override
-    public @NotNull CompletableFuture<GetFromPlayerResponse> getGroup(@NotNull UUID playerId) {
-        GetFromPlayerRequest request = GetFromPlayerRequest.newBuilder()
+    public @NotNull CompletableFuture<GroupGetFromPlayerResponse> getGroup(@NotNull UUID playerId) {
+        GroupGetFromPlayerRequest request = GroupGetFromPlayerRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .build();
-        return this.grpcService.run(() -> this.blockingStub.getFromPlayer(request));
+        return this.grpcService.run(() -> this.blockingStub.groupGetFromPlayer(request));
     }
 }

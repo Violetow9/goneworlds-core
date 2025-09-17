@@ -1,6 +1,6 @@
 package com.goneworlds.core.bukkit.group.invite;
 
-import com.goneworlds.proto.astraeus.group.InviteResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupInviteResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupInviteStrategy {
-    @NotNull CompletableFuture<InviteResponse> invite(
+    @NotNull CompletableFuture<GroupInviteResponse> invite(
             @NotNull UUID senderId,
             @NotNull String targetName
     );
