@@ -50,6 +50,7 @@ public class FriendRemoveService {
                                 targetName,
                                 throwable
                         );
+                        return;
                     }
 
                     switch (response.getResponseCase()) {
