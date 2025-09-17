@@ -13,19 +13,12 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 public class GroupKickMessage implements GroupMessage {
-    private final String leaderName;
     private final String kickedMemberName;
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text(this.leaderName, NamedTextColor.RED)
+        return Component.text(this.kickedMemberName, NamedTextColor.RED)
                 .appendSpace()
-                .append(Component.text("has", NamedTextColor.WHITE))
-                .appendSpace()
-                .append(Component.text("kicked", NamedTextColor.RED))
-                .appendSpace()
-                .append(Component.text(this.kickedMemberName, NamedTextColor.RED))
-                .appendSpace()
-                .append(Component.text("from the group!", NamedTextColor.WHITE));
+                .append(Component.text("has been kicked from the group", NamedTextColor.RED));
     }
 }

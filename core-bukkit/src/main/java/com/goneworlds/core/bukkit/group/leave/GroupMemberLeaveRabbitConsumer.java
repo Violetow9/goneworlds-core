@@ -36,9 +36,9 @@ public class GroupMemberLeaveRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(memberLeave.getPlayerId());
-        UUID leaverId = UUID.fromString(memberLeave.getLeaverId());
+        String leaverName = memberLeave.getLeaverName();
         this.taskService
-                .newSyncTask(() -> this.groupLeaveService.groupMemberLeave(playerId, leaverId))
+                .newSyncTask(() -> this.groupLeaveService.groupMemberLeave(playerId, leaverName))
                 .execute();
     }
 }

@@ -36,10 +36,10 @@ public class GroupKickRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(memberKick.getPlayerId());
-        UUID kickedPlayerId = UUID.fromString(memberKick.getKickedPlayerId());
+        String kickedPlayerName = memberKick.getKickedPlayerName();
 
         this.taskService
-                .newSyncTask(() -> this.groupKickService.leaderKickMember(playerId, kickedPlayerId))
+                .newSyncTask(() -> this.groupKickService.memberKicked(playerId, kickedPlayerName))
                 .execute();
     }
 }

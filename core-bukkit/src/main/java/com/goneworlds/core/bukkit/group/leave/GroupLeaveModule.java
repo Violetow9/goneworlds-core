@@ -16,9 +16,8 @@ public class GroupLeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder.newSetBinder(binder(), GroupLeaveObserver.class)
-                .addBinding()
-                .to(AstraeusGroupLeaveObserver.class)
+        bind(GroupLeaveStrategy.class)
+                .to(AstraeusGroupLeaveStrategy.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)

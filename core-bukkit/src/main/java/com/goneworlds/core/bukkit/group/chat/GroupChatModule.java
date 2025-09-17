@@ -5,7 +5,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
-import com.google.inject.multibindings.Multibinder;
 
 /**
  * Created by Violetow9 on 1/14/25
@@ -15,9 +14,8 @@ public class GroupChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder.newSetBinder(binder(), GroupChatObserver.class)
-                .addBinding()
-                .to(AstraeusGroupChatObserver.class)
+        bind(GroupChatStrategy.class)
+                .to(AstraeusGroupChatStrategy.class)
                 .in(Singleton.class);
 
         bind(GroupChatService.class)

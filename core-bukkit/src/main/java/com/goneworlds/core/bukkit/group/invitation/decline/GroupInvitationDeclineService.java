@@ -1,6 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.decline;
 
-import com.goneworlds.core.bukkit.group.*;
+import com.goneworlds.core.bukkit.group.CannotDoThatGroupMessage;
+import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
+import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -9,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -44,29 +46,46 @@ public class GroupInvitationDeclineService {
             return;
         }
 
-        UUID playerId = player.getUniqueId();
-        
-        this.groupInvitationDeclineStrategy.declineInvitation(playerId, inviterName)
+        this.groupInvitationDeclineStrategy.declineInvitation(player.getUniqueId(), inviterName)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> {
-                    LOGGER.error("Failed to decline group invitation for player {}", playerId, throwable);
-                    return GroupInvitationDeclineResult.INTERNAL_ERROR;
-                })
-                .thenAccept(result -> taskService.newSyncTask(() -> {
-                    if (!player.isConnected()) {
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while trying to decline a group invitation for player {}",
+                                player.getUniqueId(),
+                                throwable
+                        );
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InternalErrorGroupMessage()
+                        );
                         return;
                     }
 
-                    switch (result) {
-                        case INTERNAL_ERROR ->
-                                this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
-                        case NOT_INVITED ->
-                                this.groupMessageSender.sendGroupMessage(player, new NotInvitedInGroupMessage());
-                        case TARGET_NOT_FOUND ->
-                                this.groupMessageSender.sendGroupMessage(player, new TargetNotFoundGroupMessage());
-                        case SUCCESS ->
-                                this.groupMessageSender.sendGroupMessage(player, new InvitationDeclineGroupMessage(inviterName));
+                    if (response.hasSuccess()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InvitationDeclineGroupMessage(inviterName)
+                        );
+                        return;
                     }
+
+                    if (response.hasError() && response.getError().hasNotInvited()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new NotInvitedInGroupMessage()
+                        );
+                        return;
+                    }
+
+                    this.groupMessageSender.sendGroupMessage(
+                            player,
+                            new InternalErrorGroupMessage()
+                    );
+                    LOGGER.error(
+                            "An unknown error occurred while trying to decline a group invitation for player {}",
+                            player.getUniqueId()
+                    );
                 }).execute());
     }
 

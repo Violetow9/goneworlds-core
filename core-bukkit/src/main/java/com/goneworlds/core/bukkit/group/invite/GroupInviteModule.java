@@ -17,9 +17,6 @@ public class GroupInviteModule extends AbstractModule {
         bind(GroupInviteService.class)
                 .in(Singleton.class);
 
-        bind(GroupInviteResponseMapper.class)
-                .in(Singleton.class);
-
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
                 .addBinding("invite")
                 .to(GroupInviteCommandExecutor.class)

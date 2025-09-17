@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 12/09/2025
  */
 
-public class AlreadyFullGroupMessage implements GroupMessage {
+public class GroupIsFullGroupMessage implements GroupMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
         return Component.text("Group is already full", NamedTextColor.RED);

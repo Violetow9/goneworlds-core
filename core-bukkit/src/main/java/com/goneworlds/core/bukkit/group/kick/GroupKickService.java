@@ -2,6 +2,8 @@ package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
+import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.proto.astraeus.group.KickResponse;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -9,8 +11,8 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 18/01/2025
@@ -19,22 +21,22 @@ import java.util.UUID;
 public class GroupKickService {
     private static final Logger LOGGER = LoggerFactory.getLogger(GroupKickService.class);
 
+    private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
-    private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
-    private final Set<GroupKickObserver> groupKickObservers;
+    private final GroupKickStrategy groupKickStrategy;
 
     @Inject
     public GroupKickService(
+            TaskService taskService,
             PlayerAdapter playerAdapter,
-            GroupRepository groupRepository,
             GroupMessageSender groupMessageSender,
-            Set<GroupKickObserver> groupKickObservers
+            GroupKickStrategy groupKickStrategy
     ) {
+        this.taskService = taskService;
         this.playerAdapter = playerAdapter;
-        this.groupRepository = groupRepository;
         this.groupMessageSender = groupMessageSender;
-        this.groupKickObservers = groupKickObservers;
+        this.groupKickStrategy = groupKickStrategy;
     }
 
     public void playerKickMember(@NotNull Player player, @NotNull String targetName) {
@@ -43,59 +45,63 @@ public class GroupKickService {
         Preconditions.checkArgument(player.isConnected());
 
         UUID playerId = player.getUniqueId();
-        Group group = this.groupRepository.getByPlayerId(playerId).orElse(null);
-
-        if (group == null) {
-            this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
-            return;
-        }
-
-        if (!group.isLeader(playerId)) {
-            this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
-            return;
-        }
 
         if (player.getName().equalsIgnoreCase(targetName)) {
             this.groupMessageSender.sendGroupMessage(player, new CannotKickSelfGroupMessage());
             return;
         }
 
-        GroupMember targetMember = group.getMember(targetName).orElse(null);
+        this.groupKickStrategy.kick(playerId, targetName)
+                .orTimeout(10, TimeUnit.SECONDS)
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while player {} was trying to kick {}",
+                                player.getUniqueId(),
+                                targetName,
+                                throwable
+                        );
+                    }
 
-        if (targetMember == null) {
-            this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
-            return;
-        }
+                    if (response.hasSuccess()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new SuccessGroupKickMessage(targetName)
+                        );
+                        return;
+                    }
 
-        group.removeMember(targetMember.id());
-        this.groupMessageSender.sendGroupMessage(
-                player,
-                new GroupKickMessage(group.leader().name(), targetMember.name())
-        );
+                    if (response.hasError()) {
+                        KickResponse.Error error = response.getError();
+                        switch (error.getErrorCase()) {
+                            case NOT_IN_GROUP ->
+                                    this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
+                            case NOT_GROUP_LEADER ->
+                                    this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
+                            case TARGET_NOT_IN_GROUP ->
+                                    this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
+                            case ERROR_NOT_SET -> {
+                                LOGGER.error("Received ERROR_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                                this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                            }
+                        }
+                        return;
+                    }
 
-        for (GroupKickObserver kickObserver : this.groupKickObservers) {
-            kickObserver.onKick(playerId, targetMember.id());
-        }
+                    LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                }).execute());
     }
 
-    public void leaderKickMember(@NotNull UUID playerId, @NotNull UUID kickedMemberId) {
+    public void memberKicked(@NotNull UUID playerId, @NotNull String kickedPlayerName) {
         Preconditions.checkNotNull(playerId);
-        Preconditions.checkNotNull(kickedMemberId);
+        Preconditions.checkNotNull(kickedPlayerName);
 
-        Player player = this.playerAdapter.fromUuid(playerId)
-                .orElseThrow(() -> new IllegalStateException("Player not found"));
-
-        Group group = this.groupRepository.getByPlayerId(player.getUniqueId())
-                .orElseThrow(() -> new IllegalStateException("Player is not in a group"));
-
-        GroupMember kickedMember = group.getMember(kickedMemberId)
-                .orElseThrow(() -> new IllegalStateException("Kicked member not found in group"));
+        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
 
         this.groupMessageSender.sendGroupMessage(
                 player,
-                new GroupKickMessage(group.leader().name(), kickedMember.name())
+                new GroupKickMessage(kickedPlayerName)
         );
-
-        group.removeMember(kickedMemberId);
     }
 }

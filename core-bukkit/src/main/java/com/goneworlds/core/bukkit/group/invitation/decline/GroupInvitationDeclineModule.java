@@ -11,9 +11,6 @@ public class GroupInvitationDeclineModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupInvitationDeclineResultMapper.class)
-                .in(Singleton.class);
-
         bind(GroupInvitationDeclineStrategy.class)
                 .to(AstraeusGroupInvitationDeclineStrategy.class)
                 .in(Singleton.class);

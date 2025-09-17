@@ -32,11 +32,9 @@ public class GroupDisbandService {
 
     public void disband(@NotNull UUID playerId) {
         Preconditions.checkNotNull(playerId);
-
         Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
 
         this.groupRepository.delete(playerId);
-
         this.groupMessageSender.sendGroupMessage(
                 player,
                 new DisbandGroupMessage()

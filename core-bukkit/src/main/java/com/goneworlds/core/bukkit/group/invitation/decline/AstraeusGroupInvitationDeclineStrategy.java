@@ -16,30 +16,26 @@ import java.util.concurrent.CompletableFuture;
 
 public class AstraeusGroupInvitationDeclineStrategy implements GroupInvitationDeclineStrategy {
     private final GrpcService grpcService;
-    private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupInvitationDeclineResultMapper groupInvitationDeclineResultMapper;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
 
     @Inject
     public AstraeusGroupInvitationDeclineStrategy(
             GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupInvitationDeclineResultMapper groupInvitationDeclineResultMapper
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub
     ) {
         this.grpcService = grpcService;
-        this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupInvitationDeclineResultMapper = groupInvitationDeclineResultMapper;
+        this.blockingStub = blockingStub;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupInvitationDeclineResult> declineInvitation(@NotNull UUID playerId, @NotNull String targetName) {
+    public @NotNull CompletableFuture<DeclineInvitationResponse> declineInvitation(
+            @NotNull UUID playerId,
+            @NotNull String targetName
+    ) {
         DeclineInvitationRequest request = DeclineInvitationRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setInviterName(targetName)
                 .build();
-
-        return this.grpcService.run(() -> {
-            DeclineInvitationResponse response = this.groupServiceBlockingStub.declineInvitation(request);
-            return this.groupInvitationDeclineResultMapper.fromProto(response.getResponseCase());
-        });
+        return this.grpcService.run(() -> this.blockingStub.declineInvitation(request));
     }
 }

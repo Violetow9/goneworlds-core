@@ -21,9 +21,5 @@ public class GroupJoinModule extends AbstractModule {
                 .addBinding("group_member_join")
                 .to(GroupMemberJoinRabbitConsumer.class)
                 .in(Singleton.class);
-        routeBinder
-                .addBinding("player_join_group")
-                .to(PlayerJoinGroupRabbitConsumer.class)
-                .in(Singleton.class);
     }
 }

@@ -1,6 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.accept;
 
-import com.goneworlds.core.bukkit.group.*;
+import com.goneworlds.core.bukkit.group.CannotDoThatGroupMessage;
+import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
+import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -45,38 +48,44 @@ public class GroupInvitationAcceptService {
 
         this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), inviterName)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> {
-                    LOGGER.error(
-                            "An error occurred while trying to accept a group invitation for player {}",
-                            player.getUniqueId(),
-                            throwable
-                    );
-                    return GroupInvitationAcceptResult.INTERNAL_ERROR;
-                })
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (!player.isConnected()) {
-                        return;
-                    }
-
-                    switch (result) {
-                        case INTERNAL_ERROR -> this.groupMessageSender.sendGroupMessage(
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while trying to accept a group invitation for player {}",
+                                player.getUniqueId(),
+                                throwable
+                        );
+                        this.groupMessageSender.sendGroupMessage(
                                 player,
                                 new InternalErrorGroupMessage()
                         );
-                        case TARGET_NOT_FOUND -> this.groupMessageSender.sendGroupMessage(
-                                player,
-                                new TargetNotFoundGroupMessage()
-                        );
-                        case NOT_INVITED -> this.groupMessageSender.sendGroupMessage(
-                                player,
-                                new NotInvitedInGroupMessage()
-                        );
-                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
+                        return;
+                    }
+
+                    if (response.hasSuccess()) {
+                        this.groupMessageSender.sendGroupMessage(
                                 player,
                                 new InvitationAcceptGroupMessage(inviterName)
                         );
+                        return;
                     }
+
+                    if (response.hasError() && response.getError().hasNotInvited()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new NotInvitedInGroupMessage()
+                        );
+                        return;
+                    }
+
+                    this.groupMessageSender.sendGroupMessage(
+                            player,
+                            new InternalErrorGroupMessage()
+                    );
+                    LOGGER.error(
+                            "An unknown error occurred while trying to accept a group invitation for player {}",
+                            player.getUniqueId()
+                    );
                 }).execute());
     }
-
 }

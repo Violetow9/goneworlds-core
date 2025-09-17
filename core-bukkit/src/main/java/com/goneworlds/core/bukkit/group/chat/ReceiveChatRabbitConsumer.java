@@ -35,12 +35,12 @@ public class ReceiveChatRabbitConsumer implements RabbitMessageConsumer {
             throw new IllegalArgumentException(e);
         }
 
-        UUID senderId = UUID.fromString(receiveChat.getSenderId());
         UUID receiverId = UUID.fromString(receiveChat.getReceiverId());
+        String senderName = receiveChat.getSenderName();
         String chatMessage = receiveChat.getMessage();
 
         this.taskService.newSyncTask(() ->
-                this.groupChatService.groupMemberChat(receiverId, senderId, chatMessage)
+                this.groupChatService.groupMemberChat(receiverId, senderName, chatMessage)
         ).execute();
     }
 }

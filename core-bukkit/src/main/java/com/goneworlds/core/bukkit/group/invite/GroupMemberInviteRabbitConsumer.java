@@ -36,11 +36,11 @@ public class GroupMemberInviteRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(memberInvite.getPlayerId());
-        UUID inviterId = UUID.fromString(memberInvite.getInviterId());
+        String inviterName = memberInvite.getInviterName();
         String inviteeName = memberInvite.getInviteeName();
 
         this.taskService.newSyncTask(() -> this.groupInviteService.groupMemberInvitePlayer(
-                playerId, inviterId, inviteeName)
+                playerId, inviterName, inviteeName)
         ).execute();
     }
 }

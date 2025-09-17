@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.group.join;
 
-import com.goneworlds.core.bukkit.group.GroupMember;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
@@ -37,13 +36,10 @@ public class GroupMemberJoinRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(memberJoin.getPlayerId());
-        GroupMember member = new GroupMember(
-                UUID.fromString(memberJoin.getMember().getId()),
-                memberJoin.getMember().getName()
-        );
+        String memberName = memberJoin.getMemberName();
 
         this.taskService
-                .newSyncTask(() -> this.groupJoinService.groupMemberJoin(playerId, member))
+                .newSyncTask(() -> this.groupJoinService.groupMemberJoin(playerId, memberName))
                 .execute();
     }
 }
