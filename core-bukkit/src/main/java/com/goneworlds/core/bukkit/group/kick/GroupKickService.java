@@ -99,9 +99,14 @@ public class GroupKickService {
 
         Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
 
+        if (player.getName().equalsIgnoreCase(kickedPlayerName)) {
+            this.groupMessageSender.sendGroupMessage(player, new PlayerKickGroupMessage());
+            return;
+        }
+
         this.groupMessageSender.sendGroupMessage(
                 player,
-                new GroupKickMessage(kickedPlayerName)
+                new MemberKickGroupMessage(kickedPlayerName)
         );
     }
 }

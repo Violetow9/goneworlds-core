@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class GroupKickMessage implements GroupMessage {
+public class MemberKickGroupMessage implements GroupMessage {
     private final String kickedMemberName;
 
     @Override
