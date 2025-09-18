@@ -1,6 +1,8 @@
 package com.goneworlds.core.bukkit.friend;
 
 import com.goneworlds.core.bukkit.friend.add.FriendAddModule;
+import com.goneworlds.core.bukkit.friend.connect.FriendConnectModule;
+import com.goneworlds.core.bukkit.friend.disconnect.FriendDisconnectModule;
 import com.goneworlds.core.bukkit.friend.list.FriendListModule;
 import com.goneworlds.core.bukkit.friend.remove.FriendRemoveModule;
 import com.goneworlds.core.bukkit.friend.request.FriendRequestModule;
@@ -24,6 +26,8 @@ public class FriendModule extends AbstractModule {
         install(new FriendListModule());
         install(new FriendRemoveModule());
         install(new FriendRequestModule());
+        install(new FriendConnectModule());
+        install(new FriendDisconnectModule());
 
         bind(FriendMessageSender.class)
                 .in(Singleton.class);

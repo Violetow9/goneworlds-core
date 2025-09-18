@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.scoreboard;
 
 import com.goneworlds.core.agora.LobbyName;
-import com.goneworlds.core.agora.global.GlobalPlayerCountService;
+import com.goneworlds.core.agora.global.GlobalPlayerCounter;
 import com.goneworlds.core.bukkit.scoreboard.Scoreboard;
 import com.goneworlds.core.bukkit.scoreboard.ScoreboardAdapter;
 import com.google.inject.Inject;
@@ -19,15 +19,15 @@ import java.util.List;
 
 public class LobbyScoreboardAdapter implements ScoreboardAdapter {
     private final String lobbyName;
-    private final GlobalPlayerCountService globalPlayerCountService;
+    private final GlobalPlayerCounter globalPlayerCounter;
 
     @Inject
     public LobbyScoreboardAdapter(
             @LobbyName String lobbyName,
-            GlobalPlayerCountService globalPlayerCountService
+            GlobalPlayerCounter globalPlayerCounter
     ) {
         this.lobbyName = lobbyName;
-        this.globalPlayerCountService = globalPlayerCountService;
+        this.globalPlayerCounter = globalPlayerCounter;
     }
 
     @Override
@@ -36,21 +36,21 @@ public class LobbyScoreboardAdapter implements ScoreboardAdapter {
         scoreboard.lines(List.of(
                 Component.empty(),
                 Component.text("Rank:", NamedTextColor.GREEN)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("VIP", NamedTextColor.WHITE)),
                 Component.text("Coins:", NamedTextColor.GREEN)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("1000", NamedTextColor.WHITE)),
                 Component.text("Level:", NamedTextColor.GREEN)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("10", NamedTextColor.WHITE)),
                 Component.empty(),
                 Component.text("Lobby:", NamedTextColor.GREEN)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(this.lobbyName, NamedTextColor.WHITE)),
                 Component.text("Players:", NamedTextColor.GREEN)
-                        .append(Component.space())
-                        .append(Component.text(this.globalPlayerCountService.getPlayerCount(), NamedTextColor.WHITE)),
+                        .appendSpace()
+                        .append(Component.text(this.globalPlayerCounter.count(), NamedTextColor.WHITE)),
                 Component.empty(),
                 Component.text("goneworlds.com", NamedTextColor.YELLOW)
         ));
