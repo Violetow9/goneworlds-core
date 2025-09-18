@@ -1,5 +1,6 @@
-package com.goneworlds.core.agora.lobbyselector;
+package com.goneworlds.core.agora.lobbyselector.join;
 
+import com.goneworlds.core.agora.lobbyselector.LobbySelectorEntry;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -12,24 +13,19 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
+@Getter
 public class LobbySelectorJoinEvent extends Event {
-    private static final HandlerList HANDLERS = new HandlerList();
+    private static final HandlerList HANDLER_LIST = new HandlerList();
 
-    @Getter
     private final Player player;
-
-    @Getter
     private final LobbySelectorEntry entry;
 
-    @Getter
-    private final LobbySelectorJoinResult result;
-
     public static HandlerList getHandlerList() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 }

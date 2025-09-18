@@ -1,5 +1,6 @@
 package com.goneworlds.core.agora.lobbyselector;
 
+import com.goneworlds.core.agora.lobbyselector.join.LobbySelectorJoinEvent;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButton;
@@ -11,6 +12,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -20,16 +22,19 @@ import java.util.List;
  */
 
 public class LobbySelectorMenuAdapter implements MenuAdapter {
+    private final PluginManager pluginManager;
     private final String serverId;
-    private final LobbySelectorService lobbySelectorService;
+    private final LobbySelectorRepository lobbySelectorRepository;
 
     @Inject
     public LobbySelectorMenuAdapter(
+            PluginManager pluginManager,
             @ServerId String serverId,
-            LobbySelectorService lobbySelectorService
+            LobbySelectorRepository lobbySelectorRepository
     ) {
+        this.pluginManager = pluginManager;
         this.serverId = serverId;
-        this.lobbySelectorService = lobbySelectorService;
+        this.lobbySelectorRepository = lobbySelectorRepository;
     }
 
     @Override
@@ -59,23 +64,25 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
 
         menu.set(8, MenuButton.CLOSE_BUTTON);
 
-        for (LobbySelectorEntry lobby : this.lobbySelectorService.getLobbies()) {
+        for (LobbySelectorEntry lobby : this.lobbySelectorRepository.findAll()) {
             menu.add(MenuButton.of(() -> {
-                Material woolColor = getWoolColor(lobby.getPlayerCount(), lobby.getMaxPlayerCount());
-                ItemStack itemStack = new ItemStack(woolColor);
-                ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.displayName(Component.text(lobby.getServerName(), NamedTextColor.GREEN));
-                itemMeta.lore(List.of(
-                        Component.empty(),
-                        Component.text("Players: " + lobby.getPlayerCount() + "/" + lobby.getMaxPlayerCount(), NamedTextColor.GRAY),
-                        Component.empty(),
-                        this.serverId.equals(lobby.getServerId()) ?
-                                Component.text("You are in this lobby", NamedTextColor.GRAY) :
-                                Component.text("Click to join", NamedTextColor.GRAY)
-                ));
-                itemStack.setItemMeta(itemMeta);
-                return itemStack;
-            }, context -> this.lobbySelectorService.playerJoinLobby(context.player(), lobby)));
+                        Material woolColor = getWoolColor(lobby.getPlayerCount(), lobby.getMaxPlayerCount());
+                        ItemStack itemStack = new ItemStack(woolColor);
+                        ItemMeta itemMeta = itemStack.getItemMeta();
+                        itemMeta.displayName(Component.text(lobby.getServerName(), NamedTextColor.GREEN));
+                        itemMeta.lore(List.of(
+                                Component.empty(),
+                                Component.text("Players: " + lobby.getPlayerCount() + "/" + lobby.getMaxPlayerCount(), NamedTextColor.GRAY),
+                                Component.empty(),
+                                this.serverId.equals(lobby.getServerId()) ?
+                                        Component.text("You are in this lobby", NamedTextColor.GRAY) :
+                                        Component.text("Click to join", NamedTextColor.GRAY)
+                        ));
+                        itemStack.setItemMeta(itemMeta);
+                        return itemStack;
+                    }, context -> this.pluginManager.callEvent(new LobbySelectorJoinEvent(
+                            player, lobby)))
+            );
         }
     }
 
