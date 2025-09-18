@@ -88,8 +88,7 @@ public class LobbySelectorJoinEventListener implements Listener {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> {
-                        }
+                        case SUCCESS -> player.sendMessage(Component.text("Joining lobby...", NamedTextColor.GREEN));
                         case ERROR -> {
                             switch (response.getError().getErrorCase()) {
                                 case LOBBY_IS_FULL -> player.showTitle(Title.title(
