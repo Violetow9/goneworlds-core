@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.friend.remove;
 
+import com.goneworlds.core.bukkit.friend.CantDoThatFriendMessage;
 import com.goneworlds.core.bukkit.friend.FriendMessageSender;
 import com.goneworlds.core.bukkit.friend.InternalErrorFriendMessage;
 import com.goneworlds.core.bukkit.friend.TargetNotFriendMessage;
@@ -74,6 +75,10 @@ public class FriendRemoveEventListener implements Listener {
                                 case IS_NOT_FRIEND -> this.friendMessageSender.sendFriendMessage(
                                         player,
                                         new TargetNotFriendMessage(targetName)
+                                );
+                                case CANNOT_REMOVE_SELF -> this.friendMessageSender.sendFriendMessage(
+                                        player,
+                                        new CantDoThatFriendMessage()
                                 );
                                 case ERROR_NOT_SET -> this.friendMessageSender.sendFriendMessage(
                                         player,
