@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.group.invitation;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.bukkit.group.invitation.accept.GroupInvitationAcceptModule;
+import com.goneworlds.core.bukkit.group.invitation.cancel.GroupInvitationCancelModule;
 import com.goneworlds.core.bukkit.group.invitation.decline.GroupInvitationDeclineModule;
 import com.goneworlds.core.bukkit.group.invitation.expire.GroupInvitationExpireModule;
 import com.google.inject.AbstractModule;
@@ -17,6 +18,7 @@ public class GroupInvitationModule extends AbstractModule {
     @Override
     protected void configure() {
         install(new GroupInvitationAcceptModule());
+        install(new GroupInvitationCancelModule());
         install(new GroupInvitationDeclineModule());
         install(new GroupInvitationExpireModule());
 
