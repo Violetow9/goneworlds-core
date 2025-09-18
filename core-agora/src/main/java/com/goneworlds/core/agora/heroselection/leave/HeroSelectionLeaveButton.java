@@ -2,11 +2,11 @@ package com.goneworlds.core.agora.heroselection.leave;
 
 import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
+import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +18,12 @@ import java.util.List;
  */
 
 public class HeroSelectionLeaveButton implements MenuButtonAdapter {
+    private final HeroSelectionLeaveService heroSelectionLeaveService;
+
+    @Inject
+    public HeroSelectionLeaveButton(HeroSelectionLeaveService heroSelectionLeaveService) {
+        this.heroSelectionLeaveService = heroSelectionLeaveService;
+    }
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
@@ -35,6 +41,6 @@ public class HeroSelectionLeaveButton implements MenuButtonAdapter {
 
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
-        context.player().closeInventory(InventoryCloseEvent.Reason.PLAYER);
+        this.heroSelectionLeaveService.leaveHeroSelection(context.player());
     }
 }

@@ -18,19 +18,14 @@ public class HeroSelectionLeaveModule extends AbstractModule {
         bind(HeroSelectionLeaveService.class)
                 .in(Singleton.class);
 
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder
+        Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(HeroSelectionLeaveEventListener.class)
-                .in(Singleton.class);
-        listenerMultibinder
-                .addBinding()
-                .to(AstraeusHeroSelectionLeaveListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("queue_entry_member_leave_hero_selection")
-                .to(QueueEntryMemberLeaveRabbitConsumer.class)
+                .to(HeroSelectionLeftEventRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

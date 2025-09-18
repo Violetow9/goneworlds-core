@@ -7,6 +7,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.lobby.matchmaking.queue.heroselection.MemberLeaveMessage;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -15,20 +16,20 @@ import java.util.UUID;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class QueueEntryMemberLeaveRabbitConsumer implements RabbitMessageConsumer {
+public class HeroSelectionLeftEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
-    private final HeroSelectionLeaveService heroSelectionLeaveService;
+    private final PluginManager pluginManager;
 
     @Inject
-    public QueueEntryMemberLeaveRabbitConsumer(
+    public HeroSelectionLeftEventRabbitConsumer(
             TaskService taskService,
             PlayerAdapter playerAdapter,
-            HeroSelectionLeaveService heroSelectionLeaveService
+            PluginManager pluginManager
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
-        this.heroSelectionLeaveService = heroSelectionLeaveService;
+        this.pluginManager = pluginManager;
     }
 
     @Override
@@ -40,10 +41,15 @@ public class QueueEntryMemberLeaveRabbitConsumer implements RabbitMessageConsume
             throw new IllegalArgumentException(e);
         }
 
+        UUID playerId = UUID.fromString(memberLeaveMessage.getPlayerId());
+        String memberName = memberLeaveMessage.getMemberName();
+
         this.taskService.newSyncTask(() -> {
-            UUID playerId = UUID.fromString(memberLeaveMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.heroSelectionLeaveService.groupMemberLeaveHeroSelection(player, memberLeaveMessage.getMemberName());
+            this.pluginManager.callEvent(new HeroSelectionLeaveEvent(
+                    player,
+                    memberName
+            ));
         }).execute();
     }
 }
