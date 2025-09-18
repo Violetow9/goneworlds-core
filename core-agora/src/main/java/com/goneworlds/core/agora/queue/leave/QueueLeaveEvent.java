@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 public class QueueLeaveEvent extends Event {
-    private static final HandlerList HANDLER_LIST = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
     @Getter
     private final Player player;
 
@@ -21,11 +21,11 @@ public class QueueLeaveEvent extends Event {
     private final QueueLeaveResult result;
 
     public static HandlerList getHandlerList() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }

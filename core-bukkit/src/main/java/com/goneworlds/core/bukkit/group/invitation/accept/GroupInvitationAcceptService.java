@@ -1,13 +1,16 @@
 package com.goneworlds.core.bukkit.group.invitation.accept;
 
+import com.goneworlds.core.bukkit.group.CannotDoThatGroupMessage;
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
+import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
@@ -16,6 +19,8 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class GroupInvitationAcceptService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupInvitationAcceptService.class);
+
     private final TaskService taskService;
     private final GroupMessageSender groupMessageSender;
     private final GroupInvitationAcceptStrategy groupInvitationAcceptStrategy;
@@ -30,46 +35,57 @@ public class GroupInvitationAcceptService {
         this.groupMessageSender = groupMessageSender;
         this.groupInvitationAcceptStrategy = groupInvitationAcceptStrategy;
     }
-    
-    public void acceptInvitation(@NotNull Player player, @NotNull String targetName) {
+
+    public void acceptInvitation(@NotNull Player player, @NotNull String inviterName) {
         Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(targetName);
+        Preconditions.checkNotNull(inviterName);
         Preconditions.checkArgument(player.isConnected());
 
-        if (player.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(player, Component.text("You cannot accept an invitation from yourself!", NamedTextColor.RED));
+        if (player.getName().equalsIgnoreCase(inviterName)) {
+            this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), targetName)
+        this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), inviterName)
                 .orTimeout(10, TimeUnit.SECONDS)
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (!player.isConnected()) {
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while trying to accept a group invitation for player {}",
+                                player.getUniqueId(),
+                                throwable
+                        );
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InternalErrorGroupMessage()
+                        );
                         return;
                     }
 
-                    if (result == GroupInvitationAcceptResult.NOT_INVITED) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("You have not been invited to a group", NamedTextColor.RED));
+                    if (response.hasSuccess()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InvitationAcceptGroupMessage(inviterName)
+                        );
                         return;
                     }
 
-                    if (result == GroupInvitationAcceptResult.TARGET_NOT_FOUND) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Could not find player with name", NamedTextColor.WHITE)
-                                .append(Component.space())
-                                .append(Component.text(targetName, NamedTextColor.RED)));
+                    if (response.hasError() && response.getError().hasNotInvited()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new NotInvitedInGroupMessage()
+                        );
+                        return;
                     }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> {
-                        if (!player.isConnected()) {
-                            return;
-                        }
-                        player.sendMessage(Component.text("Failed to accept group invitation:", NamedTextColor.RED)
-                                .append(Component.space())
-                                .append(Component.text(throwable.getMessage(), NamedTextColor.GRAY)));
-                    }).execute();
-                    return null;
-                });
+
+                    this.groupMessageSender.sendGroupMessage(
+                            player,
+                            new InternalErrorGroupMessage()
+                    );
+                    LOGGER.error(
+                            "An unknown error occurred while trying to accept a group invitation for player {}",
+                            player.getUniqueId()
+                    );
+                }).execute());
     }
-
 }

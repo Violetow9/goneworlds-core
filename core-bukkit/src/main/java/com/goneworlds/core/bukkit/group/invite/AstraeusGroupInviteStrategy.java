@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.invite;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
-import com.goneworlds.proto.astraeus.group.InviteRequest;
-import com.goneworlds.proto.astraeus.group.InviteResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupInviteRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupInviteResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -17,29 +17,26 @@ import java.util.concurrent.CompletableFuture;
 public class AstraeusGroupInviteStrategy implements GroupInviteStrategy {
     private final GrpcService grpcService;
     private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupInviteResultMapper groupInviteResultMapper;
 
     @Inject
     public AstraeusGroupInviteStrategy(
             GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupInviteResultMapper groupInviteResultMapper
+            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub
     ) {
         this.grpcService = grpcService;
         this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupInviteResultMapper = groupInviteResultMapper;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupInviteResult> invite(@NotNull UUID senderId, @NotNull String targetName) {
-        InviteRequest request = InviteRequest.newBuilder()
+    public @NotNull CompletableFuture<GroupInviteResponse> invite(
+            @NotNull UUID senderId,
+            @NotNull String targetName
+    ) {
+        GroupInviteRequest request = GroupInviteRequest.newBuilder()
                 .setInviterId(senderId.toString())
                 .setInviteeName(targetName)
                 .build();
 
-        return this.grpcService.run(() -> {
-            InviteResponse response = this.groupServiceBlockingStub.invite(request);
-            return this.groupInviteResultMapper.fromProto(response.getResponseCase());
-        });
+        return this.grpcService.run(() -> this.groupServiceBlockingStub.groupInvite(request));
     }
 }

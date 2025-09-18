@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.group.invitation.decline;
 
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationDeclineResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -10,8 +11,8 @@ import java.util.concurrent.CompletableFuture;
  */
 
 public interface GroupInvitationDeclineStrategy {
-    
-    @NotNull CompletableFuture<GroupInvitationDeclineResult> declineInvitation(
+
+    @NotNull CompletableFuture<GroupInvitationDeclineResponse> declineInvitation(
             @NotNull UUID playerId,
             @NotNull String targetName
     );

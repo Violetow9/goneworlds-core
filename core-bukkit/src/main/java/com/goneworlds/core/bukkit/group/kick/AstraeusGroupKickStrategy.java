@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
-import com.goneworlds.proto.astraeus.group.KickRequest;
-import com.goneworlds.proto.astraeus.group.KickResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -16,30 +16,23 @@ import java.util.concurrent.CompletableFuture;
 
 public class AstraeusGroupKickStrategy implements GroupKickStrategy {
     private final GrpcService grpcService;
-    private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupKickResultMapper groupKickResultMapper;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
 
     @Inject
     public AstraeusGroupKickStrategy(
             GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupKickResultMapper groupKickResultMapper
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub
     ) {
         this.grpcService = grpcService;
-        this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupKickResultMapper = groupKickResultMapper;
+        this.blockingStub = blockingStub;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupKickResult> playerKickMember(@NotNull UUID playerId, @NotNull String targetName) {
-        KickRequest request = KickRequest.newBuilder()
-                .setSenderId(playerId.toString())
+    public @NotNull CompletableFuture<GroupMemberKickResponse> kick(@NotNull UUID playerId, @NotNull String targetName) {
+        GroupMemberKickRequest request = GroupMemberKickRequest.newBuilder()
+                .setPlayerId(playerId.toString())
                 .setTargetName(targetName)
                 .build();
-
-        return this.grpcService.run(() -> {
-            KickResponse response = this.groupServiceBlockingStub.kick(request);
-            return this.groupKickResultMapper.fromProto(response.getResponseCase());
-        });
+        return this.grpcService.run(() -> this.blockingStub.groupMemberKick(request));
     }
 }
