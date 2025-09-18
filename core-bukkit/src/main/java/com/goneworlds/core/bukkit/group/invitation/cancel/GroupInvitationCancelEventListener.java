@@ -1,7 +1,6 @@
 package com.goneworlds.core.bukkit.group.invitation.cancel;
 
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
-import com.goneworlds.core.bukkit.group.invitation.expire.GroupInvitationExpireMessage;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -27,7 +26,7 @@ public class GroupInvitationCancelEventListener implements Listener {
 
         this.groupMessageSender.sendGroupMessage(
                 player,
-                new GroupInvitationExpireMessage(inviterName, inviteeName)
+                new GroupInvitationCancelMessage(inviterName, inviteeName)
         );
     }
 }
