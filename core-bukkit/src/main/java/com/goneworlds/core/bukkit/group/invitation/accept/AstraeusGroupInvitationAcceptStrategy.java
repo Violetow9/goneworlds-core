@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.group.invitation.accept;
 
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.group.AcceptInvitationRequest;
-import com.goneworlds.proto.astraeus.group.AcceptInvitationResponse;
-import com.goneworlds.proto.astraeus.group.GroupServiceGrpc;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationAcceptRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationAcceptResponse;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -16,33 +16,27 @@ import java.util.concurrent.CompletableFuture;
 
 public class AstraeusGroupInvitationAcceptStrategy implements GroupInvitationAcceptStrategy {
     private final GrpcService grpcService;
-    private final GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub;
-    private final GroupInvitationAcceptResultMapper groupInvitationAcceptResultMapper;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
 
     @Inject
     public AstraeusGroupInvitationAcceptStrategy(
             GrpcService grpcService,
-            GroupServiceGrpc.GroupServiceBlockingStub groupServiceBlockingStub,
-            GroupInvitationAcceptResultMapper groupInvitationAcceptResultMapper
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub
     ) {
         this.grpcService = grpcService;
-        this.groupServiceBlockingStub = groupServiceBlockingStub;
-        this.groupInvitationAcceptResultMapper = groupInvitationAcceptResultMapper;
+        this.blockingStub = blockingStub;
     }
 
     @Override
-    public @NotNull CompletableFuture<GroupInvitationAcceptResult> acceptInvitation(
+    public @NotNull CompletableFuture<GroupInvitationAcceptResponse> acceptInvitation(
             @NotNull UUID playerId,
             @NotNull String targetName
     ) {
-        AcceptInvitationRequest request = AcceptInvitationRequest.newBuilder()
+        GroupInvitationAcceptRequest request = GroupInvitationAcceptRequest.newBuilder()
                 .setPlayerId(playerId.toString())
                 .setInviterName(targetName)
                 .build();
 
-        return this.grpcService.run(() -> {
-            AcceptInvitationResponse response = this.groupServiceBlockingStub.acceptInvitation(request);
-            return this.groupInvitationAcceptResultMapper.fromProto(response.getResponseCase());
-        });
+        return this.grpcService.run(() -> this.blockingStub.groupInvitationAccept(request));
     }
 }

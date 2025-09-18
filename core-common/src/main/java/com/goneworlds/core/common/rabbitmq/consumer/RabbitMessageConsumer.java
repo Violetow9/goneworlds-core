@@ -7,5 +7,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface RabbitMessageConsumer {
-    void consumeMessage(@NotNull IncomingMessage message);
+    void consumeMessage(@NotNull IncomingMessage message) throws IllegalArgumentException;
 }

@@ -1,6 +1,8 @@
 package com.goneworlds.core.bukkit.group.join;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.core.GroupMemberJoinedEvent;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -16,8 +18,10 @@ public class GroupJoinModule extends AbstractModule {
         bind(GroupJoinService.class)
                 .in(Singleton.class);
 
-        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("group_member_join_message")
+        MapBinder<String, RabbitMessageConsumer> routeBinder = MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class);
+        routeBinder
+                .addBinding(GroupMemberJoinedEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
                 .to(GroupMemberJoinRabbitConsumer.class)
                 .in(Singleton.class);
     }
