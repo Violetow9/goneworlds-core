@@ -1,10 +1,13 @@
 package com.goneworlds.core.bukkit.group.invitation.expire;
 
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.core.GroupInvitationExpiredEvent;
 import com.google.inject.Inject;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -13,17 +16,20 @@ import java.util.UUID;
  * Created by Violetow9 on 20/01/2025
  */
 
-public class GroupInvitationExpireRabbitConsumer implements RabbitMessageConsumer {
+public class GroupInvitationExpiredEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
-    private final GroupInvitationExpireService groupInvitationExpireService;
+    private final PluginManager pluginManager;
+    private final PlayerAdapter playerAdapter;
 
     @Inject
-    public GroupInvitationExpireRabbitConsumer(
+    public GroupInvitationExpiredEventRabbitConsumer(
             TaskService taskService,
-            GroupInvitationExpireService groupInvitationExpireService
+            PluginManager pluginManager,
+            PlayerAdapter playerAdapter
     ) {
         this.taskService = taskService;
-        this.groupInvitationExpireService = groupInvitationExpireService;
+        this.pluginManager = pluginManager;
+        this.playerAdapter = playerAdapter;
     }
 
     @Override
@@ -36,9 +42,12 @@ public class GroupInvitationExpireRabbitConsumer implements RabbitMessageConsume
         }
 
         UUID playerId = UUID.fromString(event.getPlayerId());
+        String inviterName = event.getInviterName();
         String inviteeName = event.getInviteeName();
-        this.taskService
-                .newSyncTask(() -> this.groupInvitationExpireService.invitationExpire(playerId, inviteeName))
-                .execute();
+
+        this.taskService.newSyncTask(() -> {
+            Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+            this.pluginManager.callEvent(new GroupInvitationExpireEvent(player, inviterName, inviteeName));
+        }).execute();
     }
 }
