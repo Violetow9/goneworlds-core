@@ -1,10 +1,13 @@
 package com.goneworlds.core.bukkit.group.leave;
 
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.core.GroupMemberLeftEvent;
 import com.google.inject.Inject;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -13,17 +16,20 @@ import java.util.UUID;
  * Created by Violetow9 on 1/14/25
  */
 
-public class GroupMemberLeaveRabbitConsumer implements RabbitMessageConsumer {
+public class GroupMemberLeftEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
-    private final GroupLeaveService groupLeaveService;
+    private final PluginManager pluginManager;
+    private final PlayerAdapter playerAdapter;
 
     @Inject
-    public GroupMemberLeaveRabbitConsumer(
+    public GroupMemberLeftEventRabbitConsumer(
             TaskService taskService,
-            GroupLeaveService groupLeaveService
+            PluginManager pluginManager,
+            PlayerAdapter playerAdapter
     ) {
         this.taskService = taskService;
-        this.groupLeaveService = groupLeaveService;
+        this.pluginManager = pluginManager;
+        this.playerAdapter = playerAdapter;
     }
 
     @Override
@@ -37,8 +43,12 @@ public class GroupMemberLeaveRabbitConsumer implements RabbitMessageConsumer {
 
         UUID playerId = UUID.fromString(event.getPlayerId());
         String leaverName = event.getMemberName();
-        this.taskService
-                .newSyncTask(() -> this.groupLeaveService.groupMemberLeave(playerId, leaverName))
-                .execute();
+        this.taskService.newSyncTask(() -> {
+            Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+            this.pluginManager.callEvent(new com.goneworlds.core.bukkit.group.leave.GroupMemberLeftEvent(
+                    player,
+                    leaverName)
+            );
+        }).execute();
     }
 }

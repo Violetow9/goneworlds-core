@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 17/09/2025
  */
 
-public class SuccessGroupLeaveMessage implements GroupMessage {
+public class GroupLeaveSuccessMessage implements GroupMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
         return Component.text("You have left the group.", NamedTextColor.RED);

@@ -18,16 +18,15 @@ public class GroupLeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupLeaveStrategy.class)
-                .to(AstraeusGroupLeaveStrategy.class)
-                .in(Singleton.class);
-
-        Multibinder.newSetBinder(binder(), Listener.class)
-                .addBinding()
+        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
+        listenerMultibinder.addBinding()
                 .to(GroupLeaveListener.class)
                 .in(Singleton.class);
-
-        bind(GroupLeaveService.class)
+        listenerMultibinder.addBinding()
+                .to(GroupLeaveEventListener.class)
+                .in(Singleton.class);
+        listenerMultibinder.addBinding()
+                .to(GroupMemberLeftEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
@@ -38,7 +37,7 @@ public class GroupLeaveModule extends AbstractModule {
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding(GroupMemberLeftEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(GroupMemberLeaveRabbitConsumer.class)
+                .to(GroupMemberLeftEventRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

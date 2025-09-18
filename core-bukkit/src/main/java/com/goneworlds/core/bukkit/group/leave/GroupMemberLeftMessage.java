@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class MemberLeaveGroupMessage implements GroupMessage {
+public class GroupMemberLeftMessage implements GroupMessage {
     private final String memberName;
 
     @Override

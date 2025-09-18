@@ -23,7 +23,7 @@ public class FriendRequestReceiveMessage implements FriendMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
         TextComponent accept = text("[Accept]", NamedTextColor.GREEN)
-                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/friend accept " + this.inviterName))
+                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/friend request accept " + this.inviterName))
                 .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, text("Accept", NamedTextColor.GREEN)
                         .appendSpace()
                         .append(text(this.inviterName, NamedTextColor.GRAY))
@@ -32,7 +32,7 @@ public class FriendRequestReceiveMessage implements FriendMessage {
                 ));
 
         TextComponent decline = text("[Decline]", NamedTextColor.RED)
-                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/friend decline " + this.inviterName))
+                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/friend request decline " + this.inviterName))
                 .hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, text("Decline", NamedTextColor.RED)
                         .appendSpace()
                         .append(text(this.inviterName, NamedTextColor.GRAY))
