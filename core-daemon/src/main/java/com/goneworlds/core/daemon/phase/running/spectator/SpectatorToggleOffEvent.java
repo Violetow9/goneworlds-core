@@ -14,16 +14,16 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class SpectatorToggleOffEvent extends Event {
-    private static final HandlerList HANDLER_LIST = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
     @Getter
     private final UUID playerId;
 
     public static HandlerList getHandlerList() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }

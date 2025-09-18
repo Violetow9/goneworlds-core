@@ -15,13 +15,13 @@ import org.jetbrains.annotations.NotNull;
 @Getter
 public class FriendRequestReceiveEvent extends Event {
     @Getter
-    private static final HandlerList HANDLER_LIST = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player invitee;
     private final String inviterName;
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }

@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 @Getter
 public class GroupMemberChattedEvent extends Event {
     @Getter
-    private static final HandlerList HANDLER_LIST = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player player;
     private final String memberName;
@@ -23,6 +23,6 @@ public class GroupMemberChattedEvent extends Event {
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }
