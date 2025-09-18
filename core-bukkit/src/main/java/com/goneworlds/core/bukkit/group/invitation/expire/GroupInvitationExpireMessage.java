@@ -12,11 +12,22 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class InvitationExpireGroupMessage implements GroupMessage {
+public class GroupInvitationExpireMessage implements GroupMessage {
+    private final String inviterName;
     private final String inviteeName;
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
+        if (player.getName().equalsIgnoreCase(this.inviteeName)) {
+            return Component.text("Invitation request received from", NamedTextColor.WHITE)
+                    .appendSpace()
+                    .append(Component.text(this.inviterName, NamedTextColor.RED))
+                    .appendSpace()
+                    .append(Component.text("has", NamedTextColor.WHITE))
+                    .appendSpace()
+                    .append(Component.text("expired", NamedTextColor.RED));
+        }
+
         return Component.text("Invitation", NamedTextColor.WHITE)
                 .appendSpace()
                 .append(Component.text("request", NamedTextColor.RED))
