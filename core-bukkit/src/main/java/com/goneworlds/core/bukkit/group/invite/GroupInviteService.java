@@ -65,10 +65,6 @@ public class GroupInviteService {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
-                                player,
-                                new SuccessfullyInvitedGroupMessage()
-                        );
                         case ERROR -> {
                             GroupMessage message = switch (response.getError().getErrorCase()) {
                                 case INVITER_IN_QUEUE -> new InviterInQueueGroupMessage();
