@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.group.leave;
+package com.goneworlds.core.bukkit.group.join;
 
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
 import com.google.inject.Inject;
@@ -7,25 +7,25 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 /**
- * Created by Violetow9 on 18/09/2025
+ * Created by Violetow9 on 20/09/2025
  */
 
-public class GroupMemberLeftEventListener implements Listener {
+public class GroupJoinEventListener implements Listener {
     private final GroupMessageSender groupMessageSender;
 
     @Inject
-    public GroupMemberLeftEventListener(GroupMessageSender groupMessageSender) {
+    public GroupJoinEventListener(GroupMessageSender groupMessageSender) {
         this.groupMessageSender = groupMessageSender;
     }
 
     @EventHandler
-    public void onGroupMemberLeft(GroupMemberLeftEvent event) {
+    public void onGroupJoin(GroupJoinEvent event) {
         Player player = event.getPlayer();
         String memberName = event.getMemberName();
 
         this.groupMessageSender.sendGroupMessage(
                 player,
-                new GroupMemberLeftMessage(memberName)
+                new GroupJoinMessage(memberName)
         );
     }
 }

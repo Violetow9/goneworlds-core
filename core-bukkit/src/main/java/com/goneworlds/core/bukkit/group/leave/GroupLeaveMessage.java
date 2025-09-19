@@ -12,11 +12,15 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class GroupMemberLeftMessage implements GroupMessage {
+public class GroupLeaveMessage implements GroupMessage {
     private final String memberName;
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
+        if (this.memberName.equalsIgnoreCase(player.getName())) {
+            return Component.text("You have left the group.", NamedTextColor.RED);
+        }
+        
         return Component.text(this.memberName, NamedTextColor.RED)
                 .appendSpace()
                 .append(Component.text("left the group.", NamedTextColor.RED));

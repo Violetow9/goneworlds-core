@@ -1,8 +1,10 @@
 package com.goneworlds.core.bukkit.group.kick;
 
 import com.goneworlds.core.bukkit.group.*;
-import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.common.grpc.GrpcService;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -10,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -21,36 +22,39 @@ public class GroupKickService {
     private static final Logger LOGGER = LoggerFactory.getLogger(GroupKickService.class);
 
     private final TaskService taskService;
-    private final PlayerAdapter playerAdapter;
+    private final GrpcService grpcService;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
     private final GroupMessageSender groupMessageSender;
-    private final GroupKickStrategy groupKickStrategy;
 
     @Inject
     public GroupKickService(
             TaskService taskService,
-            PlayerAdapter playerAdapter,
-            GroupMessageSender groupMessageSender,
-            GroupKickStrategy groupKickStrategy
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub,
+            GroupMessageSender groupMessageSender
     ) {
         this.taskService = taskService;
-        this.playerAdapter = playerAdapter;
+        this.grpcService = grpcService;
+        this.blockingStub = blockingStub;
         this.groupMessageSender = groupMessageSender;
-        this.groupKickStrategy = groupKickStrategy;
     }
 
-    public void playerKickMember(@NotNull Player player, @NotNull String targetName) {
+    public void kick(@NotNull Player player, @NotNull String targetName) {
         Preconditions.checkNotNull(player);
         Preconditions.checkNotNull(targetName);
         Preconditions.checkArgument(player.isConnected());
 
-        UUID playerId = player.getUniqueId();
-
         if (player.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(player, new CannotKickSelfGroupMessage());
+            this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        this.groupKickStrategy.kick(playerId, targetName)
+        GroupMemberKickRequest request = GroupMemberKickRequest.newBuilder()
+                .setPlayerId(player.getUniqueId().toString())
+                .setTargetName(targetName)
+                .build();
+
+        this.grpcService.run(() -> this.blockingStub.groupMemberKick(request))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {
@@ -60,49 +64,30 @@ public class GroupKickService {
                                 targetName,
                                 throwable
                         );
-                    }
-
-                    switch (response.getResponseCase()) {
-                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
+                        this.groupMessageSender.sendGroupMessage(
                                 player,
-                                new SuccessGroupKickMessage(targetName)
+                                new InternalErrorGroupMessage()
                         );
-                        case ERROR -> {
-                            switch (response.getError().getErrorCase()) {
-                                case NOT_IN_GROUP ->
-                                        this.groupMessageSender.sendGroupMessage(player, new NotInGroupMessage());
-                                case NOT_GROUP_LEADER ->
-                                        this.groupMessageSender.sendGroupMessage(player, new NotLeaderGroupMessage());
-                                case TARGET_NOT_IN_GROUP ->
-                                        this.groupMessageSender.sendGroupMessage(player, new TargetNotInGroupMessage(targetName));
-                                case ERROR_NOT_SET -> {
-                                    LOGGER.error("Received ERROR_NOT_SET from group kick strategy for player {}", player.getUniqueId());
-                                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
-                                }
-                            }
-                        }
-                        case RESPONSE_NOT_SET -> {
-                            LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
-                            this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
-                        }
+                        return;
                     }
+
+                    if (response.hasSuccess()) {
+                        return;
+                    }
+
+                    if (response.hasError()) {
+                        GroupMessage message = switch (response.getError().getErrorCase()) {
+                            case NOT_IN_GROUP -> new NotInGroupMessage();
+                            case NOT_GROUP_LEADER -> new NotLeaderGroupMessage();
+                            case TARGET_NOT_IN_GROUP -> new TargetNotInGroupMessage(targetName);
+                            case ERROR_NOT_SET -> new InternalErrorGroupMessage();
+                        };
+                        this.groupMessageSender.sendGroupMessage(player, message);
+                        return;
+                    }
+
+                    LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
                 }).execute());
-    }
-
-    public void memberKicked(@NotNull UUID playerId, @NotNull String kickedPlayerName) {
-        Preconditions.checkNotNull(playerId);
-        Preconditions.checkNotNull(kickedPlayerName);
-
-        Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-
-        if (player.getName().equalsIgnoreCase(kickedPlayerName)) {
-            this.groupMessageSender.sendGroupMessage(player, new PlayerKickGroupMessage());
-            return;
-        }
-
-        this.groupMessageSender.sendGroupMessage(
-                player,
-                new MemberKickGroupMessage(kickedPlayerName)
-        );
     }
 }

@@ -18,15 +18,15 @@ public class GroupLeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(GroupLeaveService.class)
+                .in(Singleton.class);
+
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
         listenerMultibinder.addBinding()
                 .to(GroupLeaveListener.class)
                 .in(Singleton.class);
         listenerMultibinder.addBinding()
                 .to(GroupLeaveEventListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(GroupMemberLeftEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)

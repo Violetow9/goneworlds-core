@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.group.join;
+package com.goneworlds.core.bukkit.group.invitation.accept;
 
 import com.goneworlds.core.bukkit.group.GroupMessage;
 import lombok.RequiredArgsConstructor;
@@ -12,15 +12,13 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class MemberJoinGroupMessage implements GroupMessage {
-    private final String memberName;
+public class GroupInvitationAcceptMessage implements GroupMessage {
+    private final String inviterName;
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text(this.memberName, NamedTextColor.GREEN)
+        return Component.text("You have accepted the group invitation from", NamedTextColor.WHITE)
                 .appendSpace()
-                .append(Component.text("joined", NamedTextColor.GREEN))
-                .appendSpace()
-                .append(Component.text("the group.", NamedTextColor.WHITE));
+                .append(Component.text(this.inviterName, NamedTextColor.GREEN));
     }
 }

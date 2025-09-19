@@ -12,12 +12,16 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class MemberKickGroupMessage implements GroupMessage {
-    private final String kickedMemberName;
+public class GroupKickMessage implements GroupMessage {
+    private final String memberName;
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text(this.kickedMemberName, NamedTextColor.RED)
+        if (player.getName().equalsIgnoreCase(this.memberName)) {
+            return Component.text("You have been kicked from the group", NamedTextColor.RED);
+        }
+        
+        return Component.text(this.memberName, NamedTextColor.RED)
                 .appendSpace()
                 .append(Component.text("has been kicked from the group", NamedTextColor.RED));
     }

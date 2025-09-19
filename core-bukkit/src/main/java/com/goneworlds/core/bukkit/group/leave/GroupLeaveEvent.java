@@ -14,16 +14,16 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 @Getter
 public class GroupLeaveEvent extends Event {
-    private static final HandlerList HANDLER_LIST = new HandlerList();
-
+    private static final HandlerList HANDLERS = new HandlerList();
     private final Player player;
+    private final String memberName;
 
     public static HandlerList getHandlerList() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }

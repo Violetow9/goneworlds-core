@@ -1,10 +1,13 @@
 package com.goneworlds.core.bukkit.group.join;
 
+import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.core.GroupMemberJoinedEvent;
 import com.google.inject.Inject;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -13,17 +16,20 @@ import java.util.UUID;
  * Created by Violetow9 on 1/14/25
  */
 
-public class GroupMemberJoinRabbitConsumer implements RabbitMessageConsumer {
+public class GroupMemberJoinedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
-    private final GroupJoinService groupJoinService;
+    private final PluginManager pluginManager;
+    private final PlayerAdapter playerAdapter;
 
     @Inject
-    public GroupMemberJoinRabbitConsumer(
+    public GroupMemberJoinedEventRabbitConsumer(
             TaskService taskService,
-            GroupJoinService groupJoinService
+            PluginManager pluginManager,
+            PlayerAdapter playerAdapter
     ) {
         this.taskService = taskService;
-        this.groupJoinService = groupJoinService;
+        this.pluginManager = pluginManager;
+        this.playerAdapter = playerAdapter;
     }
 
     @Override
@@ -38,8 +44,12 @@ public class GroupMemberJoinRabbitConsumer implements RabbitMessageConsumer {
         UUID playerId = UUID.fromString(event.getPlayerId());
         String memberName = event.getMemberName();
 
-        this.taskService
-                .newSyncTask(() -> this.groupJoinService.groupMemberJoin(playerId, memberName))
-                .execute();
+        this.taskService.newSyncTask(() -> {
+            Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+            this.pluginManager.callEvent(new GroupJoinEvent(
+                    player,
+                    memberName
+            ));
+        }).execute();
     }
 }

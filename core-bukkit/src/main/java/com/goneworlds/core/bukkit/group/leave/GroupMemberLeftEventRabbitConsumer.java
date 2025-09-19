@@ -43,9 +43,10 @@ public class GroupMemberLeftEventRabbitConsumer implements RabbitMessageConsumer
 
         UUID playerId = UUID.fromString(event.getPlayerId());
         String leaverName = event.getMemberName();
+
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new com.goneworlds.core.bukkit.group.leave.GroupMemberLeftEvent(
+            this.pluginManager.callEvent(new GroupLeaveEvent(
                     player,
                     leaverName)
             );

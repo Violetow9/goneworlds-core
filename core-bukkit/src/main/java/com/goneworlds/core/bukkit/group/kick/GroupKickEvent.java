@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.group.leave;
+package com.goneworlds.core.bukkit.group.kick;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -8,22 +8,22 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Created by Violetow9 on 18/09/2025
+ * Created by Violetow9 on 19/09/2025
  */
 
 @RequiredArgsConstructor
 @Getter
-public class GroupMemberLeftEvent extends Event {
-    private static final HandlerList HANDLERS = new HandlerList();
+public class GroupKickEvent extends Event {
+    private static final HandlerList HANDLER_LIST = new HandlerList();
     private final Player player;
     private final String memberName;
 
     public static HandlerList getHandlerList() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 }
