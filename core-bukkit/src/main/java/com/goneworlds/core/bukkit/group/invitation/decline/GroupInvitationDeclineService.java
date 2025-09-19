@@ -5,6 +5,9 @@ import com.goneworlds.core.bukkit.group.GroupMessageSender;
 import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
 import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.common.grpc.GrpcService;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationDeclineRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -22,18 +25,21 @@ public class GroupInvitationDeclineService {
     private static final Logger LOGGER = LoggerFactory.getLogger(GroupInvitationDeclineService.class);
 
     private final TaskService taskService;
+    private final GrpcService grpcService;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
     private final GroupMessageSender groupMessageSender;
-    private final GroupInvitationDeclineStrategy groupInvitationDeclineStrategy;
 
     @Inject
     public GroupInvitationDeclineService(
             TaskService taskService,
-            GroupMessageSender groupMessageSender,
-            GroupInvitationDeclineStrategy groupInvitationDeclineStrategy
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub,
+            GroupMessageSender groupMessageSender
     ) {
         this.taskService = taskService;
+        this.grpcService = grpcService;
+        this.blockingStub = blockingStub;
         this.groupMessageSender = groupMessageSender;
-        this.groupInvitationDeclineStrategy = groupInvitationDeclineStrategy;
     }
 
     public void declineInvitation(@NotNull Player player, @NotNull String inviterName) {
@@ -46,7 +52,12 @@ public class GroupInvitationDeclineService {
             return;
         }
 
-        this.groupInvitationDeclineStrategy.declineInvitation(player.getUniqueId(), inviterName)
+        GroupInvitationDeclineRequest request = GroupInvitationDeclineRequest.newBuilder()
+                .setPlayerId(player.getUniqueId().toString())
+                .setInviterName(inviterName)
+                .build();
+
+        this.grpcService.run(() -> this.blockingStub.groupInvitationDecline(request))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {
@@ -62,30 +73,34 @@ public class GroupInvitationDeclineService {
                         return;
                     }
 
-                    if (response.hasSuccess()) {
-                        this.groupMessageSender.sendGroupMessage(
+                    switch (response.getResponseCase()) {
+                        case SUCCESS -> this.groupMessageSender.sendGroupMessage(
                                 player,
-                                new InvitationDeclineGroupMessage(inviterName)
+                                new GroupInvitationDeclineMessage(inviterName, player.getName())
                         );
-                        return;
+                        case ERROR -> {
+                            switch (response.getError().getErrorCase()) {
+                                case NOT_INVITED -> this.groupMessageSender.sendGroupMessage(
+                                        player,
+                                        new NotInvitedInGroupMessage()
+                                );
+                                case ERROR_NOT_SET -> this.groupMessageSender.sendGroupMessage(
+                                        player,
+                                        new InternalErrorGroupMessage()
+                                );
+                            }
+                        }
+                        case RESPONSE_NOT_SET -> {
+                            LOGGER.error(
+                                    "An unknown error occurred while trying to decline a group invitation for player {}",
+                                    player.getUniqueId()
+                            );
+                            this.groupMessageSender.sendGroupMessage(
+                                    player,
+                                    new InternalErrorGroupMessage()
+                            );
+                        }
                     }
-
-                    if (response.hasError() && response.getError().hasNotInvited()) {
-                        this.groupMessageSender.sendGroupMessage(
-                                player,
-                                new NotInvitedInGroupMessage()
-                        );
-                        return;
-                    }
-
-                    this.groupMessageSender.sendGroupMessage(
-                            player,
-                            new InternalErrorGroupMessage()
-                    );
-                    LOGGER.error(
-                            "An unknown error occurred while trying to decline a group invitation for player {}",
-                            player.getUniqueId()
-                    );
                 }).execute());
     }
 
