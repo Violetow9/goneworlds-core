@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class MemberInviteGroupMessage implements GroupMessage {
+public class GroupInviteMessage implements GroupMessage {
     private final String inviterName;
     private final String inviteeName;
 

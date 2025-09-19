@@ -25,7 +25,7 @@ public class GroupInviteCommandExecutor implements GroupCommandExecutor {
             return false;
         }
         String targetName = arguments[0];
-        this.groupInviteService.playerSendInvitation(sender, targetName);
+        this.groupInviteService.invite(sender, targetName);
         return true;
     }
 }
