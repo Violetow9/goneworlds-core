@@ -9,19 +9,18 @@ import com.goneworlds.proto.astraeus.player.group.GroupChatRequest;
 import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
+import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
 /**
- * Created by Violetow9 on 18/09/2025
+ * Created by Violetow9 on 19/09/2025
  */
 
-public class GroupChatEventListener implements Listener {
-    private static final Logger LOGGER = LoggerFactory.getLogger(GroupChatEventListener.class);
+public class GroupChatService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupChatService.class);
 
     private final TaskService taskService;
     private final GrpcService grpcService;
@@ -29,7 +28,7 @@ public class GroupChatEventListener implements Listener {
     private final GroupMessageSender groupMessageSender;
 
     @Inject
-    public GroupChatEventListener(
+    public GroupChatService(
             TaskService taskService,
             GrpcService grpcService,
             GroupServiceGrpc.GroupServiceBlockingStub blockingStub,
@@ -41,11 +40,7 @@ public class GroupChatEventListener implements Listener {
         this.groupMessageSender = groupMessageSender;
     }
 
-    @EventHandler
-    public void onGroupChat(GroupChatEvent event) {
-        Player player = event.getPlayer();
-        String message = event.getMessage();
-
+    public void sendChat(@NotNull Player player, @NotNull String message) {
         GroupChatRequest request = GroupChatRequest.newBuilder()
                 .setPlayerId(player.getUniqueId().toString())
                 .setMessage(message)
@@ -60,32 +55,33 @@ public class GroupChatEventListener implements Listener {
                                 player.getUniqueId(),
                                 throwable
                         );
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InternalErrorGroupMessage()
+                        );
                         return;
                     }
 
-                    switch (response.getResponseCase()) {
-                        case SUCCESS -> {
-                        }
-                        case ERROR -> {
-                            switch (response.getError().getErrorCase()) {
-                                case NOT_IN_GROUP -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new NotInGroupMessage()
-                                );
-                                case ERROR_NOT_SET -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new InternalErrorGroupMessage()
-                                );
-                            }
-                        }
-                        case RESPONSE_NOT_SET -> {
-                            LOGGER.error("Received RESPONSE_NOT_SET from group chat strategy for player {}", player.getUniqueId());
-                            this.groupMessageSender.sendGroupMessage(
-                                    player,
-                                    new InternalErrorGroupMessage()
-                            );
-                        }
+                    if (response.hasSuccess()) {
+                        return;
                     }
+
+                    if (response.hasError() && response.getError().hasNotInGroup()) {
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new NotInGroupMessage()
+                        );
+                        return;
+                    }
+
+                    LOGGER.error(
+                            "Received unknown response from group chat for player {}",
+                            player.getUniqueId()
+                    );
+                    this.groupMessageSender.sendGroupMessage(
+                            player,
+                            new InternalErrorGroupMessage()
+                    );
                 }).execute());
     }
 }

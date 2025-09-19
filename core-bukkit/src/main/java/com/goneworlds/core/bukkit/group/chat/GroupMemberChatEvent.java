@@ -13,10 +13,11 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 @Getter
-public class GroupChatEvent extends Event {
+public class GroupMemberChatEvent extends Event {
     private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player player;
+    private final String memberName;
     private final String message;
 
     public static HandlerList getHandlerList() {

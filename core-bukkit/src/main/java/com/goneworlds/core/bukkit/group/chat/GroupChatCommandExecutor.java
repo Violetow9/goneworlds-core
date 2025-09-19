@@ -3,7 +3,6 @@ package com.goneworlds.core.bukkit.group.chat;
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -11,11 +10,11 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class GroupChatCommandExecutor implements GroupCommandExecutor {
-    private final PluginManager pluginManager;
+    private final GroupChatService groupChatService;
 
     @Inject
-    public GroupChatCommandExecutor(PluginManager pluginManager) {
-        this.pluginManager = pluginManager;
+    public GroupChatCommandExecutor(GroupChatService groupChatService) {
+        this.groupChatService = groupChatService;
     }
 
     @Override
@@ -25,7 +24,7 @@ public class GroupChatCommandExecutor implements GroupCommandExecutor {
             return false;
         }
         String message = String.join(" ", arguments);
-        this.pluginManager.callEvent(new GroupChatEvent(sender, message));
+        this.groupChatService.sendChat(sender, message);
         return true;
     }
 }
