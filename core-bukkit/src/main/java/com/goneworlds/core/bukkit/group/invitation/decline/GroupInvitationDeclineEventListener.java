@@ -2,7 +2,6 @@ package com.goneworlds.core.bukkit.group.invitation.decline;
 
 import com.goneworlds.core.bukkit.group.GroupMessageSender;
 import com.google.inject.Inject;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -20,12 +19,9 @@ public class GroupInvitationDeclineEventListener implements Listener {
 
     @EventHandler
     public void onGroupInvitationDecline(GroupInvitationDeclineEvent event) {
-        Player player = event.getPlayer();
-        String inviteeName = event.getInviteeName();
-
         this.groupMessageSender.sendGroupMessage(
-                player,
-                new GroupInvitationDeclineMessage(player.getName(), inviteeName)
+                event.getPlayer(),
+                new GroupInvitationDeclineMessage(event.getInviterName(), event.getInviteeName())
         );
     }
 }

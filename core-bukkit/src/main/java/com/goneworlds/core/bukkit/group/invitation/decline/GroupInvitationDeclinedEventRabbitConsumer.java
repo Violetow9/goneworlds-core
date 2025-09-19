@@ -42,12 +42,14 @@ public class GroupInvitationDeclinedEventRabbitConsumer implements RabbitMessage
         }
 
         UUID playerId = UUID.fromString(event.getPlayerId());
+        String inviterName = event.getInviterName();
         String inviteeName = event.getInviteeName();
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
             this.pluginManager.callEvent(new GroupInvitationDeclineEvent(
                     player,
+                    inviterName,
                     inviteeName
             ));
         }).execute();

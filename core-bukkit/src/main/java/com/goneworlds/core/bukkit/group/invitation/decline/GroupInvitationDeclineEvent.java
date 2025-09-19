@@ -17,6 +17,7 @@ public class GroupInvitationDeclineEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Player player;
+    private final String inviterName;
     private final String inviteeName;
 
     public static HandlerList getHandlerList() {
