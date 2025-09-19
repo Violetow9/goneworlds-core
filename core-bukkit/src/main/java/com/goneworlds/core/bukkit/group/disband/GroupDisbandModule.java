@@ -19,13 +19,13 @@ public class GroupDisbandModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(GroupDisbandedEventListener.class)
+                .to(GroupDisbandEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding(GroupDisbandedEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(GroupDisbandRabbitConsumer.class)
+                .to(GroupDisbandedEventRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

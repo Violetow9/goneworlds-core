@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 @Getter
-public class GroupDisbandedEvent extends Event {
+public class GroupDisbandEvent extends Event {
     private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player player;
@@ -21,7 +21,7 @@ public class GroupDisbandedEvent extends Event {
     public static HandlerList getHandlerList() {
         return HANDLERS;
     }
-    
+
     @Override
     public @NotNull HandlerList getHandlers() {
         return HANDLERS;

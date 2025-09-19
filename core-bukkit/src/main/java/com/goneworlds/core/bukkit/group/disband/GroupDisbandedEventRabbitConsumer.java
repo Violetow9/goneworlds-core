@@ -16,13 +16,13 @@ import java.util.UUID;
  * Created by Violetow9 on 14/09/2025
  */
 
-public class GroupDisbandRabbitConsumer implements RabbitMessageConsumer {
+public class GroupDisbandedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
 
     @Inject
-    public GroupDisbandRabbitConsumer(
+    public GroupDisbandedEventRabbitConsumer(
             TaskService taskService,
             PluginManager pluginManager,
             PlayerAdapter playerAdapter
@@ -45,7 +45,7 @@ public class GroupDisbandRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new com.goneworlds.core.bukkit.group.disband.GroupDisbandedEvent(player));
+            this.pluginManager.callEvent(new GroupDisbandEvent(player));
         }).execute();
     }
 }

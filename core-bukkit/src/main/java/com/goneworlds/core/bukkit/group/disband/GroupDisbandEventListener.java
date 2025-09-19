@@ -11,12 +11,12 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 18/09/2025
  */
 
-public class GroupDisbandedEventListener implements Listener {
+public class GroupDisbandEventListener implements Listener {
     private final GroupRepository groupRepository;
     private final GroupMessageSender groupMessageSender;
 
     @Inject
-    public GroupDisbandedEventListener(
+    public GroupDisbandEventListener(
             GroupRepository groupRepository,
             GroupMessageSender groupMessageSender
     ) {
@@ -25,8 +25,9 @@ public class GroupDisbandedEventListener implements Listener {
     }
 
     @EventHandler
-    public void onGroupDisbanded(GroupDisbandedEvent event) {
+    public void onGroupDisbanded(GroupDisbandEvent event) {
         Player player = event.getPlayer();
+        
         this.groupRepository.delete(player.getUniqueId());
         this.groupMessageSender.sendGroupMessage(
                 player,
