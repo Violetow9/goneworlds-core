@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -10,7 +10,7 @@ public record Translatable(
         @NotNull String messageKey,
         @NotNull TranslatableArguments arguments
 ) {
-    
+
     private static final Translatable EMPTY = new Translatable("", TranslatableArguments.empty());
 
     public static @NotNull Translatable empty() {

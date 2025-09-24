@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.google.inject.Inject;

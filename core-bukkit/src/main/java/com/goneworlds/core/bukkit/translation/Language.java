@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 /**
  * Created by Violetow9 (Paquito) on 19/01/2024

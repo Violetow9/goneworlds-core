@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;

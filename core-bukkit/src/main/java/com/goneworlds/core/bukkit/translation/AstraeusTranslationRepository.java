@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 import com.goneworlds.proto.astraeus.translation.Translation;
 import com.goneworlds.proto.astraeus.translation.message.ListRequest;

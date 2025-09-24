@@ -39,8 +39,6 @@ allprojects {
         api(rootProject.libs.slf4j)
         api(rootProject.libs.guice)
         api(rootProject.libs.amqp.client)
-        api(rootProject.libs.adventure.api)
-        api(rootProject.libs.adventure.text.minimessage)
         api(rootProject.libs.proto)
 
         compileOnly(rootProject.libs.lombok)
