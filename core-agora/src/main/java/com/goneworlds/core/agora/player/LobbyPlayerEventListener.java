@@ -7,13 +7,17 @@ import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.inject.Inject;
 import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
 import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.registry.data.dialog.action.DialogActionCallback;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -34,6 +38,7 @@ import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -97,6 +102,20 @@ public class LobbyPlayerEventListener implements Listener {
                                 null // If we set the action to null, it doesn't do anything and closes the dialog
                         )
                 ))
+        );
+        ActionButton button = ActionButton.create(
+                Component.text(member),                             // texte du bouton
+                Component.text("Clique pour gérer " + member),     // description infobulle
+                160,                                               // largeur (px)
+                DialogAction.customClick(new DialogActionCallback() {
+                    @Override
+                    public void accept(DialogResponseView dialogResponseView, Audience audience) {
+                        
+                    }
+                }, ClickCallback.Options.builder()
+                        .uses(1)
+                        .lifetime(Duration.ofDays(12))
+                        .build())
         );
         player.showDialog(dialog);
 
