@@ -6,6 +6,7 @@ import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.google.inject.Inject;
+import io.papermc.paper.dialog.Dialog;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -56,6 +57,8 @@ public class LobbyPlayerEventListener implements Listener {
         event.joinMessage(null);
 
         Player player = event.getPlayer();
+        player.showDialog(Dialog.SERVER_LINKS);
+
         /*
         PlayerProfile playerProfile = player.getPlayerProfile();
 
