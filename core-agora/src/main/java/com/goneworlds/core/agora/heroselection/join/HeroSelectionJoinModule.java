@@ -15,11 +15,7 @@ public class HeroSelectionJoinModule extends AbstractModule {
     protected void configure() {
         bind(HeroSelectionJoinMapper.class)
                 .in(Singleton.class);
-
-        bind(HeroSelectionJoinStrategy.class)
-                .to(AstraeusHeroSelectionJoinStrategy.class)
-                .in(Singleton.class);
-
+        
         bind(HeroSelectionJoinService.class)
                 .in(Singleton.class);
 

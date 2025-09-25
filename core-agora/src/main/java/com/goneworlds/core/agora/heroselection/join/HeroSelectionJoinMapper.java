@@ -4,7 +4,7 @@ import com.goneworlds.core.agora.heroselection.HeroSelection;
 import com.goneworlds.core.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.core.agora.heroselection.HeroSelectionQueueEntryMember;
 import com.goneworlds.core.agora.heroselection.select.SelectHeroPriority;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinResponse;
+import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionJoinResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
@@ -18,13 +18,13 @@ public class HeroSelectionJoinMapper {
 
     public @NotNull HeroSelection fromProto(
             @NotNull UUID playerId,
-            @NotNull JoinResponse.Joined joined
+            @NotNull HeroSelectionJoinResponse.Success success
     ) {
         return new HeroSelection(
                 playerId,
                 new HeroSelectionQueueEntry(
-                        UUID.fromString(joined.getLeaderId()),
-                        joined.getMembersList().stream()
+                        UUID.fromString(success.getLeaderId()),
+                        success.getMembersList().stream()
                                 .map(this::fromProto)
                                 .toList()
                 )
@@ -32,7 +32,7 @@ public class HeroSelectionJoinMapper {
     }
 
     private @NotNull HeroSelectionQueueEntryMember fromProto(
-            @NotNull JoinResponse.Joined.Member member
+            @NotNull HeroSelectionJoinResponse.Success.Member member
     ) {
         return new HeroSelectionQueueEntryMember(
                 UUID.fromString(member.getId()),
