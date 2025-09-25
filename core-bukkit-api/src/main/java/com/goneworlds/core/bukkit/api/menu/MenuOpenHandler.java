@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -8,5 +8,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface MenuOpenHandler {
-    void handleOpen(@NotNull Player player, @NotNull Menu menu);
+    void handleOpen(@NotNull Player player, @NotNull MenuButtons menuButtons);
 }

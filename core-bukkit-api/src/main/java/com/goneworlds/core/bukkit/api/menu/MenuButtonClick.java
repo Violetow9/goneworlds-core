@@ -1,8 +1,7 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
-import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,17 +17,6 @@ public record MenuButtonClick(
         int rawSlot,
         int hotbarButton
 ) {
-
-    public static @NotNull MenuButtonClick fromEvent(@NotNull InventoryClickEvent event) {
-        return new MenuButtonClick(
-                event.getClick(),
-                event.getAction(),
-                event.getSlotType(),
-                event.getSlot(),
-                event.getRawSlot(),
-                event.getHotbarButton()
-        );
-    }
 
     public boolean isRightClick() {
         return clickType == ClickType.RIGHT || clickType == ClickType.SHIFT_RIGHT;

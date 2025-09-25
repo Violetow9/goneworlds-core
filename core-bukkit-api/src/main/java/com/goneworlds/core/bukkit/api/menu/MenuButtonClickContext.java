@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -9,7 +9,6 @@ import org.jetbrains.annotations.NotNull;
 
 public record MenuButtonClickContext(
         @NotNull Player player,
-        @NotNull Menu menu,
         @NotNull MenuButtonClick click
 ) {
 }

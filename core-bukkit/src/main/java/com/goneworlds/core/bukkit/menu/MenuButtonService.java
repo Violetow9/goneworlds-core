@@ -1,5 +1,8 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClick;
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickContext;
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -21,17 +24,13 @@ public class MenuButtonService {
                 .orElseThrow();
 
         int slot = click.rawSlot();
-        MenuButton button = menu.contents().get(slot).orElse(null);
-        if (button == null) {
+        MenuButtonClickHandler clickHandler = menu.contents().get(slot).orElse(null);
+        if (clickHandler == null) {
             return false;
         }
 
-        MenuButtonClickContext clickContext = new MenuButtonClickContext(
-                player,
-                menu,
-                click
-        );
-        button.clickHandler().onClick(clickContext);
+        MenuButtonClickContext clickContext = new MenuButtonClickContext(player, click);
+        clickHandler.onClick(clickContext);
         return true;
     }
 }

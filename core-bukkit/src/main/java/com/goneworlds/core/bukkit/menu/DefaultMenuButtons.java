@@ -1,8 +1,9 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuButtons;
 import com.google.common.base.Preconditions;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -10,18 +11,17 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
-public class DefaultMenu {
-    private final Player player;
+public class DefaultMenuButtons implements MenuButtons {
     private final int columns;
     private final int rows;
+    private final int size;
     private final MenuSlotConverter slotConverter;
-    private final MenuInventory inventory;
-    private final MenuContents contents;
+    private final MenuView view;
 
     @Override
     public void add(@NotNull MenuButton button) {
-        for (int slot = 0; slot < this.inventory.size(); slot++) {
-            if (!this.contents.contains(slot)) {
+        for (int slot = 0; slot < this.size; slot++) {
+            if (!this.view.contains(slot)) {
                 set(slot, button);
                 return;
             }
@@ -58,7 +58,66 @@ public class DefaultMenu {
     }
 
     @Override
-    public void setBorders(@NotNull MenuButton button) {
+    public void fill(@NotNull MenuButton button) {
+
+    }
+
+    @Override
+    public void fillEmpty(@NotNull MenuButton button) {
+
+    }
+
+    @Override
+    public void fillRow(int row, @NotNull MenuButton button) {
+
+    }
+
+    @Override
+    public void fillColumn(int column, @NotNull MenuButton button) {
+
+    }
+
+    @Override
+    public void set(int slot, @NotNull MenuButton button) {
+        Preconditions.checkArgument(slot >= 0);
+        Preconditions.checkNotNull(button);
+
+        if (this.view.contains(slot)) {
+            remove(slot);
+        }
+
+        this.view.set(slot, button);
+    }
+
+    @Override
+    public void setRow(int row, @NotNull MenuButton button) {
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotRow = this.slotConverter.convertToRow(slot);
+            if (slotRow == row) {
+                set(slot, button);
+            }
+        }
+    }
+
+    @Override
+    public void setColumn(int column, @NotNull MenuButton button) {
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotColumn = this.slotConverter.convertToColumn(slot);
+            if (slotColumn == column) {
+                set(slot, button);
+            }
+        }
+    }
+
+    @Override
+    public void setAll(@NotNull MenuButton button) {
+        for (int slot = 0; slot < this.size; slot++) {
+            set(slot, button);
+        }
+    }
+
+    @Override
+    public void setBorder(@NotNull MenuButton button) {
         for (int row = 0; row < this.rows; row++) {
             for (int column = 0; column < this.columns; column++) {
                 if (row == 0 || row == this.rows - 1 || column == 0 || column == this.columns - 1) {
@@ -69,29 +128,21 @@ public class DefaultMenu {
     }
 
     @Override
-    public void set(int slot, @NotNull MenuButton button) {
-        Preconditions.checkArgument(slot >= 0);
-        Preconditions.checkNotNull(button);
-
-        if (this.contents.contains(slot)) {
-            remove(slot);
+    public void setOutline(int from, int to, @NotNull MenuButton button) {
+        for (int row = from; row <= to; row++) {
+            set(row, from, button);
+            set(row, to, button);
         }
-
-        this.inventory.set(slot, button.itemSupplier().get());
-        this.contents.set(slot, button);
-    }
-
-    @Override
-    public void setAll(@NotNull MenuButton button) {
-        for (int slot = 0; slot < this.inventory.size(); slot++) {
-            set(slot, button);
+        for (int column = from; column <= to; column++) {
+            set(from, column, button);
+            set(to, column, button);
         }
     }
 
     @Override
     public void fillRectangle(int from, int to, @NotNull MenuButton button) {
         for (int slot = from; slot <= to; slot++) {
-            if (!this.contents.contains(slot)) {
+            if (!this.view.contains(slot)) {
                 set(slot, button);
             }
         }
@@ -102,7 +153,7 @@ public class DefaultMenu {
         for (int row = fromRow; row <= toRow; row++) {
             for (int column = fromColumn; column <= toColumn; column++) {
                 int slot = this.slotConverter.convertToSlot(row, column);
-                if (!this.contents.contains(slot)) {
+                if (!this.view.contains(slot)) {
                     set(slot, button);
                 }
             }
@@ -110,12 +161,12 @@ public class DefaultMenu {
     }
 
     @Override
-    public void fillBorders(@NotNull MenuButton button) {
+    public void fillBorder(@NotNull MenuButton button) {
         for (int row = 0; row < this.rows; row++) {
             for (int column = 0; column < this.columns; column++) {
                 if (row == 0 || row == this.rows - 1 || column == 0 || column == this.columns - 1) {
                     int slot = this.slotConverter.convertToSlot(row, column);
-                    if (!this.contents.contains(slot)) {
+                    if (!this.view.contains(slot)) {
                         set(slot, button);
                     }
                 }
@@ -124,14 +175,44 @@ public class DefaultMenu {
     }
 
     @Override
-    public void fillAll(@NotNull MenuButton button) {
+    public void fillOutline(int from, int to, @NotNull MenuButton button) {
 
     }
 
     @Override
     public void remove(int slot) {
-        this.contents.remove(slot);
-        this.inventory.remove(slot);
+        this.view.remove(slot);
+        this.view.remove(slot);
+    }
+
+    @Override
+    public void removeRow(int row) {
+
+    }
+
+    @Override
+    public void removeColumn(int column) {
+
+    }
+
+    @Override
+    public void removeAll() {
+
+    }
+
+    @Override
+    public void removeBorder() {
+
+    }
+
+    @Override
+    public void removeOutline(int from, int to) {
+
+    }
+
+    @Override
+    public void removeBorder(int startRow, int startColumn, int endRow, int endColumn) {
+
     }
 
     @Override
@@ -168,7 +249,11 @@ public class DefaultMenu {
 
     @Override
     public void clear() {
-        this.contents.clear();
-        this.inventory.clear();
+        this.view.clear();
+    }
+
+    @Override
+    public boolean contains(int slot) {
+        return this.view.contains(slot);
     }
 }

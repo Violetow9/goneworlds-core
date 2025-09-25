@@ -3,7 +3,6 @@ package com.goneworlds.core.agora.hero.selection.select;
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionQueueEntryMember;
-import com.goneworlds.core.bukkit.menu.Menu;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.event.Event;

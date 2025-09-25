@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;

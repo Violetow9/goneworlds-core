@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClick;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -37,8 +38,16 @@ public class MenuButtonEventListener implements Listener {
             return;
         }
 
-        MenuButtonClick buttonClick = MenuButtonClick.fromEvent(event);
-        if (this.menuButtonService.handleClick(player, buttonClick)) {
+        MenuButtonClick click = new MenuButtonClick(
+                event.getClick(),
+                event.getAction(),
+                event.getSlotType(),
+                event.getSlot(),
+                event.getRawSlot(),
+                event.getHotbarButton()
+        );
+        
+        if (this.menuButtonService.handleClick(player, click)) {
             event.setCancelled(true);
         }
     }

@@ -1,7 +1,6 @@
 package com.goneworlds.core.daemon.phase.starting;
 
-import com.goneworlds.core.bukkit.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuAdapter;
+import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;

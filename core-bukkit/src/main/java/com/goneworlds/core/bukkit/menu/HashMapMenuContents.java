@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,22 +14,11 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 public class HashMapMenuContents implements MenuContents {
-    private final int size;
-    private final Map<Integer, MenuButton> buttons = new HashMap<>();
+    private final Map<Integer, MenuButtonClickHandler> buttons = new HashMap<>();
 
     @Override
-    public void set(int slot, @NotNull MenuButton button) {
-        this.buttons.put(slot, button);
-    }
-
-    @Override
-    public @NotNull Optional<MenuButton> get(int slot) {
-        return Optional.ofNullable(this.buttons.get(slot));
-    }
-
-    @Override
-    public boolean contains(int slot) {
-        return this.buttons.containsKey(slot);
+    public void set(int slot, @NotNull MenuButtonClickHandler clickHandler) {
+        this.buttons.put(slot, clickHandler);
     }
 
     @Override
@@ -42,12 +32,12 @@ public class HashMapMenuContents implements MenuContents {
     }
 
     @Override
-    public @NotNull Optional<Integer> firstEmptySlot() {
-        for (int i = 0; i < this.size; i++) {
-            if (!this.buttons.containsKey(i)) {
-                return Optional.of(i);
-            }
-        }
-        return Optional.empty();
+    public @NotNull Optional<MenuButtonClickHandler> get(int slot) {
+        return Optional.ofNullable(this.buttons.get(slot));
+    }
+
+    @Override
+    public boolean contains(int slot) {
+        return this.buttons.containsKey(slot);
     }
 }

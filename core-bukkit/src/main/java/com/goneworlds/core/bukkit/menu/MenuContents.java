@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -9,17 +10,14 @@ import java.util.Optional;
  */
 
 public interface MenuContents {
-    void set(int slot, @NotNull MenuButton button);
+    void set(int slot, @NotNull MenuButtonClickHandler clickHandler);
 
     void remove(int slot);
 
     void clear();
 
     @NotNull
-    Optional<Integer> firstEmptySlot();
-
-    @NotNull
-    Optional<MenuButton> get(int slot);
+    Optional<MenuButtonClickHandler> get(int slot);
 
     boolean contains(int slot);
 }

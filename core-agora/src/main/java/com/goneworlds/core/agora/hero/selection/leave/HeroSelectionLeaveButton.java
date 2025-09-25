@@ -1,6 +1,5 @@
 package com.goneworlds.core.agora.hero.selection.leave;
 
-import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;

@@ -1,8 +1,8 @@
 package com.goneworlds.core.agora.lobbyselector;
 
+import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
-import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

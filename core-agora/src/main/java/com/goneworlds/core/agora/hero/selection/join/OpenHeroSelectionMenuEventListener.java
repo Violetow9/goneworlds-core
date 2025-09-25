@@ -5,7 +5,7 @@ import com.goneworlds.core.agora.hero.selection.HeroSelection;
 import com.goneworlds.core.agora.hero.selection.HeroSelectionMenuAdapter;
 import com.goneworlds.core.agora.hero.selection.leave.HeroSelectionLeaveService;
 import com.goneworlds.core.agora.hero.selection.select.SelectHeroService;
-import com.goneworlds.core.bukkit.menu.MenuService;
+import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

@@ -1,7 +1,6 @@
 package com.goneworlds.core.bukkit.menu.set;
 
-import com.goneworlds.core.bukkit.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuSlotConverter;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;

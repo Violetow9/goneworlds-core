@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.menu.fill;
 
-import com.goneworlds.core.bukkit.menu.Menu;
 import org.jetbrains.annotations.NotNull;
 
 /**

@@ -2,8 +2,6 @@ package com.goneworlds.core.agora.hero.selection.select;
 
 import com.goneworlds.core.agora.hero.Hero;
 import com.goneworlds.core.agora.hero.selection.HeroSelection;
-import com.goneworlds.core.bukkit.menu.MenuButton;
-import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;

@@ -1,8 +1,7 @@
 package com.goneworlds.core.agora.lobbyselector;
 
-import com.goneworlds.core.bukkit.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.goneworlds.core.common.server.ServerId;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
