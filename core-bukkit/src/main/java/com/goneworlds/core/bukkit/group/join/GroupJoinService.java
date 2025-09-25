@@ -31,6 +31,6 @@ public class GroupJoinService {
         Preconditions.checkNotNull(memberName);
 
         Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-        this.groupMessageSender.sendGroupMessage(player, new MemberJoinGroupMessage(memberName));
+        this.groupMessageSender.sendGroupMessage(player, new GroupJoinMessage(memberName));
     }
 }

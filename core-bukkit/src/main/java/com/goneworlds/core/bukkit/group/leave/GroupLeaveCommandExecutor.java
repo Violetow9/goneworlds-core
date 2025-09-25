@@ -3,7 +3,6 @@ package com.goneworlds.core.bukkit.group.leave;
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -11,16 +10,16 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class GroupLeaveCommandExecutor implements GroupCommandExecutor {
-    private final PluginManager pluginManager;
+    private final GroupLeaveService groupLeaveService;
 
     @Inject
-    public GroupLeaveCommandExecutor(PluginManager pluginManager) {
-        this.pluginManager = pluginManager;
+    public GroupLeaveCommandExecutor(GroupLeaveService groupLeaveService) {
+        this.groupLeaveService = groupLeaveService;
     }
 
     @Override
     public boolean execute(@NotNull Player sender, @NotNull String[] arguments) {
-        this.pluginManager.callEvent(new GroupLeaveEvent(sender));
+        this.groupLeaveService.leave(sender);
         return true;
     }
 }

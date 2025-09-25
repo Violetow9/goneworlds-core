@@ -1,5 +1,6 @@
 dependencies {
     api(project(":core-common"))
+    api(project(":core-bukkit-api"))
     api(rootProject.libs.fastboard)
     api(rootProject.libs.adventure.platform.bukkit)
 

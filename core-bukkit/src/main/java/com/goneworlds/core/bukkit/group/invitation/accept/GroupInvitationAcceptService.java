@@ -5,6 +5,9 @@ import com.goneworlds.core.bukkit.group.GroupMessageSender;
 import com.goneworlds.core.bukkit.group.InternalErrorGroupMessage;
 import com.goneworlds.core.bukkit.group.NotInvitedInGroupMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.common.grpc.GrpcService;
+import com.goneworlds.proto.astraeus.player.group.GroupInvitationAcceptRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -22,18 +25,21 @@ public class GroupInvitationAcceptService {
     private static final Logger LOGGER = LoggerFactory.getLogger(GroupInvitationAcceptService.class);
 
     private final TaskService taskService;
+    private final GrpcService grpcService;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
     private final GroupMessageSender groupMessageSender;
-    private final GroupInvitationAcceptStrategy groupInvitationAcceptStrategy;
 
     @Inject
     public GroupInvitationAcceptService(
             TaskService taskService,
-            GroupMessageSender groupMessageSender,
-            GroupInvitationAcceptStrategy groupInvitationAcceptStrategy
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub,
+            GroupMessageSender groupMessageSender
     ) {
         this.taskService = taskService;
+        this.grpcService = grpcService;
+        this.blockingStub = blockingStub;
         this.groupMessageSender = groupMessageSender;
-        this.groupInvitationAcceptStrategy = groupInvitationAcceptStrategy;
     }
 
     public void acceptInvitation(@NotNull Player player, @NotNull String inviterName) {
@@ -46,7 +52,12 @@ public class GroupInvitationAcceptService {
             return;
         }
 
-        this.groupInvitationAcceptStrategy.acceptInvitation(player.getUniqueId(), inviterName)
+        GroupInvitationAcceptRequest request = GroupInvitationAcceptRequest.newBuilder()
+                .setPlayerId(player.getUniqueId().toString())
+                .setInviterName(inviterName)
+                .build();
+
+        this.grpcService.run(() -> this.blockingStub.groupInvitationAccept(request))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {
@@ -65,7 +76,7 @@ public class GroupInvitationAcceptService {
                     if (response.hasSuccess()) {
                         this.groupMessageSender.sendGroupMessage(
                                 player,
-                                new InvitationAcceptGroupMessage(inviterName)
+                                new GroupInvitationAcceptMessage(inviterName)
                         );
                         return;
                     }

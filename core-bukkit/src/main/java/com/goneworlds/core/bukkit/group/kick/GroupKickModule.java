@@ -7,6 +7,8 @@ import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
+import com.google.inject.multibindings.Multibinder;
+import org.bukkit.event.Listener;
 
 /**
  * Created by Violetow9 on 18/01/2025
@@ -16,11 +18,12 @@ public class GroupKickModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GroupKickStrategy.class)
-                .to(AstraeusGroupKickStrategy.class)
+        bind(GroupKickService.class)
                 .in(Singleton.class);
 
-        bind(GroupKickService.class)
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(GroupKickEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)

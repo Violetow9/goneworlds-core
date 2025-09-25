@@ -16,7 +16,10 @@ public class MenuCloseEventListener implements Listener {
     private final MenuCloseService menuCloseService;
 
     @Inject
-    public MenuCloseEventListener(MenuRepository menuRepository, MenuCloseService menuCloseService) {
+    public MenuCloseEventListener(
+            MenuRepository menuRepository,
+            MenuCloseService menuCloseService
+    ) {
         this.menuRepository = menuRepository;
         this.menuCloseService = menuCloseService;
     }
@@ -26,9 +29,12 @@ public class MenuCloseEventListener implements Listener {
         if (!(event.getPlayer() instanceof Player player)) {
             return;
         }
-        if (!this.menuRepository.exists(player.getUniqueId())) {
+
+        Menu menu = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menu == null) {
             return;
         }
-        this.menuCloseService.handleClose(player, event.getReason());
+
+        this.menuCloseService.handleClose(player, menu, event.getReason());
     }
 }

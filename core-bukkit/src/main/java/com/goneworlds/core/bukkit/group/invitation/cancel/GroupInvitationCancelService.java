@@ -59,29 +59,26 @@ public class GroupInvitationCancelService {
                                 inviteeName,
                                 throwable.getMessage()
                         );
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InternalErrorGroupMessage()
+                        );
+                        return;
+                    }
+
+                    if (response.hasSuccess()) {
                         return;
                     }
 
                     switch (response.getResponseCase()) {
                         case ERROR -> {
-                            switch (response.getError().getErrorCase()) {
-                                case NOT_IN_GROUP -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new NotInGroupMessage()
-                                );
-                                case PLAYER_NOT_LEADER -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new NotLeaderGroupMessage()
-                                );
-                                case NOT_INVITED -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new TargetNotFoundGroupMessage()
-                                );
-                                case ERROR_NOT_SET -> this.groupMessageSender.sendGroupMessage(
-                                        player,
-                                        new InternalErrorGroupMessage()
-                                );
-                            }
+                            GroupMessage message = switch (response.getError().getErrorCase()) {
+                                case NOT_IN_GROUP -> new NotInGroupMessage();
+                                case PLAYER_NOT_LEADER -> new NotLeaderGroupMessage();
+                                case NOT_INVITED -> new TargetNotFoundGroupMessage();
+                                case ERROR_NOT_SET -> new InternalErrorGroupMessage();
+                            };
+                            this.groupMessageSender.sendGroupMessage(player, message);
                         }
                         case RESPONSE_NOT_SET -> {
                             LOGGER.error(

@@ -47,7 +47,7 @@ public class GroupMemberChattedEventRabbitConsumer implements RabbitMessageConsu
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(receiverId).orElseThrow();
-            this.pluginManager.callEvent(new com.goneworlds.core.bukkit.group.chat.GroupMemberChattedEvent(
+            this.pluginManager.callEvent(new GroupMemberChatEvent(
                     player,
                     senderName,
                     chatMessage

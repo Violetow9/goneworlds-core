@@ -18,12 +18,9 @@ public class GroupChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(binder(), Listener.class);
-        listenerMultibinder.addBinding()
-                .to(GroupMemberChattedEventListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(GroupChatEventListener.class)
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(GroupMemberChatEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
