@@ -17,15 +17,15 @@ import org.jetbrains.annotations.NotNull;
 
 public class LobbySelectorHotbarButtonAdapter implements HotbarButtonAdapter {
     private final MenuService menuService;
-    private final LobbySelectorMenuAdapter lobbySelectorMenuAdapter;
+    private final LobbySelectorMenuOpenHandler lobbySelectorMenuOpenHandler;
 
     @Inject
     public LobbySelectorHotbarButtonAdapter(
             MenuService menuService,
-            LobbySelectorMenuAdapter lobbySelectorMenuAdapter
+            LobbySelectorMenuOpenHandler lobbySelectorMenuOpenHandler
     ) {
         this.menuService = menuService;
-        this.lobbySelectorMenuAdapter = lobbySelectorMenuAdapter;
+        this.lobbySelectorMenuOpenHandler = lobbySelectorMenuOpenHandler;
     }
 
     @Override
@@ -38,6 +38,6 @@ public class LobbySelectorHotbarButtonAdapter implements HotbarButtonAdapter {
 
     @Override
     public void onClick(@NotNull HotbarButtonClickContext clickContext) {
-        this.menuService.openMenu(clickContext.player(), this.lobbySelectorMenuAdapter);
+        this.menuService.openMenu(clickContext.player(), this.lobbySelectorMenuOpenHandler);
     }
 }

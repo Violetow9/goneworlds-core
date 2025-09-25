@@ -1,7 +1,7 @@
 package com.goneworlds.core.agora.lobbyselector.join;
 
 import com.goneworlds.core.agora.lobbyselector.LobbySelectorEntry;
-import com.goneworlds.core.bukkit.menu.MenuService;
+import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.core.common.server.ServerId;

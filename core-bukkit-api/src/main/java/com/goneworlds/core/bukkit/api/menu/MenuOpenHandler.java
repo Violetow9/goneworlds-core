@@ -8,5 +8,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface MenuOpenHandler {
-    void handleOpen(@NotNull Player player, @NotNull MenuButtons menuButtons);
+    void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons);
 }

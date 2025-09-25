@@ -8,6 +8,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.function.Supplier;
+
 /**
  * Created by Violetow9 on 08/01/2025
  */
@@ -40,6 +42,19 @@ public record MenuButton(
             @NotNull MenuButtonClickHandler clickHandler
     ) {
         return of(player -> itemStack, clickHandler);
+    }
+
+    public static @NotNull MenuButton of(
+            @NotNull Supplier<ItemStack> itemStackSupplier,
+            @NotNull MenuButtonClickHandler clickHandler
+    ) {
+        return of(player -> itemStackSupplier.get(), clickHandler);
+    }
+
+    public static @NotNull MenuButton of(
+            @NotNull Supplier<ItemStack> itemStackSupplier
+    ) {
+        return of(itemStackSupplier.get());
     }
 
     public static @NotNull MenuButton of(@NotNull MenuButtonItemProvider itemProvider) {
