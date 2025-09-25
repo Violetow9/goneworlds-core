@@ -9,15 +9,15 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class BorderShrinkStopEvent extends Event {
-    private static final HandlerList HANDLER_LIST = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
 
     public static HandlerList getHandlerList() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLER_LIST;
+        return HANDLERS;
     }
 }
 

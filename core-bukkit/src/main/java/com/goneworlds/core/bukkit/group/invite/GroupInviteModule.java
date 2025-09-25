@@ -2,9 +2,13 @@ package com.goneworlds.core.bukkit.group.invite;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.core.GroupMemberInvitedEvent;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
+import com.google.inject.multibindings.Multibinder;
+import org.bukkit.event.Listener;
 
 /**
  * Created by Violetow9 on 1/14/25
@@ -17,7 +21,9 @@ public class GroupInviteModule extends AbstractModule {
         bind(GroupInviteService.class)
                 .in(Singleton.class);
 
-        bind(GroupInviteResultMapper.class)
+        Multibinder.newSetBinder(binder(), Listener.class)
+                .addBinding()
+                .to(GroupInviteEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
@@ -25,22 +31,10 @@ public class GroupInviteModule extends AbstractModule {
                 .to(GroupInviteCommandExecutor.class)
                 .in(Singleton.class);
 
-        bind(GroupInviteStrategy.class)
-                .to(AstraeusGroupInviteStrategy.class)
-                .in(Singleton.class);
-
-        MapBinder<String, RabbitMessageConsumer> rabbitMessageConsumerMapBinder = MapBinder.newMapBinder(
-                binder(),
-                String.class,
-                RabbitMessageConsumer.class
-        );
-        rabbitMessageConsumerMapBinder
-                .addBinding("group_member_invite_message")
-                .to(GroupMemberInviteRabbitConsumer.class)
-                .in(Singleton.class);
-        rabbitMessageConsumerMapBinder
-                .addBinding("group_invitation_received_message")
-                .to(GroupInvitationReceivedRabbitMessage.class)
+        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
+                .addBinding(GroupMemberInvitedEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
+                .to(GroupMemberInvitedRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

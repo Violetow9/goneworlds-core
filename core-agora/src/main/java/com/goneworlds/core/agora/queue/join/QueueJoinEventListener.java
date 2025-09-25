@@ -1,6 +1,6 @@
 package com.goneworlds.core.agora.queue.join;
 
-import com.goneworlds.core.agora.hero.selection.HeroSelectionRepository;
+import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.agora.player.LobbyPlayerBinding;
 import com.goneworlds.core.agora.queue.QueueBinding;
 import com.goneworlds.core.bukkit.api.menu.MenuService;

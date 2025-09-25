@@ -29,22 +29,13 @@ public class EnvRabbitConfigFactory implements RabbitConfigFactory {
         int requestedHeartbeat = Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_CONNECTION_REQUESTED_HEARTBEAT"));
         int maxPoolSize = Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_CONNECTION_MAX_CHANNEL_POOL_SIZE"));
 
-        RabbitConnectionConfig connectionConfig = new RabbitConnectionConfig(
+        return new RabbitClientConfig(
                 automaticRecoveryEnabled,
                 networkRecoveryInterval,
                 connectionTimeout,
                 requestedHeartbeat,
                 maxPoolSize
         );
-
-        RabbitThreadingConfig threadingConfig = new RabbitThreadingConfig(
-                Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_THREAD_POOL_CORE_SIZE")),
-                Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_THREAD_POOL_MAX_SIZE")),
-                Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_THREAD_POOL_KEEP_ALIVE_TIME")),
-                Integer.parseInt(System.getenv("RABBITMQ_CONSUMER_THREAD_POOL_WORK_QUEUE_SIZE"))
-        );
-
-        return new RabbitClientConfig(connectionConfig, threadingConfig);
     }
 
     private @NotNull RabbitClientConfig createPublisherClientConfig() {
@@ -54,21 +45,12 @@ public class EnvRabbitConfigFactory implements RabbitConfigFactory {
         int requestedHeartbeat = Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_CONNECTION_REQUESTED_HEARTBEAT"));
         int maxPoolSize = Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_CONNECTION_MAX_CHANNEL_POOL_SIZE"));
 
-        RabbitConnectionConfig connectionConfig = new RabbitConnectionConfig(
+        return new RabbitClientConfig(
                 automaticRecoveryEnabled,
                 networkRecoveryInterval,
                 connectionTimeout,
                 requestedHeartbeat,
                 maxPoolSize
         );
-
-        RabbitThreadingConfig threadingConfig = new RabbitThreadingConfig(
-                Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_THREAD_POOL_CORE_SIZE")),
-                Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_THREAD_POOL_MAX_SIZE")),
-                Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_THREAD_POOL_KEEP_ALIVE_TIME")),
-                Integer.parseInt(System.getenv("RABBITMQ_PUBLISHER_THREAD_POOL_WORK_QUEUE_SIZE"))
-        );
-
-        return new RabbitClientConfig(connectionConfig, threadingConfig);
     }
 }

@@ -1,13 +1,16 @@
 package com.goneworlds.core.bukkit.group.kick;
 
-import com.goneworlds.core.bukkit.group.GroupMessageSender;
+import com.goneworlds.core.bukkit.group.*;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.common.grpc.GrpcService;
+import com.goneworlds.proto.astraeus.player.group.GroupMemberKickRequest;
+import com.goneworlds.proto.astraeus.player.group.GroupServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
@@ -16,72 +19,75 @@ import java.util.concurrent.TimeUnit;
  */
 
 public class GroupKickService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GroupKickService.class);
+
     private final TaskService taskService;
+    private final GrpcService grpcService;
+    private final GroupServiceGrpc.GroupServiceBlockingStub blockingStub;
     private final GroupMessageSender groupMessageSender;
-    private final GroupKickStrategy groupKickStrategy;
 
     @Inject
     public GroupKickService(
             TaskService taskService,
-            GroupMessageSender groupMessageSender,
-            GroupKickStrategy groupKickStrategy
+            GrpcService grpcService,
+            GroupServiceGrpc.GroupServiceBlockingStub blockingStub,
+            GroupMessageSender groupMessageSender
     ) {
         this.taskService = taskService;
+        this.grpcService = grpcService;
+        this.blockingStub = blockingStub;
         this.groupMessageSender = groupMessageSender;
-        this.groupKickStrategy = groupKickStrategy;
     }
 
-    public void playerKickMember(@NotNull Player player, @NotNull String targetName) {
+    public void kick(@NotNull Player player, @NotNull String targetName) {
         Preconditions.checkNotNull(player);
         Preconditions.checkNotNull(targetName);
         Preconditions.checkArgument(player.isConnected());
 
         if (player.getName().equalsIgnoreCase(targetName)) {
-            this.groupMessageSender.sendGroupMessage(player, Component.text("You cannot kick yourself from the group!", NamedTextColor.RED));
+            this.groupMessageSender.sendGroupMessage(player, new CannotDoThatGroupMessage());
             return;
         }
 
-        this.groupKickStrategy.playerKickMember(player.getUniqueId(), targetName)
+        GroupMemberKickRequest request = GroupMemberKickRequest.newBuilder()
+                .setPlayerId(player.getUniqueId().toString())
+                .setTargetName(targetName)
+                .build();
+
+        this.grpcService.run(() -> this.blockingStub.groupMemberKick(request))
                 .orTimeout(10, TimeUnit.SECONDS)
-                .thenAccept(result -> this.taskService.newSyncTask(() -> {
-                    if (result == GroupKickResult.TARGET_NOT_IN_GROUP) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player is not in the group!", NamedTextColor.RED));
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "An error occurred while player {} was trying to kick {}",
+                                player.getUniqueId(),
+                                targetName,
+                                throwable
+                        );
+                        this.groupMessageSender.sendGroupMessage(
+                                player,
+                                new InternalErrorGroupMessage()
+                        );
                         return;
                     }
 
-                    if (result == GroupKickResult.TARGET_NOT_FOUND) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("Player not found!", NamedTextColor.RED));
+                    if (response.hasSuccess()) {
                         return;
                     }
 
-                    if (result == GroupKickResult.NOT_LEADER) {
-                        this.groupMessageSender.sendGroupMessage(player, Component.text("You are not the leader of the group!", NamedTextColor.RED));
+                    if (response.hasError()) {
+                        GroupMessage message = switch (response.getError().getErrorCase()) {
+                            case NOT_IN_GROUP -> new NotInGroupMessage();
+                            case NOT_GROUP_LEADER -> new NotLeaderGroupMessage();
+                            case TARGET_NOT_IN_GROUP -> new TargetNotInGroupMessage(targetName);
+                            case ERROR_NOT_SET -> new InternalErrorGroupMessage();
+                        };
+                        this.groupMessageSender.sendGroupMessage(player, message);
+                        return;
                     }
-                }).execute())
-                .exceptionally(throwable -> {
-                    this.taskService.newSyncTask(() -> player.sendMessage(Component.text("An error occurred while kicking the player:", NamedTextColor.RED)
-                            .append(Component.space())
-                            .append(Component.text(throwable.getMessage(), NamedTextColor.RED))
-                    )).execute();
-                    return null;
-                });
-    }
 
-    public void leaderKickMember(@NotNull Player player, @NotNull String leaderName, @NotNull String memberName) {
-        Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(leaderName);
-        Preconditions.checkNotNull(memberName);
-        Preconditions.checkArgument(player.isConnected());
-
-        this.groupMessageSender.sendGroupMessage(player, Component.text(leaderName, NamedTextColor.RED)
-                .append(Component.space())
-                .append(Component.text("has", NamedTextColor.WHITE))
-                .append(Component.space())
-                .append(Component.text("kicked", NamedTextColor.RED))
-                .append(Component.space())
-                .append(Component.text(memberName, NamedTextColor.RED))
-                .append(Component.space())
-                .append(Component.text("from the group!", NamedTextColor.WHITE))
-        );
+                    LOGGER.error("Received RESPONSE_NOT_SET from group kick strategy for player {}", player.getUniqueId());
+                    this.groupMessageSender.sendGroupMessage(player, new InternalErrorGroupMessage());
+                }).execute());
     }
 }

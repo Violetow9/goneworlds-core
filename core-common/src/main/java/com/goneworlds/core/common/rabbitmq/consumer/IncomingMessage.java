@@ -10,7 +10,12 @@ import java.util.Objects;
  * Created by Violetow9 (Paquito) on 10/04/2024
  */
 
-public record IncomingMessage(@NotNull String appId, @NotNull String type, byte[] body) {
+public record IncomingMessage(
+        @NotNull String appId,
+        @NotNull String type,
+        byte[] body
+) {
+    
     public static IncomingMessage of(@NotNull String appId, @NotNull String type, byte[] body) {
         return new IncomingMessage(appId, type, body);
     }

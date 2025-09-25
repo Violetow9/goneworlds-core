@@ -4,9 +4,10 @@ import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.bukkit.group.MemberKickMessage;
+import com.goneworlds.proto.core.GroupMemberKickedEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -17,33 +18,38 @@ import java.util.UUID;
 
 public class GroupKickRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
+    private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
-    private final GroupKickService groupKickService;
 
     @Inject
     public GroupKickRabbitConsumer(
             TaskService taskService,
-            PlayerAdapter playerAdapter,
-            GroupKickService groupKickService
+            PluginManager pluginManager,
+            PlayerAdapter playerAdapter
     ) {
         this.taskService = taskService;
+        this.pluginManager = pluginManager;
         this.playerAdapter = playerAdapter;
-        this.groupKickService = groupKickService;
     }
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        MemberKickMessage memberKickMessage;
+        GroupMemberKickedEvent event;
         try {
-            memberKickMessage = MemberKickMessage.parseFrom(message.body());
+            event = GroupMemberKickedEvent.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
+        UUID playerId = UUID.fromString(event.getPlayerId());
+        String kickedPlayerName = event.getMemberName();
+
         this.taskService.newSyncTask(() -> {
-            UUID playerId = UUID.fromString(memberKickMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.groupKickService.leaderKickMember(player, memberKickMessage.getLeaderName(), memberKickMessage.getGroupMemberName());
+            this.pluginManager.callEvent(new GroupKickEvent(
+                    player,
+                    kickedPlayerName
+            ));
         }).execute();
     }
 }

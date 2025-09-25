@@ -24,7 +24,7 @@ public class GroupChatCommandExecutor implements GroupCommandExecutor {
             return false;
         }
         String message = String.join(" ", arguments);
-        this.groupChatService.playerChat(sender, message);
+        this.groupChatService.sendChat(sender, message);
         return true;
     }
 }

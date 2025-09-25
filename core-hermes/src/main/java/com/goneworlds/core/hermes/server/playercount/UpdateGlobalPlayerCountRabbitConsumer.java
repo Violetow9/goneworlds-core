@@ -2,7 +2,7 @@ package com.goneworlds.core.hermes.server.playercount;
 
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.proxy.UpdateGlobalPlayerCountMessage;
+import com.goneworlds.proto.proxy.GlobalPlayerCountUpdatedEvent;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,18 +20,18 @@ public class UpdateGlobalPlayerCountRabbitConsumer implements RabbitMessageConsu
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) {
-        UpdateGlobalPlayerCountMessage updateGlobalPlayerCountMessage;
+        GlobalPlayerCountUpdatedEvent event;
         try {
-            updateGlobalPlayerCountMessage = UpdateGlobalPlayerCountMessage.parseFrom(message.body());
+            event = GlobalPlayerCountUpdatedEvent.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
         this.globalPlayerCountService.maximumPlayerCount(
-                updateGlobalPlayerCountMessage.getMax()
+                event.getMax()
         );
         this.globalPlayerCountService.playerCount(
-                updateGlobalPlayerCountMessage.getCount()
+                event.getCount()
         );
     }
 }

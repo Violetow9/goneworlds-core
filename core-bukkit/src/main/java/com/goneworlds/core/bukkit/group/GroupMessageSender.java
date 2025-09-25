@@ -13,7 +13,15 @@ public class GroupMessageSender {
     private static final Component GROUP_PREFIX = Component.text("[Group]", NamedTextColor.GOLD);
 
     public void sendGroupMessage(@NotNull Player player, @NotNull Component message) {
-        player.sendMessage(Component.newline().append(GROUP_PREFIX).append(Component.space()).append(message)
-                .append(Component.newline()));
+        player.sendMessage(Component.newline()
+                .append(GROUP_PREFIX)
+                .appendSpace()
+                .append(message)
+                .appendNewline()
+        );
+    }
+
+    public void sendGroupMessage(@NotNull Player player, @NotNull GroupMessage message) {
+        sendGroupMessage(player, message.getMessage(player));
     }
 }

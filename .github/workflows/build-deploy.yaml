@@ -66,6 +66,7 @@ jobs:
         with:
           name: build-artifact
           path: core-${{ needs.set-params.outputs.MODULE }}/build/libs/
+          retention-days: 1
 
   build-image:
     runs-on: ubuntu-latest

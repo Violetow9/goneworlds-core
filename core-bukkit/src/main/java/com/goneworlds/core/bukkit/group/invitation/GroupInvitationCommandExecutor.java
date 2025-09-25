@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.group.invitation;
 
 import com.goneworlds.core.bukkit.group.GroupCommandExecutor;
 import com.goneworlds.core.bukkit.group.invitation.accept.GroupInvitationAcceptService;
+import com.goneworlds.core.bukkit.group.invitation.cancel.GroupInvitationCancelService;
 import com.goneworlds.core.bukkit.group.invitation.decline.GroupInvitationDeclineService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -14,20 +15,23 @@ import org.jetbrains.annotations.NotNull;
 public class GroupInvitationCommandExecutor implements GroupCommandExecutor {
     private final GroupInvitationAcceptService groupInvitationAcceptService;
     private final GroupInvitationDeclineService groupInvitationDeclineService;
+    private final GroupInvitationCancelService groupInvitationCancelService;
 
     @Inject
     public GroupInvitationCommandExecutor(
             GroupInvitationAcceptService groupInvitationAcceptService,
-            GroupInvitationDeclineService groupInvitationDeclineService
+            GroupInvitationDeclineService groupInvitationDeclineService,
+            GroupInvitationCancelService groupInvitationCancelService
     ) {
         this.groupInvitationAcceptService = groupInvitationAcceptService;
         this.groupInvitationDeclineService = groupInvitationDeclineService;
+        this.groupInvitationCancelService = groupInvitationCancelService;
     }
 
     @Override
     public boolean execute(@NotNull Player sender, @NotNull String[] arguments) {
         if (arguments.length != 2) {
-            sender.sendMessage("Usage: /group invitation <accept/decline> <player>");
+            sender.sendMessage("Usage: /group invitation <accept/decline/cancel> <player>");
             return false;
         }
 
@@ -43,8 +47,12 @@ public class GroupInvitationCommandExecutor implements GroupCommandExecutor {
                 this.groupInvitationDeclineService.declineInvitation(sender, targetName);
                 yield true;
             }
+            case "cancel" -> {
+                this.groupInvitationCancelService.cancelInvitation(sender, targetName);
+                yield true;
+            }
             default -> {
-                sender.sendMessage("Usage: /group invitation <accept/decline> <player>");
+                sender.sendMessage("Usage: /group invitation <accept/decline/cancel> <player>");
                 yield false;
             }
         };

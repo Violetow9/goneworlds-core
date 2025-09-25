@@ -19,15 +19,19 @@ public class AstraeusRabbitPublisher {
         this.rabbitPublisher = rabbitPublisher;
     }
 
-    public @NotNull CompletableFuture<Void> publishMessage(@NotNull String exchange,
-                                                           @NotNull String type,
-                                                           byte[] body) {
+    public @NotNull CompletableFuture<Void> publishMessage(
+            @NotNull String exchange,
+            @NotNull String type,
+            byte[] body
+    ) {
         return this.rabbitPublisher.publishMessage(exchange, ASTRAEUS_ROUTING_KEY, type, body);
     }
 
-    public @NotNull CompletableFuture<Void> publishMessage(@NotNull String exchange,
-                                                           @NotNull String type,
-                                                           @NotNull String body) {
+    public @NotNull CompletableFuture<Void> publishMessage(
+            @NotNull String exchange,
+            @NotNull String type,
+            @NotNull String body
+    ) {
         return this.rabbitPublisher.publishMessage(exchange, ASTRAEUS_ROUTING_KEY, type, body);
     }
 }

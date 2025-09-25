@@ -3,16 +3,15 @@ package com.goneworlds.core.bukkit.menu;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Created by Violetow9 on 9/8/25
+ * Created by Violetow9 on 29/06/2025
  */
 
-public record MenuSlot(int column, int row) {
+public record MenuSlot(
+        int row,
+        int col
+) {
 
-    public static @NotNull MenuSlot of(int column, int row) {
-        return new MenuSlot(column, row);
-    }
-
-    public int toSlot(int columns) {
-        return MenuSlotConverter.convertToSlot(this.row, this.column, columns);
+    public static @NotNull MenuSlot of(int row, int column) {
+        return new MenuSlot(row, column);
     }
 }

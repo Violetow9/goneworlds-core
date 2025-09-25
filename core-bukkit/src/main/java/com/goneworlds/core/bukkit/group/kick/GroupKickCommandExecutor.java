@@ -27,7 +27,7 @@ public class GroupKickCommandExecutor implements GroupCommandExecutor {
         }
 
         String targetName = arguments[0];
-        this.groupKickService.playerKickMember(sender, targetName);
+        this.groupKickService.kick(sender, targetName);
         return true;
     }
 }

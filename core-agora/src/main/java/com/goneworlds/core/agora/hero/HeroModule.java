@@ -1,6 +1,6 @@
 package com.goneworlds.core.agora.hero;
 
-import com.goneworlds.core.agora.hero.selection.HeroSelectionModule;
+import com.goneworlds.core.agora.heroselection.HeroSelectionModule;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.proto.astraeus.hero.HeroServiceGrpc;
 import com.google.inject.AbstractModule;
@@ -21,9 +21,6 @@ public class HeroModule extends AbstractModule {
 
         bind(HeroRepository.class)
                 .to(InMemoryHeroRepository.class)
-                .in(Singleton.class);
-
-        bind(HeroService.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), PostLoadTask.class)

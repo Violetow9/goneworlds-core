@@ -31,7 +31,7 @@ public class GroupCommand extends Command {
         }
         if (args.length == 0) {
             player.sendMessage(Component.text("Usage: /group", NamedTextColor.RED)
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text(this.groupCommandExecutorMap.keySet()
                                     .stream()
                                     .reduce((first, second) -> first + ", " + second)
