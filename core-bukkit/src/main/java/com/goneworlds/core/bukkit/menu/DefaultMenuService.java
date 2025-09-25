@@ -43,7 +43,6 @@ public class DefaultMenuService implements MenuService {
                 MAX_COLUMNS * menuAdapter.options().rows(),
                 menuAdapter.titleProvider().getTitle(player)
         );
-        int size = inventory.getSize();
 
         InventoryView inventoryView = player.openInventory(inventory);
         if (inventoryView == null) {
@@ -53,7 +52,7 @@ public class DefaultMenuService implements MenuService {
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
         MenuContents menuContents = new HashMapMenuContents();
         MenuView view = new MenuView(player, menuInventory, menuContents);
-        Menu menu = new Menu(menuAdapter, menuInventory, menuContents);
+        Menu menu = new Menu(menuAdapter, menuInventory, menuContents, inventoryView);
 
         this.menuRepository.save(player.getUniqueId(), menu);
 

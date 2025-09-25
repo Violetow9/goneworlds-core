@@ -35,6 +35,6 @@ public class MenuCloseEventListener implements Listener {
             return;
         }
 
-        this.menuCloseService.handleClose(player, event.getReason());
+        this.menuCloseService.handleClose(player, menu, event.getReason());
     }
 }

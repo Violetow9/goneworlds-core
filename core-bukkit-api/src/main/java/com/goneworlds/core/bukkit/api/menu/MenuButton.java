@@ -39,7 +39,7 @@ public record MenuButton(
             @NotNull ItemStack itemStack,
             @NotNull MenuButtonClickHandler clickHandler
     ) {
-        return of(() -> itemStack, clickHandler);
+        return of(player -> itemStack, clickHandler);
     }
 
     public static @NotNull MenuButton of(@NotNull MenuButtonItemProvider itemProvider) {
@@ -47,6 +47,6 @@ public record MenuButton(
     }
 
     public static @NotNull MenuButton of(@NotNull ItemStack itemStack) {
-        return of(() -> itemStack, DEFAULT_CLICK_HANDLER);
+        return of(player -> itemStack, DEFAULT_CLICK_HANDLER);
     }
 }
