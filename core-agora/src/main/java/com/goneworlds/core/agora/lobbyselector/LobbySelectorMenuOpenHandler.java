@@ -1,9 +1,10 @@
 package com.goneworlds.core.agora.lobbyselector;
 
 import com.goneworlds.core.agora.lobbyselector.join.LobbySelectorJoinEvent;
-import com.goneworlds.core.bukkit.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuButtons;
+import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
+import com.goneworlds.core.bukkit.api.menu.MenuTitleProvider;
 import com.goneworlds.core.common.server.ServerId;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -21,13 +22,13 @@ import java.util.List;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class LobbySelectorMenuAdapter implements MenuAdapter {
+public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleProvider {
     private final PluginManager pluginManager;
     private final String serverId;
     private final LobbySelectorRepository lobbySelectorRepository;
 
     @Inject
-    public LobbySelectorMenuAdapter(
+    public LobbySelectorMenuOpenHandler(
             PluginManager pluginManager,
             @ServerId String serverId,
             LobbySelectorRepository lobbySelectorRepository
@@ -43,10 +44,10 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
     }
 
     @Override
-    public void onOpen(@NotNull Player player, @NotNull Menu menu) {
-        menu.removeRectangle(9, 53);
+    public void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons) {
+        buttons.removeRectangle(9, 53);
 
-        menu.fillRow(0, MenuButton.of(() -> {
+        buttons.fillRow(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.displayName(Component.text(" ", NamedTextColor.WHITE));
@@ -54,18 +55,18 @@ public class LobbySelectorMenuAdapter implements MenuAdapter {
             return itemStack;
         }));
 
-        menu.set(0, MenuButton.of(() -> {
+        buttons.set(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.PAPER);
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.displayName(Component.text("Refresh", NamedTextColor.YELLOW));
             itemStack.setItemMeta(itemMeta);
             return itemStack;
-        }, context -> onOpen(player, menu)));
+        }, context -> handleOpen(player, buttons)));
 
-        menu.set(8, MenuButton.CLOSE_BUTTON);
+        buttons.set(8, MenuButton.CLOSE_BUTTON);
 
         for (LobbySelectorEntry lobby : this.lobbySelectorRepository.findAll()) {
-            menu.add(MenuButton.of(() -> {
+            buttons.add(MenuButton.of(() -> {
                         Material woolColor = getWoolColor(lobby.getPlayerCount(), lobby.getMaxPlayerCount());
                         ItemStack itemStack = new ItemStack(woolColor);
                         ItemMeta itemMeta = itemStack.getItemMeta();

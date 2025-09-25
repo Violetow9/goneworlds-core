@@ -27,7 +27,7 @@ public class LobbySelectorModule extends AbstractModule {
                 .to(InMemoryLobbySelectorRepository.class)
                 .in(Singleton.class);
 
-        bind(LobbySelectorMenuAdapter.class)
+        bind(LobbySelectorMenuOpenHandler.class)
                 .in(Singleton.class);
 
         bind(LobbySelectorHotbarButtonAdapter.class)

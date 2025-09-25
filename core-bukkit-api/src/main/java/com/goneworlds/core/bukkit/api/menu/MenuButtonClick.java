@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.menu;
+package com.goneworlds.core.bukkit.api.menu;
 
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
@@ -9,10 +9,14 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 (Paquito) on 14/04/2024
  */
 
-public record MenuButtonClick(@NotNull ClickType clickType,
-                              @NotNull InventoryAction inventoryAction,
-                              @NotNull InventoryType.SlotType slotType,
-                              int slot, int rawSlot, int hotbarButton) {
+public record MenuButtonClick(
+        @NotNull ClickType clickType,
+        @NotNull InventoryAction inventoryAction,
+        @NotNull InventoryType.SlotType slotType,
+        int slot,
+        int rawSlot,
+        int hotbarButton
+) {
 
     public boolean isRightClick() {
         return clickType == ClickType.RIGHT || clickType == ClickType.SHIFT_RIGHT;

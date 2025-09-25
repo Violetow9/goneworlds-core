@@ -1,5 +1,9 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClick;
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickContext;
+import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
+import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -7,6 +11,26 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 (Paquito) on 5/22/24
  */
 
-public interface MenuButtonService {
-    boolean handleClick(@NotNull Player player, @NotNull MenuButtonClick click);
+public class MenuButtonService {
+    private final MenuRepository menuRepository;
+
+    @Inject
+    public MenuButtonService(MenuRepository menuRepository) {
+        this.menuRepository = menuRepository;
+    }
+
+    public boolean handleClick(@NotNull Player player, @NotNull MenuButtonClick click) {
+        Menu menu = this.menuRepository.findByPlayerId(player.getUniqueId())
+                .orElseThrow();
+
+        int slot = click.rawSlot();
+        MenuButtonClickHandler clickHandler = menu.contents().get(slot).orElse(null);
+        if (clickHandler == null) {
+            return false;
+        }
+
+        MenuButtonClickContext clickContext = new MenuButtonClickContext(player, click);
+        clickHandler.onClick(clickContext);
+        return true;
+    }
 }

@@ -10,6 +10,10 @@ import lombok.RequiredArgsConstructor;
 public class MenuSlotConverter {
     private final int columns;
 
+    public static int convertToSlot(int row, int column, int columns) {
+        return row * columns + column;
+    }
+
     public int convertToSlot(int row, int column) {
         return row * this.columns + column;
     }

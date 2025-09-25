@@ -11,14 +11,14 @@ import java.util.UUID;
  */
 
 public interface MenuRepository {
-    void save(@NotNull UUID playerId, @NotNull MenuEntry menuEntry);
+    void save(@NotNull UUID playerId, @NotNull Menu menu);
 
-    @NotNull Optional<MenuEntry> findByPlayerId(@NotNull UUID playerId);
+    @NotNull Optional<Menu> findByPlayerId(@NotNull UUID playerId);
 
     boolean exists(@NotNull UUID playerId);
 
     void remove(@NotNull UUID playerId);
 
     @NotNull
-    Set<MenuEntry> all();
+    Set<Menu> all();
 }

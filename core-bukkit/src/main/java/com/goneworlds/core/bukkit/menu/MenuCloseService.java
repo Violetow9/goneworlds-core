@@ -15,24 +15,31 @@ public class MenuCloseService {
     private final MenuRepository menuRepository;
 
     @Inject
-    public MenuCloseService(TaskService taskService, MenuRepository menuRepository) {
+    public MenuCloseService(
+            TaskService taskService,
+            MenuRepository menuRepository
+    ) {
         this.taskService = taskService;
         this.menuRepository = menuRepository;
     }
 
-    public void handleClose(@NotNull Player player, @NotNull InventoryCloseEvent.Reason reason) {
+    public void handleClose(
+            @NotNull Player player,
+            @NotNull Menu menu,
+            @NotNull InventoryCloseEvent.Reason reason
+    ) {
         if (reason != InventoryCloseEvent.Reason.PLAYER) {
             return;
         }
 
-        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElseThrow();
-        if (!menuEntry.isCloseable()) {
-            this.taskService.newSyncTask(() -> player.openInventory(menuEntry.inventoryView())).execute();
+        if (!menu.adapter().options().isCloseable()) {
+            this.taskService.newSyncTask(() ->
+                    player.openInventory(menu.inventoryView())
+            ).execute();
             return;
         }
 
-        menuEntry.closeHandler().onClose(player);
-
+        menu.adapter().closeHandler().onClose(player);
         this.menuRepository.remove(player.getUniqueId());
     }
 }

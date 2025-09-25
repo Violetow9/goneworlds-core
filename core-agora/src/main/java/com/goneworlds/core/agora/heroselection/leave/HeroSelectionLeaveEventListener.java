@@ -1,9 +1,9 @@
 package com.goneworlds.core.agora.heroselection.leave;
 
 import com.goneworlds.core.agora.player.LobbyPlayerBinding;
+import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
-import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

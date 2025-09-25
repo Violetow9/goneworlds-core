@@ -1,7 +1,5 @@
 package com.goneworlds.core.agora.heroselection.leave;
 
-import com.goneworlds.core.bukkit.menu.MenuButtonAdapter;
-import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -17,7 +15,7 @@ import java.util.List;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class HeroSelectionLeaveButton implements MenuButtonAdapter {
+public class HeroSelectionLeaveButton {
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
