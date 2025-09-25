@@ -8,6 +8,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.lobby.matchmaking.queue.heroselection.LeaderJoinMessage;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -16,22 +17,22 @@ import java.util.UUID;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class QueueEntryLeaderJoinRabbitConsumer implements RabbitMessageConsumer {
+public class HeroSelectionJoinedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
+    private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
-    private final HeroSelectionJoinService heroSelectionJoinService;
     private final HeroSelectionLeaderJoinMapper heroSelectionLeaderJoinMapper;
 
     @Inject
-    public QueueEntryLeaderJoinRabbitConsumer(
+    public HeroSelectionJoinedEventRabbitConsumer(
             TaskService taskService,
+            PluginManager pluginManager,
             PlayerAdapter playerAdapter,
-            HeroSelectionJoinService heroSelectionJoinService,
             HeroSelectionLeaderJoinMapper heroSelectionLeaderJoinMapper
     ) {
         this.taskService = taskService;
+        this.pluginManager = pluginManager;
         this.playerAdapter = playerAdapter;
-        this.heroSelectionJoinService = heroSelectionJoinService;
         this.heroSelectionLeaderJoinMapper = heroSelectionLeaderJoinMapper;
     }
 
@@ -44,11 +45,12 @@ public class QueueEntryLeaderJoinRabbitConsumer implements RabbitMessageConsumer
             throw new IllegalArgumentException(e);
         }
 
+        UUID playerId = UUID.fromString(leaderJoinMessage.getPlayerId());
+
         this.taskService.newSyncTask(() -> {
-            UUID playerId = UUID.fromString(leaderJoinMessage.getPlayerId());
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
             HeroSelection heroSelection = this.heroSelectionLeaderJoinMapper.fromProto(leaderJoinMessage);
-            this.heroSelectionJoinService.leaderJoinHeroSelection(player, heroSelection);
+            this.pluginManager.callEvent(new HeroSelectionJoinEvent(player, heroSelection));
         }).execute();
     }
 }

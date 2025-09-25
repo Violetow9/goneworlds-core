@@ -1,9 +1,14 @@
 package com.goneworlds.core.agora.heroselection.join;
 
-import com.goneworlds.core.agora.heroselection.HeroSelection;
+import com.goneworlds.core.agora.heroselection.HeroSelectionInternalErrorMessage;
+import com.goneworlds.core.agora.heroselection.HeroSelectionMenuAdapter;
+import com.goneworlds.core.agora.heroselection.HeroSelectionMessageSender;
 import com.goneworlds.core.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.bukkit.player.PlayerPendingService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.common.grpc.GrpcService;
+import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
+import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.JoinRequest;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -24,54 +29,68 @@ public class HeroSelectionJoinService {
 
     private final PluginManager pluginManager;
     private final TaskService taskService;
+    private final GrpcService grpcService;
     private final PlayerPendingService playerPendingService;
+    private final HeroSelectionMessageSender heroSelectionMessageSender;
+    private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
     private final HeroSelectionRepository heroSelectionRepository;
-    private final HeroSelectionJoinStrategy heroSelectionJoinStrategy;
 
     @Inject
     public HeroSelectionJoinService(
             PluginManager pluginManager,
             TaskService taskService,
+            GrpcService grpcService,
             PlayerPendingService playerPendingService,
-            HeroSelectionRepository heroSelectionRepository,
-            HeroSelectionJoinStrategy heroSelectionJoinStrategy
+            HeroSelectionMessageSender heroSelectionMessageSender,
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
+            HeroSelectionRepository heroSelectionRepository
     ) {
         this.pluginManager = pluginManager;
         this.taskService = taskService;
+        this.grpcService = grpcService;
         this.playerPendingService = playerPendingService;
+        this.heroSelectionMessageSender = heroSelectionMessageSender;
+        this.blockingStub = blockingStub;
         this.heroSelectionRepository = heroSelectionRepository;
-        this.heroSelectionJoinStrategy = heroSelectionJoinStrategy;
     }
 
-    public void playerJoinHeroSelection(@NotNull Player player) {
+    public void joinHeroSelection(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
         UUID playerId = player.getUniqueId();
         this.playerPendingService.addPending(playerId);
 
-        this.heroSelectionJoinStrategy.join(playerId)
+        JoinRequest request = JoinRequest.newBuilder()
+                .setPlayerId(playerId.toString())
+                .build();
+
+        this.grpcService.run(() -> this.blockingStub.join(request))
                 .orTimeout(10, TimeUnit.SECONDS)
-                .exceptionally(throwable -> new InternalErrorHeroSelectionJoinHandler())
-                .thenAccept(joinHandler ->
-                        this.taskService.newSyncTask(() -> {
-                            this.playerPendingService.removePending(playerId);
+                .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    if (throwable != null) {
+                        LOGGER.error(
+                                "Error while trying to join hero selection for player {}: {}",
+                                player.getName(),
+                                throwable.getMessage()
+                        );
+                        this.heroSelectionMessageSender.sendMessage(
+                                player,
+                                new HeroSelectionInternalErrorMessage()
+                        );
+                        return;
+                    }
 
-                            if (!player.isConnected()) {
-                                return;
-                            }
+                    this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
+                            this.menuService,
+                            this.queueJoinService,
+                            this.heroSelectionRepository,
+                            this.heroSelectionLeaveService,
+                            this.heroSelectionFiller,
+                            heroSelection
+                    ));
 
-                            joinHandler.joinHeroSelection(player);
-                        }).execute()
-                );
-    }
 
-    public void leaderJoinHeroSelection(
-            @NotNull Player player,
-            @NotNull HeroSelection heroSelection
-    ) {
-        Preconditions.checkNotNull(player);
-        Preconditions.checkNotNull(heroSelection);
-        Preconditions.checkArgument(player.isConnected());
+                }).execute());
     }
 }

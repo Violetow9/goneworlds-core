@@ -25,7 +25,7 @@ public class HeroSelectionJoinModule extends AbstractModule {
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("queue_entry_leader_join_hero_selection")
-                .to(QueueEntryLeaderJoinRabbitConsumer.class)
+                .to(HeroSelectionJoinedEventRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

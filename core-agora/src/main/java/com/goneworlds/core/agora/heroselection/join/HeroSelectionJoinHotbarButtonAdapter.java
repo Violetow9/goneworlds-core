@@ -51,6 +51,6 @@ public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter
     @Override
     public void onClick(@NotNull HotbarButtonClickContext clickContext) {
         this.hotbarService.removeHotbar(clickContext.player());
-        this.heroSelectionJoinService.playerJoinHeroSelection(clickContext.player());
+        this.heroSelectionJoinService.joinHeroSelection(clickContext.player());
     }
 }
