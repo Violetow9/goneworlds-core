@@ -1,6 +1,6 @@
 package com.goneworlds.core.agora.player;
 
-import com.goneworlds.core.agora.heroselection.join.HeroSelectionJoinHotbarButtonAdapter;
+import com.goneworlds.agora.heroselection.join.HeroSelectionJoinHotbarButtonAdapter;
 import com.goneworlds.core.agora.lobbyselector.LobbySelectorHotbarButtonAdapter;
 import com.goneworlds.core.bukkit.hotbar.HashMapHotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;

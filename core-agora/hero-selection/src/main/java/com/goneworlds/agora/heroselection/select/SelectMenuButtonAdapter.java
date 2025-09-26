@@ -1,0 +1,60 @@
+package com.goneworlds.agora.heroselection.select;
+
+import com.goneworlds.agora.hero.Hero;
+import com.goneworlds.agora.heroselection.HeroSelection;
+import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
+import com.goneworlds.core.bukkit.api.menu.*;
+import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+
+/**
+ * Created by Violetow9 on 08/01/2025
+ */
+
+@RequiredArgsConstructor
+public class SelectMenuButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
+    private final SelectService selectService;
+    private final MenuButtons buttons;
+    private final HeroSelection heroSelection;
+    private final Hero hero;
+
+    @Override
+    public @NotNull ItemStack getItem(@NotNull Player player) {
+        ItemStack itemStack = this.hero.icon().clone();
+        itemStack.editMeta(meta -> meta.lore(List.of(
+                Component.empty(),
+                Component.text("Left-click to select", NamedTextColor.WHITE)
+                        .appendSpace()
+                        .append(Component.text(this.hero.name(), NamedTextColor.GOLD)),
+                Component.text("Right-click to view details", NamedTextColor.WHITE)
+        )));
+        return itemStack;
+    }
+
+    @Override
+    public void onClick(@NotNull MenuButtonClickContext context) {
+        switch (context.click().clickType()) {
+            case LEFT -> {
+                HeroSelectionQueueEntryMember member = this.heroSelection.getMember();
+                this.selectService.select(
+                        this.menu,
+                        this.heroSelection.queueEntry(),
+                        member,
+                        this.hero
+                );
+            }
+            case RIGHT -> {
+                context.menu().removeRectangle(54, 89);
+                context.menu().set(67, MenuButton.of(this.hero.icon()));
+            }
+            default -> {
+            }
+        }
+    }
+}

@@ -1,8 +1,11 @@
-dependencies {
-    api(project(":core-bukkit"))
+allprojects {
+    dependencies {
+        api(project(":core-bukkit"))
 
-    implementation(rootProject.libs.paperspigot.api)
+        implementation(rootProject.libs.paperspigot.api)
+    }
 }
+
 
 tasks.shadowJar {
     archiveFileName.set("core-agora.jar")
