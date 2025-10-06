@@ -14,6 +14,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 08/01/2025
  */
@@ -30,10 +32,10 @@ public class LeaveButtonAdapter implements MenuButtonClickHandler, MenuButtonIte
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.BARRIER);
         itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(Component.text("Leave hero selection", NamedTextColor.RED));
+            itemMeta.displayName(text("Leave hero selection", NamedTextColor.RED));
             itemMeta.lore(List.of(
                     Component.empty(),
-                    Component.text("Click to leave the hero selection queue", NamedTextColor.YELLOW)
+                    text("Click to leave the hero selection queue", NamedTextColor.YELLOW)
             ));
             itemMeta.addItemFlags(ItemFlag.values());
         });

@@ -9,11 +9,11 @@ import com.google.inject.multibindings.MapBinder;
  * Created by Violetow9 on 08/01/2025
  */
 
-public class HeroSelectionJoinModule extends AbstractModule {
+public class JoinModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(HeroSelectionJoinMapper.class)
+        bind(JoinMapper.class)
                 .in(Singleton.class);
 
         bind(JoinService.class)
@@ -21,7 +21,7 @@ public class HeroSelectionJoinModule extends AbstractModule {
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("queue_entry_leader_join_hero_selection")
-                .to(HeroSelectionJoinedEventRabbitConsumer.class)
+                .to(LeaderJoinedEventRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

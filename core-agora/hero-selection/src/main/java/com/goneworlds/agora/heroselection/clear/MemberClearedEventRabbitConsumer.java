@@ -46,7 +46,7 @@ public class MemberClearedEventRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new ClearEvent(
+            this.pluginManager.callEvent(new MemberClearEvent(
                     player,
                     memberId
             ));

@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface MenuService {
-    void openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter);
+    @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter);
 
     void closeMenu(@NotNull Player player);
 }

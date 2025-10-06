@@ -16,22 +16,28 @@ import java.util.UUID;
  * Created by Violetow9 on 9/26/25
  */
 
-public class ClearEventListener implements Listener {
-    private static final Logger LOGGER = LoggerFactory.getLogger(ClearEventListener.class);
+public class MemberClearEventListener implements Listener {
+    private static final Logger LOGGER = LoggerFactory.getLogger(MemberClearEventListener.class);
 
     private final HeroSelectionRepository heroSelectionRepository;
+    private final ClearMenu clearMenu;
 
     @Inject
-    public ClearEventListener(HeroSelectionRepository heroSelectionRepository) {
+    public MemberClearEventListener(
+            HeroSelectionRepository heroSelectionRepository,
+            ClearMenu clearMenu
+    ) {
         this.heroSelectionRepository = heroSelectionRepository;
+        this.clearMenu = clearMenu;
     }
 
     @EventHandler
-    public void onClear(ClearEvent event) {
+    public void onClear(MemberClearEvent event) {
         Player player = event.getPlayer();
         UUID memberId = event.getMemberId();
 
-        HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId())
+        HeroSelection heroSelection = this.heroSelectionRepository
+                .getByPlayerId(player.getUniqueId())
                 .orElse(null);
 
         if (heroSelection == null) {
@@ -39,12 +45,18 @@ public class ClearEventListener implements Listener {
             return;
         }
 
-        HeroSelectionQueueEntryMember entryMember = heroSelection.queueEntry().member(memberId).orElse(null);
+        HeroSelectionQueueEntryMember entryMember = heroSelection.queueEntry()
+                .member(memberId)
+                .orElse(null);
         if (entryMember == null) {
-            LOGGER.warn("No queue entry member found for memberId {} in hero selection for player {}", memberId, player.getUniqueId());
+            LOGGER.warn(
+                    "No queue entry member found for memberId {} in hero selection for player {}",
+                    memberId,
+                    player.getUniqueId()
+            );
             return;
         }
-        
-        entryMember.clearSelection();
+
+        this.clearMenu.clear(heroSelection.menu(), entryMember);
     }
 }

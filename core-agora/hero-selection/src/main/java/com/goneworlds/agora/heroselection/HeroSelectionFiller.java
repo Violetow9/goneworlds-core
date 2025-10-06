@@ -4,8 +4,8 @@ import com.goneworlds.agora.hero.Hero;
 import com.goneworlds.agora.hero.HeroRepository;
 import com.goneworlds.agora.heroselection.select.SelectMenuButtonAdapter;
 import com.goneworlds.agora.heroselection.select.SelectService;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
-import com.goneworlds.core.bukkit.menu.Menu;
+import com.goneworlds.core.bukkit.api.menu.Menu;
+import com.goneworlds.core.bukkit.menu.MenuEntry;
 import com.goneworlds.core.bukkit.menu.MenuSlot;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
@@ -32,7 +32,7 @@ public class HeroSelectionFiller {
         this.selectService = selectService;
     }
 
-    public void fillHeroes(@NotNull MenuButtons buttons, @NotNull HeroSelection heroSelection) {
+    public void fillHeroes(@NotNull Menu buttons, @NotNull HeroSelection heroSelection) {
         List<Hero> heroes = heroRepository.getAll();
         if (heroes.isEmpty()) {
             return;
@@ -67,7 +67,7 @@ public class HeroSelectionFiller {
         }
     }
 
-    public void clearHeroes(@NotNull Menu menu) {
+    public void clearHeroes(@NotNull MenuEntry menuEntry) {
         int startRow = TOP_CORNER.row();
         int startCol = TOP_CORNER.col();
         int endRow = BOTTOM_CORNER.row();
@@ -76,7 +76,7 @@ public class HeroSelectionFiller {
         for (int row = startRow; row <= endRow; row++) {
             for (int col = startCol; col <= endCol; col++) {
                 MenuSlot slot = MenuSlot.of(row, col);
-                menu.remove(slot.row(), slot.col());
+                menuEntry.remove(slot.row(), slot.col());
             }
         }
     }

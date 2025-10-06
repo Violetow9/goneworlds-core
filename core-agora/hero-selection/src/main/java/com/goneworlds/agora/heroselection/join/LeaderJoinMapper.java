@@ -4,7 +4,7 @@ import com.goneworlds.agora.heroselection.HeroSelection;
 import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
 import com.goneworlds.agora.heroselection.select.SelectPriority;
-import com.goneworlds.proto.lobby.matchmaking.queue.heroselection.LeaderJoinMessage;
+import com.goneworlds.proto.lobby.HeroSelectionLeaderJoinedEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -13,21 +13,21 @@ import java.util.*;
  * Created by Violetow9 on 1/20/25
  */
 
-public class HeroSelectionLeaderJoinMapper {
+public class LeaderJoinMapper {
 
-    public @NotNull HeroSelection fromProto(@NotNull LeaderJoinMessage proto) {
+    public @NotNull HeroSelection fromProto(@NotNull HeroSelectionLeaderJoinedEvent proto) {
         UUID playerId = UUID.fromString(proto.getPlayerId());
         return new HeroSelection(playerId, fromProto(proto.getQueueEntry()));
     }
 
-    private @NotNull HeroSelectionQueueEntry fromProto(@NotNull LeaderJoinMessage.QueueEntry proto) {
+    private @NotNull HeroSelectionQueueEntry fromProto(@NotNull HeroSelectionLeaderJoinedEvent.QueueEntry proto) {
         UUID leaderId = UUID.fromString(proto.getLeaderId());
-        List<LeaderJoinMessage.QueueEntry.Member> protoMembers = proto.getMembersList();
+        List<HeroSelectionLeaderJoinedEvent.QueueEntry.Member> protoMembers = proto.getMembersList();
         int groupSize = protoMembers.size();
 
         List<Integer> columns = determineColumns(groupSize);
 
-        List<LeaderJoinMessage.QueueEntry.Member> orderedMembers = new ArrayList<>(groupSize);
+        List<HeroSelectionLeaderJoinedEvent.QueueEntry.Member> orderedMembers = new ArrayList<>(groupSize);
         protoMembers.stream()
                 .filter(m -> m.getId().equals(proto.getLeaderId()))
                 .findFirst()
@@ -38,7 +38,7 @@ public class HeroSelectionLeaderJoinMapper {
 
         List<HeroSelectionQueueEntryMember> members = new ArrayList<>(groupSize);
         for (int i = 0; i < orderedMembers.size(); i++) {
-            LeaderJoinMessage.QueueEntry.Member protoMember = orderedMembers.get(i);
+            HeroSelectionLeaderJoinedEvent.QueueEntry.Member protoMember = orderedMembers.get(i);
             UUID memberId = UUID.fromString(protoMember.getId());
             String name = protoMember.getName();
             int column = columns.get(i);

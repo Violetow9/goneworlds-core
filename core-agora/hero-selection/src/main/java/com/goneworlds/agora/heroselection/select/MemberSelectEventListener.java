@@ -47,8 +47,13 @@ public class MemberSelectEventListener implements Listener {
 
         Hero hero = this.heroRepository.getById(heroId).orElse(null);
         if (hero == null) {
-            LOGGER.warn("Player {} selected unknown hero ID {} for member ID {} with priority {}",
-                    player.getName(), heroId, memberId, priority);
+            LOGGER.warn(
+                    "Player {} selected unknown hero ID {} for member ID {} with priority {}",
+                    player.getName(),
+                    heroId,
+                    memberId,
+                    priority
+            );
             return;
         }
 
@@ -59,7 +64,7 @@ public class MemberSelectEventListener implements Listener {
                 .orElseThrow();
 
         member.selectHero(priority, hero);
-        heroSelection.buttons().set(
+        heroSelection.menu().set(
                 priority.getRow(),
                 member.column(),
                 MenuButton.of(hero::icon)

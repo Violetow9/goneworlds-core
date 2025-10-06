@@ -1,6 +1,6 @@
 package com.goneworlds.agora.heroselection;
 
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public record HeroSelection(
         @NotNull UUID playerId,
-        @NotNull MenuButtons buttons,
+        @NotNull Menu menu,
         @NotNull HeroSelectionQueueEntry queueEntry
 ) {
 

@@ -2,7 +2,9 @@ plugins {
     id("java")
     id("java-library")
     id("com.gradleup.shadow") version "8.3.5"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.18" apply false
 }
+
 
 allprojects {
     apply(plugin = "java")
@@ -39,8 +41,6 @@ allprojects {
         api(rootProject.libs.slf4j)
         api(rootProject.libs.guice)
         api(rootProject.libs.amqp.client)
-        api(rootProject.libs.adventure.api)
-        api(rootProject.libs.adventure.text.minimessage)
         api(rootProject.libs.proto)
 
         compileOnly(rootProject.libs.lombok)
@@ -73,5 +73,13 @@ allprojects {
         useJUnitPlatform()
     }
 
+    tasks.processResources {
+        filteringCharset = "UTF-8"
 
+        filesMatching("plugin.yml") {
+            expand(
+                "version" to project.version
+            )
+        }
+    }
 }

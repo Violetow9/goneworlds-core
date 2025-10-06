@@ -10,11 +10,11 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 10/09/2025
  */
 
-public class HeroSelectionJoinCommand extends Command {
+public class JoinCommand extends Command {
     private final JoinService joinService;
 
     @Inject
-    protected HeroSelectionJoinCommand(JoinService joinService) {
+    protected JoinCommand(JoinService joinService) {
         super("heroselection");
         this.joinService = joinService;
     }

@@ -1,7 +1,7 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuButton;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
 import com.google.common.base.Preconditions;
 import org.jetbrains.annotations.NotNull;
 
@@ -9,14 +9,14 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 08/01/2025
  */
 
-public record DefaultMenuButtons(
+public record DefaultMenu(
         int columns,
         int rows,
         int size,
         @NotNull MenuSlotConverter slotConverter,
         @NotNull MenuView view
-) implements MenuButtons {
-    
+) implements Menu {
+
     @Override
     public void add(@NotNull MenuButton button) {
         for (int slot = 0; slot < this.size; slot++) {

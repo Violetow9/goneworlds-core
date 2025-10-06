@@ -1,7 +1,7 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
@@ -34,7 +34,7 @@ public class DefaultMenuService implements MenuService {
     }
 
     @Override
-    public void openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
+    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(menuAdapter);
@@ -52,18 +52,19 @@ public class DefaultMenuService implements MenuService {
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
         MenuContents menuContents = new HashMapMenuContents();
         MenuView view = new MenuView(player, menuInventory, menuContents);
-        Menu menu = new Menu(menuAdapter, menuInventory, menuContents, inventoryView);
+        MenuEntry menuEntry = new MenuEntry(menuAdapter, menuInventory, menuContents, inventoryView);
 
-        this.menuRepository.save(player.getUniqueId(), menu);
+        this.menuRepository.save(player.getUniqueId(), menuEntry);
 
-        MenuButtons buttons = new DefaultMenuButtons(
+        Menu menu = new DefaultMenu(
                 MAX_COLUMNS,
                 menuAdapter.options().rows(),
                 inventory.getSize(),
                 this.menuSlotConverter,
                 view
         );
-        menuAdapter.openHandler().handleOpen(player, buttons);
+        menuAdapter.openHandler().handleOpen(player, menu);
+        return menu;
     }
 
     @Override
@@ -71,8 +72,8 @@ public class DefaultMenuService implements MenuService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        Menu menu = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
-        if (menu == null) {
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
             return;
         }
 

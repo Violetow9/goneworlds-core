@@ -18,12 +18,12 @@ import java.util.List;
  * Created by Violetow9 (Paquito) on 12/05/2024
  */
 
-public class HeroSelectionJoinHotbarButtonAdapter implements HotbarButtonAdapter {
+public class JoinHotbarButtonAdapter implements HotbarButtonAdapter {
     private final HotbarService hotbarService;
     private final JoinService joinService;
 
     @Inject
-    public HeroSelectionJoinHotbarButtonAdapter(
+    public JoinHotbarButtonAdapter(
             HotbarService hotbarService,
             JoinService joinService
     ) {

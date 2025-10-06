@@ -12,9 +12,9 @@ import java.util.List;
 public record CompositeMenuOpenHandler(@NotNull List<MenuOpenHandler> openHandlers)
         implements MenuOpenHandler {
     @Override
-    public void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons) {
+    public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
         for (MenuOpenHandler handler : openHandlers) {
-            handler.handleOpen(player, buttons);
+            handler.handleOpen(player, menu);
         }
     }
 }

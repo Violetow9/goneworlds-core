@@ -1,11 +1,16 @@
+plugins {
+    id("io.papermc.paperweight.userdev")
+}
+
 allprojects {
     dependencies {
         api(project(":core-bukkit"))
-
-        implementation(rootProject.libs.paperspigot.api)
     }
 }
 
+dependencies {
+    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+}
 
 tasks.shadowJar {
     archiveFileName.set("core-agora.jar")

@@ -17,9 +17,12 @@ public class ClearModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(ClearService.class)
+                .in(Singleton.class);
+
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(ClearEventListener.class)
+                .to(MemberClearEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

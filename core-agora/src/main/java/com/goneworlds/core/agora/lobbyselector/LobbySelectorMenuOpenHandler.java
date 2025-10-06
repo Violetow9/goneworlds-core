@@ -1,8 +1,8 @@
 package com.goneworlds.core.agora.lobbyselector;
 
 import com.goneworlds.core.agora.lobbyselector.join.LobbySelectorJoinEvent;
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuButton;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
 import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
 import com.goneworlds.core.bukkit.api.menu.MenuTitleProvider;
 import com.goneworlds.core.common.server.ServerId;
@@ -44,10 +44,10 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
     }
 
     @Override
-    public void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons) {
-        buttons.removeRectangle(9, 53);
+    public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
+        menu.removeRectangle(9, 53);
 
-        buttons.fillRow(0, MenuButton.of(() -> {
+        menu.fillRow(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.displayName(Component.text(" ", NamedTextColor.WHITE));
@@ -55,18 +55,18 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
             return itemStack;
         }));
 
-        buttons.set(0, MenuButton.of(() -> {
+        menu.set(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.PAPER);
             ItemMeta itemMeta = itemStack.getItemMeta();
             itemMeta.displayName(Component.text("Refresh", NamedTextColor.YELLOW));
             itemStack.setItemMeta(itemMeta);
             return itemStack;
-        }, context -> handleOpen(player, buttons)));
+        }, context -> handleOpen(player, menu)));
 
-        buttons.set(8, MenuButton.CLOSE_BUTTON);
+        menu.set(8, MenuButton.CLOSE_BUTTON);
 
         for (LobbySelectorEntry lobby : this.lobbySelectorRepository.findAll()) {
-            buttons.add(MenuButton.of(() -> {
+            menu.add(MenuButton.of(() -> {
                         Material woolColor = getWoolColor(lobby.getPlayerCount(), lobby.getMaxPlayerCount());
                         ItemStack itemStack = new ItemStack(woolColor);
                         ItemMeta itemMeta = itemStack.getItemMeta();

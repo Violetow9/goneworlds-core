@@ -1,10 +1,9 @@
 package com.goneworlds.agora.heroselection.clear;
 
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
 import com.goneworlds.core.bukkit.api.menu.MenuButtonClickContext;
 import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
 import com.goneworlds.core.bukkit.api.menu.MenuButtonItemProvider;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -20,9 +19,13 @@ import java.util.List;
  * Created by Violetow9 on 29/06/2025
  */
 
-@RequiredArgsConstructor
 public class ClearButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
-    private final HeroSelectionQueueEntryMember member;
+    private final ClearService clearService;
+
+    @Inject
+    public ClearButtonAdapter(ClearService clearService) {
+        this.clearService = clearService;
+    }
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
@@ -44,6 +47,6 @@ public class ClearButtonAdapter implements MenuButtonItemProvider, MenuButtonCli
 
     @Override
     public void onClick(@NotNull MenuButtonClickContext context) {
-        this.member.clearSelection();
+        this.clearService.clear(context.player());
     }
 }

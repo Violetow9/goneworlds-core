@@ -14,7 +14,7 @@ import java.util.UUID;
  * Created by Violetow9 on 7/1/25
  */
 
-public class HeroSelectionJoinMapper {
+public class JoinMapper {
 
     public @NotNull HeroSelection fromProto(
             @NotNull UUID playerId,

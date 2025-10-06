@@ -1,9 +1,13 @@
+plugins {
+    id("io.papermc.paperweight.userdev")
+}
+
 dependencies {
+    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+
     api(project(":core-bukkit"))
 
     compileOnly(rootProject.libs.protocolib)
-
-    implementation(rootProject.libs.paperspigot.api)
 }
 
 tasks.shadowJar {

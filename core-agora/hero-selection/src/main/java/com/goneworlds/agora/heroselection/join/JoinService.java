@@ -1,6 +1,7 @@
 package com.goneworlds.agora.heroselection.join;
 
 import com.goneworlds.agora.heroselection.*;
+import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerPendingService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
@@ -30,7 +31,7 @@ public class JoinService {
     private final PlayerPendingService playerPendingService;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
-    private final HeroSelectionJoinMapper heroSelectionJoinMapper;
+    private final JoinMapper joinMapper;
     private final HeroSelectionRepository heroSelectionRepository;
 
     @Inject
@@ -41,7 +42,7 @@ public class JoinService {
             PlayerPendingService playerPendingService,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            HeroSelectionJoinMapper heroSelectionJoinMapper,
+            JoinMapper joinMapper,
             HeroSelectionRepository heroSelectionRepository
     ) {
         this.taskService = taskService;
@@ -50,7 +51,7 @@ public class JoinService {
         this.playerPendingService = playerPendingService;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
-        this.heroSelectionJoinMapper = heroSelectionJoinMapper;
+        this.joinMapper = joinMapper;
         this.heroSelectionRepository = heroSelectionRepository;
     }
 
@@ -83,10 +84,14 @@ public class JoinService {
 
                     switch (response.getResponseCase()) {
                         case SUCCESS -> {
-                            HeroSelection heroSelection = this.heroSelectionJoinMapper.fromProto(
+                            HeroSelection heroSelection = this.joinMapper.fromProto(
                                     playerId,
                                     response.getSuccess()
                             );
+
+                            this.menuService.openMenu(player, MenuAdapter.of(
+
+                            ))
 
                             this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
                                     this.menuService,

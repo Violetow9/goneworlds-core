@@ -25,21 +25,21 @@ public class MenuCloseService {
 
     public void handleClose(
             @NotNull Player player,
-            @NotNull Menu menu,
+            @NotNull MenuEntry menuEntry,
             @NotNull InventoryCloseEvent.Reason reason
     ) {
         if (reason != InventoryCloseEvent.Reason.PLAYER) {
             return;
         }
 
-        if (!menu.adapter().options().isCloseable()) {
+        if (!menuEntry.adapter().options().isCloseable()) {
             this.taskService.newSyncTask(() ->
-                    player.openInventory(menu.inventoryView())
+                    player.openInventory(menuEntry.inventoryView())
             ).execute();
             return;
         }
 
-        menu.adapter().closeHandler().onClose(player);
+        menuEntry.adapter().closeHandler().onClose(player);
         this.menuRepository.remove(player.getUniqueId());
     }
 }

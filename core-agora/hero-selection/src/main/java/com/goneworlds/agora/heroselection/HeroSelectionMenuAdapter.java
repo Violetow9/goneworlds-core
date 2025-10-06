@@ -2,8 +2,7 @@ package com.goneworlds.agora.heroselection;
 
 import com.goneworlds.agora.heroselection.clear.ClearButtonAdapter;
 import com.goneworlds.agora.heroselection.leave.LeaveService;
-import com.goneworlds.core.bukkit.api.buttons.*;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
+import com.goneworlds.core.bukkit.api.menu.*;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -36,17 +35,17 @@ public class HeroSelectionMenuAdapter implements MenuOpenHandler, MenuCloseHandl
     }
 
     @Override
-    public void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons) {
-        buttons.set(5, 4, new JoinQueueMenuButtonAdapter(
+    public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
+        menu.set(5, 4, new JoinQueueMenuButtonAdapter(
                 this.menuService,
                 this.queueJoinService,
                 this.heroSelectionRepository,
                 this.heroSelection.queueEntry()
         ));
-        buttons.set(5, 6, new ClearButtonAdapter(this.heroSelection.getMember()));
+        menu.set(5, 6, new ClearButtonAdapter(this.heroSelection.getMember()));
 
         for (HeroSelectionQueueEntryMember member : this.heroSelection.queueEntry().members()) {
-            buttons.set(0, member.column(), MenuButton.of(() -> {
+            menu.set(0, member.column(), MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
                 itemStack.editMeta(SkullMeta.class, skullMeta -> {
                     skullMeta.setPlayerProfile(player.getPlayerProfile());
@@ -57,6 +56,6 @@ public class HeroSelectionMenuAdapter implements MenuOpenHandler, MenuCloseHandl
             }));
         }
 
-        this.heroSelectionFiller.fillHeroes(buttons, this.heroSelection);
+        this.heroSelectionFiller.fillHeroes(menu, this.heroSelection);
     }
 }

@@ -1,7 +1,7 @@
 package com.goneworlds.agora.heroselection.leave;
 
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuButton;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
 import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -20,7 +20,7 @@ public class LeaveMenuAdapter implements MenuOpenHandler {
     }
 
     @Override
-    public void handleOpen(@NotNull Player player, @NotNull MenuButtons buttons) {
-        buttons.set(5, 2, this.leaveButton);
+    public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
+        menu.set(5, 2, this.leaveButton);
     }
 }

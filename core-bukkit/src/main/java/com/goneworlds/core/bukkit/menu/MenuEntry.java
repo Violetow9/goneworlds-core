@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 9/25/25
  */
 
-public record Menu(
+public record MenuEntry(
         @NotNull MenuAdapter adapter,
         @NotNull MenuInventory inventory,
         @NotNull MenuContents contents,

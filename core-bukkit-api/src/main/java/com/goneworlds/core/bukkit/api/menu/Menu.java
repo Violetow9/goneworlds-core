@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 9/25/25
  */
 
-public interface MenuButtons {
+public interface Menu {
     void add(@NotNull MenuButton button);
 
     void set(int slot, @NotNull MenuButton button);
