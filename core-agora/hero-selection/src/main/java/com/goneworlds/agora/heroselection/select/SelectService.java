@@ -1,13 +1,16 @@
 package com.goneworlds.agora.heroselection.select;
 
 import com.goneworlds.agora.hero.Hero;
-import com.goneworlds.agora.heroselection.*;
-import com.goneworlds.core.bukkit.api.menu.MenuService;
+import com.goneworlds.agora.heroselection.HeroSelectionInternalErrorMessage;
+import com.goneworlds.agora.heroselection.HeroSelectionMessage;
+import com.goneworlds.agora.heroselection.HeroSelectionMessageSender;
+import com.goneworlds.agora.heroselection.HeroSelectionNotInMessage;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionSelectHeroRequest;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
 import com.google.inject.Inject;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -24,36 +27,32 @@ public class SelectService {
 
     private final TaskService taskService;
     private final GrpcService grpcService;
-    private final MenuService menuService;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
-    private final HeroSelectionRepository heroSelectionRepository;
+    private final SelectPriorityMapper selectPriorityMapper;
+    private final SelectMenu selectMenu;
 
     @Inject
     public SelectService(
             TaskService taskService,
             GrpcService grpcService,
-            MenuService menuService,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            HeroSelectionRepository heroSelectionRepository
+            SelectPriorityMapper selectPriorityMapper,
+            SelectMenu selectMenu
     ) {
         this.taskService = taskService;
         this.grpcService = grpcService;
-        this.menuService = menuService;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
-        this.heroSelectionRepository = heroSelectionRepository;
+        this.selectPriorityMapper = selectPriorityMapper;
+        this.selectMenu = selectMenu;
     }
 
     public void select(
             @NotNull Player player,
             @NotNull Hero hero
     ) {
-        HeroSelection heroSelection = this.heroSelectionRepository
-                .getByPlayerId(player.getUniqueId())
-                .orElseThrow();
-
         HeroSelectionSelectHeroRequest request = HeroSelectionSelectHeroRequest.newBuilder()
                 .setPlayerId(player.getUniqueId().toString())
                 .setHeroId(hero.id())
@@ -77,10 +76,24 @@ public class SelectService {
                     }
 
                     switch (response.getResponseCase()) {
+                        case SUCCESS -> {
+                            SelectPriority priority = this.selectPriorityMapper
+                                    .fromProto(response.getSuccess().getPriority())
+                                    .orElseThrow();
+                            this.selectMenu.selectHero(
+
+                            );
+                            player.playSound(
+                                    player,
+                                    Sound.ENTITY_PLAYER_LEVELUP,
+                                    1.0f,
+                                    1.0f
+                            );
+                        }
                         case ERROR -> {
                             HeroSelectionMessage message = switch (response.getError().getErrorCase()) {
                                 case NOT_IN_HERO_SELECTION -> new HeroSelectionNotInMessage();
-                                case ERROR_NOT_SET -> new HeroSelectionInternalErrorMessage()
+                                case ERROR_NOT_SET -> new HeroSelectionInternalErrorMessage();
                             };
                             this.heroSelectionMessageSender.sendMessage(
                                     player,

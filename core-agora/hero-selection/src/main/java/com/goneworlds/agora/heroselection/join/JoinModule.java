@@ -1,6 +1,8 @@
 package com.goneworlds.agora.heroselection.join;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
+import com.goneworlds.proto.eventmeta.EventOptionsProto;
+import com.goneworlds.proto.lobby.HeroSelectionLeaderJoinedEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -23,7 +25,8 @@ public class JoinModule extends AbstractModule {
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("queue_entry_leader_join_hero_selection")
+                .addBinding(HeroSelectionLeaderJoinedEvent.getDescriptor().getOptions()
+                        .getExtension(EventOptionsProto.routingKey))
                 .to(LeaderJoinedEventRabbitConsumer.class)
                 .in(Singleton.class);
     }

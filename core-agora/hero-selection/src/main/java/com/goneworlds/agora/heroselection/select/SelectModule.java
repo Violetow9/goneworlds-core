@@ -22,11 +22,7 @@ public class SelectModule extends AbstractModule {
 
         bind(SelectService.class)
                 .in(Singleton.class);
-
-        Multibinder.newSetBinder(binder(), Listener.class)
-                .addBinding()
-                .to(AstraeusSelectHeroEventListener.class)
-                .in(Singleton.class);
+        
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(MemberSelectEventListener.class)

@@ -1,5 +1,6 @@
 package com.goneworlds.agora.heroselection.select;
 
+import com.goneworlds.agora.hero.Hero;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -20,7 +21,7 @@ public class MemberSelectEvent extends Event {
 
     private final Player player;
     private final UUID memberId;
-    private final String heroId;
+    private final Hero hero;
     private final SelectPriority selectPriority;
 
     public static HandlerList getHandlerList() {

@@ -1,5 +1,7 @@
 package com.goneworlds.agora.heroselection.select;
 
+import com.goneworlds.agora.hero.Hero;
+import com.goneworlds.agora.hero.HeroRepository;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
@@ -20,6 +22,7 @@ public class MemberSelectedEventRabbitConsumer implements RabbitMessageConsumer 
     private final TaskService taskService;
     private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
+    private final HeroRepository heroRepository;
     private final SelectPriorityMapper selectPriorityMapper;
 
     @Inject
@@ -27,11 +30,13 @@ public class MemberSelectedEventRabbitConsumer implements RabbitMessageConsumer 
             TaskService taskService,
             PluginManager pluginManager,
             PlayerAdapter playerAdapter,
+            HeroRepository heroRepository,
             SelectPriorityMapper selectPriorityMapper
     ) {
         this.taskService = taskService;
         this.pluginManager = pluginManager;
         this.playerAdapter = playerAdapter;
+        this.heroRepository = heroRepository;
         this.selectPriorityMapper = selectPriorityMapper;
     }
 
@@ -53,10 +58,11 @@ public class MemberSelectedEventRabbitConsumer implements RabbitMessageConsumer 
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
+            Hero hero = this.heroRepository.getById(heroId).orElseThrow();
             this.pluginManager.callEvent(new MemberSelectEvent(
                     player,
                     memberId,
-                    heroId,
+                    hero,
                     priority
             ));
         }).execute();

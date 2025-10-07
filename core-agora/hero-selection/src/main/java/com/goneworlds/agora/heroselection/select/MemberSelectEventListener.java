@@ -5,7 +5,6 @@ import com.goneworlds.agora.hero.HeroRepository;
 import com.goneworlds.agora.heroselection.HeroSelection;
 import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
-import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -42,20 +41,8 @@ public class MemberSelectEventListener implements Listener {
     public void onMemberSelect(MemberSelectEvent event) {
         Player player = event.getPlayer();
         UUID memberId = event.getMemberId();
-        String heroId = event.getHeroId();
+        Hero hero = event.getHero();
         SelectPriority priority = event.getSelectPriority();
-
-        Hero hero = this.heroRepository.getById(heroId).orElse(null);
-        if (hero == null) {
-            LOGGER.warn(
-                    "Player {} selected unknown hero ID {} for member ID {} with priority {}",
-                    player.getName(),
-                    heroId,
-                    memberId,
-                    priority
-            );
-            return;
-        }
 
         UUID playerId = player.getUniqueId();
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(playerId)
@@ -64,10 +51,5 @@ public class MemberSelectEventListener implements Listener {
                 .orElseThrow();
 
         member.selectHero(priority, hero);
-        heroSelection.menu().set(
-                priority.getRow(),
-                member.column(),
-                MenuButton.of(hero::icon)
-        );
     }
 }
