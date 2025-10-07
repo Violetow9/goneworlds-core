@@ -1,4 +1,4 @@
-package com.goneworlds.core.common.translation;
+package com.goneworlds.core.bukkit.translation;
 
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -28,9 +28,7 @@ public class TranslationService {
             @NotNull Translatable translatable,
             @NotNull Language language
     ) {
-        return MiniMessage.miniMessage().deserialize(
-                this.translate(translatable, language)
-        );
+        return MiniMessage.miniMessage().deserialize(this.translate(translatable, language));
     }
 
     public @NotNull String translate(
