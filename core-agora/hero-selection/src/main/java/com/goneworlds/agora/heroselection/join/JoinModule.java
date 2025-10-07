@@ -13,6 +13,9 @@ public class JoinModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        bind(JoinMenuOpener.class)
+                .in(Singleton.class);
+
         bind(JoinMapper.class)
                 .in(Singleton.class);
 

@@ -1,6 +1,5 @@
 package com.goneworlds.agora.heroselection.join;
 
-import com.goneworlds.agora.heroselection.HeroSelection;
 import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
@@ -47,14 +46,11 @@ public class LeaderJoinedEventRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(event.getPlayerId());
-        HeroSelectionQueueEntry queueEntry =
-
-        HeroSelectionLeaderJoinedEvent.QueueEntry queueEntry = event.getQueueEntry();
+        HeroSelectionQueueEntry queueEntry = this.leaderJoinMapper.fromProto(event.getQueueEntry());
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            HeroSelection heroSelection = this.leaderJoinMapper.fromProto(leaderJoinMessage);
-            this.pluginManager.callEvent(new LeaderJoinEvent(player, heroSelection));
+            this.pluginManager.callEvent(new LeaderJoinEvent(player, queueEntry));
         }).execute();
     }
 }

@@ -37,6 +37,13 @@ public record MenuButton(
         return new MenuButton(itemProvider, clickHandler);
     }
 
+    public static <T extends MenuButtonItemProvider & MenuButtonClickHandler> @NotNull MenuButton ofAdapter(
+            @NotNull T buttonAdapter
+    ) {
+        return of(buttonAdapter, buttonAdapter);
+    }
+
+
     public static @NotNull MenuButton of(
             @NotNull ItemStack itemStack,
             @NotNull MenuButtonClickHandler clickHandler

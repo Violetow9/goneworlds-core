@@ -1,7 +1,6 @@
 package com.goneworlds.agora.heroselection.join;
 
 import com.goneworlds.agora.heroselection.*;
-import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerPendingService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
@@ -31,8 +30,8 @@ public class JoinService {
     private final PlayerPendingService playerPendingService;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
+    private final JoinMenuOpener joinMenuOpener;
     private final JoinMapper joinMapper;
-    private final HeroSelectionRepository heroSelectionRepository;
 
     @Inject
     public JoinService(
@@ -42,8 +41,8 @@ public class JoinService {
             PlayerPendingService playerPendingService,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            JoinMapper joinMapper,
-            HeroSelectionRepository heroSelectionRepository
+            JoinMenuOpener joinMenuOpener,
+            JoinMapper joinMapper
     ) {
         this.taskService = taskService;
         this.grpcService = grpcService;
@@ -51,8 +50,8 @@ public class JoinService {
         this.playerPendingService = playerPendingService;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
+        this.joinMenuOpener = joinMenuOpener;
         this.joinMapper = joinMapper;
-        this.heroSelectionRepository = heroSelectionRepository;
     }
 
     public void joinHeroSelection(@NotNull Player player) {
@@ -69,6 +68,8 @@ public class JoinService {
         this.grpcService.run(() -> this.blockingStub.heroSelectionJoin(request))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.playerPendingService.removePending(playerId);
+
                     if (throwable != null) {
                         LOGGER.error(
                                 "Error while trying to join hero selection for player {}: {}",
@@ -84,23 +85,8 @@ public class JoinService {
 
                     switch (response.getResponseCase()) {
                         case SUCCESS -> {
-                            HeroSelection heroSelection = this.joinMapper.fromProto(
-                                    playerId,
-                                    response.getSuccess()
-                            );
-
-                            this.menuService.openMenu(player, MenuAdapter.of(
-
-                            ))
-
-                            this.menuService.openMenu(player, new HeroSelectionMenuAdapter(
-                                    this.menuService,
-                                    this.queueJoinService,
-                                    this.heroSelectionRepository,
-                                    this.heroSelectionLeaveService,
-                                    this.heroSelectionFiller,
-                                    heroSelection
-                            ));
+                            HeroSelectionQueueEntry queueEntry = this.joinMapper.fromProto(response.getSuccess());
+                            this.joinMenuOpener.openMenu(player, queueEntry);
                         }
                         case ERROR -> {
                             this.menuService.closeMenu(player);

@@ -1,5 +1,7 @@
 package com.goneworlds.agora.heroselection.clear;
 
+import com.goneworlds.agora.heroselection.HeroSelectionBinding;
+import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.lobby.HeroSelectionMemberClearedEvent;
@@ -18,6 +20,11 @@ public class ClearModule extends AbstractModule {
     @Override
     protected void configure() {
         bind(ClearService.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), MenuOpenHandler.class, HeroSelectionBinding.class)
+                .addBinding()
+                .to(ClearMenuAdapter.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
