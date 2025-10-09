@@ -81,7 +81,7 @@ public class SelectService {
                                     .fromProto(response.getSuccess().getPriority())
                                     .orElseThrow();
                             this.selectMenu.selectHero(
-
+                                    hero
                             );
                             player.playSound(
                                     player,

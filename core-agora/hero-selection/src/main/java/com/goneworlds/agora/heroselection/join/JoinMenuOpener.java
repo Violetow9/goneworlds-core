@@ -1,6 +1,5 @@
 package com.goneworlds.agora.heroselection.join;
 
-import com.goneworlds.agora.heroselection.HeroSelection;
 import com.goneworlds.agora.heroselection.HeroSelectionBinding;
 import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
@@ -33,8 +32,5 @@ public class JoinMenuOpener {
 
     public void openMenu(@NotNull Player player, @NotNull HeroSelectionQueueEntry queueEntry) {
         Menu menu = this.menuService.openMenu(player, this.menuAdapter);
-
-        HeroSelection heroSelection = new HeroSelection(player.getUniqueId(), menu, queueEntry);
-        this.heroSelectionRepository.save(heroSelection);
     }
 }

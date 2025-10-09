@@ -74,10 +74,6 @@ public class GroupInvitationAcceptService {
                     }
 
                     if (response.hasSuccess()) {
-                        this.groupMessageSender.sendGroupMessage(
-                                player,
-                                new GroupInvitationAcceptMessage(inviterName)
-                        );
                         return;
                     }
 

@@ -11,6 +11,8 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Optional;
+
 /**
  * Created by Violetow9 on 9/25/25
  */
@@ -52,9 +54,6 @@ public class DefaultMenuService implements MenuService {
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
         MenuContents menuContents = new HashMapMenuContents();
         MenuView view = new MenuView(player, menuInventory, menuContents);
-        MenuEntry menuEntry = new MenuEntry(menuAdapter, menuInventory, menuContents, inventoryView);
-
-        this.menuRepository.save(player.getUniqueId(), menuEntry);
 
         Menu menu = new DefaultMenu(
                 MAX_COLUMNS,
@@ -63,6 +62,10 @@ public class DefaultMenuService implements MenuService {
                 this.menuSlotConverter,
                 view
         );
+
+        MenuEntry menuEntry = new MenuEntry(menu, menuAdapter, menuInventory, menuContents, inventoryView);
+        this.menuRepository.save(player.getUniqueId(), menuEntry);
+
         menuAdapter.openHandler().handleOpen(player, menu);
         return menu;
     }
@@ -79,5 +82,18 @@ public class DefaultMenuService implements MenuService {
 
         this.menuRepository.remove(player.getUniqueId());
         player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+    }
+
+    @Override
+    public @NotNull Optional<Menu> getMenu(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
+            return Optional.empty();
+        }
+
+        return Optional.of(menuEntry.menu());
     }
 }

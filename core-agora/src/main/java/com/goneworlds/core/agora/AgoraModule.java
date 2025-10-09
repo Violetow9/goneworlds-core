@@ -2,11 +2,9 @@ package com.goneworlds.core.agora;
 
 import com.goneworlds.core.agora.chat.ChatModule;
 import com.goneworlds.core.agora.global.GlobalPlayerCountModule;
-import com.goneworlds.core.agora.hero.HeroModule;
 import com.goneworlds.core.agora.lobbyselector.LobbySelectorModule;
 import com.goneworlds.core.agora.matchfound.MatchFoundModule;
 import com.goneworlds.core.agora.player.LobbyPlayerModule;
-import com.goneworlds.core.agora.queue.QueueModule;
 import com.goneworlds.core.agora.rabbit.LobbyRabbitModule;
 import com.goneworlds.core.agora.scoreboard.LobbyScoreboardModule;
 import com.goneworlds.core.agora.server.LobbyServerModule;

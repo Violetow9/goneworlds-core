@@ -24,6 +24,9 @@ public class HeroSelectionModule extends AbstractModule {
                 .to(InMemoryHeroSelectionRepository.class)
                 .in(Singleton.class);
 
+        bind(HeroSelectionService.class)
+                .in(Singleton.class);
+
         install(new ClearModule());
         install(new JoinModule());
         install(new LeaveModule());
