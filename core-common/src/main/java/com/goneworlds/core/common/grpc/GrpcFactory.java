@@ -2,7 +2,10 @@ package com.goneworlds.core.common.grpc;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.google.inject.Inject;
-import io.grpc.*;
+import io.grpc.Channel;
+import io.grpc.ClientInterceptors;
+import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -20,9 +23,8 @@ public class GrpcFactory {
     }
 
     public @NotNull Channel newChannel(@NotNull GrpcConfig clientConfig) {
-        ManagedChannelBuilder<?> channelBuilder = Grpc.newChannelBuilder(
-                "dns:///" + clientConfig.address(),
-                InsecureChannelCredentials.create()
+        ManagedChannelBuilder<?> channelBuilder = ManagedChannelBuilder.forTarget(
+                "dns:///" + clientConfig.address()
         );
 
         if (clientConfig.usePlainText()) {
