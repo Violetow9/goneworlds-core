@@ -21,6 +21,7 @@ dependencies {
 
 tasks.shadowJar {
     archiveFileName.set("core-agora.jar")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
     relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
