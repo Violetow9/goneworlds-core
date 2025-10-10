@@ -11,12 +11,12 @@ allprojects {
 dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
-    implementation(project(":core-agora:common"))
-    implementation(project(":core-agora:chat"))
-    implementation(project(":core-agora:lobby-selector"))
-    implementation(project(":core-agora:hero"))
-    implementation(project(":core-agora:hero-selection"))
-    implementation(project(":core-agora:queue"))
+    api(project(":core-agora:common"))
+    api(project(":core-agora:chat"))
+    api(project(":core-agora:lobby-selector"))
+    api(project(":core-agora:hero"))
+    api(project(":core-agora:hero-selection"))
+    api(project(":core-agora:queue"))
 }
 
 tasks.shadowJar {
@@ -37,7 +37,7 @@ tasks.shadowJar {
 }
 
 tasks.register("shadowJarDev") {
-    group = "shadow"
+    group = "build"
     description = "Builds a shadow jar and copies it to the dev server"
     dependsOn("shadowJar")
     doLast {

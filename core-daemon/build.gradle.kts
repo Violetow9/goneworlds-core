@@ -28,7 +28,7 @@ tasks.shadowJar {
 }
 
 tasks.register("shadowJarDev") {
-    group = "shadow"
+    group = "build"
     description = "Builds a shadow jar and copies it to the dev server"
     dependsOn("shadowJar")
     doLast {
