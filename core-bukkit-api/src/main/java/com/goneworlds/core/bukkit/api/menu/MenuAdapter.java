@@ -13,6 +13,16 @@ public record MenuAdapter(
         @NotNull MenuCloseHandler closeHandler
 ) {
 
+    public static <T extends
+            MenuTitleProvider &
+            MenuOpenHandler &
+            MenuCloseHandler>
+    @NotNull MenuAdapter ofAdapter(
+            @NotNull T adapter
+    ) {
+        return of(adapter, adapter, adapter);
+    }
+
     public static @NotNull MenuAdapter of(
             @NotNull MenuOptions options,
             @NotNull MenuTitleProvider titleProvider,

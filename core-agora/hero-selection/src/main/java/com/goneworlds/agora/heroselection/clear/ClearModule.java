@@ -1,11 +1,13 @@
 package com.goneworlds.agora.heroselection.clear;
 
 import com.goneworlds.agora.heroselection.HeroSelectionBinding;
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.lobby.HeroSelectionMemberClearedEvent;
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
@@ -37,5 +39,12 @@ public class ClearModule extends AbstractModule {
                         .getExtension(EventOptionsProto.routingKey))
                 .to(MemberClearedEventRabbitConsumer.class)
                 .in(Singleton.class);
+    }
+
+    @Provides
+    @Singleton
+    @ClearBinding
+    public MenuButton provideClearButton(ClearMenuButtonAdapter button) {
+        return MenuButton.ofAdapter(button);
     }
 }

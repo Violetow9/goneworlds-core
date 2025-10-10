@@ -8,6 +8,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public record MenuButtonClickContext(
+        @NotNull Menu menu,
         @NotNull Player player,
         @NotNull MenuButtonClick click
 ) {

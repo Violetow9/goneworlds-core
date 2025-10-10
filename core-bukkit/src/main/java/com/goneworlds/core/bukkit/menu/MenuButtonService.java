@@ -20,7 +20,8 @@ public class MenuButtonService {
     }
 
     public boolean handleClick(@NotNull Player player, @NotNull MenuButtonClick click) {
-        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId())
+        MenuEntry menuEntry = this.menuRepository
+                .findByPlayerId(player.getUniqueId())
                 .orElseThrow();
 
         int slot = click.rawSlot();
@@ -29,7 +30,11 @@ public class MenuButtonService {
             return false;
         }
 
-        MenuButtonClickContext clickContext = new MenuButtonClickContext(player, click);
+        MenuButtonClickContext clickContext = new MenuButtonClickContext(
+                menuEntry.menu(),
+                player,
+                click
+        );
         clickHandler.onClick(clickContext);
         return true;
     }

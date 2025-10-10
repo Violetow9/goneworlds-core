@@ -1,6 +1,9 @@
 package com.goneworlds.agora.heroselection.leave;
 
+import com.goneworlds.agora.heroselection.HeroSelectionBinding;
 import com.goneworlds.core.bukkit.api.menu.MenuButton;
+import com.goneworlds.core.bukkit.api.menu.MenuCloseHandler;
+import com.goneworlds.core.bukkit.api.menu.MenuOpenHandler;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.lobby.HeroSelectionMemberLeftEvent;
@@ -25,12 +28,22 @@ public class LeaveModule extends AbstractModule {
         bind(LeaveButtonAdapter.class)
                 .in(Singleton.class);
 
-        bind(LeaveMenuAdapter.class)
+        bind(LeaveMenuOpenHandler.class)
                 .in(Singleton.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(LeaveEventListener.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), MenuOpenHandler.class, HeroSelectionBinding.class)
+                .addBinding()
+                .to(LeaveMenuOpenHandler.class)
+                .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), MenuCloseHandler.class, HeroSelectionBinding.class)
+                .addBinding()
+                .to(LeaveMenuCloseHandler.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

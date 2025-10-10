@@ -1,8 +1,9 @@
 package com.goneworlds.agora.heroselection;
 
 import com.google.inject.Inject;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
 
 /**
  * Created by Violetow9 on 09/10/2025
@@ -16,9 +17,9 @@ public class HeroSelectionService {
         this.heroSelectionRepository = heroSelectionRepository;
     }
 
-    public @NotNull HeroSelection createHeroSelection(@NotNull Player player, @NotNull HeroSelectionQueueEntry queueEntry) {
-        HeroSelection heroSelection = new HeroSelection(player.getUniqueId(), queueEntry);
-        this.heroSelectionRepository.save(heroSelection);
+    public @NotNull HeroSelection createHeroSelection(@NotNull UUID playerId, @NotNull HeroSelectionQueueEntry queueEntry) {
+        HeroSelection heroSelection = new HeroSelection(queueEntry);
+        this.heroSelectionRepository.save(playerId, heroSelection);
         return heroSelection;
     }
 }

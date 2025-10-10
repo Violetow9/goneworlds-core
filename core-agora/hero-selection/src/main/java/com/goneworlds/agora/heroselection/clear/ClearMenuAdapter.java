@@ -12,19 +12,15 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class ClearMenuAdapter implements MenuOpenHandler {
-    private final ClearService clearService;
+    private final MenuButton menuButton;
 
     @Inject
-    public ClearMenuAdapter(ClearService clearService) {
-        this.clearService = clearService;
+    public ClearMenuAdapter(@ClearBinding MenuButton menuButton) {
+        this.menuButton = menuButton;
     }
 
     @Override
     public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
-        menu.set(
-                5,
-                6,
-                MenuButton.ofAdapter(new ClearButtonAdapter(this.clearService))
-        );
+        menu.set(5, 6, this.menuButton);
     }
 }

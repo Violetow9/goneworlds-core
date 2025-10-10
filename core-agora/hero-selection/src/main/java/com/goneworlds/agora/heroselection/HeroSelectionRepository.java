@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface HeroSelectionRepository {
     @NotNull Optional<HeroSelection> getByPlayerId(@NotNull UUID playerId);
 
-    void save(@NotNull HeroSelection heroSelection);
+    void save(@NotNull UUID playerId, @NotNull HeroSelection heroSelection);
 
     void deleteByPlayerId(@NotNull UUID playerId);
 

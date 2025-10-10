@@ -5,7 +5,7 @@ import com.goneworlds.agora.hero.HeroRepository;
 import com.goneworlds.agora.heroselection.select.SelectMenuButtonAdapter;
 import com.goneworlds.agora.heroselection.select.SelectService;
 import com.goneworlds.core.bukkit.api.menu.Menu;
-import com.goneworlds.core.bukkit.menu.MenuEntry;
+import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuSlot;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
@@ -32,8 +32,8 @@ public class HeroSelectionFiller {
         this.selectService = selectService;
     }
 
-    public void fillHeroes(@NotNull Menu buttons, @NotNull HeroSelection heroSelection) {
-        List<Hero> heroes = heroRepository.getAll();
+    public void fillHeroes(@NotNull Menu menu) {
+        List<Hero> heroes = this.heroRepository.getAll();
         if (heroes.isEmpty()) {
             return;
         }
@@ -54,20 +54,18 @@ public class HeroSelectionFiller {
             MenuSlot slot = MenuSlot.of(row, col);
             Hero hero = heroes.get(i);
 
-            buttons.set(
+            menu.set(
                     slot.row(),
                     slot.col(),
-                    new SelectMenuButtonAdapter(
+                    MenuButton.ofAdapter(new SelectMenuButtonAdapter(
                             this.selectService,
-                            menu,
-                            heroSelection,
                             hero
-                    )
+                    ))
             );
         }
     }
 
-    public void clearHeroes(@NotNull MenuEntry menuEntry) {
+    public void clearHeroes(@NotNull Menu menu) {
         int startRow = TOP_CORNER.row();
         int startCol = TOP_CORNER.col();
         int endRow = BOTTOM_CORNER.row();
@@ -75,8 +73,7 @@ public class HeroSelectionFiller {
 
         for (int row = startRow; row <= endRow; row++) {
             for (int col = startCol; col <= endCol; col++) {
-                MenuSlot slot = MenuSlot.of(row, col);
-                menuEntry.remove(slot.row(), slot.col());
+                menu.remove(row, col);
             }
         }
     }

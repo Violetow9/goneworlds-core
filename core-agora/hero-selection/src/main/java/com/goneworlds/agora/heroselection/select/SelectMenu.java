@@ -1,7 +1,7 @@
 package com.goneworlds.agora.heroselection.select;
 
 import com.goneworlds.agora.hero.Hero;
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
+import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import org.jetbrains.annotations.NotNull;
@@ -15,7 +15,7 @@ public class SelectMenu {
     public void selectHero(
             @NotNull Menu menu,
             @NotNull Hero hero,
-            @NotNull HeroSelectionQueueEntryMember member,
+            @NotNull HeroSelectionQueueEntry.Member member,
             @NotNull SelectPriority priority
     ) {
         menu.set(

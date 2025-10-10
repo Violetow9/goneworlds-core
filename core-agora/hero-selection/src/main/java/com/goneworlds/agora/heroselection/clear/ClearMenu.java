@@ -1,7 +1,6 @@
 package com.goneworlds.agora.heroselection.clear;
 
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
-import com.goneworlds.agora.heroselection.select.SelectPriority;
+import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.core.bukkit.api.menu.Menu;
 import org.jetbrains.annotations.NotNull;
 
@@ -11,9 +10,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class ClearMenu {
 
-    public void clear(@NotNull Menu menu, @NotNull HeroSelectionQueueEntryMember member) {
-        for (SelectPriority priority : member.heroSelectionPriorities().keySet()) {
-            menu.remove(priority.getRow(), member.column());
+    public void clear(@NotNull Menu menu, @NotNull HeroSelectionQueueEntry.Member member) {
+        for (int i = 1; i < member.selectedHeroes().size(); i++) {
+            menu.remove(i, member.column());
         }
     }
 }

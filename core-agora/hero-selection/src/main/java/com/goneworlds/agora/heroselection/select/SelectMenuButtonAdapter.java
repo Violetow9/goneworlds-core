@@ -14,6 +14,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 08/01/2025
  */
@@ -28,10 +30,10 @@ public class SelectMenuButtonAdapter implements MenuButtonItemProvider, MenuButt
         ItemStack itemStack = this.hero.icon().clone();
         itemStack.editMeta(meta -> meta.lore(List.of(
                 Component.empty(),
-                Component.text("Left-click to select", NamedTextColor.WHITE)
+                text("Left-click to select", NamedTextColor.WHITE)
                         .appendSpace()
-                        .append(Component.text(this.hero.name(), NamedTextColor.GOLD)),
-                Component.text("Right-click to view details", NamedTextColor.WHITE)
+                        .append(text(this.hero.name(), NamedTextColor.GOLD)),
+                text("Right-click to view details", NamedTextColor.WHITE)
         )));
         return itemStack;
     }

@@ -1,6 +1,5 @@
 package com.goneworlds.agora.heroselection;
 
-import com.goneworlds.agora.heroselection.select.SelectPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -13,7 +12,7 @@ public class HeroSelectionQueueEntryBuilder {
     private final UUID leaderId;
     private final int groupSize;
     private final List<Integer> columns;
-    private final List<HeroSelectionQueueEntryMember> members;
+    private final List<HeroSelectionQueueEntry.Member> members;
 
     public HeroSelectionQueueEntryBuilder(int groupSize, @NotNull UUID leaderId) {
         this.groupSize = groupSize;
@@ -28,11 +27,11 @@ public class HeroSelectionQueueEntryBuilder {
             int order
     ) {
         int column = columnFor(this.groupSize, order, this.columns);
-        this.members.add(new HeroSelectionQueueEntryMember(
+        this.members.add(new HeroSelectionQueueEntry.Member(
                 id,
                 name,
-                column,
-                new EnumMap<>(SelectPriority.class)
+                new ArrayList<>(),
+                column
         ));
     }
 

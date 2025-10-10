@@ -1,8 +1,7 @@
 package com.goneworlds.agora.queue;
 
-import com.goneworlds.core.agora.queue.join.QueueJoinModule;
-import com.goneworlds.core.agora.queue.leave.QueueLeaveHotbarButtonAdapter;
-import com.goneworlds.core.agora.queue.leave.QueueLeaveModule;
+import com.goneworlds.agora.queue.join.JoinModule;
+import com.goneworlds.agora.queue.leave.LeaveModule;
 import com.goneworlds.core.bukkit.hotbar.HashMapHotbarAdapter;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
@@ -36,12 +35,9 @@ public class QueueModule extends AbstractModule {
                 HotbarButtonAdapter.class,
                 QueueBinding.class
         );
-        hotbarBinder.addBinding(8)
-                .to(QueueLeaveHotbarButtonAdapter.class)
-                .in(Singleton.class);
 
-        install(new QueueJoinModule());
-        install(new QueueLeaveModule());
+        install(new JoinModule());
+        install(new LeaveModule());
     }
 
     @Provides

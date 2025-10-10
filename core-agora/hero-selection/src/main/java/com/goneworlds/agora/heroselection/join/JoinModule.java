@@ -1,5 +1,7 @@
 package com.goneworlds.agora.heroselection.join;
 
+import com.goneworlds.agora.common.player.LobbyPlayerBinding;
+import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.lobby.HeroSelectionLeaderJoinedEvent;
@@ -28,6 +30,16 @@ public class JoinModule extends AbstractModule {
                 .addBinding(HeroSelectionLeaderJoinedEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
                 .to(LeaderJoinedEventRabbitConsumer.class)
+                .in(Singleton.class);
+
+        MapBinder<Integer, HotbarButtonAdapter> hotbarBinder = MapBinder.newMapBinder(
+                binder(),
+                Integer.class,
+                HotbarButtonAdapter.class,
+                LobbyPlayerBinding.class
+        );
+        hotbarBinder.addBinding(0)
+                .to(JoinHotbarButtonAdapter.class)
                 .in(Singleton.class);
     }
 }

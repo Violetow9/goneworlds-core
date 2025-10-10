@@ -8,6 +8,7 @@ import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelecti
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,27 +23,27 @@ public class ClearService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ClearService.class);
 
     private final TaskService taskService;
+    private final PluginManager pluginManager;
     private final GrpcService grpcService;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
-    private final ClearMenu clearMenu;
 
     @Inject
     public ClearService(
             TaskService taskService,
+            PluginManager pluginManager,
             GrpcService grpcService,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionRepository heroSelectionRepository,
-            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            ClearMenu clearMenu
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub
     ) {
         this.taskService = taskService;
+        this.pluginManager = pluginManager;
         this.grpcService = grpcService;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.heroSelectionRepository = heroSelectionRepository;
         this.blockingStub = blockingStub;
-        this.clearMenu = clearMenu;
     }
 
     public void clear(@NotNull Player player) {
@@ -79,10 +80,10 @@ public class ClearService {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> this.clearMenu.clear(
-                                heroSelection.menu(),
-                                heroSelection.getMember()
-                        );
+                        case SUCCESS -> this.pluginManager.callEvent(new MemberClearEvent(
+                                player,
+                                player.getUniqueId()
+                        ));
                         case ERROR -> {
                             HeroSelectionMessage message = switch (response.getError().getErrorCase()) {
                                 case NOT_IN_HERO_SELECTION -> new HeroSelectionNotInMessage();

@@ -1,8 +1,10 @@
 package com.goneworlds.agora.heroselection.clear;
 
 import com.goneworlds.agora.heroselection.HeroSelection;
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
+import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
+import com.goneworlds.core.bukkit.api.menu.Menu;
+import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -19,14 +21,17 @@ import java.util.UUID;
 public class MemberClearEventListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(MemberClearEventListener.class);
 
+    private final MenuService menuService;
     private final HeroSelectionRepository heroSelectionRepository;
     private final ClearMenu clearMenu;
 
     @Inject
     public MemberClearEventListener(
+            MenuService menuService,
             HeroSelectionRepository heroSelectionRepository,
             ClearMenu clearMenu
     ) {
+        this.menuService = menuService;
         this.heroSelectionRepository = heroSelectionRepository;
         this.clearMenu = clearMenu;
     }
@@ -45,9 +50,10 @@ public class MemberClearEventListener implements Listener {
             return;
         }
 
-        HeroSelectionQueueEntryMember entryMember = heroSelection.queueEntry()
+        HeroSelectionQueueEntry.Member entryMember = heroSelection.queueEntry()
                 .member(memberId)
                 .orElse(null);
+
         if (entryMember == null) {
             LOGGER.warn(
                     "No queue entry member found for memberId {} in hero selection for player {}",
@@ -57,6 +63,12 @@ public class MemberClearEventListener implements Listener {
             return;
         }
 
-        this.clearMenu.clear(heroSelection.menu(), entryMember);
+        Menu menu = this.menuService.getMenu(player).orElse(null);
+        if (menu == null) {
+            LOGGER.warn("No menu found for player {}", player.getUniqueId());
+            return;
+        }
+
+        this.clearMenu.clear(menu, entryMember);
     }
 }

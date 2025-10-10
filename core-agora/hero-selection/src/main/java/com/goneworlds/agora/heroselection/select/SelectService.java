@@ -10,8 +10,8 @@ import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionSelectHeroRequest;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
 import com.google.inject.Inject;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,27 +26,27 @@ public class SelectService {
     private static final Logger LOGGER = LoggerFactory.getLogger(SelectService.class);
 
     private final TaskService taskService;
+    private final PluginManager pluginManager;
     private final GrpcService grpcService;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
     private final SelectPriorityMapper selectPriorityMapper;
-    private final SelectMenu selectMenu;
 
     @Inject
     public SelectService(
             TaskService taskService,
+            PluginManager pluginManager,
             GrpcService grpcService,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            SelectPriorityMapper selectPriorityMapper,
-            SelectMenu selectMenu
+            SelectPriorityMapper selectPriorityMapper
     ) {
         this.taskService = taskService;
+        this.pluginManager = pluginManager;
         this.grpcService = grpcService;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
         this.selectPriorityMapper = selectPriorityMapper;
-        this.selectMenu = selectMenu;
     }
 
     public void select(
@@ -80,15 +80,12 @@ public class SelectService {
                             SelectPriority priority = this.selectPriorityMapper
                                     .fromProto(response.getSuccess().getPriority())
                                     .orElseThrow();
-                            this.selectMenu.selectHero(
-                                    hero
-                            );
-                            player.playSound(
+                            this.pluginManager.callEvent(new MemberSelectEvent(
                                     player,
-                                    Sound.ENTITY_PLAYER_LEVELUP,
-                                    1.0f,
-                                    1.0f
-                            );
+                                    player.getUniqueId(),
+                                    hero,
+                                    priority
+                            ));
                         }
                         case ERROR -> {
                             HeroSelectionMessage message = switch (response.getError().getErrorCase()) {

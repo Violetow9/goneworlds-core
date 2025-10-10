@@ -18,8 +18,8 @@ public class InMemoryHeroSelectionRepository implements HeroSelectionRepository 
     }
 
     @Override
-    public void save(@NotNull HeroSelection heroSelection) {
-        this.heroSelections.put(heroSelection.playerId(), heroSelection);
+    public void save(@NotNull UUID playerId, @NotNull HeroSelection heroSelection) {
+        this.heroSelections.put(playerId, heroSelection);
     }
 
     @Override

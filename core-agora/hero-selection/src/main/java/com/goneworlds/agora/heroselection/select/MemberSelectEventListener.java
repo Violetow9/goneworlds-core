@@ -1,12 +1,13 @@
 package com.goneworlds.agora.heroselection.select;
 
 import com.goneworlds.agora.hero.Hero;
-import com.goneworlds.agora.hero.HeroRepository;
 import com.goneworlds.agora.heroselection.HeroSelection;
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntryMember;
+import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
+import com.goneworlds.core.bukkit.api.menu.Menu;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.inject.Inject;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -23,18 +24,18 @@ public class MemberSelectEventListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(MemberSelectEventListener.class);
 
     private final MenuService menuService;
-    private final HeroRepository heroRepository;
     private final HeroSelectionRepository heroSelectionRepository;
+    private final SelectMenu selectMenu;
 
     @Inject
     public MemberSelectEventListener(
             MenuService menuService,
-            HeroRepository heroRepository,
-            HeroSelectionRepository heroSelectionRepository
+            HeroSelectionRepository heroSelectionRepository,
+            SelectMenu selectMenu
     ) {
         this.menuService = menuService;
-        this.heroRepository = heroRepository;
         this.heroSelectionRepository = heroSelectionRepository;
+        this.selectMenu = selectMenu;
     }
 
     @EventHandler
@@ -45,11 +46,43 @@ public class MemberSelectEventListener implements Listener {
         SelectPriority priority = event.getSelectPriority();
 
         UUID playerId = player.getUniqueId();
-        HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(playerId)
-                .orElseThrow();
-        HeroSelectionQueueEntryMember member = heroSelection.queueEntry().member(memberId)
-                .orElseThrow();
 
-        member.selectHero(priority, hero);
+        HeroSelection heroSelection = this.heroSelectionRepository
+                .getByPlayerId(playerId)
+                .orElse(null);
+
+        if (heroSelection == null) {
+            LOGGER.warn("Player {} is not in a hero selection", playerId);
+            return;
+        }
+
+        HeroSelectionQueueEntry.Member member = heroSelection.queueEntry()
+                .member(memberId)
+                .orElse(null);
+
+        if (member == null) {
+            LOGGER.warn(
+                    "No member {} found in hero selection {}",
+                    playerId,
+                    heroSelection
+            );
+            return;
+        }
+
+        Menu menu = this.menuService.getMenu(player).orElse(null);
+        if (menu == null) {
+            LOGGER.warn("No menu found for player {}", playerId);
+            return;
+        }
+
+        member.selectHero(hero);
+        this.selectMenu.selectHero(menu, hero, member, priority);
+        
+        player.playSound(
+                player,
+                Sound.ENTITY_PLAYER_LEVELUP,
+                1.0f,
+                1.0f
+        );
     }
 }

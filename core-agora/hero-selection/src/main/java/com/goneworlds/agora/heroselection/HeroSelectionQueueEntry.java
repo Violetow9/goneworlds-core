@@ -1,5 +1,6 @@
 package com.goneworlds.agora.heroselection;
 
+import com.goneworlds.agora.hero.Hero;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -12,17 +13,32 @@ import java.util.UUID;
 
 public record HeroSelectionQueueEntry(
         @NotNull UUID leaderId,
-        @NotNull List<HeroSelectionQueueEntryMember> members
+        @NotNull List<Member> members
 ) {
 
-    public @NotNull Optional<HeroSelectionQueueEntryMember> member(@NotNull UUID playerId) {
+    public @NotNull Optional<Member> member(@NotNull UUID playerId) {
         return this.members.stream()
                 .filter(member -> member.id().equals(playerId))
                 .findFirst();
     }
 
-    public boolean isEveryoneReady() {
-        return this.members.stream()
-                .allMatch(HeroSelectionQueueEntryMember::isReady);
+    public record Member(
+            @NotNull UUID id,
+            @NotNull String name,
+            @NotNull List<Hero> selectedHeroes,
+            int column
+    ) {
+
+        public boolean isHeroSelected(@NotNull Hero hero) {
+            return this.selectedHeroes.contains(hero);
+        }
+
+        public void clearSelection() {
+            this.selectedHeroes.clear();
+        }
+
+        public void selectHero(@NotNull Hero hero) {
+            this.selectedHeroes.add(hero);
+        }
     }
 }

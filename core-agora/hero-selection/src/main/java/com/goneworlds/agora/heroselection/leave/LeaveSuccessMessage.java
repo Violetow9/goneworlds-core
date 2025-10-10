@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 9/26/25
  */
@@ -18,11 +20,11 @@ public class LeaveSuccessMessage implements HeroSelectionMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
         if (player.getName().equalsIgnoreCase(this.memberName)) {
-            return Component.text("You have left the hero selection.", NamedTextColor.RED);
+            return text("You have left the hero selection.", NamedTextColor.RED);
         }
 
-        return Component.text(this.memberName, NamedTextColor.GRAY)
+        return text(this.memberName, NamedTextColor.GRAY)
                 .appendSpace()
-                .append(Component.text("has left the hero selection.", NamedTextColor.RED));
+                .append(text("has left the hero selection.", NamedTextColor.RED));
     }
 }

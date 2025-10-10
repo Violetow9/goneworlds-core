@@ -4,4 +4,6 @@ plugins {
 
 dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+
+    implementation(project(":core-agora:common"))
 }

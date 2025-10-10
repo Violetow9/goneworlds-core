@@ -10,6 +10,13 @@ allprojects {
 
 dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+
+    implementation(project(":core-agora:common"))
+    implementation(project(":core-agora:chat"))
+    implementation(project(":core-agora:lobby-selector"))
+    implementation(project(":core-agora:hero"))
+    implementation(project(":core-agora:hero-selection"))
+    implementation(project(":core-agora:queue"))
 }
 
 tasks.shadowJar {

@@ -1,5 +1,6 @@
 package com.goneworlds.agora.heroselection.leave;
 
+import com.goneworlds.agora.common.player.LobbyPlayerBinding;
 import com.goneworlds.agora.heroselection.HeroSelectionMessageSender;
 import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
