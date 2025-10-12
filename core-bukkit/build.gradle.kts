@@ -8,6 +8,4 @@ dependencies {
     api(project(":core-common"))
     api(project(":core-bukkit-api"))
     api(rootProject.libs.fastboard)
-
-    //implementation(rootProject.libs.mythic.mobs)
 }

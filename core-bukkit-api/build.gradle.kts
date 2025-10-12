@@ -7,6 +7,4 @@ dependencies {
 
     api(project(":core-common"))
     api(rootProject.libs.fastboard)
-
-    implementation(rootProject.libs.mythic.mobs)
 }

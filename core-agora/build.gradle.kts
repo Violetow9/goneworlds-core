@@ -4,6 +4,7 @@ plugins {
 
 allprojects {
     dependencies {
+        implementation(project(":core-bukkit-api"))
         api(project(":core-bukkit"))
     }
 }
@@ -24,12 +25,10 @@ tasks.shadowJar {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
-    relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
-    relocate("com.github.benmanes.caffeine.cache", "com.goneworlds.lib.caffeine")
-    relocate("fr.mrmicky.fastboard", "com.goneworlds.lib.fastboard")
 
     dependencies {
         exclude(dependency("com.comphenix.protocol:ProtocolLib"))
+        exclude(dependency("io.lumine:Mythic-Dist"))
     }
 
     manifest {

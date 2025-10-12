@@ -5,26 +5,24 @@ plugins {
     id("io.papermc.paperweight.userdev") version "2.0.0-beta.18" apply false
 }
 
-
-allprojects {
+subprojects {
     apply(plugin = "java")
     apply(plugin = "java-library")
     apply(plugin = "com.gradleup.shadow")
 
     group = "com.goneworlds"
-    version = "0.1.0"
-
-    val authorizationToken = System.getenv("GONE_TOKEN")
+    version = "1.0.0"
 
     repositories {
         mavenCentral()
-        maven(url = "https://repo.papermc.io/repository/maven-public/")
-        maven(url = "https://mvn.lumine.io/repository/maven-public/")
+
+        // ProtocolLib
         maven(url = "https://repo.dmulloy2.net/repository/public/")
+
         maven("https://git.goneworlds.dev/api/packages/zen/maven") {
             credentials(HttpHeaderCredentials::class) {
                 name = "Authorization"
-                value = "token $authorizationToken"
+                value = "token ${System.getenv("GONE_TOKEN")}"
             }
 
             authentication {
@@ -44,16 +42,14 @@ allprojects {
         api(rootProject.libs.proto)
 
         compileOnly(rootProject.libs.lombok)
-
         annotationProcessor(rootProject.libs.lombok)
 
-        runtimeOnly("io.grpc:grpc-netty-shaded:1.57.0")
+        //runtimeOnly("io.grpc:grpc-netty-shaded:1.57.0")
         runtimeOnly(rootProject.libs.logback)
 
         testImplementation(rootProject.libs.junit.jupiter.api)
 
         testCompileOnly(rootProject.libs.lombok)
-
         testAnnotationProcessor(rootProject.libs.lombok)
 
         testRuntimeOnly(rootProject.libs.junit.jupiter.engine)
