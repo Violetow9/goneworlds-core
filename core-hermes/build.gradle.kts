@@ -11,6 +11,7 @@ dependencies {
 
 tasks.shadowJar {
     archiveFileName.set("core-hermes.jar")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
     relocate("io.grpc", "com.goneworlds.lib.grpc")
