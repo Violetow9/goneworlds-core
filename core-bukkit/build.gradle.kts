@@ -9,5 +9,5 @@ dependencies {
     api(project(":core-bukkit-api"))
     api(rootProject.libs.fastboard)
 
-    implementation(rootProject.libs.mythic.mobs)
+    //implementation(rootProject.libs.mythic.mobs)
 }
