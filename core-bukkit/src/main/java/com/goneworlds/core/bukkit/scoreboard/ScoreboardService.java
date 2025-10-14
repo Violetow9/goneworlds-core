@@ -4,6 +4,7 @@ import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,6 +29,10 @@ public class ScoreboardService {
         return this.scoreboardRepository.find(playerId);
     }
 
+    public @NotNull Collection<Scoreboard> getAllScoreboards() {
+        return this.scoreboardRepository.findAll();
+    }
+
     public @NotNull Scoreboard createScoreboard(@NotNull Player player) {
         removeScoreboard(player.getUniqueId());
         Scoreboard scoreboard = this.scoreboardFactory.create(player);
@@ -41,7 +46,7 @@ public class ScoreboardService {
         this.scoreboardRepository.save(player.getUniqueId(), scoreboard);
         scoreboardAdapter.onAssign(player, scoreboard);
     }
-    
+
     public void removeScoreboard(@NotNull UUID playerId) {
         Scoreboard scoreboard = this.scoreboardRepository.find(playerId).orElse(null);
         if (scoreboard == null) {

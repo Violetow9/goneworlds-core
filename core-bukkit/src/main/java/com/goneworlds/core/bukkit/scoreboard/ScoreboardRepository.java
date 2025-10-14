@@ -2,9 +2,8 @@ package com.goneworlds.core.bukkit.scoreboard;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
+import java.util.Collection;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -17,7 +16,7 @@ public interface ScoreboardRepository {
     @NotNull
     Optional<Scoreboard> find(@NotNull UUID playerUuid);
 
-    @NotNull Set<Map.Entry<UUID, Scoreboard>> findAll();
+    @NotNull Collection<Scoreboard> findAll();
 
     void delete(@NotNull UUID playerUuid);
 }
