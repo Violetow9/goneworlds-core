@@ -49,24 +49,20 @@ public class GracePeriodCountdownTask implements CountdownTask {
         if (tick >= 60) {
             int minutesRemaining = (int) TimeUnit.SECONDS.toMinutes(tick);
             if (BROADCAST_MINUTES.contains(minutesRemaining)) {
-                this.plugin.getServer().sendActionBar(
-                        message.append(text(minutesRemaining, NamedTextColor.RED)
-                                )
-                                .appendSpace()
-                                .append(text(
-                                        "minutes!",
-                                        NamedTextColor.WHITE)
-                                )
+                this.plugin.getServer().sendActionBar(message
+                        .append(text(minutesRemaining, NamedTextColor.RED))
+                        .appendSpace()
+                        .append(text("minutes!", NamedTextColor.WHITE))
                 );
             }
             return;
         }
 
         if (BROADCAST_SECONDS.contains(tick)) {
-            this.plugin.getServer().sendActionBar(
-                    message.append(text(tick, NamedTextColor.RED))
-                            .appendSpace()
-                            .append(text("seconds!", NamedTextColor.WHITE))
+            this.plugin.getServer().sendActionBar(message.
+                    append(text(tick, NamedTextColor.RED))
+                    .appendSpace()
+                    .append(text("seconds!", NamedTextColor.WHITE))
             );
         }
     }
