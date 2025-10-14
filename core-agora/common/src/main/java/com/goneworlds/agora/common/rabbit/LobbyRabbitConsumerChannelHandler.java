@@ -26,9 +26,11 @@ public class LobbyRabbitConsumerChannelHandler implements RabbitChannelHandler {
     private final IncomingMessageController incomingMessageController;
 
     @Inject
-    public LobbyRabbitConsumerChannelHandler(RabbitConfig rabbitConfig,
-                                             CancelCallback cancelCallback,
-                                             IncomingMessageController incomingMessageController) {
+    public LobbyRabbitConsumerChannelHandler(
+            RabbitConfig rabbitConfig,
+            CancelCallback cancelCallback,
+            IncomingMessageController incomingMessageController
+    ) {
         this.rabbitConfig = rabbitConfig;
         this.cancelCallback = cancelCallback;
         this.incomingMessageController = incomingMessageController;
