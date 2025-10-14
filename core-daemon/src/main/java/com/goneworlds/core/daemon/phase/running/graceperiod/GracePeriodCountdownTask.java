@@ -64,10 +64,7 @@ public class GracePeriodCountdownTask implements CountdownTask {
 
         if (BROADCAST_SECONDS.contains(tick)) {
             this.plugin.getServer().sendActionBar(
-                    message.append(text(
-                                    tick,
-                                    NamedTextColor.RED)
-                            )
+                    message.append(text(tick, NamedTextColor.RED))
                             .appendSpace()
                             .append(text("seconds!", NamedTextColor.WHITE))
             );
