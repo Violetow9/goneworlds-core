@@ -2,7 +2,6 @@ package com.goneworlds.core.daemon.phase.running.world;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.running.world.spawn.*;
-import com.goneworlds.core.daemon.phase.running.world.spawn.*;
 import com.goneworlds.core.daemon.world.WorldCuboid;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -77,8 +76,7 @@ public class GameWorldModule extends AbstractModule {
         world.setGameRule(GameRule.DO_TRADER_SPAWNING, false);
         world.setGameRule(GameRule.DO_INSOMNIA, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.SPAWN_CHUNK_RADIUS, 8);
-        world.setPVP(false);
+        world.setGameRule(GameRule.PVP, false);
         world.setStorm(false);
         world.setThundering(false);
         world.setTicksPerSpawns(SpawnCategory.ANIMAL, 0);

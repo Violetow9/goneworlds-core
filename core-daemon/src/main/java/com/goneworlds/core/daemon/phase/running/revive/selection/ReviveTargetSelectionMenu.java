@@ -1,7 +1,6 @@
 package com.goneworlds.core.daemon.phase.running.revive.selection;
 
-import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.api.menu.MenuButtonClickContext;
+import com.goneworlds.core.bukkit.api.menu.*;
 import com.goneworlds.core.daemon.phase.running.revive.area.ReviveArea;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +19,7 @@ import java.util.List;
  */
 
 @RequiredArgsConstructor
-public class ReviveTargetSelectionMenu implements MenuAdapter {
+public class ReviveTargetSelectionMenu implements MenuOpenHandler, MenuTitleProvider {
     private final PluginManager pluginManager;
     private final ReviveArea area;
     private final GamePlayer initiator;
@@ -32,14 +31,14 @@ public class ReviveTargetSelectionMenu implements MenuAdapter {
     }
 
     @Override
-    public void onOpen(@NotNull Player player, @NotNull Menu menu) {
+    public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
         for (GamePlayer target : this.targets) {
-            menu.add(new TargetButton(target));
+            menu.add(MenuButton.ofAdapter(new TargetButton(target)));
         }
     }
 
     @RequiredArgsConstructor
-    private class TargetButton {
+    private class TargetButton implements MenuButtonItemProvider, MenuButtonClickHandler {
         private final GamePlayer target;
 
         @Override
