@@ -57,7 +57,7 @@ public class SpectatorTargetDistanceCheckTask implements Runnable {
             double distance = player.getLocation().distance(targetLocation);
             if (distance > this.spectatorConfig.maxTargetDistance()) {
                 player.sendMessage(Component.text("You can't go too far from", NamedTextColor.WHITE)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(target.getName(), NamedTextColor.RED)));
                 player.teleportAsync(targetLocation);
             }

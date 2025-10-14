@@ -34,7 +34,7 @@ public class BroadcastMessageRunningPhaseObserver implements PhaseObserver {
         ));
         this.plugin.getServer().sendMessage(
                 Component.text("The game has", NamedTextColor.WHITE)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("begun!", NamedTextColor.GREEN))
         );
     }
@@ -43,7 +43,7 @@ public class BroadcastMessageRunningPhaseObserver implements PhaseObserver {
     public void onEnd() {
         this.plugin.getServer().sendMessage(
                 Component.text("The game has", NamedTextColor.WHITE)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("ended!", NamedTextColor.RED))
         );
     }

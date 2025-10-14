@@ -63,9 +63,9 @@ public class WaitingPlayerCheckTask implements CountdownTask {
 
         this.plugin.getServer().sendActionBar(
                 Component.text("Waiting for", NamedTextColor.WHITE)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(missingPlayers, NamedTextColor.GREEN))
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("more players to join", NamedTextColor.WHITE))
         );
     }
@@ -90,9 +90,9 @@ public class WaitingPlayerCheckTask implements CountdownTask {
 
         this.plugin.getServer().sendActionBar(
                 Component.text("Game starting with", NamedTextColor.WHITE)
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text(onlinePercentage, NamedTextColor.GREEN))
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("players", NamedTextColor.WHITE))
         );
 

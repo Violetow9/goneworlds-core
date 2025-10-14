@@ -15,7 +15,7 @@ public class ChatFormatter {
                 .hoverEvent(Component.text("Cliquer pour envoyer un message privé", NamedTextColor.GRAY))
                 .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/msg " + chat.playerName() + " "))
                 .append(Component.text(":", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text(chat.message(), NamedTextColor.WHITE));
     }
 }

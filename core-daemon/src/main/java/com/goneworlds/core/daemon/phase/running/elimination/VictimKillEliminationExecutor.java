@@ -32,7 +32,7 @@ public class VictimKillEliminationExecutor implements EliminationExecutor {
         bukkitVictim.playSound(bukkitVictim, Sound.ENTITY_ENDERMAN_DEATH, 0.2f, 1);
         bukkitVictim.sendTitlePart(TitlePart.TITLE, Component.text("YOU ARE DEAD!", NamedTextColor.RED));
         bukkitVictim.sendTitlePart(TitlePart.SUBTITLE, Component.text("You were killed by", NamedTextColor.WHITE)
-                .append(Component.space())
+                .appendSpace()
                 .append(this.killer.teamPrefixDisplayName())
         );
         bukkitVictim.sendTitlePart(TitlePart.TIMES, Title.Times.times(

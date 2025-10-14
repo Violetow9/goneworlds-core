@@ -14,7 +14,7 @@ public class GamePlayerFactory {
     ) {
         Component coloredDisplayName = Component.text(playerName, team.color().textColor());
         Component teamPrefixDisplayName = team.coloredSymbolName()
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text(playerName, team.color().textColor()));
 
         return new GamePlayer(

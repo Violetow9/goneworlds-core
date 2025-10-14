@@ -26,7 +26,7 @@ public class CancelService {
         LOGGER.info("Cancelling game with reason: {}", reason);
 
         this.plugin.getServer().broadcast(Component.text("The game has been cancelled due to", NamedTextColor.WHITE)
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text(reason.name(), NamedTextColor.RED))
         );
         this.plugin.getServer().getPluginManager().callEvent(new CancelEvent(reason));

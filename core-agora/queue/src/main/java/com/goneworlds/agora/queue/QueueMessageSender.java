@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class QueueMessageSender {
     private static final Component QUEUE_PREFIX = Component.text("[Queue]", NamedTextColor.AQUA)
-            .append(Component.space());
+            .appendSpace();
 
     public void sendMessage(@NotNull Player player, @NotNull Component message) {
         player.sendMessage(Component.newline().append(QUEUE_PREFIX.append(message))

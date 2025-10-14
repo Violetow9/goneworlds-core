@@ -29,18 +29,18 @@ public class MessageBorderShrinkListener implements Listener {
 
     @EventHandler
     public void onStart(BorderShrinkStartEvent event) {
-        this.server.sendActionBar(this.borderPrefix.append(Component.space())
+        this.server.sendActionBar(this.borderPrefix.appendSpace()
                 .append(Component.text("The border is", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("shrinking!", NamedTextColor.RED))
         );
     }
 
     @EventHandler
     public void onStop(BorderShrinkStopEvent event) {
-        this.server.sendActionBar(this.borderPrefix.append(Component.space())
+        this.server.sendActionBar(this.borderPrefix.appendSpace()
                 .append(Component.text("The border has", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("stopped shrinking!", NamedTextColor.GREEN))
         );
     }
@@ -49,9 +49,9 @@ public class MessageBorderShrinkListener implements Listener {
     public void onCountdown(BorderShrinkCountdownEvent event) {
         int secondsRemaining = event.getSecondsRemaining();
 
-        Component message = this.borderPrefix.append(Component.space())
+        Component message = this.borderPrefix.appendSpace()
                 .append(Component.text("The border will start to shrink in", NamedTextColor.WHITE))
-                .append(Component.space());
+                .appendSpace();
 
         if (secondsRemaining >= 60) {
             List<Integer> broadcastTimes = List.of(
@@ -67,7 +67,7 @@ public class MessageBorderShrinkListener implements Listener {
                         .append(Component.text(
                                 TimeUnit.SECONDS.toMinutes(secondsRemaining),
                                 NamedTextColor.DARK_AQUA))
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("minutes!", NamedTextColor.WHITE))
                 );
             }
@@ -76,7 +76,7 @@ public class MessageBorderShrinkListener implements Listener {
         if (secondsRemaining == 30 || secondsRemaining == 15 || secondsRemaining <= 5) {
             this.server.sendActionBar(message
                     .append(Component.text(secondsRemaining, NamedTextColor.DARK_AQUA))
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("seconds!", NamedTextColor.WHITE))
             );
         }

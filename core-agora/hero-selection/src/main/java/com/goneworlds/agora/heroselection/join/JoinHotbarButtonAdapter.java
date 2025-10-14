@@ -36,7 +36,7 @@ public class JoinHotbarButtonAdapter implements HotbarButtonAdapter {
         ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
         itemStack.editMeta(itemMeta -> {
             itemMeta.displayName(Component.text("Play", NamedTextColor.GREEN)
-                    .append(Component.space())
+                    .appendSpace()
                     .append(Component.text("(Right Click)", NamedTextColor.GRAY))
             );
             itemMeta.addItemFlags(ItemFlag.values());

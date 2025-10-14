@@ -40,7 +40,7 @@ public class MessageWinListener implements Listener {
         );
         this.server.sendMessage(
                 winningTeam.name()
-                        .append(Component.space())
+                        .appendSpace()
                         .append(Component.text("is the winner !", NamedTextColor.YELLOW))
         );
     }

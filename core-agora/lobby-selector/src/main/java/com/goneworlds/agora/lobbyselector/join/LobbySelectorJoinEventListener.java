@@ -94,9 +94,9 @@ public class LobbySelectorJoinEventListener implements Listener {
                                 case LOBBY_IS_FULL -> player.showTitle(Title.title(
                                         Component.text("ERROR", NamedTextColor.RED, TextDecoration.BOLD),
                                         Component.text("Lobby", NamedTextColor.RED)
-                                                .append(Component.space())
+                                                .appendSpace()
                                                 .append(Component.text(entry.getServerName(), NamedTextColor.GRAY))
-                                                .append(Component.space())
+                                                .appendSpace()
                                                 .append(Component.text("is full!", NamedTextColor.RED)),
                                         Title.Times.times(
                                                 Duration.ofMillis(1),
@@ -106,9 +106,9 @@ public class LobbySelectorJoinEventListener implements Listener {
                                 case LOBBY_NO_LONGER_EXISTS -> player.showTitle(Title.title(
                                         Component.text("ERROR", NamedTextColor.RED, TextDecoration.BOLD),
                                         Component.text("Lobby", NamedTextColor.RED)
-                                                .append(Component.space())
+                                                .appendSpace()
                                                 .append(Component.text(entry.getServerName(), NamedTextColor.GRAY))
-                                                .append(Component.space())
+                                                .appendSpace()
                                                 .append(Component.text("no longer exists!", NamedTextColor.RED)),
                                         Title.Times.times(
                                                 Duration.ofMillis(1),

@@ -6,11 +6,14 @@ import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.GameRule;
 import org.bukkit.World;
 import org.bukkit.plugin.Plugin;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+
+import static net.kyori.adventure.text.Component.text;
 
 /**
  * Created by Violetow9 on 17/01/2025
@@ -40,17 +43,17 @@ public class GracePeriodCountdownTask implements CountdownTask {
 
     @Override
     public void onTick(int tick) {
-        Component message = Component.text("Grace period will end in", NamedTextColor.WHITE)
+        Component message = text("Grace period will end in", NamedTextColor.WHITE)
                 .appendSpace();
 
         if (tick >= 60) {
             int minutesRemaining = (int) TimeUnit.SECONDS.toMinutes(tick);
             if (BROADCAST_MINUTES.contains(minutesRemaining)) {
                 this.plugin.getServer().sendActionBar(
-                        message.append(Component.text(minutesRemaining, NamedTextColor.RED)
+                        message.append(text(minutesRemaining, NamedTextColor.RED)
                                 )
                                 .appendSpace()
-                                .append(Component.text(
+                                .append(text(
                                         "minutes!",
                                         NamedTextColor.WHITE)
                                 )
@@ -61,12 +64,12 @@ public class GracePeriodCountdownTask implements CountdownTask {
 
         if (BROADCAST_SECONDS.contains(tick)) {
             this.plugin.getServer().sendActionBar(
-                    message.append(Component.text(
+                    message.append(text(
                                     tick,
                                     NamedTextColor.RED)
                             )
-                            .append(Component.space())
-                            .append(Component.text("seconds!", NamedTextColor.WHITE))
+                            .appendSpace()
+                            .append(text("seconds!", NamedTextColor.WHITE))
             );
         }
     }
@@ -75,10 +78,10 @@ public class GracePeriodCountdownTask implements CountdownTask {
     public void complete() {
         this.listenerRegistrationService.unregisterListener(this.gracePeriodListener);
         this.plugin.getServer().sendActionBar(
-                Component.text("Grace period has", NamedTextColor.WHITE)
-                        .append(Component.space())
-                        .append(Component.text("ended!", NamedTextColor.RED))
+                text("Grace period has", NamedTextColor.WHITE)
+                        .appendSpace()
+                        .append(text("ended!", NamedTextColor.RED))
         );
-        this.world.setPVP(true);
+        this.world.setGameRule(GameRule.PVP, true);
     }
 }

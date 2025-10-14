@@ -17,9 +17,9 @@ public class KillEliminationMessageBuilder implements EliminationMessageBuilder 
     @Override
     public @NotNull Component createEliminationMessage(@NotNull GamePlayer eliminatedPlayer) {
         return eliminatedPlayer.teamPrefixDisplayName()
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("was killed by", NamedTextColor.WHITE))
-                .append(Component.space())
+                .appendSpace()
                 .append(this.killerPlayer.teamPrefixDisplayName());
     }
 }

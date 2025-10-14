@@ -27,7 +27,7 @@ public class KillerKillEliminationExecutor implements EliminationExecutor {
 
         bukkitKiller.playSound(bukkitKiller, Sound.ENTITY_PLAYER_LEVELUP, 0.2f, 1);
         bukkitKiller.sendActionBar(Component.text("You killed", NamedTextColor.GREEN)
-                .append(Component.space())
+                .appendSpace()
                 .append(this.victim.teamPrefixDisplayName())
         );
     }

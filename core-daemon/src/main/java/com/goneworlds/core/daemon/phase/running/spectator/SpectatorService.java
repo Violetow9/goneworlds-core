@@ -93,7 +93,7 @@ public class SpectatorService {
 
         player.teleportAsync(newTarget.getLocation());
         player.sendMessage(Component.text("You are now spectating", NamedTextColor.WHITE)
-                .append(Component.space())
+                .appendSpace()
                 .append(newTargetGamePlayer.teamPrefixDisplayName())
         );
     }

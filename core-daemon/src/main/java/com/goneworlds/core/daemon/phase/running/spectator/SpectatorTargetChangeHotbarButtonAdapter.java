@@ -29,7 +29,7 @@ public class SpectatorTargetChangeHotbarButtonAdapter implements HotbarButtonAda
         ItemStack itemStack = new ItemStack(Material.CLOCK);
         ItemMeta itemMeta = itemStack.getItemMeta();
         itemMeta.displayName(Component.text("Change target", NamedTextColor.GREEN)
-                .append(Component.space())
+                .appendSpace()
                 .append(Component.text("(Right click)", NamedTextColor.GRAY)));
         itemStack.setItemMeta(itemMeta);
         return itemStack;
