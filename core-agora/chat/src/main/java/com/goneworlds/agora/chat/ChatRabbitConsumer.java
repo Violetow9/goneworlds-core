@@ -4,7 +4,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.lobby.player.ChatMessage;
 import com.google.inject.Inject;
-import com.google.protobuf.InvalidProtocolBufferException;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -26,12 +25,15 @@ public class ChatRabbitConsumer implements RabbitMessageConsumer {
         ChatMessage chatMessage;
         try {
             chatMessage = ChatMessage.parseFrom(message.body());
-        } catch (InvalidProtocolBufferException e) {
+        } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
 
-        Chat chat = new Chat(chatMessage.getLobbyServerId(),
-                UUID.fromString(chatMessage.getPlayerId()),
+        UUID playerId = UUID.fromString(chatMessage.getPlayerId());
+
+        Chat chat = new Chat(
+                chatMessage.getLobbyServerId(),
+                playerId,
                 chatMessage.getPlayerName(),
                 chatMessage.getContent()
         );
