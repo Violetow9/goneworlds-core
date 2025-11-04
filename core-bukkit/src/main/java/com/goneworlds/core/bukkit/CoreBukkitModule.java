@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit;
 
+import com.goneworlds.core.bukkit.chat.ChatModule;
 import com.goneworlds.core.bukkit.command.CommandModule;
 import com.goneworlds.core.bukkit.friend.FriendModule;
 import com.goneworlds.core.bukkit.group.GroupModule;
@@ -38,6 +39,7 @@ public class CoreBukkitModule extends AbstractModule {
         // Bukkit modules
         install(new TaskModule());
         install(new PlayerModule());
+        install(new ChatModule());
         install(new TranslationModule());
         install(new ListenerRegistrationModule());
         install(new ItemModule());

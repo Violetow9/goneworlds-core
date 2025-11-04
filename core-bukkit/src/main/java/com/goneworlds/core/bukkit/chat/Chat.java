@@ -1,8 +1,7 @@
-package com.goneworlds.agora.chat;
+package com.goneworlds.core.bukkit.chat;
 
+import com.goneworlds.core.bukkit.player.PlayerProfile;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.UUID;
 
 /**
  * Created by Violetow9 (Paquito) on 14/05/2024
@@ -10,8 +9,7 @@ import java.util.UUID;
 
 public record Chat(
         @NotNull String serverId,
-        @NotNull UUID playerId,
-        @NotNull String playerName,
+        @NotNull PlayerProfile profile,
         @NotNull String message
 ) {
 }

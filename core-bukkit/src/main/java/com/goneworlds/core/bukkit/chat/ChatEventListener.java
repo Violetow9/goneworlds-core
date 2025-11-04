@@ -1,4 +1,4 @@
-package com.goneworlds.agora.chat;
+package com.goneworlds.core.bukkit.chat;
 
 import com.google.inject.Inject;
 import io.papermc.paper.event.player.AsyncChatEvent;

@@ -1,9 +1,7 @@
-package com.goneworlds.agora.chat;
+package com.goneworlds.core.bukkit.chat;
 
-import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
-import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -15,11 +13,7 @@ public class ChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ChatFormatter.class)
-                .in(Singleton.class);
-
-        bind(ChatStrategy.class)
-                .to(AstraeusChatStrategy.class)
+        bind(ChatBroadcaster.class)
                 .in(Singleton.class);
 
         bind(ChatService.class)
@@ -28,11 +22,6 @@ public class ChatModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(ChatEventListener.class)
-                .in(Singleton.class);
-
-        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("lobby_chat_message")
-                .to(ChatRabbitConsumer.class)
                 .in(Singleton.class);
     }
 }

@@ -1,6 +1,5 @@
 package com.goneworlds.core.agora;
 
-import com.goneworlds.agora.chat.ChatModule;
 import com.goneworlds.agora.common.LobbyName;
 import com.goneworlds.agora.common.global.GlobalPlayerCountModule;
 import com.goneworlds.agora.common.matchfound.MatchFoundModule;
@@ -11,6 +10,7 @@ import com.goneworlds.agora.common.server.LobbyServerModule;
 import com.goneworlds.agora.hero.HeroModule;
 import com.goneworlds.agora.lobbyselector.LobbySelectorModule;
 import com.goneworlds.agora.queue.QueueModule;
+import com.goneworlds.core.agora.chat.AgoraChatModule;
 import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -42,7 +42,7 @@ public class AgoraModule extends AbstractModule {
         install(new HeroModule());
         install(new MatchFoundModule());
         install(new LobbyScoreboardModule());
-        install(new ChatModule());
+        install(new AgoraChatModule());
         install(new GlobalPlayerCountModule());
     }
 

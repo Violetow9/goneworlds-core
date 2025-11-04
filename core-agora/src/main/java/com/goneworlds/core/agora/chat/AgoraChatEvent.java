@@ -1,8 +1,8 @@
-package com.goneworlds.agora.chat;
+package com.goneworlds.core.agora.chat;
 
+import com.goneworlds.core.bukkit.chat.Chat;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
@@ -13,12 +13,10 @@ import org.jetbrains.annotations.NotNull;
 
 @RequiredArgsConstructor
 @Getter
-public class ChatEvent extends Event {
+public class AgoraChatEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
-    private final Player player;
-    private final String playerName;
-    private final String message;
+    private final Chat chat;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

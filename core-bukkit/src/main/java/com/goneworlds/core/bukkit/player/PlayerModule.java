@@ -13,6 +13,17 @@ public class PlayerModule extends AbstractModule {
     protected void configure() {
         install(new PlayerPendingModule());
 
+        bind(PlayerProfileRepository.class)
+                .to(InMemoryPlayerProfileRepository.class)
+                .in(Singleton.class);
+
+        bind(PlayerProfileFetcher.class)
+                .to(AstraeusPlayerProfileFetcher.class)
+                .in(Singleton.class);
+
+        bind(PlayerService.class)
+                .in(Singleton.class);
+
         bind(PlayerAdapter.class)
                 .in(Singleton.class);
     }

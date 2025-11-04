@@ -13,7 +13,6 @@ dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
     api(project(":core-agora:common"))
-    api(project(":core-agora:chat"))
     api(project(":core-agora:lobby-selector"))
     api(project(":core-agora:hero"))
     api(project(":core-agora:hero-selection"))
