@@ -10,8 +10,8 @@ import java.util.List;
  * Created by Violetow9 on 31/01/2025
  */
 
-public interface DropOut {
-    @NotNull WorldPosition getPosition();
-
-    @NotNull List<ItemStack> getContents();
+public record DropOut(
+        @NotNull WorldPosition position,
+        @NotNull List<ItemStack> contents
+) {
 }

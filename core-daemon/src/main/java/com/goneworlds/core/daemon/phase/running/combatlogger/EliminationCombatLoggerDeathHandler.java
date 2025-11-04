@@ -1,9 +1,10 @@
 package com.goneworlds.core.daemon.phase.running.combatlogger;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.running.elimination.*;
+import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
 import com.goneworlds.core.daemon.phase.running.elimination.*;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
@@ -35,7 +36,10 @@ public class EliminationCombatLoggerDeathHandler implements CombatLoggerDeathHan
         this.eliminationService.eliminate(new Elimination(
                 combatLogger.player(),
                 EliminationReason.ENVIRONMENT,
-                new CombatLoggerDropOut(combatLogger),
+                new DropOut(
+                        WorldPosition.fromLocation(combatLogger.entity().getLocation()),
+                        CombatLoggerUtils.getDropContents(combatLogger)
+                ),
                 new MessageEliminationExecutor(
                         this.plugin,
                         combatLogger.player(),
@@ -49,7 +53,10 @@ public class EliminationCombatLoggerDeathHandler implements CombatLoggerDeathHan
         this.eliminationService.eliminate(new Elimination(
                 combatLogger.player(),
                 EliminationReason.PLAYER,
-                new CombatLoggerDropOut(combatLogger),
+                new DropOut(
+                        WorldPosition.fromLocation(combatLogger.entity().getLocation()),
+                        CombatLoggerUtils.getDropContents(combatLogger)
+                ),
                 new CompositeEliminationExecutor(List.of(
                         new MessageEliminationExecutor(
                                 this.plugin,

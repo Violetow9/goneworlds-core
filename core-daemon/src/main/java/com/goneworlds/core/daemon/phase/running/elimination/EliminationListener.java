@@ -1,12 +1,13 @@
 package com.goneworlds.core.daemon.phase.running.elimination;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.running.dropout.PlayerDropOut;
+import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
 import com.goneworlds.core.daemon.phase.running.spectator.SpectatorService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.GamePlayerService;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
+import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -17,6 +18,7 @@ import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -72,12 +74,15 @@ public class EliminationListener implements Listener {
         event.setCancelled(true);
         LOGGER.info("Player {} died", victim.getName());
 
-        @SuppressWarnings("UnstableApiUsage") Entity causingEntity = event.getDamageSource().getCausingEntity();
+        Entity causingEntity = event.getDamageSource().getCausingEntity();
         if (!(causingEntity instanceof Player killer)) {
             this.eliminationService.eliminate(new Elimination(
                     victimGamePlayer,
                     EliminationReason.ENVIRONMENT,
-                    new PlayerDropOut(victim),
+                    new DropOut(
+                            WorldPosition.fromLocation(victim.getLocation()),
+                            Arrays.asList(victim.getInventory().getContents())
+                    ),
                     new CompositeEliminationExecutor(List.of(
                             new MessageEliminationExecutor(
                                     this.plugin,
@@ -103,7 +108,10 @@ public class EliminationListener implements Listener {
         this.eliminationService.eliminate(new Elimination(
                 victimGamePlayer,
                 EliminationReason.PLAYER,
-                new PlayerDropOut(victim),
+                new DropOut(
+                        WorldPosition.fromLocation(victim.getLocation()),
+                        Arrays.asList(victim.getInventory().getContents())
+                ),
                 new CompositeEliminationExecutor(List.of(
                         new MessageEliminationExecutor(
                                 this.plugin,

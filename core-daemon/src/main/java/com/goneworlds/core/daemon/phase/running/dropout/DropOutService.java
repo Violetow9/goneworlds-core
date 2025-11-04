@@ -22,13 +22,13 @@ public class DropOutService {
             @NotNull DropOut dropOut,
             @NotNull DropOutFilter dropOutFilter
     ) {
-        for (ItemStack content : dropOut.getContents()) {
+        for (ItemStack content : dropOut.contents()) {
             if (content == null) {
                 continue;
             }
             if (dropOutFilter.shouldDropOut(content)) {
                 this.world.dropItemNaturally(
-                        dropOut.getPosition().toLocation(this.world),
+                        dropOut.position().toLocation(this.world),
                         content
                 );
             }

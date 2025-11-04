@@ -1,7 +1,8 @@
 package com.goneworlds.core.daemon.phase.running.combatlogger;
 
+import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
 import com.goneworlds.core.daemon.phase.running.elimination.*;
-import com.goneworlds.core.daemon.phase.running.elimination.*;
+import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
@@ -28,7 +29,10 @@ public class EliminationCombatLoggerExpireHandler implements CombatLoggerExpireH
         this.eliminationService.eliminate(new Elimination(
                 combatLogger.player(),
                 EliminationReason.DISCONNECT,
-                new CombatLoggerDropOut(combatLogger),
+                new DropOut(
+                        WorldPosition.fromLocation(combatLogger.entity().getLocation()),
+                        CombatLoggerUtils.getDropContents(combatLogger)
+                ),
                 new MessageEliminationExecutor(
                         this.plugin,
                         combatLogger.player(),
