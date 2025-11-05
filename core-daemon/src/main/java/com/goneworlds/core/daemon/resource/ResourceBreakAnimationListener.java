@@ -7,8 +7,6 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerAnimationType;
 
@@ -21,15 +19,16 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 
 public class ResourceBreakAnimationListener implements Listener {
-    private final ResourceBreakAnimationSender resourceBreakAnimationSender;
+    private final ResourceBreakAnimationService resourceBreakAnimationService;
 
     private final Map<Location, ResourceBreakAnimationTask> tasks = new ConcurrentHashMap<>();
 
     @Inject
-    public ResourceBreakAnimationListener(ResourceBreakAnimationSender resourceBreakAnimationSender) {
-        this.resourceBreakAnimationSender = resourceBreakAnimationSender;
+    public ResourceBreakAnimationListener(ResourceBreakAnimationService resourceBreakAnimationService) {
+        this.resourceBreakAnimationService = resourceBreakAnimationService;
     }
 
+    /*
     @EventHandler(ignoreCancelled = true)
     public void onDamage(BlockDamageEvent event) {
         Player player = event.getPlayer();
@@ -55,6 +54,8 @@ public class ResourceBreakAnimationListener implements Listener {
         }
     }
 
+     */
+
     @EventHandler
     public void onMine(PlayerAnimationEvent e) {
         UUID uuid = e.getPlayer().getUniqueId();
@@ -69,16 +70,16 @@ public class ResourceBreakAnimationListener implements Listener {
         if (block == null || block.getType().isAir()) {
             return;
         }
-        miningManager.updateAndNextPhase(player); // update the mining phase.
+        this.resourceBreakAnimationService.updateAndNextPhase(player); // update the mining phase.
 
         // send the block stage before updating mining. This will attempt to prevent placing blocks making destruction animations.
-        int blockStage = miningManager.getBlockStage(block.getLocation());
-        miningManager.sendBlockDamage(player, block.getLocation(), blockStage); // send the block damage packet
+        int blockStage = this.resourceBreakAnimationService.getBlockStage(block.getLocation());
+        this.resourceBreakAnimationService.sendBlockDamage(player, block.getLocation(), blockStage); // send the block damage packet
         blockStage = ((blockStage + 1) % 10); // increment the block stage, if it's already 10, set it back to 0.
-        miningManager.setBlockStage(block.getLocation(), blockStage);
+        this.resourceBreakAnimationService.setBlockStage(block.getLocation(), blockStage);
 
         if (blockStage == 0) {
-            miningManager.removeBlockStage(block.getLocation()); // remove the block stage
+            this.resourceBreakAnimationService.removeBlockStage(block.getLocation()); // remove the block stage
             block.breakNaturally(player.getInventory().getItemInMainHand()); // break the block
         }
     }

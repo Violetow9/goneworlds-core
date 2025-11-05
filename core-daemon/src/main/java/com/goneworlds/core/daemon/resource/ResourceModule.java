@@ -40,6 +40,8 @@ public class ResourceModule extends AbstractModule {
                 .in(Singleton.class);
         bind(ResourceDropService.class)
                 .in(Singleton.class);
+        bind(ResourceBreakAnimationService.class)
+                .in(Singleton.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
                 binder(),
