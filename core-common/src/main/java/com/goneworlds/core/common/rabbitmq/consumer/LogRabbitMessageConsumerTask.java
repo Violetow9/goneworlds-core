@@ -24,7 +24,11 @@ public class LogRabbitMessageConsumerTask implements PostLoadTask {
     @Override
     public void run() {
         this.handlerMap.forEach((route, rabbitMessageConsumer) ->
-                LOGGER.info("Rabbit message consumer for route: {} bind to {}", route, rabbitMessageConsumer.getClass().getSimpleName())
+                LOGGER.info(
+                        "Rabbit message consumer for route: {} bind to {}",
+                        route,
+                        rabbitMessageConsumer.getClass().getSimpleName()
+                )
         );
     }
 }
