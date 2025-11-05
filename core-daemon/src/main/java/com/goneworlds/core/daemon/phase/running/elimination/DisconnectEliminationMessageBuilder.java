@@ -5,6 +5,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 3/19/25
  */
@@ -15,6 +17,6 @@ public class DisconnectEliminationMessageBuilder implements EliminationMessageBu
     public @NotNull Component createEliminationMessage(@NotNull GamePlayer gamePlayer) {
         return gamePlayer.teamPrefixDisplayName()
                 .appendSpace()
-                .append(Component.text("died (Disconnected)", NamedTextColor.WHITE));
+                .append(text("died (Disconnected)", NamedTextColor.WHITE));
     }
 }
