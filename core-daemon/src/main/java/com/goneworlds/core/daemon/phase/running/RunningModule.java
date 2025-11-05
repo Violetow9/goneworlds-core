@@ -2,8 +2,8 @@ package com.goneworlds.core.daemon.phase.running;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
+import com.goneworlds.core.daemon.border.BorderModule;
 import com.goneworlds.core.daemon.phase.*;
-import com.goneworlds.core.daemon.phase.running.border.BorderModule;
 import com.goneworlds.core.daemon.phase.running.combatlogger.CombatLoggerModule;
 import com.goneworlds.core.daemon.phase.running.dropout.DropOutModule;
 import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedModule;

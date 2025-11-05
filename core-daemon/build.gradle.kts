@@ -6,7 +6,6 @@ dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
     api(project(":core-bukkit"))
-
     compileOnly(rootProject.libs.protocolib)
 }
 

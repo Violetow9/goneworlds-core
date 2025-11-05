@@ -44,15 +44,12 @@ subprojects {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)
 
-        //runtimeOnly("io.grpc:grpc-netty-shaded:1.57.0")
-        runtimeOnly(rootProject.libs.logback)
-
-        testImplementation(rootProject.libs.junit.jupiter.api)
-
         testCompileOnly(rootProject.libs.lombok)
         testAnnotationProcessor(rootProject.libs.lombok)
 
-        testRuntimeOnly(rootProject.libs.junit.jupiter.engine)
+        testImplementation(platform("org.junit:junit-bom:6.0.1"))
+        testImplementation("org.junit.jupiter:junit-jupiter")
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     }
 
     java {

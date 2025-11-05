@@ -3,11 +3,10 @@
 # General dependencies
 guava = "33.0.0-jre"
 gson = "2.11.0"
-junit-jupiter = "5.11.3"
+junit-jupiter = "6.0.1"
 jetbrains-annotations = "23.0.0"
 lombok = "1.18.32"
 slf4j = "2.0.9"
-logback = "1.4.11"
 guice = "7.0.0"
 caffeine = "3.1.8"
 amqp-client = "5.20.0"
@@ -31,7 +30,6 @@ guava = { module = "com.google.guava:guava", version.ref = "guava" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit-jupiter" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit-jupiter" }
-logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 slf4j = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
