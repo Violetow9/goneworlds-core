@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.revive.area;
 
-import com.goneworlds.core.daemon.phase.running.revive.area.scan.ReviveAreaScanResult;
-import com.goneworlds.core.daemon.phase.running.revive.area.scan.ReviveAreaScanner;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;

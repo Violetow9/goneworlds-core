@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.elimination;
 
-import com.goneworlds.core.daemon.phase.running.spectator.SpectatorService;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.spectator.SpectatorService;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 

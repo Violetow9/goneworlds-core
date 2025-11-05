@@ -5,7 +5,7 @@ import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveAreaConfig;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaConfig;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;

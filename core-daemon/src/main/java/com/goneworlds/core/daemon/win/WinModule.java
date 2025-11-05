@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.win;
 
+import com.goneworlds.core.daemon.elimination.EliminationObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.phase.running.elimination.EliminationObserver;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;

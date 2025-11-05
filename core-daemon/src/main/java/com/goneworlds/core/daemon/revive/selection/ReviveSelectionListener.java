@@ -1,9 +1,9 @@
 package com.goneworlds.core.daemon.revive.selection;
 
-import com.goneworlds.core.daemon.phase.running.revive.AtomicReviveProgression;
-import com.goneworlds.core.daemon.phase.running.revive.ReviveEntry;
-import com.goneworlds.core.daemon.phase.running.revive.ReviveEntryRepository;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.AtomicReviveProgression;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
+import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
 import com.google.inject.Inject;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

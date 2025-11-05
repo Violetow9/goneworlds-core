@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.combatlogger;
 
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.GamePlayerService;
 import com.google.inject.Inject;

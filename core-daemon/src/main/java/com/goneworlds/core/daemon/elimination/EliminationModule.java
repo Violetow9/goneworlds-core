@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.elimination;
 
+import com.goneworlds.core.daemon.eliminated.EliminatedRepository;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedRepository;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;

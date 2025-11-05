@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.eliminated;
 
-import com.goneworlds.core.daemon.phase.running.elimination.EliminationReason;
+import com.goneworlds.core.daemon.elimination.EliminationReason;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;

@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.eligibility;
 
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;

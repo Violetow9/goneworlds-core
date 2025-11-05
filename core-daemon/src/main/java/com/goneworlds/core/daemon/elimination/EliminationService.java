@@ -1,10 +1,10 @@
 package com.goneworlds.core.daemon.elimination;
 
-import com.goneworlds.core.daemon.phase.running.dropout.CompositeDropOutFilter;
-import com.goneworlds.core.daemon.phase.running.dropout.DropOutService;
-import com.goneworlds.core.daemon.phase.running.dropout.PickaxeDropOutFilter;
-import com.goneworlds.core.daemon.phase.running.eliminated.Eliminated;
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.dropout.CompositeDropOutFilter;
+import com.goneworlds.core.daemon.dropout.DropOutService;
+import com.goneworlds.core.daemon.dropout.PickaxeDropOutFilter;
+import com.goneworlds.core.daemon.eliminated.Eliminated;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.google.inject.Inject;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;

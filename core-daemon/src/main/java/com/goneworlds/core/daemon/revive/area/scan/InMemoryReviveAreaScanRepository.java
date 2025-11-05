@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveArea;
+import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 

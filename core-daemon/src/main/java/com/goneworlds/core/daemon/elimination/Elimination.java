@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.elimination;
 
-import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
+import com.goneworlds.core.daemon.dropout.DropOut;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import org.jetbrains.annotations.NotNull;
 

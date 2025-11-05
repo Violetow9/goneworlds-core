@@ -1,12 +1,12 @@
 package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.running.revive.area.scan.ReviveAreaScanResult;
-import com.goneworlds.core.daemon.phase.running.revive.area.scan.ReviveAreaScanner;
-import com.goneworlds.core.daemon.phase.running.revive.eligibility.ReviveEligibilityChecker;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.position.GamePlayerPosition;
 import com.goneworlds.core.daemon.player.position.GamePlayerPositionProvider;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
+import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.slf4j.Logger;

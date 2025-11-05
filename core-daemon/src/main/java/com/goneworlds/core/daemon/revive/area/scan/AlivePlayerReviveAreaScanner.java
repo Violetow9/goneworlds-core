@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 

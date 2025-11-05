@@ -1,10 +1,10 @@
 package com.goneworlds.core.daemon.elimination;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
-import com.goneworlds.core.daemon.phase.running.spectator.SpectatorService;
+import com.goneworlds.core.daemon.dropout.DropOut;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.GamePlayerService;
+import com.goneworlds.core.daemon.spectator.SpectatorService;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.world.WorldPosition;

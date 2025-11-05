@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.revive.display;
 
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveArea;
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveAreaEnterObserver;
+import com.goneworlds.core.daemon.revive.area.ReviveArea;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaEnterObserver;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 

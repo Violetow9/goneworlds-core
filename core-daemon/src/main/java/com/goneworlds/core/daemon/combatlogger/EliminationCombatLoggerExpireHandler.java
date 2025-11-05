@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.combatlogger;
 
-import com.goneworlds.core.daemon.phase.running.dropout.DropOut;
+import com.goneworlds.core.daemon.dropout.DropOut;
+import com.goneworlds.core.daemon.elimination.*;
 import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import org.bukkit.plugin.Plugin;

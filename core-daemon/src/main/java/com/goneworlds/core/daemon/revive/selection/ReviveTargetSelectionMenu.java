@@ -1,8 +1,8 @@
 package com.goneworlds.core.daemon.revive.selection;
 
 import com.goneworlds.core.bukkit.api.menu.*;
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveArea;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

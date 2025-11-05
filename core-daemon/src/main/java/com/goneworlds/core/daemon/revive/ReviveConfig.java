@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive;
 
-import com.goneworlds.core.daemon.phase.running.revive.area.ReviveAreaConfig;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaConfig;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
