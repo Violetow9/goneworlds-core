@@ -17,7 +17,7 @@ proto = "3.3.80"
 # Spigot-specific dependencies
 fastboard = "2.1.5"
 mythic-mobs = "5.6.1"
-protocolib = "5.3.0"
+protocolib = "5.4.0"
 paperspigot = "1.21.9-R0.1-SNAPSHOT"
 
 # Velocity-specific dependencies
@@ -43,7 +43,7 @@ proto = { module = "com.goneworlds:proto", version.ref = "proto" }
 # Spigot-specific dependencies
 fastboard = { module = "fr.mrmicky:fastboard", version.ref = "fastboard" }
 mythic-mobs = { module = "io.lumine:Mythic-Dist", version.ref = "mythic-mobs" }
-protocolib = { module = "com.comphenix.protocol:ProtocolLib", version.ref = "protocolib" }
+protocolib = { module = "net.dmulloy2:ProtocolLib", version.ref = "protocolib" }
 
 # Velocity-specific dependencies
 velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity-api" }

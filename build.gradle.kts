@@ -16,9 +16,6 @@ subprojects {
     repositories {
         mavenCentral()
 
-        // ProtocolLib
-        maven(url = "https://repo.dmulloy2.net/repository/public/")
-
         maven("https://git.goneworlds.dev/api/packages/zen/maven") {
             credentials(HttpHeaderCredentials::class) {
                 name = "Authorization"
