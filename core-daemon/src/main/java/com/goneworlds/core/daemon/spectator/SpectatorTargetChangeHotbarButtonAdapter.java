@@ -3,14 +3,14 @@ package com.goneworlds.core.daemon.spectator;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonClickContext;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import static net.kyori.adventure.text.Component.text;
 
 /**
  * Created by Violetow9 on 1/28/25
@@ -27,11 +27,10 @@ public class SpectatorTargetChangeHotbarButtonAdapter implements HotbarButtonAda
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.CLOCK);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text("Change target", NamedTextColor.GREEN)
-                .appendSpace()
-                .append(Component.text("(Right click)", NamedTextColor.GRAY)));
-        itemStack.setItemMeta(itemMeta);
+        itemStack.editMeta(itemMeta -> itemMeta
+                .customName(text("Change target", NamedTextColor.GREEN)
+                        .appendSpace()
+                        .append(text("(Right click)", NamedTextColor.GRAY))));
         return itemStack;
     }
 
