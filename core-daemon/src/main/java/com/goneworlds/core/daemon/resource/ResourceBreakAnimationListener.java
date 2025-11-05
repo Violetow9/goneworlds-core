@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.resource;
 
 import com.google.inject.Inject;
+import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -8,8 +9,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.event.player.PlayerAnimationEvent;
+import org.bukkit.event.player.PlayerAnimationType;
 
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -48,6 +52,34 @@ public class ResourceBreakAnimationListener implements Listener {
         ResourceBreakAnimationTask task = this.tasks.remove(key);
         if (task != null) {
             task.cancel();
+        }
+    }
+
+    @EventHandler
+    public void onMine(PlayerAnimationEvent e) {
+        UUID uuid = e.getPlayer().getUniqueId();
+        Player player = e.getPlayer();
+        if (!e.getAnimationType().equals(PlayerAnimationType.ARM_SWING)) {
+            return;
+        }
+
+        // get the block the player is looking at.
+        // you may notice that 3 sometimes isn't enough, you might want to increase this to 4.
+        Block block = player.getTargetBlockExact(3, FluidCollisionMode.NEVER);
+        if (block == null || block.getType().isAir()) {
+            return;
+        }
+        miningManager.updateAndNextPhase(player); // update the mining phase.
+
+        // send the block stage before updating mining. This will attempt to prevent placing blocks making destruction animations.
+        int blockStage = miningManager.getBlockStage(block.getLocation());
+        miningManager.sendBlockDamage(player, block.getLocation(), blockStage); // send the block damage packet
+        blockStage = ((blockStage + 1) % 10); // increment the block stage, if it's already 10, set it back to 0.
+        miningManager.setBlockStage(block.getLocation(), blockStage);
+
+        if (blockStage == 0) {
+            miningManager.removeBlockStage(block.getLocation()); // remove the block stage
+            block.breakNaturally(player.getInventory().getItemInMainHand()); // break the block
         }
     }
 }

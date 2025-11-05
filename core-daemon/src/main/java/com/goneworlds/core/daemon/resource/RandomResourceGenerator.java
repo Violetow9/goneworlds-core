@@ -18,8 +18,10 @@ public class RandomResourceGenerator implements ResourceGenerator {
     private final ResourcePercentageAssigner resourcePercentageAssigner;
 
     @Inject
-    public RandomResourceGenerator(Random random,
-                                   ResourcePercentageAssigner resourcePercentageAssigner) {
+    public RandomResourceGenerator(
+            Random random,
+            ResourcePercentageAssigner resourcePercentageAssigner
+    ) {
         this.random = random;
         this.resourcePercentageAssigner = resourcePercentageAssigner;
     }
@@ -33,7 +35,7 @@ public class RandomResourceGenerator implements ResourceGenerator {
             List<ResourcePosition> positions = new ArrayList<>(cityResource.positions());
             Collections.shuffle(positions, this.random);
 
-            LOGGER.info("Assigning {} resources for city {}", positions.size(), name);
+            LOGGER.debug("Assigning {} resources for city {}", positions.size(), name);
 
             Map<ResourcePosition, ResourceType> assignedResources = this.resourcePercentageAssigner.assignPercentage(positions, config.percentages());
             assignedResources.forEach((resourcePosition, type) -> LOGGER.info("Assigned resource {} at position {}", type, resourcePosition));
@@ -44,7 +46,7 @@ public class RandomResourceGenerator implements ResourceGenerator {
         List<ResourcePosition> globalResources = new ArrayList<>(config.globalResources());
         Collections.shuffle(globalResources, this.random);
 
-        LOGGER.info("Assigning {} global resources", globalResources.size());
+        LOGGER.debug("Assigning {} global resources", globalResources.size());
 
         Map<ResourcePosition, ResourceType> assignedGlobalResources = this.resourcePercentageAssigner.assignPercentage(globalResources, config.percentages());
         assignedGlobalResources.forEach((resourcePosition, type) -> LOGGER.info("Assigned resource {} at position {}", type, resourcePosition));

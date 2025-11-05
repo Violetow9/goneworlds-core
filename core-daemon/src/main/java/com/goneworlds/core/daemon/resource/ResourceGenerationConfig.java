@@ -9,7 +9,6 @@ import java.util.List;
  */
 
 public record ResourceGenerationConfig(
-        @NotNull String worldName,
         @NotNull List<ResourcePercentageConfig> percentages,
         @NotNull List<ResourceCityConfig> cityResources,
         @NotNull List<ResourcePosition> globalResources

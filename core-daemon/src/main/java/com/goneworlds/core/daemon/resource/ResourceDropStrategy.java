@@ -9,5 +9,8 @@ import java.util.Set;
  */
 
 public interface ResourceDropStrategy {
-    @NotNull ResourceDropOutput dropResources(@NotNull ResourceType resourceType, @NotNull Set<ResourceDrop> resourceDrops);
+    @NotNull ResourceDropOutput dropResources(
+            @NotNull ResourceType resourceType,
+            @NotNull Set<ResourceDrop> resourceDrops
+    );
 }

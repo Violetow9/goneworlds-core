@@ -120,8 +120,16 @@ public class ResourceDropListener implements Listener {
 
         event.setExpToDrop(0);
         event.setDropItems(false);
-        this.resourceDropService.handleDropResource(block.getLocation(), resourceType);
-        event.getPlayer().playSound(block.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.5f, 1.0f);
+        this.resourceDropService.handleDropResource(
+                block.getLocation(),
+                resourceType
+        );
+        event.getPlayer().playSound(
+                block.getLocation(),
+                Sound.ENTITY_EXPERIENCE_ORB_PICKUP,
+                0.5f,
+                1.0f
+        );
     }
 
     @EventHandler
@@ -132,6 +140,7 @@ public class ResourceDropListener implements Listener {
 
         ResourcePosition resourcePosition = this.resourcePositionMapper.fromLocation(block.getLocation());
         ResourceType resourceType = this.resourceGeneration.resources().get(resourcePosition);
+        
         if (resourceType == null || !this.resourceDropService.isDropableResource(block.getType())) {
             this.miningBlocks.remove(playerId);
             this.miningProgress.remove(playerId);

@@ -9,6 +9,6 @@ import org.jetbrains.annotations.NotNull;
 
 public record ResourceDrop(
         @NotNull ItemStack itemStack,
-        ResourceDropRate dropRate
+        @NotNull ResourceDropRate dropRate
 ) {
 }

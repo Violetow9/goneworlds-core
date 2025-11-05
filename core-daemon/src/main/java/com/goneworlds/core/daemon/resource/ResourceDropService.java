@@ -32,7 +32,10 @@ public class ResourceDropService {
     }
 
     public boolean isDropableResource(@NotNull Material material) {
-        return this.resourceDropRepository.getAll().stream().anyMatch(entry -> entry.getKey().getMaterial() == material);
+        return this.resourceDropRepository.getAll().stream()
+                .anyMatch(entry ->
+                        entry.getKey().getMaterial() == material
+                );
     }
 
     public void handleDropResource(@NotNull Location location, @NotNull ResourceType resourceType) {

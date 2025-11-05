@@ -18,7 +18,10 @@ public class RandomResourceDropStrategy implements ResourceDropStrategy {
     private final Random random;
 
     @Override
-    public @NotNull ResourceDropOutput dropResources(@NotNull ResourceType resourceType, @NotNull Set<ResourceDrop> resourceDrops) {
+    public @NotNull ResourceDropOutput dropResources(
+            @NotNull ResourceType resourceType,
+            @NotNull Set<ResourceDrop> resourceDrops
+    ) {
         Map<ItemStack, Integer> output = new HashMap<>();
 
         for (ResourceDrop drop : resourceDrops) {
