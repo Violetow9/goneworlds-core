@@ -1,16 +1,15 @@
 package com.goneworlds.core.agora;
 
-import com.goneworlds.agora.common.LobbyName;
-import com.goneworlds.agora.common.global.GlobalPlayerCountModule;
-import com.goneworlds.agora.common.matchfound.MatchFoundModule;
-import com.goneworlds.agora.common.player.LobbyPlayerModule;
-import com.goneworlds.agora.common.rabbit.LobbyRabbitModule;
-import com.goneworlds.agora.common.scoreboard.LobbyScoreboardModule;
-import com.goneworlds.agora.common.server.LobbyServerModule;
-import com.goneworlds.agora.hero.HeroModule;
-import com.goneworlds.agora.lobbyselector.LobbySelectorModule;
-import com.goneworlds.agora.queue.QueueModule;
 import com.goneworlds.core.agora.chat.AgoraChatModule;
+import com.goneworlds.core.agora.global.GlobalPlayerCountModule;
+import com.goneworlds.core.agora.hero.HeroModule;
+import com.goneworlds.core.agora.lobbyselector.LobbySelectorModule;
+import com.goneworlds.core.agora.matchfound.MatchFoundModule;
+import com.goneworlds.core.agora.player.LobbyPlayerModule;
+import com.goneworlds.core.agora.queue.QueueModule;
+import com.goneworlds.core.agora.rabbit.LobbyRabbitModule;
+import com.goneworlds.core.agora.scoreboard.LobbyScoreboardModule;
+import com.goneworlds.core.agora.server.LobbyServerModule;
 import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;

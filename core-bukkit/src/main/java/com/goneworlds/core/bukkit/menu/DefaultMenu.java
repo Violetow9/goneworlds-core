@@ -1,7 +1,5 @@
 package com.goneworlds.core.bukkit.menu;
 
-import com.goneworlds.core.bukkit.api.menu.Menu;
-import com.goneworlds.core.bukkit.api.menu.MenuButton;
 import com.google.common.base.Preconditions;
 import org.jetbrains.annotations.NotNull;
 

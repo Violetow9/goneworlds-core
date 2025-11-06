@@ -6,6 +6,5 @@ dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
     api(project(":core-common"))
-    api(project(":core-bukkit-api"))
     api(rootProject.libs.fastboard)
 }

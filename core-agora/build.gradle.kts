@@ -2,21 +2,9 @@ plugins {
     id("io.papermc.paperweight.userdev")
 }
 
-allprojects {
-    dependencies {
-        implementation(project(":core-bukkit-api"))
-        api(project(":core-bukkit"))
-    }
-}
-
 dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
-
-    api(project(":core-agora:common"))
-    api(project(":core-agora:lobby-selector"))
-    api(project(":core-agora:hero"))
-    api(project(":core-agora:hero-selection"))
-    api(project(":core-agora:queue"))
+    api(project(":core-bukkit"))
 }
 
 tasks.shadowJar {

@@ -1,8 +1,5 @@
 package com.goneworlds.core.bukkit.menu;
 
-import com.goneworlds.core.bukkit.api.menu.Menu;
-import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;

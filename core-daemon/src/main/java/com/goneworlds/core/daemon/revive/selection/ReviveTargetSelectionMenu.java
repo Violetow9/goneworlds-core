@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.selection;
 
-import com.goneworlds.core.bukkit.api.menu.*;
+import com.goneworlds.core.bukkit.menu.*;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import lombok.RequiredArgsConstructor;
