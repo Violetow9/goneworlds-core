@@ -1,8 +1,11 @@
 package com.goneworlds.core.bukkit.player;
 
+import com.goneworlds.proto.player.PlayerServiceGrpc;
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
+import io.grpc.Channel;
 import org.bukkit.event.Listener;
 
 /**
@@ -33,5 +36,13 @@ public class PlayerModule extends AbstractModule {
                 .addBinding()
                 .to(PlayerEventListener.class)
                 .in(Singleton.class);
+    }
+
+    @Provides
+    @Singleton
+    public PlayerServiceGrpc.PlayerServiceBlockingStub providePlayerServiceBlockingStub(
+            Channel channel
+    ) {
+        return PlayerServiceGrpc.newBlockingStub(channel);
     }
 }
