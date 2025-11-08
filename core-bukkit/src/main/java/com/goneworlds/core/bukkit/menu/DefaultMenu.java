@@ -56,22 +56,40 @@ public record DefaultMenu(
 
     @Override
     public void fill(@NotNull MenuButton button) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            if (!this.view.contains(slot)) {
+                set(slot, button);
+            }
+        }
     }
 
     @Override
     public void fillEmpty(@NotNull MenuButton button) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            if (!this.view.contains(slot)) {
+                set(slot, button);
+            }
+        }
     }
 
     @Override
     public void fillRow(int row, @NotNull MenuButton button) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotRow = this.slotConverter.convertToRow(slot);
+            if (slotRow == row) {
+                set(slot, button);
+            }
+        }
     }
 
     @Override
     public void fillColumn(int column, @NotNull MenuButton button) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotColumn = this.slotConverter.convertToColumn(slot);
+            if (slotColumn == column) {
+                set(slot, button);
+            }
+        }
     }
 
     @Override
@@ -173,7 +191,26 @@ public record DefaultMenu(
 
     @Override
     public void fillOutline(int from, int to, @NotNull MenuButton button) {
-
+        for (int row = from; row <= to; row++) {
+            int slotLeft = this.slotConverter.convertToSlot(row, from);
+            int slotRight = this.slotConverter.convertToSlot(row, to);
+            if (!this.view.contains(slotLeft)) {
+                set(slotLeft, button);
+            }
+            if (!this.view.contains(slotRight)) {
+                set(slotRight, button);
+            }
+        }
+        for (int column = from; column <= to; column++) {
+            int slotTop = this.slotConverter.convertToSlot(from, column);
+            int slotBottom = this.slotConverter.convertToSlot(to, column);
+            if (!this.view.contains(slotTop)) {
+                set(slotTop, button);
+            }
+            if (!this.view.contains(slotBottom)) {
+                set(slotBottom, button);
+            }
+        }
     }
 
     @Override
@@ -184,32 +221,63 @@ public record DefaultMenu(
 
     @Override
     public void removeRow(int row) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotRow = this.slotConverter.convertToRow(slot);
+            if (slotRow == row) {
+                remove(slot);
+            }
+        }
     }
 
     @Override
     public void removeColumn(int column) {
-
+        for (int slot = 0; slot < this.size; slot++) {
+            int slotColumn = this.slotConverter.convertToColumn(slot);
+            if (slotColumn == column) {
+                remove(slot);
+            }
+        }
     }
 
     @Override
     public void removeAll() {
-
+        clear();
     }
 
     @Override
     public void removeBorder() {
-
+        for (int row = 0; row < this.rows; row++) {
+            remove(row, 0);
+            remove(row, this.columns - 1);
+        }
+        for (int column = 0; column < this.columns; column++) {
+            remove(0, column);
+            remove(this.rows - 1, column);
+        }
     }
 
     @Override
     public void removeOutline(int from, int to) {
-
+        for (int row = from; row <= to; row++) {
+            remove(row, from);
+            remove(row, to);
+        }
+        for (int column = from; column <= to; column++) {
+            remove(from, column);
+            remove(to, column);
+        }
     }
 
     @Override
     public void removeBorder(int startRow, int startColumn, int endRow, int endColumn) {
-
+        for (int row = startRow; row <= endRow; row++) {
+            remove(row, startColumn);
+            remove(row, endColumn);
+        }
+        for (int column = startColumn; column <= endColumn; column++) {
+            remove(startRow, column);
+            remove(endRow, column);
+        }
     }
 
     @Override
