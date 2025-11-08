@@ -1,0 +1,18 @@
+meta {
+  name: DeleteAllLobbies
+  type: grpc
+  seq: 1
+}
+
+grpc {
+  url: {{HOST}}
+  body: grpc
+  auth: inherit
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {}
+  '''
+}
