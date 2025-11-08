@@ -3,7 +3,7 @@ package com.goneworlds.core.agora.heroselection;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuOpenHandler;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -17,10 +17,18 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 08/01/2025
  */
 
-@RequiredArgsConstructor
 public class HeroSelectionMenuOpenHandler implements MenuOpenHandler {
     private final HeroSelectionFiller heroSelectionFiller;
     private final HeroSelection heroSelection;
+
+    @Inject
+    public HeroSelectionMenuOpenHandler(
+            HeroSelectionFiller heroSelectionFiller,
+            HeroSelection heroSelection
+    ) {
+        this.heroSelectionFiller = heroSelectionFiller;
+        this.heroSelection = heroSelection;
+    }
 
     @Override
     public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
