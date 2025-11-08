@@ -31,9 +31,7 @@ public class LobbySelectorModule extends AbstractModule {
                 .to(InMemoryLobbySelectorRepository.class)
                 .in(Singleton.class);
 
-        bind(LobbySelectorMenuOpenHandler.class)
-                .in(Singleton.class);
-        bind(LobbySelectorMenuTitleProvider.class)
+        bind(LobbySelectorMenuAdapter.class)
                 .in(Singleton.class);
 
         bind(LobbySelectorHotbarButtonAdapter.class)
@@ -61,13 +59,10 @@ public class LobbySelectorModule extends AbstractModule {
     @Provides
     @Singleton
     @LobbySelectorBinding
-    public MenuAdapter provideMenuAdapter(
-            LobbySelectorMenuTitleProvider titleProvider,
-            LobbySelectorMenuOpenHandler openHandler
-    ) {
+    public MenuAdapter provideMenuAdapter(LobbySelectorMenuAdapter lobbySelectorMenuAdapter) {
         return MenuAdapter.of(
-                titleProvider,
-                openHandler,
+                lobbySelectorMenuAdapter,
+                lobbySelectorMenuAdapter,
                 player -> {
                 }
         );

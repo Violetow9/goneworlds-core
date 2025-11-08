@@ -18,17 +18,19 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
-public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleProvider {
+public class LobbySelectorMenuAdapter implements MenuOpenHandler, MenuTitleProvider {
     private final PluginManager pluginManager;
     private final String serverId;
     private final LobbySelectorRepository lobbySelectorRepository;
 
     @Inject
-    public LobbySelectorMenuOpenHandler(
+    public LobbySelectorMenuAdapter(
             PluginManager pluginManager,
             @ServerId String serverId,
             LobbySelectorRepository lobbySelectorRepository
@@ -40,7 +42,7 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
 
     @Override
     public @NotNull Component getTitle(@NotNull Player player) {
-        return Component.text("Lobby Selector", NamedTextColor.AQUA);
+        return text("Lobby Selector", NamedTextColor.AQUA);
     }
 
     @Override
@@ -50,7 +52,7 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
         menu.fillRow(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
             ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Component.text(" ", NamedTextColor.WHITE));
+            itemMeta.displayName(text(" ", NamedTextColor.WHITE));
             itemStack.setItemMeta(itemMeta);
             return itemStack;
         }));
@@ -58,7 +60,7 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
         menu.set(0, MenuButton.of(() -> {
             ItemStack itemStack = new ItemStack(Material.PAPER);
             ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Component.text("Refresh", NamedTextColor.YELLOW));
+            itemMeta.displayName(text("Refresh", NamedTextColor.YELLOW));
             itemStack.setItemMeta(itemMeta);
             return itemStack;
         }, context -> handleOpen(player, menu)));
@@ -70,14 +72,14 @@ public class LobbySelectorMenuOpenHandler implements MenuOpenHandler, MenuTitleP
                         Material woolColor = getWoolColor(lobby.getPlayerCount(), lobby.getMaxPlayerCount());
                         ItemStack itemStack = new ItemStack(woolColor);
                         ItemMeta itemMeta = itemStack.getItemMeta();
-                        itemMeta.displayName(Component.text(lobby.getServerName(), NamedTextColor.GREEN));
+                        itemMeta.displayName(text(lobby.getServerName(), NamedTextColor.GREEN));
                         itemMeta.lore(List.of(
                                 Component.empty(),
-                                Component.text("Players: " + lobby.getPlayerCount() + "/" + lobby.getMaxPlayerCount(), NamedTextColor.GRAY),
+                                text("Players: " + lobby.getPlayerCount() + "/" + lobby.getMaxPlayerCount(), NamedTextColor.GRAY),
                                 Component.empty(),
                                 this.serverId.equals(lobby.getServerId()) ?
-                                        Component.text("You are in this lobby", NamedTextColor.GRAY) :
-                                        Component.text("Click to join", NamedTextColor.GRAY)
+                                        text("You are in this lobby", NamedTextColor.GRAY) :
+                                        text("Click to join", NamedTextColor.GRAY)
                         ));
                         itemStack.setItemMeta(itemMeta);
                         return itemStack;
