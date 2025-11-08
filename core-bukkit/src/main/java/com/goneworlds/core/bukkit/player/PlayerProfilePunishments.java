@@ -16,7 +16,7 @@ public class PlayerProfilePunishments implements Iterable<Punishment> {
     private final List<Punishment> punishments;
 
     public boolean isMuted() {
-        return true;
+        return false;
     }
 
     @Override
