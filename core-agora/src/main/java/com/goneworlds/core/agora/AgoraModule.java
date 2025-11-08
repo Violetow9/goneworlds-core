@@ -3,6 +3,7 @@ package com.goneworlds.core.agora;
 import com.goneworlds.core.agora.chat.AgoraChatModule;
 import com.goneworlds.core.agora.global.GlobalPlayerCountModule;
 import com.goneworlds.core.agora.hero.HeroModule;
+import com.goneworlds.core.agora.heroselection.HeroSelectionModule;
 import com.goneworlds.core.agora.lobbyselector.LobbySelectorModule;
 import com.goneworlds.core.agora.matchfound.MatchFoundModule;
 import com.goneworlds.core.agora.player.LobbyPlayerModule;
@@ -42,6 +43,7 @@ public class AgoraModule extends AbstractModule {
         install(new MatchFoundModule());
         install(new LobbyScoreboardModule());
         install(new AgoraChatModule());
+        install(new HeroSelectionModule());
         install(new GlobalPlayerCountModule());
     }
 
