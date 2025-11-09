@@ -46,9 +46,6 @@ public class HeroSelectionModule extends AbstractModule {
         install(new RemoveModule());
         install(new SelectModule());
         install(new WaitingModule());
-
-        bind(HeroSelectionMenuOpenHandler.class)
-                .in(Singleton.class);
     }
 
     @Provides
