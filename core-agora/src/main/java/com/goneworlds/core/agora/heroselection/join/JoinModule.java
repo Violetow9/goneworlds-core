@@ -32,6 +32,9 @@ public class JoinModule extends AbstractModule {
                 .to(LeaderJoinedEventRabbitConsumer.class)
                 .in(Singleton.class);
 
+        bind(JoinHotbarButtonAdapter.class)
+                .in(Singleton.class);
+
         MapBinder<Integer, HotbarButtonAdapter> hotbarBinder = MapBinder.newMapBinder(
                 binder(),
                 Integer.class,

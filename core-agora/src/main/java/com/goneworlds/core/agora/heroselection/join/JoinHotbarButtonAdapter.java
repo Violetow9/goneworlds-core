@@ -14,6 +14,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 (Paquito) on 12/05/2024
  */
@@ -35,14 +37,14 @@ public class JoinHotbarButtonAdapter implements HotbarButtonAdapter {
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
         itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(Component.text("Play", NamedTextColor.GREEN)
+            itemMeta.displayName(text("Play", NamedTextColor.GREEN)
                     .appendSpace()
-                    .append(Component.text("(Right Click)", NamedTextColor.GRAY))
+                    .append(text("(Right Click)", NamedTextColor.GRAY))
             );
             itemMeta.addItemFlags(ItemFlag.values());
             itemMeta.lore(List.of(
                     Component.empty(),
-                    Component.text("Right-click to join the hero selection queue", NamedTextColor.YELLOW)
+                    text("Right-click to join the hero selection queue", NamedTextColor.YELLOW)
             ));
         });
         return itemStack;
