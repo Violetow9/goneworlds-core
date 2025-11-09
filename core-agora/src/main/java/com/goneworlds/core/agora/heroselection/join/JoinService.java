@@ -25,6 +25,7 @@ public class JoinService {
     private final TaskService taskService;
     private final GrpcService grpcService;
     private final MenuService menuService;
+    private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
     private final JoinMenuOpener joinMenuOpener;
@@ -35,6 +36,7 @@ public class JoinService {
             TaskService taskService,
             GrpcService grpcService,
             MenuService menuService,
+            HeroSelectionRepository heroSelectionRepository,
             HeroSelectionMessageSender heroSelectionMessageSender,
             HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
             JoinMenuOpener joinMenuOpener,
@@ -43,6 +45,7 @@ public class JoinService {
         this.taskService = taskService;
         this.grpcService = grpcService;
         this.menuService = menuService;
+        this.heroSelectionRepository = heroSelectionRepository;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
         this.joinMenuOpener = joinMenuOpener;
@@ -76,6 +79,10 @@ public class JoinService {
                     switch (response.getResponseCase()) {
                         case SUCCESS -> {
                             HeroSelectionQueueEntry queueEntry = this.joinMapper.fromProto(response.getSuccess());
+                            this.heroSelectionRepository.save(
+                                    player.getUniqueId(),
+                                    new HeroSelection(queueEntry)
+                            );
                             this.joinMenuOpener.openMenu(player, queueEntry);
                         }
                         case ERROR -> {
