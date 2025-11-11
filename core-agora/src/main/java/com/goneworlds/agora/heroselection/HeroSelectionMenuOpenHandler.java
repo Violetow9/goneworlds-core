@@ -12,27 +12,38 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Created by Violetow9 on 08/01/2025
  */
 
 public class HeroSelectionMenuOpenHandler implements MenuOpenHandler {
+    private static final Logger LOGGER = LoggerFactory.getLogger(HeroSelectionMenuOpenHandler.class);
+
+    private final HeroSelectionRepository heroSelectionRepository;
     private final HeroSelectionFiller heroSelectionFiller;
-    private final HeroSelection heroSelection;
 
     @Inject
     public HeroSelectionMenuOpenHandler(
-            HeroSelectionFiller heroSelectionFiller,
-            HeroSelection heroSelection
+            HeroSelectionRepository heroSelectionRepository,
+            HeroSelectionFiller heroSelectionFiller
     ) {
+        this.heroSelectionRepository = heroSelectionRepository;
         this.heroSelectionFiller = heroSelectionFiller;
-        this.heroSelection = heroSelection;
     }
 
     @Override
     public void handleOpen(@NotNull Player player, @NotNull Menu menu) {
-        for (HeroSelectionQueueEntry.Member member : this.heroSelection.queueEntry().members()) {
+        HeroSelection heroSelection = this.heroSelectionRepository
+                .getByPlayerId(player.getUniqueId())
+                .orElseThrow(() -> {
+                    LOGGER.error("No hero selection found for player {}", player.getUniqueId());
+                    return new IllegalStateException("No hero selection found for player");
+                });
+
+        for (HeroSelectionQueueEntry.Member member : heroSelection.queueEntry().members()) {
             menu.set(0, member.column(), MenuButton.of(() -> {
                 ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
                 itemStack.editMeta(SkullMeta.class, skullMeta -> {

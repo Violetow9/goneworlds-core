@@ -33,7 +33,18 @@ public class HeroSelectionModule extends AbstractModule {
         bind(HeroSelectionService.class)
                 .in(Singleton.class);
 
-        Multibinder.newSetBinder(binder(), MenuOpenHandler.class, HeroSelectionBinding.class);
+        bind(HeroSelectionMenuOpenHandler.class)
+                .in(Singleton.class);
+
+        Multibinder<MenuOpenHandler> menuOpenHandlerMultibinder = Multibinder.newSetBinder(
+                binder(),
+                MenuOpenHandler.class,
+                HeroSelectionBinding.class
+        );
+        menuOpenHandlerMultibinder.addBinding()
+                .to(HeroSelectionMenuOpenHandler.class)
+                .in(Singleton.class);
+        
         Multibinder.newSetBinder(binder(), MenuCloseHandler.class, HeroSelectionBinding.class);
 
         bind(HeroSelectionMenuTitleProvider.class)
