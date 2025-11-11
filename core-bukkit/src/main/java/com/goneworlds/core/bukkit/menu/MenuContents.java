@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.menu;
 
-import com.goneworlds.core.bukkit.api.menu.MenuButtonClickHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;

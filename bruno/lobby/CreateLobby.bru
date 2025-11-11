@@ -1,0 +1,18 @@
+meta {
+  name: CreateLobby
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{HOST}}
+  body: grpc
+  auth: inherit
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {}
+  '''
+}

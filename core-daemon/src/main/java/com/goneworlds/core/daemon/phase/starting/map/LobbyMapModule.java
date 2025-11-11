@@ -85,8 +85,7 @@ public class LobbyMapModule extends AbstractModule {
         world.setGameRule(GameRule.DO_TRADER_SPAWNING, false);
         world.setGameRule(GameRule.DO_INSOMNIA, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.SPAWN_CHUNK_RADIUS, 8);
-        world.setPVP(false);
+        world.setGameRule(GameRule.PVP, false);
         world.setStorm(false);
         world.setThundering(false);
         world.setTicksPerSpawns(SpawnCategory.ANIMAL, 0);

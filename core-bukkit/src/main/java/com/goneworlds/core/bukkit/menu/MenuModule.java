@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.menu;
 
-import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
@@ -28,7 +27,7 @@ public class MenuModule extends AbstractModule {
                 .in(Singleton.class);
         bind(MenuCloseService.class)
                 .in(Singleton.class);
-        
+
         bind(MenuService.class)
                 .to(DefaultMenuService.class)
                 .in(Singleton.class);

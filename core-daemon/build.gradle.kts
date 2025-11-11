@@ -1,13 +1,17 @@
+plugins {
+    id("io.papermc.paperweight.userdev")
+}
+
 dependencies {
+    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+
     api(project(":core-bukkit"))
-
     compileOnly(rootProject.libs.protocolib)
-
-    implementation(rootProject.libs.paperspigot.api)
 }
 
 tasks.shadowJar {
     archiveFileName.set("core-daemon.jar")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
     relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
@@ -24,7 +28,7 @@ tasks.shadowJar {
 }
 
 tasks.register("shadowJarDev") {
-    group = "shadow"
+    group = "build"
     description = "Builds a shadow jar and copies it to the dev server"
     dependsOn("shadowJar")
     doLast {

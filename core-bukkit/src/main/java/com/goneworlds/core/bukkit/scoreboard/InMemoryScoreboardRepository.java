@@ -22,8 +22,8 @@ public class InMemoryScoreboardRepository implements ScoreboardRepository {
     }
 
     @Override
-    public @NotNull Set<Map.Entry<UUID, Scoreboard>> findAll() {
-        return this.scoreboards.entrySet();
+    public @NotNull Collection<Scoreboard> findAll() {
+        return this.scoreboards.values();
     }
 
     @Override

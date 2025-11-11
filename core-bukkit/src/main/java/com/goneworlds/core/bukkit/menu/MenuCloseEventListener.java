@@ -30,11 +30,11 @@ public class MenuCloseEventListener implements Listener {
             return;
         }
 
-        Menu menu = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
-        if (menu == null) {
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
             return;
         }
 
-        this.menuCloseService.handleClose(player, menu, event.getReason());
+        this.menuCloseService.handleClose(player, menuEntry, event.getReason());
     }
 }

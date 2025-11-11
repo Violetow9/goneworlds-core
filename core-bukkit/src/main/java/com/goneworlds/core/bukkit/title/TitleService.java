@@ -1,9 +1,9 @@
 package com.goneworlds.core.bukkit.title;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.common.translation.Language;
-import com.goneworlds.core.common.translation.Translatable;
-import com.goneworlds.core.common.translation.TranslationService;
+import com.goneworlds.core.bukkit.translation.Language;
+import com.goneworlds.core.bukkit.translation.Translatable;
+import com.goneworlds.core.bukkit.translation.TranslationService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;

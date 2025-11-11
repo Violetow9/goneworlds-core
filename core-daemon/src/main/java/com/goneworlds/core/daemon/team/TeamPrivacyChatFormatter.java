@@ -22,7 +22,7 @@ public class TeamPrivacyChatFormatter {
             formattedMessageBuilder.append(Component.text("(", team.color().textColor()))
                     .append(Component.text("Équipe", team.color().textColor())
                             .append(Component.text(")"))
-                            .append(Component.space()));
+                            .appendSpace());
         }
 
         super.formatMessage(playerChat, viewers, formattedMessageBuilder);

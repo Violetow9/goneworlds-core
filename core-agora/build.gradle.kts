@@ -1,19 +1,21 @@
-dependencies {
-    api(project(":core-bukkit"))
+plugins {
+    id("io.papermc.paperweight.userdev")
+}
 
-    implementation(rootProject.libs.paperspigot.api)
+dependencies {
+    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+    api(project(":core-bukkit"))
 }
 
 tasks.shadowJar {
     archiveFileName.set("core-agora.jar")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
-    relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
-    relocate("com.github.benmanes.caffeine.cache", "com.goneworlds.lib.caffeine")
-    relocate("fr.mrmicky.fastboard", "com.goneworlds.lib.fastboard")
 
     dependencies {
         exclude(dependency("com.comphenix.protocol:ProtocolLib"))
+        exclude(dependency("io.lumine:Mythic-Dist"))
     }
 
     manifest {
@@ -22,7 +24,7 @@ tasks.shadowJar {
 }
 
 tasks.register("shadowJarDev") {
-    group = "shadow"
+    group = "build"
     description = "Builds a shadow jar and copies it to the dev server"
     dependsOn("shadowJar")
     doLast {

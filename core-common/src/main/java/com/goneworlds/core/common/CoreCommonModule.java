@@ -6,7 +6,6 @@ import com.goneworlds.core.common.rabbitmq.RabbitModule;
 import com.goneworlds.core.common.serialization.GsonSerializationModule;
 import com.goneworlds.core.common.server.ServerModule;
 import com.goneworlds.core.common.shutdownhook.ShutdownHookModule;
-import com.goneworlds.core.common.translation.TranslationModule;
 import com.google.inject.AbstractModule;
 
 /**
@@ -25,6 +24,5 @@ public class CoreCommonModule extends AbstractModule {
         install(new GsonSerializationModule());
         install(new RabbitModule());
         install(new GrpcModule());
-        install(new TranslationModule());
     }
 }

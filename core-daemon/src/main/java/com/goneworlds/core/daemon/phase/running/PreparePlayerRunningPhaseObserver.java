@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.phase.running;
 
-import com.goneworlds.core.bukkit.api.menu.MenuService;
+import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.player.GamePlayer;

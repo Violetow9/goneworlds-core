@@ -1,8 +1,5 @@
 package com.goneworlds.core.bukkit.menu;
 
-import com.goneworlds.core.bukkit.api.menu.MenuAdapter;
-import com.goneworlds.core.bukkit.api.menu.MenuButtons;
-import com.goneworlds.core.bukkit.api.menu.MenuService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
@@ -10,6 +7,8 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 
 /**
  * Created by Violetow9 on 9/25/25
@@ -34,7 +33,7 @@ public class DefaultMenuService implements MenuService {
     }
 
     @Override
-    public void openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
+    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(menuAdapter);
@@ -52,18 +51,20 @@ public class DefaultMenuService implements MenuService {
         MenuInventory menuInventory = new MenuInventoryView(inventoryView);
         MenuContents menuContents = new HashMapMenuContents();
         MenuView view = new MenuView(player, menuInventory, menuContents);
-        Menu menu = new Menu(menuAdapter, menuInventory, menuContents, inventoryView);
 
-        this.menuRepository.save(player.getUniqueId(), menu);
-
-        MenuButtons buttons = new DefaultMenuButtons(
+        Menu menu = new DefaultMenu(
                 MAX_COLUMNS,
                 menuAdapter.options().rows(),
                 inventory.getSize(),
                 this.menuSlotConverter,
                 view
         );
-        menuAdapter.openHandler().handleOpen(player, buttons);
+
+        MenuEntry menuEntry = new MenuEntry(menu, menuAdapter, menuInventory, menuContents, inventoryView);
+        this.menuRepository.save(player.getUniqueId(), menuEntry);
+
+        menuAdapter.openHandler().handleOpen(player, menu);
+        return menu;
     }
 
     @Override
@@ -71,12 +72,25 @@ public class DefaultMenuService implements MenuService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
-        Menu menu = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
-        if (menu == null) {
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
             return;
         }
 
         this.menuRepository.remove(player.getUniqueId());
         player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+    }
+
+    @Override
+    public @NotNull Optional<Menu> getMenu(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
+            return Optional.empty();
+        }
+
+        return Optional.of(menuEntry.menu());
     }
 }

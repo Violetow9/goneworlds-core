@@ -6,9 +6,10 @@ import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToLobbyServerMessage;
 import com.google.inject.Inject;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.plugin.Plugin;
+
+import static net.kyori.adventure.text.Component.text;
 
 /**
  * Created by Violetow9 on 13/01/2025
@@ -32,12 +33,11 @@ public class SendToHubEndingCountdownTask implements CountdownTask {
 
     @Override
     public void onTick(int tick) {
-        this.plugin.getServer().sendActionBar(
-                Component.text("Teleportation to the lobby in", NamedTextColor.WHITE)
-                        .appendSpace()
-                        .append(Component.text(tick, NamedTextColor.RED))
-                        .appendSpace()
-                        .append(Component.text("seconds", NamedTextColor.YELLOW))
+        this.plugin.getServer().sendActionBar(text("Teleportation to the lobby in", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(text(tick, NamedTextColor.RED))
+                .appendSpace()
+                .append(text("seconds", NamedTextColor.YELLOW))
         );
     }
 

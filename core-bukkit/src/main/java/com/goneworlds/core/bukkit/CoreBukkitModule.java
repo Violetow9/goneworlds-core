@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit;
 
+import com.goneworlds.core.bukkit.chat.ChatModule;
 import com.goneworlds.core.bukkit.command.CommandModule;
 import com.goneworlds.core.bukkit.friend.FriendModule;
 import com.goneworlds.core.bukkit.group.GroupModule;
@@ -11,12 +12,12 @@ import com.goneworlds.core.bukkit.player.PlayerModule;
 import com.goneworlds.core.bukkit.scheduler.TaskModule;
 import com.goneworlds.core.bukkit.scoreboard.ScoreboardModule;
 import com.goneworlds.core.bukkit.title.TitleModule;
+import com.goneworlds.core.bukkit.translation.TranslationModule;
 import com.goneworlds.core.common.CoreCommonModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import lombok.RequiredArgsConstructor;
-import net.kyori.adventure.platform.bukkit.BukkitAudiences;
 import org.bukkit.Server;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
@@ -38,6 +39,8 @@ public class CoreBukkitModule extends AbstractModule {
         // Bukkit modules
         install(new TaskModule());
         install(new PlayerModule());
+        install(new ChatModule());
+        install(new TranslationModule());
         install(new ListenerRegistrationModule());
         install(new ItemModule());
         install(new HotbarModule());
@@ -71,11 +74,5 @@ public class CoreBukkitModule extends AbstractModule {
     @Singleton
     public BukkitScheduler provideBukkitScheduler(Server server) {
         return server.getScheduler();
-    }
-
-    @Provides
-    @Singleton
-    public BukkitAudiences provideBukkitAudiences(Plugin plugin) {
-        return BukkitAudiences.create(plugin);
     }
 }

@@ -24,7 +24,7 @@ public class GrpcFactory {
 
     public @NotNull Channel newChannel(@NotNull GrpcConfig clientConfig) {
         ManagedChannelBuilder<?> channelBuilder = ManagedChannelBuilder.forTarget(
-                clientConfig.address()
+                "dns:///" + clientConfig.address()
         );
 
         if (clientConfig.usePlainText()) {

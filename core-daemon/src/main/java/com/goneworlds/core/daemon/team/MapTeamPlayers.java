@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.team;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.phase.running.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;

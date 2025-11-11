@@ -1,8 +1,8 @@
 package com.goneworlds.core.bukkit.item;
 
-import com.goneworlds.core.common.translation.Language;
-import com.goneworlds.core.common.translation.Translatable;
-import com.goneworlds.core.common.translation.TranslationService;
+import com.goneworlds.core.bukkit.translation.Language;
+import com.goneworlds.core.bukkit.translation.Translatable;
+import com.goneworlds.core.bukkit.translation.TranslationService;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 

@@ -9,15 +9,15 @@ import java.util.*;
  */
 
 public class InMemoryMenuRepository implements MenuRepository {
-    private final Map<UUID, Menu> menus = new HashMap<>();
+    private final Map<UUID, MenuEntry> menus = new HashMap<>();
 
     @Override
-    public void save(@NotNull UUID playerId, @NotNull Menu menu) {
-        this.menus.put(playerId, menu);
+    public void save(@NotNull UUID playerId, @NotNull MenuEntry menuEntry) {
+        this.menus.put(playerId, menuEntry);
     }
 
     @Override
-    public @NotNull Optional<Menu> findByPlayerId(@NotNull UUID playerId) {
+    public @NotNull Optional<MenuEntry> findByPlayerId(@NotNull UUID playerId) {
         return Optional.ofNullable(this.menus.get(playerId));
     }
 
@@ -32,7 +32,7 @@ public class InMemoryMenuRepository implements MenuRepository {
     }
 
     @Override
-    public @NotNull Set<Menu> all() {
+    public @NotNull Set<MenuEntry> all() {
         return Set.copyOf(this.menus.values());
     }
 }
