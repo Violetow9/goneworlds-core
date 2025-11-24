@@ -1,36 +1,44 @@
 package com.goneworlds.agora.heroselection.join;
 
+import com.goneworlds.agora.heroselection.HeroSelection;
 import com.goneworlds.agora.heroselection.HeroSelectionBinding;
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
-import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 
 /**
- * Created by Violetow9 on 10/6/25
+ * Created by Violetow9 on 9/25/25
  */
 
-public class JoinMenuOpener {
+public class JoinEventListener implements Listener {
     private final MenuService menuService;
     private final HeroSelectionRepository heroSelectionRepository;
     private final MenuAdapter menuAdapter;
 
     @Inject
-    public JoinMenuOpener(
+    public JoinEventListener(
             MenuService menuService,
             HeroSelectionRepository heroSelectionRepository,
-            @HeroSelectionBinding MenuAdapter menuAdapter
-    ) {
+            @HeroSelectionBinding MenuAdapter menuAdapter) {
         this.menuService = menuService;
         this.heroSelectionRepository = heroSelectionRepository;
         this.menuAdapter = menuAdapter;
     }
 
-    public void openMenu(@NotNull Player player, @NotNull HeroSelectionQueueEntry queueEntry) {
-        Menu menu = this.menuService.openMenu(player, this.menuAdapter);
+    @EventHandler
+    public void onHeroSelectionJoinEvent(JoinEvent event) {
+        Player player = event.getPlayer();
+        HeroSelection heroSelection = event.getHeroSelection();
+
+        this.heroSelectionRepository.save(
+                player.getUniqueId(),
+                heroSelection
+        );
+
+        this.menuService.openMenu(player, this.menuAdapter);
     }
 }

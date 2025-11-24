@@ -6,7 +6,7 @@ import com.goneworlds.core.bukkit.menu.MenuCloseHandler;
 import com.goneworlds.core.bukkit.menu.MenuOpenHandler;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
-import com.goneworlds.proto.lobby.HeroSelectionMemberLeftEvent;
+import com.goneworlds.proto.heroselection.HeroSelectionMemberLeftEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;

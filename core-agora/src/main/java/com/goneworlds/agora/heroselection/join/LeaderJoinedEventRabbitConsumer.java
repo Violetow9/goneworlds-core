@@ -1,11 +1,12 @@
 package com.goneworlds.agora.heroselection.join;
 
-import com.goneworlds.agora.heroselection.HeroSelectionQueueEntry;
+import com.goneworlds.agora.heroselection.HeroSelection;
+import com.goneworlds.agora.heroselection.HeroSelectionMapper;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.lobby.HeroSelectionLeaderJoinedEvent;
+import com.goneworlds.proto.heroselection.HeroSelectionLeaderJoinedEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -21,19 +22,19 @@ public class LeaderJoinedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
-    private final LeaderJoinMapper leaderJoinMapper;
+    private final HeroSelectionMapper heroSelectionMapper;
 
     @Inject
     public LeaderJoinedEventRabbitConsumer(
             TaskService taskService,
             PluginManager pluginManager,
             PlayerAdapter playerAdapter,
-            LeaderJoinMapper leaderJoinMapper
+            HeroSelectionMapper heroSelectionMapper
     ) {
         this.taskService = taskService;
         this.pluginManager = pluginManager;
         this.playerAdapter = playerAdapter;
-        this.leaderJoinMapper = leaderJoinMapper;
+        this.heroSelectionMapper = heroSelectionMapper;
     }
 
     @Override
@@ -46,11 +47,11 @@ public class LeaderJoinedEventRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(event.getPlayerId());
-        HeroSelectionQueueEntry queueEntry = this.leaderJoinMapper.fromProto(event.getQueueEntry());
+        HeroSelection heroSelection = this.heroSelectionMapper.fromProto(event.getHeroSelection());
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new LeaderJoinEvent(player, queueEntry));
+            this.pluginManager.callEvent(new JoinEvent(player, heroSelection));
         }).execute();
     }
 }

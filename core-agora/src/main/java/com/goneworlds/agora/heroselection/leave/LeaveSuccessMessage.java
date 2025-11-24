@@ -14,12 +14,11 @@ import static net.kyori.adventure.text.Component.text;
  */
 
 public record LeaveSuccessMessage(
-        @NotNull PlayerProfile target,
         @NotNull PlayerProfile leaver
 ) implements HeroSelectionMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        if (this.target.id().equals(this.leaver.id())) {
+        if (player.getUniqueId().equals(this.leaver.id())) {
             return text("You have left the hero selection.", NamedTextColor.RED);
         }
 

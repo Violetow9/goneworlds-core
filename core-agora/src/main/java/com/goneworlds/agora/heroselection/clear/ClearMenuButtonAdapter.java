@@ -15,6 +15,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 29/06/2025
  */
@@ -31,14 +33,14 @@ public class ClearMenuButtonAdapter implements MenuButtonItemProvider, MenuButto
     public @NotNull ItemStack getItem(@NotNull Player player) {
         ItemStack itemStack = new ItemStack(Material.ARROW);
         itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(Component.text(
+            itemMeta.customName(text(
                     "Clear selection",
                     NamedTextColor.RED,
                     TextDecoration.BOLD)
             );
             itemMeta.lore(List.of(
                     Component.empty(),
-                    Component.text("Click to clear your hero selection", NamedTextColor.YELLOW)
+                    text("Click to clear your hero selection", NamedTextColor.YELLOW)
             ));
             itemMeta.addItemFlags(ItemFlag.values());
         });

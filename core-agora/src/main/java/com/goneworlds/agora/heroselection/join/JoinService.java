@@ -1,14 +1,16 @@
 package com.goneworlds.agora.heroselection.join;
 
 import com.goneworlds.agora.heroselection.*;
+import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionJoinRequest;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
+import com.goneworlds.proto.heroselection.HeroSelectionJoinRequest;
+import com.goneworlds.proto.heroselection.HeroSelectionServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,39 +24,41 @@ import java.util.concurrent.TimeUnit;
 public class JoinService {
     private static final Logger LOGGER = LoggerFactory.getLogger(JoinService.class);
 
+    private final PluginManager pluginManager;
     private final TaskService taskService;
     private final GrpcService grpcService;
     private final MenuService menuService;
-    private final HeroSelectionRepository heroSelectionRepository;
+    private final HotbarService hotbarService;
+    private final HeroSelectionMapper heroSelectionMapper;
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub;
-    private final JoinMenuOpener joinMenuOpener;
-    private final JoinMapper joinMapper;
 
     @Inject
     public JoinService(
+            PluginManager pluginManager,
             TaskService taskService,
             GrpcService grpcService,
             MenuService menuService,
-            HeroSelectionRepository heroSelectionRepository,
+            HotbarService hotbarService,
+            HeroSelectionMapper heroSelectionMapper,
             HeroSelectionMessageSender heroSelectionMessageSender,
-            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub,
-            JoinMenuOpener joinMenuOpener,
-            JoinMapper joinMapper
+            HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub blockingStub
     ) {
+        this.pluginManager = pluginManager;
         this.taskService = taskService;
         this.grpcService = grpcService;
         this.menuService = menuService;
-        this.heroSelectionRepository = heroSelectionRepository;
+        this.hotbarService = hotbarService;
+        this.heroSelectionMapper = heroSelectionMapper;
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.blockingStub = blockingStub;
-        this.joinMenuOpener = joinMenuOpener;
-        this.joinMapper = joinMapper;
     }
 
     public void joinHeroSelection(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
+
+        this.hotbarService.removeHotbar(player);
 
         HeroSelectionJoinRequest request = HeroSelectionJoinRequest.newBuilder()
                 .setPlayerId(player.getUniqueId().toString())
@@ -78,12 +82,8 @@ public class JoinService {
 
                     switch (response.getResponseCase()) {
                         case SUCCESS -> {
-                            HeroSelectionQueueEntry queueEntry = this.joinMapper.fromProto(response.getSuccess());
-                            this.heroSelectionRepository.save(
-                                    player.getUniqueId(),
-                                    new HeroSelection(queueEntry)
-                            );
-                            this.joinMenuOpener.openMenu(player, queueEntry);
+                            HeroSelection heroSelection = this.heroSelectionMapper.fromProto(response.getSuccess().getHeroSelection());
+                            this.pluginManager.callEvent(new JoinEvent(player, heroSelection));
                         }
                         case ERROR -> {
                             this.menuService.closeMenu(player);

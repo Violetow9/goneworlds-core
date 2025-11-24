@@ -1,7 +1,7 @@
 package com.goneworlds.agora.hero;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
-import com.goneworlds.proto.astraeus.hero.HeroServiceGrpc;
+import com.goneworlds.proto.hero.HeroServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;

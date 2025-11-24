@@ -1,6 +1,6 @@
-package com.goneworlds.agora.heroselection.select;
+package com.goneworlds.agora.heroselection.join;
 
-import com.goneworlds.agora.hero.Hero;
+import com.goneworlds.agora.heroselection.HeroSelection;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -8,21 +8,17 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.UUID;
-
 /**
- * Created by Violetow9 on 9/26/25
+ * Created by Violetow9 on 9/25/25
  */
 
 @RequiredArgsConstructor
 @Getter
-public class MemberSelectEvent extends Event {
+public class JoinEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
-
+    
     private final Player player;
-    private final UUID memberId;
-    private final Hero hero;
-    private final SelectPriority selectPriority;
+    private final HeroSelection heroSelection;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

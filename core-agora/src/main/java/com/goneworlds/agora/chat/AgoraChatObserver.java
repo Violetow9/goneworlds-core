@@ -9,7 +9,6 @@ import com.goneworlds.proto.chat.ChattedEvent;
 import com.goneworlds.proto.chat.LobbyChat;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.Inject;
-import com.google.protobuf.Timestamp;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -40,7 +39,6 @@ public class AgoraChatObserver implements ChatObserver {
                         .newBuilder()
                         .setProfile(this.playerProfileMapper.toProto(chat.profile()))
                         .setContent(chat.message())
-                        .setIssuedAt(Timestamp.newBuilder().build())
                 )
                 .build();
 

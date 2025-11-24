@@ -18,8 +18,7 @@ public class LeaveEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Player targetPlayer;
-    private final PlayerProfile targetProfile;
-    private final PlayerProfile leaverProfile;
+    private final PlayerProfile leaver;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

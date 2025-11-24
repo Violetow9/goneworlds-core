@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.player;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -13,4 +14,15 @@ public record PlayerProfile(
         @NotNull PlayerProfileName name,
         @NotNull PlayerProfilePunishments punishments
 ) {
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof PlayerProfile that)) return false;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
 }

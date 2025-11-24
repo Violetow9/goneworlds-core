@@ -2,7 +2,7 @@ package com.goneworlds.agora.heroselection.select;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
-import com.goneworlds.proto.lobby.HeroSelectionMemberSelectedEvent;
+import com.goneworlds.proto.heroselection.HeroSelectionMemberSelectedEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -22,10 +22,10 @@ public class SelectModule extends AbstractModule {
 
         bind(SelectService.class)
                 .in(Singleton.class);
-        
+
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(MemberSelectEventListener.class)
+                .to(SelectEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

@@ -1,10 +1,13 @@
 package com.goneworlds.agora.heroselection.clear;
 
+import com.goneworlds.agora.heroselection.HeroSelection;
+import com.goneworlds.agora.heroselection.HeroSelectionMember;
+import com.goneworlds.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.lobby.HeroSelectionMemberClearedEvent;
+import com.goneworlds.proto.heroselection.HeroSelectionMemberClearedEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -20,16 +23,19 @@ public class MemberClearedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
     private final PluginManager pluginManager;
+    private final HeroSelectionRepository heroSelectionRepository;
 
     @Inject
     public MemberClearedEventRabbitConsumer(
             TaskService taskService,
             PlayerAdapter playerAdapter,
-            PluginManager pluginManager
+            PluginManager pluginManager,
+            HeroSelectionRepository heroSelectionRepository
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
         this.pluginManager = pluginManager;
+        this.heroSelectionRepository = heroSelectionRepository;
     }
 
     @Override
@@ -46,9 +52,11 @@ public class MemberClearedEventRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new MemberClearEvent(
+            HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(playerId).orElseThrow();
+            HeroSelectionMember member = heroSelection.getMemberById(memberId).orElseThrow();
+            this.pluginManager.callEvent(new ClearEvent(
                     player,
-                    memberId
+                    member
             ));
         }).execute();
     }

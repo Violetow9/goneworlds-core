@@ -41,8 +41,7 @@ public class LeaveEventListener implements Listener {
     @EventHandler
     public void onLeave(LeaveEvent event) {
         Player targetPlayer = event.getTargetPlayer();
-        PlayerProfile targetProfile = event.getTargetProfile();
-        PlayerProfile leaverProfile = event.getLeaverProfile();
+        PlayerProfile leaver = event.getLeaver();
 
         this.heroSelectionRepository.deleteByPlayerId(targetPlayer.getUniqueId());
         this.menuService.closeMenu(targetPlayer);
@@ -50,7 +49,7 @@ public class LeaveEventListener implements Listener {
 
         this.heroSelectionMessageSender.sendMessage(
                 targetPlayer,
-                new LeaveSuccessMessage(targetProfile, leaverProfile)
+                new LeaveSuccessMessage(leaver)
         );
     }
 }

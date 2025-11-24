@@ -5,7 +5,7 @@ import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuOpenHandler;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
-import com.goneworlds.proto.lobby.HeroSelectionMemberClearedEvent;
+import com.goneworlds.proto.heroselection.HeroSelectionMemberClearedEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -31,7 +31,7 @@ public class ClearModule extends AbstractModule {
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(MemberClearEventListener.class)
+                .to(ClearEventListener.class)
                 .in(Singleton.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)

@@ -8,7 +8,7 @@ import com.goneworlds.agora.heroselection.remove.RemoveModule;
 import com.goneworlds.agora.heroselection.select.SelectModule;
 import com.goneworlds.agora.heroselection.waiting.WaitingModule;
 import com.goneworlds.core.bukkit.menu.*;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.heroselection.HeroSelectionServiceGrpc;
+import com.goneworlds.proto.heroselection.HeroSelectionServiceGrpc;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -30,9 +30,6 @@ public class HeroSelectionModule extends AbstractModule {
                 .to(InMemoryHeroSelectionRepository.class)
                 .in(Singleton.class);
 
-        bind(HeroSelectionService.class)
-                .in(Singleton.class);
-
         bind(HeroSelectionMenuOpenHandler.class)
                 .in(Singleton.class);
 
@@ -44,7 +41,7 @@ public class HeroSelectionModule extends AbstractModule {
         menuOpenHandlerMultibinder.addBinding()
                 .to(HeroSelectionMenuOpenHandler.class)
                 .in(Singleton.class);
-        
+
         Multibinder.newSetBinder(binder(), MenuCloseHandler.class, HeroSelectionBinding.class);
 
         bind(HeroSelectionMenuTitleProvider.class)

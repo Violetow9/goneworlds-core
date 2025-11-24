@@ -58,7 +58,7 @@ public class LobbySelectorJoinEventListener implements Listener {
 
         if (this.serverId.equals(entry.getServerId())) {
             player.showTitle(Title.title(
-                    Component.text("ERROR", NamedTextColor.RED, TextDecoration.BOLD),
+                    Component.empty(),
                     Component.text("You are already in this lobby!", NamedTextColor.RED),
                     Title.Times.times(
                             Duration.ofMillis(1),

@@ -1,11 +1,9 @@
 package com.goneworlds.agora.hero;
 
-import com.goneworlds.proto.astraeus.hero.ListHeroesResponse;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -14,12 +12,10 @@ import org.jetbrains.annotations.NotNull;
 
 public class HeroMapper {
 
-    public @NotNull Hero fromProto(@NotNull ListHeroesResponse.Hero proto) {
+    public @NotNull Hero fromProto(@NotNull com.goneworlds.proto.hero.Hero proto) {
         ItemStack itemStack = new ItemStack(Material.valueOf(proto.getIcon()));
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.displayName(Component.text(proto.getName(), NamedTextColor.WHITE));
-        itemStack.setItemMeta(itemMeta);
-
+        itemStack.editMeta(itemMeta ->
+                itemMeta.customName(Component.text(proto.getName(), NamedTextColor.WHITE)));
         return new Hero(proto.getId(), proto.getName(), itemStack);
     }
 }
