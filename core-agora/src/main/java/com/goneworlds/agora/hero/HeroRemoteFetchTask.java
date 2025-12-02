@@ -24,14 +24,16 @@ public class HeroRemoteFetchTask implements PostLoadTask {
     @Override
     public void run() {
         LOGGER.info("Fetching heroes from remote source");
-        this.heroRemoteFetcher.fetchHeroes().thenAccept(heroes -> {
+
+        this.heroRemoteFetcher.fetchHeroes().whenCompleteAsync((heroes, throwable) -> {
+            if (throwable != null) {
+                LOGGER.error("Failed to fetch heroes from remote source", throwable);
+                return;
+            }
             for (Hero hero : heroes) {
                 LOGGER.info("Fetched hero: {}", hero);
                 this.heroRepository.save(hero);
             }
-        }).exceptionally(throwable -> {
-            LOGGER.error("Failed to fetch heroes from remote source", throwable);
-            return null;
         });
     }
 }
