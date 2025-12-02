@@ -2,12 +2,11 @@ package com.goneworlds.agora.player;
 
 import com.destroystokyo.paper.event.player.PlayerAdvancementCriterionGrantEvent;
 import com.destroystokyo.paper.event.player.PlayerPickupExperienceEvent;
+import com.goneworlds.agora.spawn.LobbySpawnService;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.google.inject.Inject;
 import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,26 +17,25 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityPortalEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.*;
-import org.bukkit.plugin.Plugin;
 
 /**
  * Created by Violetow9 (Paquito) on 07/05/2024
  */
 
 public class LobbyPlayerEventListener implements Listener {
-    private final Plugin plugin;
     private final HotbarService hotbarService;
     private final Hotbar hotbar;
+    private final LobbySpawnService lobbySpawnService;
 
     @Inject
     public LobbyPlayerEventListener(
-            Plugin plugin,
             HotbarService hotbarService,
-            @LobbyPlayerBinding Hotbar hotbar
+            @LobbyPlayerBinding Hotbar hotbar,
+            LobbySpawnService lobbySpawnService
     ) {
-        this.plugin = plugin;
         this.hotbarService = hotbarService;
         this.hotbar = hotbar;
+        this.lobbySpawnService = lobbySpawnService;
     }
 
     @EventHandler
@@ -50,9 +48,7 @@ public class LobbyPlayerEventListener implements Listener {
         player.setCustomNameVisible(true);
 
         this.hotbarService.giveHotbar(player, this.hotbar);
-        World world = this.plugin.getServer().getWorlds().getFirst();
-        Location spawnLocation = world.getSpawnLocation();
-        player.teleportAsync(spawnLocation, PlayerTeleportEvent.TeleportCause.PLUGIN);
+        this.lobbySpawnService.teleportToSpawn(player);
     }
 
     @EventHandler
