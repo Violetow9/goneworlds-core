@@ -1,6 +1,5 @@
 package com.goneworlds.agora.chat;
 
-import com.goneworlds.core.bukkit.chat.ChatFormatter;
 import com.goneworlds.core.bukkit.chat.ChatObserver;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.chat.ChattedEvent;
@@ -18,10 +17,6 @@ public class AgoraChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ChatFormatter.class)
-                .to(AgoraChatFormatter.class)
-                .in(Singleton.class);
-
         Multibinder.newSetBinder(binder(), ChatObserver.class)
                 .addBinding()
                 .to(AgoraChatObserver.class)

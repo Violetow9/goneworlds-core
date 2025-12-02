@@ -26,7 +26,6 @@ public class ChatService {
     private final String serverId;
     private final TaskService taskService;
     private final PlayerService playerService;
-    private final ChatBroadcaster chatBroadcaster;
     private final Set<ChatObserver> chatObservers;
 
     @Inject
@@ -34,14 +33,12 @@ public class ChatService {
             @ServerId String serverId,
             TaskService taskService,
             PlayerService playerService,
-            ChatBroadcaster chatBroadcaster,
             Set<ChatObserver> chatObservers
     ) {
         this.serverId = serverId;
         this.taskService = taskService;
         this.playerService = playerService;
         this.chatObservers = chatObservers;
-        this.chatBroadcaster = chatBroadcaster;
     }
 
     public void playerChat(@NotNull Player player, @NotNull String message) {
@@ -49,7 +46,9 @@ public class ChatService {
         Preconditions.checkArgument(player.isConnected());
         Preconditions.checkNotNull(message);
 
-        PlayerProfile profile = this.playerService.getProfileById(player.getUniqueId()).orElse(null);
+        PlayerProfile profile = this.playerService
+                .getProfileById(player.getUniqueId())
+                .orElse(null);
         if (profile == null) {
             LOGGER.warn("PlayerProfile not found for playerId {}", player.getUniqueId());
             return;
@@ -66,7 +65,6 @@ public class ChatService {
                 return;
             }
 
-            this.chatBroadcaster.broadcastChat(chat);
             this.chatObservers.forEach(chatObserver -> chatObserver.onChat(chat));
         }).execute();
     }

@@ -13,9 +13,6 @@ public class ChatModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ChatBroadcaster.class)
-                .in(Singleton.class);
-
         bind(ChatService.class)
                 .in(Singleton.class);
 
