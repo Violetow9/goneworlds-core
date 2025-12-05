@@ -6,7 +6,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.heroselection.HeroSelectionLeaderJoinedEvent;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
@@ -19,22 +18,18 @@ public class JoinModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(JoinService.class)
-                .in(Singleton.class);
+        bind(JoinService.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding(HeroSelectionLeaderJoinedEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(LeaderJoinedEventRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(LeaderJoinedEventRabbitConsumer.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(JoinEventListener.class)
-                .in(Singleton.class);
+                .to(JoinEventListener.class);
 
-        bind(JoinHotbarButtonAdapter.class)
-                .in(Singleton.class);
+        bind(JoinHotbarButtonAdapter.class);
 
         MapBinder<Integer, HotbarButtonAdapter> hotbarBinder = MapBinder.newMapBinder(
                 binder(),
@@ -43,7 +38,6 @@ public class JoinModule extends AbstractModule {
                 LobbyPlayerBinding.class
         );
         hotbarBinder.addBinding(0)
-                .to(JoinHotbarButtonAdapter.class)
-                .in(Singleton.class);
+                .to(JoinHotbarButtonAdapter.class);
     }
 }

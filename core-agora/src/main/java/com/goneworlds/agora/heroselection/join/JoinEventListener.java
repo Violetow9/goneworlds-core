@@ -6,6 +6,7 @@ import com.goneworlds.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.bukkit.menu.MenuAdapter;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,6 +15,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 9/25/25
  */
 
+@Singleton
 public class JoinEventListener implements Listener {
     private final MenuService menuService;
     private final HeroSelectionRepository heroSelectionRepository;
