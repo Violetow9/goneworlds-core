@@ -3,7 +3,6 @@ package com.goneworlds.core.bukkit.menu;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -13,7 +12,7 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 public class HashMapMenuContents implements MenuContents {
-    private final Map<Integer, MenuButtonClickHandler> buttons = new HashMap<>();
+    private final Map<Integer, MenuButtonClickHandler> buttons;
 
     @Override
     public void set(int slot, @NotNull MenuButtonClickHandler clickHandler) {

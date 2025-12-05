@@ -2,14 +2,18 @@ package com.goneworlds.core.bukkit.menu;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 (Paquito) on 26/05/2024
  */
 
 public class InMemoryMenuRepository implements MenuRepository {
-    private final Map<UUID, MenuEntry> menus = new HashMap<>();
+    private final Map<UUID, MenuEntry> menus = new ConcurrentHashMap<>();
 
     @Override
     public void save(@NotNull UUID playerId, @NotNull MenuEntry menuEntry) {

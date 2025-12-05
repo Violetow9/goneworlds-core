@@ -18,7 +18,7 @@ public record MenuButton(
         @NotNull MenuButtonItemProvider itemProvider,
         @NotNull MenuButtonClickHandler clickHandler
 ) {
-
+    
     public static final @NotNull MenuButton CLOSE_BUTTON = new MenuButton(player -> {
         ItemStack itemStack = new ItemStack(Material.BARRIER);
         ItemMeta itemMeta = itemStack.getItemMeta();

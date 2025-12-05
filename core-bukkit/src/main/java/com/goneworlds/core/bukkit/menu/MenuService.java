@@ -1,18 +1,94 @@
 package com.goneworlds.core.bukkit.menu;
 
+import com.google.common.base.Preconditions;
+import com.google.inject.Inject;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryView;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
 import java.util.Optional;
 
 /**
  * Created by Violetow9 on 9/25/25
  */
 
-public interface MenuService {
-    @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter);
+public class MenuService {
+    private static final int MAX_COLUMNS = 9;
 
-    void closeMenu(@NotNull Player player);
+    private final MenuRepository menuRepository;
+    private final MenuSlotConverter menuSlotConverter;
+    private final BukkitInventoryFactory bukkitInventoryFactory;
 
-    @NotNull Optional<Menu> getMenu(@NotNull Player player);
+    @Inject
+    public MenuService(
+            MenuRepository menuRepository,
+            MenuSlotConverter menuSlotConverter,
+            BukkitInventoryFactory bukkitInventoryFactory
+    ) {
+        this.menuRepository = menuRepository;
+        this.menuSlotConverter = menuSlotConverter;
+        this.bukkitInventoryFactory = bukkitInventoryFactory;
+    }
+
+    public @NotNull Menu openMenu(@NotNull Player player, @NotNull MenuAdapter menuAdapter) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+        Preconditions.checkNotNull(menuAdapter);
+
+        Inventory inventory = this.bukkitInventoryFactory.createChestInventory(
+                MAX_COLUMNS * menuAdapter.options().rows(),
+                menuAdapter.titleProvider().getTitle(player)
+        );
+
+        InventoryView inventoryView = player.openInventory(inventory);
+        if (inventoryView == null) {
+            throw new IllegalStateException();
+        }
+
+        MenuInventory menuInventory = new MenuInventoryView(inventoryView);
+        MenuContents menuContents = new HashMapMenuContents(new HashMap<>(inventory.getSize()));
+        MenuView view = new MenuView(player, menuInventory, menuContents);
+
+        Menu menu = new DefaultMenu(
+                MAX_COLUMNS,
+                menuAdapter.options().rows(),
+                inventory.getSize(),
+                this.menuSlotConverter,
+                view
+        );
+
+        MenuEntry menuEntry = new MenuEntry(menu, menuAdapter, menuInventory, menuContents, inventoryView);
+        this.menuRepository.save(player.getUniqueId(), menuEntry);
+
+        menuAdapter.openHandler().handleOpen(player, menu);
+        return menu;
+    }
+
+    public void closeMenu(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
+            return;
+        }
+
+        this.menuRepository.remove(player.getUniqueId());
+        player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+    }
+
+    public @NotNull Optional<Menu> getMenu(@NotNull Player player) {
+        Preconditions.checkNotNull(player);
+        Preconditions.checkArgument(player.isConnected());
+
+        MenuEntry menuEntry = this.menuRepository.findByPlayerId(player.getUniqueId()).orElse(null);
+        if (menuEntry == null) {
+            return Optional.empty();
+        }
+
+        return Optional.of(menuEntry.menu());
+    }
 }

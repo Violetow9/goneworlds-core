@@ -23,28 +23,25 @@ import static net.kyori.adventure.text.Component.text;
 
 public class ClearMenuButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
     private final ClearService clearService;
+    private final ItemStack template;
 
     @Inject
     public ClearMenuButtonAdapter(ClearService clearService) {
         this.clearService = clearService;
+        this.template = new ItemStack(Material.ARROW);
+        this.template.editMeta(meta -> {
+            meta.customName(text("Clear selection", NamedTextColor.RED, TextDecoration.BOLD));
+            meta.lore(List.of(
+                    Component.empty(),
+                    text("Click to clear your hero selection", NamedTextColor.YELLOW)
+            ));
+            meta.addItemFlags(ItemFlag.values());
+        });
     }
 
     @Override
     public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.ARROW);
-        itemStack.editMeta(itemMeta -> {
-            itemMeta.customName(text(
-                    "Clear selection",
-                    NamedTextColor.RED,
-                    TextDecoration.BOLD)
-            );
-            itemMeta.lore(List.of(
-                    Component.empty(),
-                    text("Click to clear your hero selection", NamedTextColor.YELLOW)
-            ));
-            itemMeta.addItemFlags(ItemFlag.values());
-        });
-        return itemStack;
+        return this.template.clone();
     }
 
     @Override

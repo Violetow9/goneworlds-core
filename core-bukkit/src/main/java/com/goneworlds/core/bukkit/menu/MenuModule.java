@@ -29,7 +29,6 @@ public class MenuModule extends AbstractModule {
                 .in(Singleton.class);
 
         bind(MenuService.class)
-                .to(DefaultMenuService.class)
                 .in(Singleton.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
