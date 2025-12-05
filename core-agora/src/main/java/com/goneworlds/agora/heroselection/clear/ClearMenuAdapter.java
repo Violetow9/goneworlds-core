@@ -4,6 +4,7 @@ import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuOpenHandler;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -11,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 9/28/25
  */
 
+@Singleton
 public class ClearMenuAdapter implements MenuOpenHandler {
     private final MenuButton menuButton;
 

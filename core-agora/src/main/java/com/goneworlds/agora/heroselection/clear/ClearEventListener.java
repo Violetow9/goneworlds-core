@@ -4,6 +4,7 @@ import com.goneworlds.agora.heroselection.HeroSelectionMember;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,6 +15,7 @@ import org.slf4j.LoggerFactory;
  * Created by Violetow9 on 9/26/25
  */
 
+@Singleton
 public class ClearEventListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(ClearEventListener.class);
 

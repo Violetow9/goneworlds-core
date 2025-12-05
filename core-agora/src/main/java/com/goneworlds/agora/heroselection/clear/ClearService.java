@@ -8,6 +8,7 @@ import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.heroselection.HeroSelectionClearedEvent;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +19,7 @@ import org.slf4j.LoggerFactory;
  * Created by Violetow9 on 9/28/25
  */
 
+@Singleton
 public class ClearService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ClearService.class);
 

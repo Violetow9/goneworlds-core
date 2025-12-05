@@ -21,24 +21,20 @@ public class ClearModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ClearService.class)
-                .in(Singleton.class);
+        bind(ClearService.class);
 
         Multibinder.newSetBinder(binder(), MenuOpenHandler.class, HeroSelectionBinding.class)
                 .addBinding()
-                .to(ClearMenuAdapter.class)
-                .in(Singleton.class);
+                .to(ClearMenuAdapter.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(ClearEventListener.class)
-                .in(Singleton.class);
+                .to(ClearEventListener.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding(HeroSelectionMemberClearedEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(MemberClearedEventRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(MemberClearedEventRabbitConsumer.class);
     }
 
     @Provides

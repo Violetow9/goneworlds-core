@@ -4,6 +4,7 @@ import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickHandler;
 import com.goneworlds.core.bukkit.menu.MenuButtonItemProvider;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -21,6 +22,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 29/06/2025
  */
 
+@Singleton
 public class ClearMenuButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
     private final ClearService clearService;
     private final ItemStack template;

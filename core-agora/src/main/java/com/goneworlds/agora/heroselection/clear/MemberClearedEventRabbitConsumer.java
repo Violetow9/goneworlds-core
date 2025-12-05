@@ -9,6 +9,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.heroselection.HeroSelectionMemberClearedEvent;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
@@ -19,6 +20,7 @@ import java.util.UUID;
  * Created by Violetow9 on 9/26/25
  */
 
+@Singleton
 public class MemberClearedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
