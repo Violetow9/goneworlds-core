@@ -34,10 +34,10 @@ public class ClearEventListener implements Listener {
             return new IllegalStateException("Menu not found");
         });
 
-        member.clearSelection();
-
         for (int i = 1; i < member.selectedHeroes().size(); i++) {
             menu.remove(i, member.column());
         }
+
+        member.clearSelection();
     }
 }
