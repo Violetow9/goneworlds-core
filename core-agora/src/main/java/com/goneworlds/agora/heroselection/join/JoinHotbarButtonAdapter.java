@@ -21,27 +21,28 @@ import static net.kyori.adventure.text.Component.text;
 
 public class JoinHotbarButtonAdapter implements HotbarButtonAdapter {
     private final JoinService joinService;
+    private final ItemStack item;
 
     @Inject
     public JoinHotbarButtonAdapter(JoinService joinService) {
         this.joinService = joinService;
-    }
-
-    @Override
-    public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.DIAMOND_SWORD);
-        itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(text("Play", NamedTextColor.GREEN)
+        this.item = ItemStack.of(Material.DIAMOND_SWORD);
+        this.item.editMeta(meta -> {
+            meta.customName(text("Play", NamedTextColor.GREEN)
                     .appendSpace()
                     .append(text("(Right Click)", NamedTextColor.GRAY))
             );
-            itemMeta.addItemFlags(ItemFlag.values());
-            itemMeta.lore(List.of(
+            meta.addItemFlags(ItemFlag.values());
+            meta.lore(List.of(
                     Component.empty(),
                     text("Right-click to join the hero selection queue", NamedTextColor.YELLOW)
             ));
         });
-        return itemStack;
+    }
+
+    @Override
+    public @NotNull ItemStack getItem(@NotNull Player player) {
+        return this.item.clone();
     }
 
     @Override
