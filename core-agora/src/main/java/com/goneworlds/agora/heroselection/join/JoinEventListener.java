@@ -25,7 +25,8 @@ public class JoinEventListener implements Listener {
     public JoinEventListener(
             MenuService menuService,
             HeroSelectionRepository heroSelectionRepository,
-            @HeroSelectionBinding MenuAdapter menuAdapter) {
+            @HeroSelectionBinding MenuAdapter menuAdapter
+    ) {
         this.menuService = menuService;
         this.heroSelectionRepository = heroSelectionRepository;
         this.menuAdapter = menuAdapter;

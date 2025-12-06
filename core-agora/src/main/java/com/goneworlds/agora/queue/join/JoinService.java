@@ -2,15 +2,16 @@ package com.goneworlds.agora.queue.join;
 
 import com.goneworlds.agora.queue.QueueInternalErrorMessage;
 import com.goneworlds.agora.queue.QueueMessageSender;
-import com.goneworlds.agora.queue.QueueRepository;
-import com.goneworlds.core.bukkit.hotbar.HotbarService;
+import com.goneworlds.core.bukkit.lock.InteractionLocker;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueJoinRequest;
 import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,29 +23,30 @@ import java.util.concurrent.TimeUnit;
  * Created by Violetow9 on 12/16/24
  */
 
+@Singleton
 public class JoinService {
     private static final Logger LOGGER = LoggerFactory.getLogger(JoinService.class);
 
+    private final PluginManager pluginManager;
     private final TaskService taskService;
     private final GrpcService grpcService;
-    private final HotbarService hotbarService;
-    private final QueueRepository queueRepository;
+    private final InteractionLocker interactionLocker;
     private final QueueMessageSender queueMessageSender;
     private final QueueServiceGrpc.QueueServiceBlockingStub blockingStub;
 
     @Inject
     public JoinService(
+            PluginManager pluginManager,
             TaskService taskService,
             GrpcService grpcService,
-            HotbarService hotbarService,
-            QueueRepository queueRepository,
+            InteractionLocker interactionLocker,
             QueueMessageSender queueMessageSender,
             QueueServiceGrpc.QueueServiceBlockingStub blockingStub
     ) {
+        this.pluginManager = pluginManager;
         this.taskService = taskService;
         this.grpcService = grpcService;
-        this.hotbarService = hotbarService;
-        this.queueRepository = queueRepository;
+        this.interactionLocker = interactionLocker;
         this.queueMessageSender = queueMessageSender;
         this.blockingStub = blockingStub;
     }
@@ -54,13 +56,13 @@ public class JoinService {
         Preconditions.checkArgument(player.isConnected());
         UUID playerId = player.getUniqueId();
 
-        this.hotbarService.removeHotbar(player);
+        if (!this.interactionLocker.tryLock(player)) {
+            return;
+        }
 
-        QueueJoinRequest request = QueueJoinRequest.newBuilder()
-                .setPlayerId(playerId.toString())
-                .build();
-
-        this.grpcService.run(() -> this.blockingStub.queueJoin(request))
+        this.grpcService.run(() -> this.blockingStub.queueJoin(QueueJoinRequest.newBuilder()
+                        .setPlayerId(playerId.toString())
+                        .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {
@@ -77,10 +79,7 @@ public class JoinService {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> {
-                            this.queueRepository.add(playerId);
-                            this.queueMessageSender.sendMessage(player, new SuccessJoinMessage());
-                        }
+                        case SUCCESS -> this.pluginManager.callEvent(new JoinEvent(player));
                         case ERROR -> {
                             LOGGER.error(
                                     "Received ERROR from queue service for player {}: {}",

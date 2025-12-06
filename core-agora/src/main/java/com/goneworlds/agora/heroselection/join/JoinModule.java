@@ -37,7 +37,6 @@ public class JoinModule extends AbstractModule {
                 HotbarButtonAdapter.class,
                 LobbyPlayerBinding.class
         );
-        hotbarBinder.addBinding(0)
-                .to(JoinHotbarButtonAdapter.class);
+        hotbarBinder.addBinding(0).to(JoinHotbarButtonAdapter.class);
     }
 }

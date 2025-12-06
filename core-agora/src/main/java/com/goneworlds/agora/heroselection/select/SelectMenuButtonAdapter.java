@@ -5,7 +5,7 @@ import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickHandler;
 import com.goneworlds.core.bukkit.menu.MenuButtonItemProvider;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -20,22 +20,28 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 08/01/2025
  */
 
-@RequiredArgsConstructor
+@Singleton
 public class SelectMenuButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
     private final SelectService selectService;
     private final Hero hero;
+    private final ItemStack item;
 
-    @Override
-    public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = this.hero.icon().clone();
-        itemStack.editMeta(meta -> meta.lore(List.of(
+    public SelectMenuButtonAdapter(SelectService selectService, Hero hero) {
+        this.selectService = selectService;
+        this.hero = hero;
+        this.item = this.hero.icon().clone();
+        this.item.editMeta(meta -> meta.lore(List.of(
                 Component.empty(),
                 text("Left-click to select", NamedTextColor.WHITE)
                         .appendSpace()
                         .append(text(this.hero.name(), NamedTextColor.GOLD)),
                 text("Right-click to view details", NamedTextColor.WHITE)
         )));
-        return itemStack;
+    }
+
+    @Override
+    public @NotNull ItemStack getItem(@NotNull Player player) {
+        return this.item.clone();
     }
 
     @Override

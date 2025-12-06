@@ -9,34 +9,31 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 /**
- * Created by Violetow9 on 10/7/25
+ * Created by Violetow9 on 06/12/2025
  */
 
-public class LeaderJoinListener implements Listener {
+public class JoinEventListener implements Listener {
     private final MenuService menuService;
     private final QueueRepository queueRepository;
     private final QueueMessageSender queueMessageSender;
-    private final SuccessJoinMessage successJoinMessage;
 
     @Inject
-    public LeaderJoinListener(
+    public JoinEventListener(
             MenuService menuService,
             QueueRepository queueRepository,
-            QueueMessageSender queueMessageSender,
-            SuccessJoinMessage successJoinMessage
+            QueueMessageSender queueMessageSender
     ) {
         this.menuService = menuService;
         this.queueRepository = queueRepository;
         this.queueMessageSender = queueMessageSender;
-        this.successJoinMessage = successJoinMessage;
     }
 
     @EventHandler
-    public void onJoined(LeaderJoinEvent event) {
+    public void onJoin(JoinEvent event) {
         Player player = event.getPlayer();
-
+        
         this.queueRepository.add(player.getUniqueId());
-        this.queueMessageSender.sendMessage(player, this.successJoinMessage);
+        this.queueMessageSender.sendMessage(player, new SuccessJoinMessage());
         this.menuService.closeMenu(player);
     }
 }

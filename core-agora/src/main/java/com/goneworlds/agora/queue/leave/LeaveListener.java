@@ -14,14 +14,14 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 10/10/25
  */
 
-public class MemberLeaveListener implements Listener {
+public class LeaveListener implements Listener {
     private final HotbarService hotbarService;
     private final MenuService menuService;
     private final QueueMessageSender queueMessageSender;
     private final Hotbar hotbar;
 
     @Inject
-    public MemberLeaveListener(
+    public LeaveListener(
             HotbarService hotbarService,
             MenuService menuService,
             QueueMessageSender queueMessageSender,
@@ -34,13 +34,12 @@ public class MemberLeaveListener implements Listener {
     }
 
     @EventHandler
-    public void onMemberLeave(MemberLeaveEvent event) {
+    public void onMemberLeave(LeaveEvent event) {
         Player player = event.getPlayer();
-        String memberName = event.getMemberName();
 
         this.queueMessageSender.sendMessage(
                 player,
-                new SuccessLeaveMessage(memberName)
+                new SuccessLeaveMessage(event.getLeaverId(), event.getLeaverName())
         );
 
         this.menuService.closeMenu(player);

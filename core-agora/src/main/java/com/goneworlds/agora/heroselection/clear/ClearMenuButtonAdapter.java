@@ -30,7 +30,7 @@ public class ClearMenuButtonAdapter implements MenuButtonItemProvider, MenuButto
     @Inject
     public ClearMenuButtonAdapter(ClearService clearService) {
         this.clearService = clearService;
-        this.template = new ItemStack(Material.ARROW);
+        this.template = ItemStack.of(Material.ARROW);
         this.template.editMeta(meta -> {
             meta.customName(text("Clear selection", NamedTextColor.RED, TextDecoration.BOLD));
             meta.lore(List.of(

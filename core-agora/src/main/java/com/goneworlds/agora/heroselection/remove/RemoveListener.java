@@ -1,7 +1,9 @@
 package com.goneworlds.agora.heroselection.remove;
 
 import com.goneworlds.agora.heroselection.HeroSelectionRepository;
+import com.goneworlds.agora.queue.join.JoinEvent;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -10,6 +12,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 10/10/25
  */
 
+@Singleton
 public class RemoveListener implements Listener {
     private final HeroSelectionRepository heroSelectionRepository;
 
@@ -19,7 +22,7 @@ public class RemoveListener implements Listener {
     }
 
     @EventHandler
-    public void onDelete(RemoveEvent event) {
+    public void onQueueJoin(JoinEvent event) {
         Player player = event.getPlayer();
         this.heroSelectionRepository.deleteByPlayerId(player.getUniqueId());
     }

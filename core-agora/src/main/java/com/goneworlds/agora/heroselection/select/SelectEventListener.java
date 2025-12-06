@@ -7,6 +7,7 @@ import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,6 +17,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 9/26/25
  */
 
+@Singleton
 public class SelectEventListener implements Listener {
     private final MenuService menuService;
     private final HeroSelectionRepository heroSelectionRepository;

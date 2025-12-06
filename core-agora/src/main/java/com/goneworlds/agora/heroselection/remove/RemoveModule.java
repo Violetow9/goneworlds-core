@@ -1,7 +1,6 @@
 package com.goneworlds.agora.heroselection.remove;
 
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -15,13 +14,6 @@ public class RemoveModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(RemoveListener.class)
-                .in(Singleton.class);
-
-//        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-//                .addBinding(QueueLeaderJoinedEvent.getDescriptor().getOptions()
-//                        .getExtension(EventOptionsProto.routingKey))
-//                .to(LeaderJoinedEventRabbitConsumer.class)
-//                .in(Singleton.class);
+                .to(RemoveListener.class);
     }
 }

@@ -22,24 +22,25 @@ import static net.kyori.adventure.text.Component.text;
 
 public class LeaveButtonAdapter implements MenuButtonClickHandler, MenuButtonItemProvider {
     private final LeaveService leaveService;
+    private final ItemStack item;
 
     @Inject
     public LeaveButtonAdapter(LeaveService leaveService) {
         this.leaveService = leaveService;
-    }
-
-    @Override
-    public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.BARRIER);
-        itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(text("Leave hero selection", NamedTextColor.RED));
+        this.item = ItemStack.of(Material.BARRIER);
+        this.item.editMeta(itemMeta -> {
+            itemMeta.customName(text("Leave hero selection", NamedTextColor.RED));
             itemMeta.lore(List.of(
                     Component.empty(),
                     text("Click to leave the hero selection queue", NamedTextColor.YELLOW)
             ));
             itemMeta.addItemFlags(ItemFlag.values());
         });
-        return itemStack;
+    }
+
+    @Override
+    public @NotNull ItemStack getItem(@NotNull Player player) {
+        return this.item.clone();
     }
 
     @Override

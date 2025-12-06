@@ -5,6 +5,7 @@ import com.goneworlds.core.bukkit.menu.MenuButtonClickContext;
 import com.goneworlds.core.bukkit.menu.MenuButtonClickHandler;
 import com.goneworlds.core.bukkit.menu.MenuButtonItemProvider;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
@@ -19,9 +20,11 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 10/10/25
  */
 
+@Singleton
 public class WaitingMenuButtonAdapter implements MenuButtonItemProvider, MenuButtonClickHandler {
     private final HeroSelectionMessageSender heroSelectionMessageSender;
     private final WaitingMessage waitingMessage;
+    private final ItemStack item;
 
     @Inject
     public WaitingMenuButtonAdapter(
@@ -30,27 +33,24 @@ public class WaitingMenuButtonAdapter implements MenuButtonItemProvider, MenuBut
     ) {
         this.heroSelectionMessageSender = heroSelectionMessageSender;
         this.waitingMessage = waitingMessage;
-    }
-
-    @Override
-    public void onClick(@NotNull MenuButtonClickContext context) {
-        this.heroSelectionMessageSender.sendMessage(
-                context.player(),
-                this.waitingMessage
-        );
-    }
-
-    @Override
-    public @NotNull ItemStack getItem(@NotNull Player player) {
-        ItemStack itemStack = new ItemStack(Material.GOLDEN_SWORD);
-        itemStack.editMeta(itemMeta -> {
-            itemMeta.displayName(text(
+        this.item = ItemStack.of(Material.GOLDEN_SWORD);
+        this.item.editMeta(itemMeta -> {
+            itemMeta.customName(text(
                     "Waiting for players to be ready...",
                     NamedTextColor.GREEN,
                     TextDecoration.BOLD)
             );
             itemMeta.addItemFlags(ItemFlag.values());
         });
-        return itemStack;
+    }
+
+    @Override
+    public @NotNull ItemStack getItem(@NotNull Player player) {
+        return this.item.clone();
+    }
+
+    @Override
+    public void onClick(@NotNull MenuButtonClickContext context) {
+        this.heroSelectionMessageSender.sendMessage(context.player(), this.waitingMessage);
     }
 }

@@ -1,4 +1,4 @@
-package com.goneworlds.agora.queue.leave;
+package com.goneworlds.agora.queue.join;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -8,16 +8,15 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Created by Violetow9 on 10/7/25
+ * Created by Violetow9 on 06/12/2025
  */
 
 @RequiredArgsConstructor
 @Getter
-public class MemberLeaveEvent extends Event {
+public class JoinEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Player player;
-    private final String memberName;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

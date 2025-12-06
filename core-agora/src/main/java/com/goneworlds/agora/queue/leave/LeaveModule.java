@@ -6,7 +6,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.goneworlds.proto.lobby.QueueMemberLeftEvent;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
@@ -19,22 +18,17 @@ public class LeaveModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(LeaveService.class)
-                .in(Singleton.class);
-
-        bind(LeaveHotbarButtonAdapter.class)
-                .in(Singleton.class);
+        bind(LeaveService.class);
+        bind(LeaveHotbarButtonAdapter.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding(QueueMemberLeftEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(MemberLeftRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(MemberLeftRabbitConsumer.class);
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(MemberLeaveListener.class)
-                .in(Singleton.class);
+                .to(LeaveListener.class);
 
         MapBinder<Integer, HotbarButtonAdapter> hotbarBinder = MapBinder.newMapBinder(
                 binder(),
@@ -42,8 +36,6 @@ public class LeaveModule extends AbstractModule {
                 HotbarButtonAdapter.class,
                 QueueBinding.class
         );
-        hotbarBinder.addBinding(8)
-                .to(LeaveHotbarButtonAdapter.class)
-                .in(Singleton.class);
+        hotbarBinder.addBinding(8).to(LeaveHotbarButtonAdapter.class);
     }
 }

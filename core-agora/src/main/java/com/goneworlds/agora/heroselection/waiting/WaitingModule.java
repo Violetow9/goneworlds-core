@@ -16,15 +16,12 @@ public class WaitingModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(WaitingMessage.class)
-                .in(Singleton.class);
-        bind(WaitingMenuButtonAdapter.class)
-                .in(Singleton.class);
+        bind(WaitingMessage.class);
+        bind(WaitingMenuButtonAdapter.class);
 
         Multibinder.newSetBinder(binder(), MenuOpenHandler.class, HeroSelectionBinding.class)
                 .addBinding()
-                .to(WaitingMenuAdapter.class)
-                .in(Singleton.class);
+                .to(WaitingMenuAdapter.class);
     }
 
     @Provides

@@ -46,7 +46,7 @@ public class MemberLeftRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new MemberLeaveEvent(player, memberName));
+            this.pluginManager.callEvent(new LeaveEvent(player, UUID.randomUUID(), memberName));
         }).execute();
     }
 }

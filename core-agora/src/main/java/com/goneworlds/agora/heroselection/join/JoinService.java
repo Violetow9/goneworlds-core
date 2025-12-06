@@ -2,6 +2,7 @@ package com.goneworlds.agora.heroselection.join;
 
 import com.goneworlds.agora.heroselection.*;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
+import com.goneworlds.core.bukkit.lock.InteractionLocker;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
@@ -29,6 +30,7 @@ public class JoinService {
     private final PluginManager pluginManager;
     private final TaskService taskService;
     private final GrpcService grpcService;
+    private final InteractionLocker interactionLocker;
     private final MenuService menuService;
     private final HotbarService hotbarService;
     private final HeroSelectionMapper heroSelectionMapper;
@@ -40,6 +42,7 @@ public class JoinService {
             PluginManager pluginManager,
             TaskService taskService,
             GrpcService grpcService,
+            InteractionLocker interactionLocker,
             MenuService menuService,
             HotbarService hotbarService,
             HeroSelectionMapper heroSelectionMapper,
@@ -49,6 +52,7 @@ public class JoinService {
         this.pluginManager = pluginManager;
         this.taskService = taskService;
         this.grpcService = grpcService;
+        this.interactionLocker = interactionLocker;
         this.menuService = menuService;
         this.hotbarService = hotbarService;
         this.heroSelectionMapper = heroSelectionMapper;
@@ -60,13 +64,15 @@ public class JoinService {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
 
+        if (!this.interactionLocker.tryLock(player)) {
+            return;
+        }
+
         this.hotbarService.removeHotbar(player);
 
-        HeroSelectionJoinRequest request = HeroSelectionJoinRequest.newBuilder()
-                .setPlayerId(player.getUniqueId().toString())
-                .build();
-
-        this.grpcService.run(() -> this.blockingStub.heroSelectionJoin(request))
+        this.grpcService.run(() -> this.blockingStub.heroSelectionJoin(HeroSelectionJoinRequest.newBuilder()
+                        .setPlayerId(player.getUniqueId().toString())
+                        .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
                     if (throwable != null) {

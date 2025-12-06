@@ -6,6 +6,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.lobby.QueueLeaderJoinedEvent;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
@@ -16,6 +17,7 @@ import java.util.UUID;
  * Created by Violetow9 on 1/9/25
  */
 
+@Singleton
 public class LeaderJoinedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PluginManager pluginManager;
@@ -42,14 +44,10 @@ public class LeaderJoinedEventRabbitConsumer implements RabbitMessageConsumer {
         }
 
         UUID playerId = UUID.fromString(event.getPlayerId());
-        String leaderName = event.getLeaderName();
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new LeaderJoinEvent(
-                    player,
-                    leaderName
-            ));
+            this.pluginManager.callEvent(new JoinEvent(player));
         }).execute();
     }
 }
