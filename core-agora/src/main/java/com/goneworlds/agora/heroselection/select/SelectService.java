@@ -79,6 +79,7 @@ public class SelectService {
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.interactionLocker.unlock(player);
                     if (throwable != null) {
                         LOGGER.error(
                                 "Failed to select hero {} for player {}",

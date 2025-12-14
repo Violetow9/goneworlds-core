@@ -2,7 +2,6 @@ package com.goneworlds.agora.heroselection.select;
 
 import com.goneworlds.agora.hero.Hero;
 import com.goneworlds.agora.heroselection.HeroSelectionMember;
-import com.goneworlds.agora.heroselection.HeroSelectionRepository;
 import com.goneworlds.core.bukkit.menu.Menu;
 import com.goneworlds.core.bukkit.menu.MenuButton;
 import com.goneworlds.core.bukkit.menu.MenuService;
@@ -20,15 +19,12 @@ import org.bukkit.event.Listener;
 @Singleton
 public class SelectEventListener implements Listener {
     private final MenuService menuService;
-    private final HeroSelectionRepository heroSelectionRepository;
 
     @Inject
     public SelectEventListener(
-            MenuService menuService,
-            HeroSelectionRepository heroSelectionRepository
+            MenuService menuService
     ) {
         this.menuService = menuService;
-        this.heroSelectionRepository = heroSelectionRepository;
     }
 
     @EventHandler

@@ -75,6 +75,7 @@ public class JoinService {
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.interactionLocker.unlock(player);
                     if (throwable != null) {
                         LOGGER.error(
                                 "Error while trying to join hero selection for player {}: {}",

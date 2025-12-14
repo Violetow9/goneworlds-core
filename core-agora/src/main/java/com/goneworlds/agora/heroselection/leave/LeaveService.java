@@ -63,11 +63,11 @@ public class LeaveService {
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.interactionLocker.unlock(player);
                     if (throwable != null) {
                         LOGGER.error("Failed to leave hero selection for player {}", player.getUniqueId(), throwable);
                         return;
                     }
-                    LOGGER.info("Player {} has left hero selection", player.getUniqueId());
 
                     switch (response.getResponseCase()) {
                         case SUCCESS -> this.pluginManager.callEvent(
