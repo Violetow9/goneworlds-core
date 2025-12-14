@@ -6,6 +6,9 @@ import com.goneworlds.proto.heroselection.HeroSelection;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.stream.Collectors;
+
 /**
  * Created by Violetow9 on 21/11/2025
  */
@@ -25,7 +28,7 @@ public class HeroSelectionMemberMapper {
                 this.playerProfileMapper.fromProto(proto.getProfile()),
                 proto.getHeroesList().stream()
                         .map(this.heroMapper::fromProto)
-                        .toList(),
+                        .collect(Collectors.toCollection(ArrayList::new)),
                 proto.getOrder()
         );
     }
