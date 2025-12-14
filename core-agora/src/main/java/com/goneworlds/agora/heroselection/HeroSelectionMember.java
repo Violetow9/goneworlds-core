@@ -20,6 +20,10 @@ public record HeroSelectionMember(
         return this.selectedHeroes.contains(hero);
     }
 
+    public boolean isSelectionFull(int maxSelections) {
+        return this.selectedHeroes.size() >= maxSelections;
+    }
+
     public void clearSelection() {
         this.selectedHeroes.clear();
     }

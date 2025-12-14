@@ -55,14 +55,14 @@ public class SelectService {
             @NotNull Player player,
             @NotNull Hero hero
     ) {
-        if (!this.interactionLocker.tryLock(player)) {
-            return;
-        }
-
         HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(player.getUniqueId()).orElseThrow();
         HeroSelectionMember member = heroSelection.getMemberById(player.getUniqueId()).orElseThrow();
 
         if (member.isHeroSelected(hero)) {
+            return;
+        }
+
+        if (member.isSelectionFull(3)) {
             return;
         }
 
@@ -72,6 +72,10 @@ public class SelectService {
             case 2 -> SelectPriority.TERTIARY;
             default -> throw new IllegalStateException("Member has already selected maximum number of heroes");
         };
+
+        if (!this.interactionLocker.tryLock(player)) {
+            return;
+        }
 
         this.grpcService.run(() -> this.blockingStub.heroSelectionSelect(HeroSelectionSelectRequest.newBuilder()
                         .setPlayerId(player.getUniqueId().toString())
