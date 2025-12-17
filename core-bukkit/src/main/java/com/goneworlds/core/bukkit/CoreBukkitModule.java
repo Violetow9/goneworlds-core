@@ -10,6 +10,7 @@ import com.goneworlds.core.bukkit.listener.ListenerRegistrationModule;
 import com.goneworlds.core.bukkit.lock.LockModule;
 import com.goneworlds.core.bukkit.menu.MenuModule;
 import com.goneworlds.core.bukkit.player.PlayerModule;
+import com.goneworlds.core.bukkit.punishment.PunishmentModule;
 import com.goneworlds.core.bukkit.scheduler.TaskModule;
 import com.goneworlds.core.bukkit.scoreboard.ScoreboardModule;
 import com.goneworlds.core.bukkit.title.TitleModule;
@@ -41,6 +42,7 @@ public class CoreBukkitModule extends AbstractModule {
         install(new TaskModule());
         install(new LockModule());
         install(new PlayerModule());
+        install(new PunishmentModule());
         install(new ChatModule());
         install(new TranslationModule());
         install(new ListenerRegistrationModule());

@@ -48,11 +48,10 @@ public class ChatService {
 
         PlayerProfile profile = this.playerService
                 .getProfileById(player.getUniqueId())
-                .orElse(null);
-        if (profile == null) {
-            LOGGER.warn("PlayerProfile not found for playerId {}", player.getUniqueId());
-            return;
-        }
+                .orElseThrow(() -> {
+                    LOGGER.error("Failed to fetch PlayerProfile for player {}", player.getUniqueId());
+                    return new IllegalStateException("Failed to fetch PlayerProfile");
+                });
 
         Chat chat = new Chat(this.serverId, profile, message);
 
