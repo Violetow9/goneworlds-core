@@ -19,8 +19,7 @@ public class MutePunishmentMessage implements PunishmentMessage {
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return newline()
-                .append(text("You have been muted for the following reason:", NamedTextColor.RED))
+        return text("You have been muted for the following reason:", NamedTextColor.RED)
                 .append(newline())
                 .append(text(this.punishment.reason(), NamedTextColor.YELLOW))
                 .append(newline())
