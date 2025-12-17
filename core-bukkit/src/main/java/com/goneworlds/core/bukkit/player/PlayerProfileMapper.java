@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.player;
 
+import com.goneworlds.core.bukkit.role.Role;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -25,7 +26,8 @@ public class PlayerProfileMapper {
         return new PlayerProfile(
                 id,
                 name,
-                new PlayerProfilePunishments(List.of())
+                new PlayerProfilePunishments(List.of()),
+                new PlayerProfileRole(Role.PLAYER)
         );
     }
 

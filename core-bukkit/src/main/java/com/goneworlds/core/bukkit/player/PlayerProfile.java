@@ -12,7 +12,8 @@ import java.util.UUID;
 public record PlayerProfile(
         @NotNull UUID id,
         @NotNull PlayerProfileName name,
-        @NotNull PlayerProfilePunishments punishments
+        @NotNull PlayerProfilePunishments punishments,
+        @NotNull PlayerProfileRole role
 ) {
 
     @Override
