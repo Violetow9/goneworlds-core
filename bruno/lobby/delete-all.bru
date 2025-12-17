@@ -1,0 +1,21 @@
+meta {
+  name: delete-all
+  type: grpc
+  seq: 3
+}
+
+grpc {
+  url: preprod-alpha.astraeus.grpc.goneworlds.dev:443
+  method: /astraeus.server.lobby.LobbyService/DeleteAll
+  body: grpc
+  protoPath: ../../proto/proto/astraeus/server/lobby/service.proto
+  auth: inherit
+  methodType: unary
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {}
+  '''
+}
