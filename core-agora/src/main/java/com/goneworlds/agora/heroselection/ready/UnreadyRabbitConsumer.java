@@ -4,7 +4,7 @@ import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.lobby.matchmaking.AllowLeaderToQueueMessage;
+import com.goneworlds.proto.heroselection.HeroSelectionUnreadiedEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -16,13 +16,13 @@ import java.util.UUID;
  * Created by Violetow9 on 10/10/25
  */
 
-public class AllowLeaderToQueueRabbitConsumer implements RabbitMessageConsumer {
+public class UnreadyRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
 
     @Inject
-    public AllowLeaderToQueueRabbitConsumer(
+    public UnreadyRabbitConsumer(
             TaskService taskService,
             PluginManager pluginManager,
             PlayerAdapter playerAdapter
@@ -34,9 +34,9 @@ public class AllowLeaderToQueueRabbitConsumer implements RabbitMessageConsumer {
 
     @Override
     public void consumeMessage(@NotNull IncomingMessage message) throws IllegalArgumentException {
-        AllowLeaderToQueueMessage event;
+        HeroSelectionUnreadiedEvent event;
         try {
-            event = AllowLeaderToQueueMessage.parseFrom(message.body());
+            event = HeroSelectionUnreadiedEvent.parseFrom(message.body());
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
@@ -45,7 +45,7 @@ public class AllowLeaderToQueueRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new AllowLeaderToQueueEvent(player));
+            this.pluginManager.callEvent(new UnreadyEvent(player));
         }).execute();
     }
 }
