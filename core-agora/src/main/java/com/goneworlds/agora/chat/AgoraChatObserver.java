@@ -9,12 +9,14 @@ import com.goneworlds.proto.chat.ChattedEvent;
 import com.goneworlds.proto.chat.LobbyChat;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class AgoraChatObserver implements ChatObserver {
     private final String serverId;
     private final AstraeusRabbitPublisher rabbitPublisher;

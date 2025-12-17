@@ -8,6 +8,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.chat.ChattedEvent;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,6 +16,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 11/01/2025
  */
 
+@Singleton
 public class ChattedEventRabbitConsumer implements RabbitMessageConsumer {
     private final PluginManager pluginManager;
     private final TaskService taskService;
