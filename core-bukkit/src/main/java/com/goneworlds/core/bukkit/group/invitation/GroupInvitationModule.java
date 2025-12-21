@@ -5,6 +5,7 @@ import com.goneworlds.core.bukkit.group.invitation.accept.GroupInvitationAcceptM
 import com.goneworlds.core.bukkit.group.invitation.cancel.GroupInvitationCancelModule;
 import com.goneworlds.core.bukkit.group.invitation.decline.GroupInvitationDeclineModule;
 import com.goneworlds.core.bukkit.group.invitation.expire.GroupInvitationExpireModule;
+import com.goneworlds.core.bukkit.group.invitation.receive.GroupInvitationReceiveModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
@@ -21,6 +22,7 @@ public class GroupInvitationModule extends AbstractModule {
         install(new GroupInvitationCancelModule());
         install(new GroupInvitationDeclineModule());
         install(new GroupInvitationExpireModule());
+        install(new GroupInvitationReceiveModule());
 
         MapBinder.newMapBinder(binder(), String.class, GroupCommandExecutor.class)
                 .addBinding("invitation")
