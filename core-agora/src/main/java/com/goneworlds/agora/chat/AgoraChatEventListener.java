@@ -2,6 +2,7 @@ package com.goneworlds.agora.chat;
 
 import com.goneworlds.core.bukkit.chat.Chat;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -15,6 +16,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class AgoraChatEventListener implements Listener {
     private final Plugin plugin;
 
