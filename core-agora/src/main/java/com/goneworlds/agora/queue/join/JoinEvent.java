@@ -1,5 +1,6 @@
 package com.goneworlds.agora.queue.join;
 
+import com.goneworlds.agora.queue.QueueEntry;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -17,6 +18,7 @@ public class JoinEvent extends Event {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
     private final Player player;
+    private final QueueEntry entry;
 
     public static HandlerList getHandlerList() {
         return HANDLER_LIST;

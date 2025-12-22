@@ -2,7 +2,7 @@ package com.goneworlds.agora.queue.join;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
-import com.goneworlds.proto.lobby.QueueLeaderJoinedEvent;
+import com.goneworlds.proto.queue.QueueJoinedEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
@@ -23,8 +23,8 @@ public class JoinModule extends AbstractModule {
                 .to(JoinEventListener.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding(QueueLeaderJoinedEvent.getDescriptor().getOptions()
+                .addBinding(QueueJoinedEvent.getDescriptor().getOptions()
                         .getExtension(EventOptionsProto.routingKey))
-                .to(LeaderJoinedEventRabbitConsumer.class);
+                .to(JoinedEventRabbitConsumer.class);
     }
 }

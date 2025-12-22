@@ -4,7 +4,7 @@ import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.lobby.QueueMemberLeftEvent;
+import com.goneworlds.proto.queue.QueueMemberLeftEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -46,7 +46,10 @@ public class MemberLeftRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new LeaveEvent(player, UUID.randomUUID(), memberName));
+            this.pluginManager.callEvent(new LeaveEvent(
+                    player,
+                    memberName
+            ));
         }).execute();
     }
 }

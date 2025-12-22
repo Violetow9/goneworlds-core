@@ -1,12 +1,14 @@
 package com.goneworlds.agora.queue.join;
 
+import com.goneworlds.agora.queue.QueueEntry;
+import com.goneworlds.agora.queue.QueueEntryMapper;
 import com.goneworlds.agora.queue.QueueInternalErrorMessage;
 import com.goneworlds.agora.queue.QueueMessageSender;
 import com.goneworlds.core.bukkit.lock.InteractionLocker;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueJoinRequest;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueServiceGrpc;
+import com.goneworlds.proto.queue.QueueJoinRequest;
+import com.goneworlds.proto.queue.QueueServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -33,6 +35,7 @@ public class JoinService {
     private final InteractionLocker interactionLocker;
     private final QueueMessageSender queueMessageSender;
     private final QueueServiceGrpc.QueueServiceBlockingStub blockingStub;
+    private final QueueEntryMapper queueEntryMapper;
 
     @Inject
     public JoinService(
@@ -41,7 +44,8 @@ public class JoinService {
             GrpcService grpcService,
             InteractionLocker interactionLocker,
             QueueMessageSender queueMessageSender,
-            QueueServiceGrpc.QueueServiceBlockingStub blockingStub
+            QueueServiceGrpc.QueueServiceBlockingStub blockingStub,
+            QueueEntryMapper queueEntryMapper
     ) {
         this.pluginManager = pluginManager;
         this.taskService = taskService;
@@ -49,6 +53,7 @@ public class JoinService {
         this.interactionLocker = interactionLocker;
         this.queueMessageSender = queueMessageSender;
         this.blockingStub = blockingStub;
+        this.queueEntryMapper = queueEntryMapper;
     }
 
     public void playerJoinQueue(@NotNull Player player) {
@@ -65,6 +70,7 @@ public class JoinService {
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.interactionLocker.unlock(player);
                     if (throwable != null) {
                         LOGGER.error(
                                 "An error occurred while player {} was joining the queue",
@@ -79,7 +85,10 @@ public class JoinService {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> this.pluginManager.callEvent(new JoinEvent(player));
+                        case SUCCESS -> {
+                            QueueEntry entry = this.queueEntryMapper.fromProto(response.getSuccess().getEntry());
+                            this.pluginManager.callEvent(new JoinEvent(player, entry));
+                        }
                         case ERROR -> {
                             LOGGER.error(
                                     "Received ERROR from queue service for player {}: {}",

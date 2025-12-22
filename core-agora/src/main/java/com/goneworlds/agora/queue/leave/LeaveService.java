@@ -5,8 +5,8 @@ import com.goneworlds.agora.queue.QueueMessageSender;
 import com.goneworlds.core.bukkit.lock.InteractionLocker;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueLeaveRequest;
-import com.goneworlds.proto.astraeus.matchmaking.lobby.queue.QueueServiceGrpc;
+import com.goneworlds.proto.queue.QueueLeaveRequest;
+import com.goneworlds.proto.queue.QueueServiceGrpc;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -80,11 +80,7 @@ public class LeaveService {
                     }
 
                     switch (response.getResponseCase()) {
-                        case SUCCESS -> this.pluginManager.callEvent(new LeaveEvent(
-                                player,
-                                playerId,
-                                player.getName())
-                        );
+                        case SUCCESS -> this.pluginManager.callEvent(new LeaveEvent(player, player.getName()));
                         case ERROR -> {
                             LOGGER.error("Received ERROR from queue leave for player {}", playerId);
                             this.queueMessageSender.sendMessage(

@@ -3,7 +3,7 @@ package com.goneworlds.agora.matchfound;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
-import com.goneworlds.proto.lobby.matchmaking.MatchFoundMessage;
+import com.goneworlds.proto.queue.MatchFoundMessage;
 import com.google.inject.Inject;
 import com.google.protobuf.InvalidProtocolBufferException;
 import org.jetbrains.annotations.NotNull;

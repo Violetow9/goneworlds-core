@@ -21,9 +21,7 @@ public class SelectEventListener implements Listener {
     private final MenuService menuService;
 
     @Inject
-    public SelectEventListener(
-            MenuService menuService
-    ) {
+    public SelectEventListener(MenuService menuService) {
         this.menuService = menuService;
     }
 

@@ -4,7 +4,7 @@ import com.goneworlds.agora.queue.QueueBinding;
 import com.goneworlds.core.bukkit.hotbar.button.HotbarButtonAdapter;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.eventmeta.EventOptionsProto;
-import com.goneworlds.proto.lobby.QueueMemberLeftEvent;
+import com.goneworlds.proto.queue.QueueMemberLeftEvent;
 import com.google.inject.AbstractModule;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;

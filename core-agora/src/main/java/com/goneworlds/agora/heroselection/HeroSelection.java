@@ -20,4 +20,9 @@ public record HeroSelection(
                 .filter(member -> member.profile().id().equals(playerId))
                 .findFirst();
     }
+
+    public boolean isAllReady() {
+        return this.members.stream()
+                .allMatch(member -> member.isSelectionFull(leader.selectedHeroes().size()));
+    }
 }
