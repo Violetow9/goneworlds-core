@@ -42,5 +42,8 @@ public class LeaveListener implements Listener {
         Player player = event.getPlayer();
 
         this.queueMessageSender.sendMessage(player, new SuccessLeaveMessage(event.getLeaverName()));
+        this.queueRepository.remove(player.getUniqueId());
+        this.menuService.closeMenu(player);
+        this.hotbarService.giveHotbar(player, this.hotbar);
     }
 }

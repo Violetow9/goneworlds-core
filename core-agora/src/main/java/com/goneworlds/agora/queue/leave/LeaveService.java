@@ -2,6 +2,7 @@ package com.goneworlds.agora.queue.leave;
 
 import com.goneworlds.agora.queue.QueueInternalErrorMessage;
 import com.goneworlds.agora.queue.QueueMessageSender;
+import com.goneworlds.agora.queue.QueueRepository;
 import com.goneworlds.core.bukkit.lock.InteractionLocker;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.grpc.GrpcService;
@@ -31,6 +32,7 @@ public class LeaveService {
     private final PluginManager pluginManager;
     private final GrpcService grpcService;
     private final InteractionLocker interactionLocker;
+    private final QueueRepository queueRepository;
     private final QueueMessageSender queueMessageSender;
     private final QueueServiceGrpc.QueueServiceBlockingStub blockingStub;
 
@@ -40,6 +42,7 @@ public class LeaveService {
             PluginManager pluginManager,
             GrpcService grpcService,
             InteractionLocker interactionLocker,
+            QueueRepository queueRepository,
             QueueMessageSender queueMessageSender,
             QueueServiceGrpc.QueueServiceBlockingStub blockingStub
     ) {
@@ -47,6 +50,7 @@ public class LeaveService {
         this.pluginManager = pluginManager;
         this.grpcService = grpcService;
         this.interactionLocker = interactionLocker;
+        this.queueRepository = queueRepository;
         this.queueMessageSender = queueMessageSender;
         this.blockingStub = blockingStub;
     }
@@ -54,6 +58,10 @@ public class LeaveService {
     public void leaveQueue(@NotNull Player player) {
         Preconditions.checkNotNull(player);
         Preconditions.checkArgument(player.isConnected());
+
+        if (!this.queueRepository.isInQueue(player.getUniqueId())) {
+            return;
+        }
 
         if (!this.interactionLocker.tryLock(player)) {
             return;
