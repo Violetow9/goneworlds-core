@@ -20,5 +20,7 @@ public class ChatModule extends AbstractModule {
                 .addBinding()
                 .to(ChatEventListener.class)
                 .in(Singleton.class);
+
+        Multibinder.newSetBinder(binder(), ChatObserver.class);
     }
 }
