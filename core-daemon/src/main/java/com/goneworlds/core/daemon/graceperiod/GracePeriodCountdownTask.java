@@ -6,7 +6,6 @@ import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.GameRule;
 import org.bukkit.World;
 import org.bukkit.plugin.Plugin;
 
@@ -75,6 +74,6 @@ public class GracePeriodCountdownTask implements CountdownTask {
                         .appendSpace()
                         .append(text("ended!", NamedTextColor.RED))
         );
-        this.world.setGameRule(GameRule.PVP, true);
+        //this.world.setGameRule(GameRule.PVP, true);
     }
 }
