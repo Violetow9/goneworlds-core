@@ -1,5 +1,7 @@
 package com.goneworlds.core.daemon;
 
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
 import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
@@ -53,5 +55,11 @@ public class DaemonModule extends AbstractModule {
             Server server
     ) {
         return new ServerMessageBroadcaster(server);
+    }
+
+    @Provides
+    @Singleton
+    public ProtocolManager provideProtocolManager() {
+        return ProtocolLibrary.getProtocolManager();
     }
 }
