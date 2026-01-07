@@ -9,7 +9,10 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.*;
+import org.bukkit.Color;
+import org.bukkit.Difficulty;
+import org.bukkit.World;
+import org.bukkit.WorldCreator;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.SpawnCategory;
 import org.bukkit.entity.TextDisplay;
@@ -64,6 +67,7 @@ public class LobbyMapModule extends AbstractModule {
         }
         world.setDifficulty(Difficulty.PEACEFUL);
         world.setClearWeatherDuration(1000000);
+        /*
         world.setGameRule(GameRule.NATURAL_REGENERATION, false);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
@@ -86,6 +90,8 @@ public class LobbyMapModule extends AbstractModule {
         world.setGameRule(GameRule.DO_INSOMNIA, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.PVP, false);
+
+         */
         world.setStorm(false);
         world.setThundering(false);
         world.setTicksPerSpawns(SpawnCategory.ANIMAL, 0);

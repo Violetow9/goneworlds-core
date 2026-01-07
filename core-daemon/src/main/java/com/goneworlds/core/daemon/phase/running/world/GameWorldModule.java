@@ -7,7 +7,6 @@ import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import org.bukkit.Difficulty;
-import org.bukkit.GameRule;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.entity.SpawnCategory;
@@ -56,6 +55,7 @@ public class GameWorldModule extends AbstractModule {
         world.getWorldBorder().setSize((double) 3000 * 3000);
         world.setDifficulty(Difficulty.NORMAL);
         world.setClearWeatherDuration(1000000);
+        /*
         world.setGameRule(GameRule.NATURAL_REGENERATION, false);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
@@ -77,6 +77,8 @@ public class GameWorldModule extends AbstractModule {
         world.setGameRule(GameRule.DO_INSOMNIA, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.PVP, false);
+
+         */
         world.setStorm(false);
         world.setThundering(false);
         world.setTicksPerSpawns(SpawnCategory.ANIMAL, 0);
