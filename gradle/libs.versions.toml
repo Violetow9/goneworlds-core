@@ -21,7 +21,7 @@ protocolib = "5.4.0"
 paperspigot = "1.21.11-R0.1-SNAPSHOT"
 
 # Velocity-specific dependencies
-velocity-api = "3.3.0-SNAPSHOT"
+velocity-api = "3.4.0-SNAPSHOT"
 
 [libraries]
 
