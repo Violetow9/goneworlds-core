@@ -1,6 +1,7 @@
 package com.goneworlds.core.common.rabbitmq.publisher;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -9,6 +10,7 @@ import java.util.concurrent.CompletableFuture;
  * Created by Violetow9 on 12/3/24
  */
 
+@Singleton
 public class AstraeusRabbitPublisher {
     private static final String ASTRAEUS_ROUTING_KEY = "astraeus";
 

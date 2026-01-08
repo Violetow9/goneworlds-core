@@ -17,11 +17,8 @@ public class GrpcModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GrpcFactory.class)
-                .in(Singleton.class);
-
-        bind(GrpcService.class)
-                .in(Singleton.class);
+        bind(GrpcFactory.class);
+        bind(GrpcService.class);
     }
 
     @Provides

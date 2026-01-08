@@ -2,6 +2,7 @@ package com.goneworlds.core.common.grpc;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import io.grpc.Channel;
 import io.grpc.ClientInterceptors;
 import io.grpc.ManagedChannel;
@@ -14,6 +15,7 @@ import java.util.Map;
  * Created by Violetow9 (Paquito) on 31/07/2023
  */
 
+@Singleton
 public class GrpcFactory {
     private final GsonSerializationService serializationService;
 

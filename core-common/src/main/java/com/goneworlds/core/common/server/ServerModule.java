@@ -13,7 +13,7 @@ public class ServerModule extends AbstractModule {
     @Provides
     @Singleton
     @ServerId
-    public String serverId() {
+    public String provideServerId() {
         return System.getenv("SERVER_ID");
     }
 }

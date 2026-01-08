@@ -5,6 +5,7 @@ import com.goneworlds.core.common.rabbitmq.RabbitConfig;
 import com.goneworlds.core.common.rabbitmq.RabbitConnection;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.Channel;
 import org.jetbrains.annotations.NotNull;
@@ -20,6 +21,7 @@ import java.util.concurrent.ExecutorService;
  * Created by Violetow9 (Paquito) on 10/04/2024
  */
 
+@Singleton
 public class ChannelPoolBasedRabbitPublisher implements RabbitPublisher {
     private static final Logger LOGGER = LoggerFactory.getLogger(ChannelPoolBasedRabbitPublisher.class);
 

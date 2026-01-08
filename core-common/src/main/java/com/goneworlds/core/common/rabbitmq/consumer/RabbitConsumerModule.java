@@ -31,17 +31,12 @@ public class RabbitConsumerModule extends AbstractModule {
     protected void configure() {
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class);
 
-        bind(CancelCallback.class)
-                .to(RabbitCancelCallback.class)
-                .in(Singleton.class);
-
-        bind(IncomingMessageController.class)
-                .in(Singleton.class);
+        bind(CancelCallback.class).to(RabbitCancelCallback.class);
+        bind(IncomingMessageController.class);
 
         Multibinder.newSetBinder(binder(), PostLoadTask.class)
                 .addBinding()
-                .to(LogRabbitMessageConsumerTask.class)
-                .in(Singleton.class);
+                .to(LogRabbitMessageConsumerTask.class);
     }
 
     @Provides

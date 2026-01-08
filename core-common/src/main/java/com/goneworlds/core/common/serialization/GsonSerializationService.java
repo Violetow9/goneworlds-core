@@ -1,7 +1,10 @@
 package com.goneworlds.core.common.serialization;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Reader;
 import java.nio.charset.Charset;
@@ -11,14 +14,22 @@ import java.nio.charset.StandardCharsets;
  * Created by Violetow9 (Paquito) on 10/2/23
  */
 
+@Singleton
 public class GsonSerializationService {
     private static final Charset BYTES_CHARSET = StandardCharsets.UTF_8;
 
-    private final Gson gson;
+    private GsonBuilder gsonBuilder;
+    private Gson gson;
 
     @Inject
-    public GsonSerializationService(Gson gson) {
-        this.gson = gson;
+    public GsonSerializationService() {
+        this.gsonBuilder = new GsonBuilder().setPrettyPrinting();
+        this.gson = this.gsonBuilder.create();
+    }
+
+    public void registerSerializer(@NotNull GsonSerializer serializer) {
+        this.gsonBuilder = this.gsonBuilder.registerTypeAdapter(serializer.getType(), serializer);
+        this.gson = this.gsonBuilder.create();
     }
 
     public <T> byte[] toBytes(T object) {

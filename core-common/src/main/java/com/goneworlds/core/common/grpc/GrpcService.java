@@ -1,6 +1,7 @@
 package com.goneworlds.core.common.grpc;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -11,13 +12,12 @@ import java.util.function.Supplier;
  * Created by Violetow9 on 15/01/2025
  */
 
+@Singleton
 public class GrpcService {
     private final ExecutorService executorService;
 
     @Inject
-    public GrpcService(
-            @GrpcBinding ExecutorService executorService
-    ) {
+    public GrpcService(@GrpcBinding ExecutorService executorService) {
         this.executorService = executorService;
     }
 

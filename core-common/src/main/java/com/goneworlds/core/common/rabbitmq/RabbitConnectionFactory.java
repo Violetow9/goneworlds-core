@@ -1,6 +1,7 @@
 package com.goneworlds.core.common.rabbitmq;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import com.rabbitmq.client.ConnectionFactory;
 import com.rabbitmq.client.RecoveryDelayHandler;
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,7 @@ import java.security.NoSuchAlgorithmException;
  * Created by Violetow9 on 1/16/25
  */
 
+@Singleton
 public class RabbitConnectionFactory {
     private final RabbitConfig rabbitConfig;
 

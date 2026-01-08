@@ -1,12 +1,14 @@
 package com.goneworlds.core.common.rabbitmq;
 
 import com.google.common.base.Preconditions;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by Violetow9 on 16/01/2025
  */
 
+@Singleton
 public class EnvRabbitConfigFactory implements RabbitConfigFactory {
 
     @Override
