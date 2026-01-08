@@ -1,7 +1,6 @@
 package com.goneworlds.core.common.postloadtask;
 
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 
 /**
@@ -13,6 +12,6 @@ public class PostLoadTaskModule extends AbstractModule {
     @Override
     protected void configure() {
         Multibinder.newSetBinder(binder(), PostLoadTask.class);
-        bind(PostLoadTaskService.class).in(Singleton.class);
+        bind(PostLoadTaskService.class);
     }
 }
