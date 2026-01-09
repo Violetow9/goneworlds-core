@@ -5,6 +5,7 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.queue.MatchFoundMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import com.google.protobuf.InvalidProtocolBufferException;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,7 @@ import java.util.UUID;
  * Created by Violetow9 on 09/01/2025
  */
 
+@Singleton
 public class MatchFoundRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final MatchService matchService;

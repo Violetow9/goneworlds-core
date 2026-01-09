@@ -2,7 +2,6 @@ package com.goneworlds.agora.matchfound;
 
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 
 /**
@@ -13,8 +12,7 @@ public class MatchFoundModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(MatchService.class)
-                .in(Singleton.class);
+        bind(MatchService.class);
 
         MapBinder<String, RabbitMessageConsumer> rabbitMessageConsumerMapBinder = MapBinder.newMapBinder(
                 binder(),
@@ -24,12 +22,10 @@ public class MatchFoundModule extends AbstractModule {
 
         rabbitMessageConsumerMapBinder
                 .addBinding("match_found")
-                .to(MatchFoundRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(MatchFoundRabbitConsumer.class);
 
         rabbitMessageConsumerMapBinder
                 .addBinding("match_found_expired")
-                .to(MatchFoundFailedRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(MatchFoundFailedRabbitConsumer.class);
     }
 }

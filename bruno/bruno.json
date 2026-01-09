@@ -6,24 +6,10 @@
     "node_modules",
     ".git"
   ],
-  "size": 0.0004940032958984375,
+  "size": 0.000789642333984375,
   "filesCount": 4,
   "protobuf": {
-    "importPaths": [
-      {
-        "path": "../../proto/proto",
-        "enabled": true
-      },
-      {
-        "path": "../../proto/proto/astraeus/server",
-        "enabled": true
-      }
-    ],
-    "protoFiles": [
-      {
-        "path": "../../proto/proto/astraeus/server/lobby/service.proto",
-        "type": "file"
-      }
-    ]
+    "importPaths": [],
+    "protoFiles": []
   }
 }
