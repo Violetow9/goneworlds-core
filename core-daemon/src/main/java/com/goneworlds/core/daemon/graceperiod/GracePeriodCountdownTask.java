@@ -4,6 +4,7 @@ import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.World;
@@ -18,6 +19,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 17/01/2025
  */
 
+@Singleton
 public class GracePeriodCountdownTask implements CountdownTask {
     private static final List<Integer> BROADCAST_SECONDS = List.of(30, 15, 10, 5);
     private static final List<Integer> BROADCAST_MINUTES = List.of(10, 5, 2, 1);

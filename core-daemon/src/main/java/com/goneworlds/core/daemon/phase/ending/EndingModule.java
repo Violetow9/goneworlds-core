@@ -27,16 +27,12 @@ public class EndingModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(EndingPreventionListener.class)
-                .in(Singleton.class);
-
-        bind(SendToHubEndingCountdownTask.class)
-                .in(Singleton.class);
+        bind(EndingPreventionListener.class);
+        bind(SendToHubEndingCountdownTask.class);
 
         Multibinder.newSetBinder(binder(), PhaseObserver.class, EndingBinding.class)
                 .addBinding()
-                .to(EndingPhaseObserver.class)
-                .in(Singleton.class);
+                .to(EndingPhaseObserver.class);
     }
 
     @Provides

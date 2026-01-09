@@ -2,7 +2,6 @@ package com.goneworlds.core.daemon.eliminated;
 
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -14,18 +13,14 @@ public class EliminatedModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(EliminatedRepository.class)
-                .in(Singleton.class);
-        bind(EliminatedService.class)
-                .in(Singleton.class);
+        bind(EliminatedRepository.class);
+        bind(EliminatedService.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
                 binder(),
                 Listener.class,
                 RunningBinding.class
         );
-        listenerMultibinder.addBinding()
-                .to(EliminatedListener.class)
-                .in(Singleton.class);
+        listenerMultibinder.addBinding().to(EliminatedListener.class);
     }
 }

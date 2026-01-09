@@ -6,10 +6,23 @@ import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
-import com.goneworlds.core.daemon.cancel.CancelModule;
+import com.goneworlds.core.daemon.border.BorderModule;
+import com.goneworlds.core.daemon.cancel.CancelCommonModule;
+import com.goneworlds.core.daemon.combatlogger.CombatLoggerModule;
+import com.goneworlds.core.daemon.dropout.DropOutModule;
+import com.goneworlds.core.daemon.eliminated.EliminatedModule;
+import com.goneworlds.core.daemon.elimination.EliminationModule;
+import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.phase.PhaseModule;
+import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
+import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
+import com.goneworlds.core.daemon.resource.ResourceModule;
+import com.goneworlds.core.daemon.revive.ReviveModule;
 import com.goneworlds.core.daemon.scoreboard.ScoreboardModule;
+import com.goneworlds.core.daemon.spectator.SpectatorModule;
+import com.goneworlds.core.daemon.team.TeamModule;
+import com.goneworlds.core.daemon.win.WinModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -33,10 +46,24 @@ public class DaemonCommonModule extends AbstractModule {
         install(new CoreBukkitCommonModule(this.plugin));
 
         // Game Modules
+        install(new WinModule());
+        install(new DropOutModule());
+        install(new EliminatedModule());
+        install(new EliminationModule());
+        install(new TeamModule());
+        install(new GameWorldModule());
+        install(new BorderModule());
+        install(new CombatLoggerModule());
+        install(new GamePlayerModule());
+        install(new ResourceModule());
+        install(new ReviveModule());
+        install(new SpectatorModule());
+        install(new GracePeriodModule());
         install(new PhaseModule());
         install(new ScoreboardModule());
         install(new DaemonRabbitModule());
-        install(new CancelModule());
+        install(new CancelCommonModule());
+
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()

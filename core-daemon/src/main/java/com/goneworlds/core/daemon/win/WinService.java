@@ -4,6 +4,7 @@ import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.team.Teams;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.plugin.PluginManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,7 @@ import org.slf4j.LoggerFactory;
  * Created by Violetow9 on 05/09/2024
  */
 
+@Singleton
 public class WinService {
     private static final Logger LOGGER = LoggerFactory.getLogger(WinService.class);
 

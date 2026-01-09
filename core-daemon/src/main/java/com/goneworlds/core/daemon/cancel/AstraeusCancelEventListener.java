@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.cancel;
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.proto.astraeus.game.CancelMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.Server;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -11,6 +12,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 05/01/2025
  */
 
+@Singleton
 public class AstraeusCancelEventListener implements Listener {
     private final Server server;
     private final AstraeusRabbitPublisher rabbitPublisher;

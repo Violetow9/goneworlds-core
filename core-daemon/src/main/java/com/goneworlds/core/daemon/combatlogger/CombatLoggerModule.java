@@ -26,26 +26,16 @@ public class CombatLoggerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(CombatLoggerRepository.class)
-                .in(Singleton.class);
-        
-        bind(CombatLoggerEntityFactory.class)
-                .to(ZombieCombatLoggerEntityFactory.class)
-                .in(Singleton.class);
-
-        bind(CombatLoggerService.class)
-                .in(Singleton.class);
+        bind(CombatLoggerRepository.class);
+        bind(CombatLoggerEntityFactory.class).to(ZombieCombatLoggerEntityFactory.class);
+        bind(CombatLoggerService.class);
 
         Multibinder<CombatLoggerExpireHandler> expireHandlerMultibinder = Multibinder.newSetBinder(
                 binder(),
                 CombatLoggerExpireHandler.class
         );
-        expireHandlerMultibinder.addBinding()
-                .to(RemoveEntityCombatLoggerExpireHandler.class)
-                .in(Singleton.class);
-        expireHandlerMultibinder.addBinding()
-                .to(EliminationCombatLoggerExpireHandler.class)
-                .in(Singleton.class);
+        expireHandlerMultibinder.addBinding().to(RemoveEntityCombatLoggerExpireHandler.class);
+        expireHandlerMultibinder.addBinding().to(EliminationCombatLoggerExpireHandler.class);
 
         Multibinder.newSetBinder(binder(), CombatLoggerDeathHandler.class);
 
@@ -54,15 +44,9 @@ public class CombatLoggerModule extends AbstractModule {
                 Listener.class,
                 RunningBinding.class
         );
-        listenerMultibinder.addBinding()
-                .to(CombatLoggerDisconnectListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(CombatLoggerRejoinListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(CombatLoggerDeathListener.class)
-                .in(Singleton.class);
+        listenerMultibinder.addBinding().to(CombatLoggerDisconnectListener.class);
+        listenerMultibinder.addBinding().to(CombatLoggerRejoinListener.class);
+        listenerMultibinder.addBinding().to(CombatLoggerDeathListener.class);
     }
 
     @Provides

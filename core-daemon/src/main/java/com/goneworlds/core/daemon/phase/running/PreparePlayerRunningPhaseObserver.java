@@ -8,6 +8,7 @@ import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.team.TeamSpawnRepository;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -26,6 +27,7 @@ import java.util.Objects;
  * Created by Violetow9 on 5/27/25
  */
 
+@Singleton
 public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
     private static final Logger LOGGER = LoggerFactory.getLogger(PreparePlayerRunningPhaseObserver.class);
 

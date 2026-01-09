@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.dropout;
 
 import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.World;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -10,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 31/01/2025
  */
 
+@Singleton
 public class DropOutService {
     private final World world;
 

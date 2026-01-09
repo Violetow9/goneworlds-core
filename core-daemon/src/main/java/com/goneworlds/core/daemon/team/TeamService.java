@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.team;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -11,6 +12,7 @@ import java.util.UUID;
  * Created by Violetow9 on 06/09/2024
  */
 
+@Singleton
 public class TeamService {
     private final TeamRepository teamRepository;
 

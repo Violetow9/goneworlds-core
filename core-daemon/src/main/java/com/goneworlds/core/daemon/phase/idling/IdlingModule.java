@@ -20,13 +20,11 @@ public class IdlingModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(IdlingPreventionListener.class)
-                .in(Singleton.class);
+        bind(IdlingPreventionListener.class);
 
         MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
                 .addBinding("game_creation")
-                .to(IdlingRabbitConsumer.class)
-                .in(Singleton.class);
+                .to(IdlingRabbitConsumer.class);
     }
 
     @ProvidesIntoSet

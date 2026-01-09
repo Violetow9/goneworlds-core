@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.spectator;
 import com.goneworlds.core.bukkit.hotbar.Hotbar;
 import com.goneworlds.core.bukkit.hotbar.HotbarService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,6 +15,7 @@ import org.bukkit.potion.PotionEffectType;
  * Created by Violetow9 on 10/24/24
  */
 
+@Singleton
 public class SpectatorToggleOnListener implements Listener {
     private final HotbarService hotbarService;
     private final Hotbar hotbar;

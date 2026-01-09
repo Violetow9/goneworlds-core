@@ -4,6 +4,7 @@ import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.GamePlayerService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,6 +15,7 @@ import org.bukkit.scoreboard.Scoreboard;
  * Created by Violetow9 on 1/29/25
  */
 
+@Singleton
 public class CombatLoggerRejoinListener implements Listener {
     private final GamePlayerService gamePlayerService;
     private final EliminatedService eliminatedService;

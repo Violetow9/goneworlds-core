@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.team;
 
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
@@ -12,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 19/07/2024
  */
 
+@Singleton
 public class TeamCommand extends Command {
     private final TeamService teamService;
 

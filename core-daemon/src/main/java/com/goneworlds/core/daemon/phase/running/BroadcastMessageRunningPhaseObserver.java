@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.phase.running;
 
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
@@ -13,6 +14,7 @@ import java.time.Duration;
  * Created by Violetow9 on 22/01/2025
  */
 
+@Singleton
 public class BroadcastMessageRunningPhaseObserver implements PhaseObserver {
     private final Plugin plugin;
 

@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.combatlogger;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -36,7 +37,7 @@ public record CombatLoggerData(
     }
 
     @Override
-    public String toString() {
+    public @NonNull String toString() {
         return "CombatLoggerData{" +
                 "inventory=" + Arrays.toString(inventory) +
                 ", mainHandItem=" + mainHandItem +

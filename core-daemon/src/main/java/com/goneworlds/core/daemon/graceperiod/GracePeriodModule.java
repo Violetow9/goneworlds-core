@@ -20,16 +20,11 @@ public class GracePeriodModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GracePeriodListener.class)
-                .in(Singleton.class);
-        
-        bind(GracePeriodCountdownTask.class)
-                .in(Singleton.class);
+        bind(GracePeriodCountdownTask.class);
 
         Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class)
                 .addBinding()
-                .to(GracePeriodListener.class)
-                .in(Singleton.class);
+                .to(GracePeriodListener.class);
     }
 
     @ProvidesIntoSet

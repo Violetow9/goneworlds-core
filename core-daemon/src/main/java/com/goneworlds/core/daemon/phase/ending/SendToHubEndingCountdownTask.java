@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToLobbyServerMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.plugin.Plugin;
 
@@ -15,6 +16,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 13/01/2025
  */
 
+@Singleton
 public class SendToHubEndingCountdownTask implements CountdownTask {
     private final Plugin plugin;
     private final AstraeusRabbitPublisher rabbitPublisher;

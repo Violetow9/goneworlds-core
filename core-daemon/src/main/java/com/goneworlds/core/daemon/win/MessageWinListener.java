@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.win;
 
 import com.goneworlds.core.daemon.team.Team;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
@@ -15,6 +16,7 @@ import java.time.Duration;
  * Created by Violetow9 on 24/05/2025
  */
 
+@Singleton
 public class MessageWinListener implements Listener {
     private final Server server;
 

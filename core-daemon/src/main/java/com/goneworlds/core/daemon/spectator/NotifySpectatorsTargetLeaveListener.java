@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.spectator;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -18,6 +19,7 @@ import java.util.UUID;
  * Created by Violetow9 on 1/28/25
  */
 
+@Singleton
 public class NotifySpectatorsTargetLeaveListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(NotifySpectatorsTargetLeaveListener.class);
 

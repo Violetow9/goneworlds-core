@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.world;
 
+import com.google.inject.Singleton;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
@@ -13,6 +14,7 @@ import org.bukkit.event.world.TimeSkipEvent;
  * Created by Violetow9 on 14/01/2025
  */
 
+@Singleton
 public class WorldEventListener implements Listener {
 
     @EventHandler

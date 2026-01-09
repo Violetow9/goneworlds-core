@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -14,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
  * Created by Violetow9 on 5/27/25
  */
 
+@Singleton
 public class EndingPhaseObserver implements PhaseObserver {
     private final PlayerAdapter playerAdapter;
     private final TeamService teamService;

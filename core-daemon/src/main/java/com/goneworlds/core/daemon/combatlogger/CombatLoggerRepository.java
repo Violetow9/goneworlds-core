@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.combatlogger;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -8,6 +9,7 @@ import java.util.*;
  * Created by Violetow9 on 1/29/25
  */
 
+@Singleton
 public class CombatLoggerRepository {
     private final Map<UUID, CombatLogger> combatTagMap = new HashMap<>();
 

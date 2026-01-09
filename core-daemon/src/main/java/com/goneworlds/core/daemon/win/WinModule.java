@@ -3,7 +3,6 @@ package com.goneworlds.core.daemon.win;
 import com.goneworlds.core.daemon.elimination.EliminationObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -15,24 +14,18 @@ public class WinModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(WinService.class).
-                in(Singleton.class);
+        bind(WinService.class);
 
         Multibinder.newSetBinder(binder(), EliminationObserver.class)
                 .addBinding()
-                .to(WinCheckEliminationObserver.class)
-                .in(Singleton.class);
+                .to(WinCheckEliminationObserver.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
                 binder(),
                 Listener.class,
                 RunningBinding.class
         );
-        listenerMultibinder.addBinding()
-                .to(ChangePhaseWinListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(MessageWinListener.class)
-                .in(Singleton.class);
+        listenerMultibinder.addBinding().to(ChangePhaseWinListener.class);
+        listenerMultibinder.addBinding().to(MessageWinListener.class);
     }
 }

@@ -31,31 +31,19 @@ public class SpectatorModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(SpectatorRepository.class)
-                .in(Singleton.class);
-        bind(SpectatorService.class)
-                .in(Singleton.class);
-
-        bind(SpectatorTargetChangeHotbarButtonAdapter.class)
-                .in(Singleton.class);
+        bind(SpectatorRepository.class);
+        bind(SpectatorService.class);
+        bind(SpectatorTargetChangeHotbarButtonAdapter.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
                 binder(),
                 Listener.class,
                 RunningBinding.class
         );
-        listenerMultibinder.addBinding()
-                .to(SpectatorToggleOnListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(SpectatorLeaveListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(SpectatorPreventionListener.class)
-                .in(Singleton.class);
-        listenerMultibinder.addBinding()
-                .to(NotifySpectatorsTargetLeaveListener.class)
-                .in(Singleton.class);
+        listenerMultibinder.addBinding().to(SpectatorToggleOnListener.class);
+        listenerMultibinder.addBinding().to(SpectatorLeaveListener.class);
+        listenerMultibinder.addBinding().to(SpectatorPreventionListener.class);
+        listenerMultibinder.addBinding().to(NotifySpectatorsTargetLeaveListener.class);
 
         MapBinder<Integer, HotbarButtonAdapter> hotbarBinder = MapBinder.newMapBinder(
                 binder(),
@@ -63,12 +51,8 @@ public class SpectatorModule extends AbstractModule {
                 HotbarButtonAdapter.class,
                 SpectatorBinding.class
         );
-        hotbarBinder.addBinding(0)
-                .to(SpectatorTargetChangeHotbarButtonAdapter.class)
-                .in(Singleton.class);
-        hotbarBinder.addBinding(8)
-                .to(SpectatorLeaveHotbarButtonAdapter.class)
-                .in(Singleton.class);
+        hotbarBinder.addBinding(0).to(SpectatorTargetChangeHotbarButtonAdapter.class);
+        hotbarBinder.addBinding(8).to(SpectatorLeaveHotbarButtonAdapter.class);
     }
 
     @Provides

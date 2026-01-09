@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.combatlogger;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.GamePlayerService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,6 +19,7 @@ import java.util.UUID;
  * Created by Violetow9 on 1/29/25
  */
 
+@Singleton
 public class CombatLoggerDeathListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(CombatLoggerDeathListener.class);
 

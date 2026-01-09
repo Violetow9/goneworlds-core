@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.spectator;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
@@ -16,6 +17,7 @@ import java.util.UUID;
  * Created by Violetow9 on 1/28/25
  */
 
+@Singleton
 public class SpectatorPreventionListener implements Listener {
     private final SpectatorRepository spectatorRepository;
 

@@ -1,24 +1,19 @@
 package com.goneworlds.core.daemon.cancel;
 
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
 /**
- * Created by Violetow9 on 05/01/2025
+ * Created by Violetow9 on 09/01/2026
  */
 
-public class CancelModule extends AbstractModule {
+public class CancelProductionModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(CancelService.class)
-                .in(Singleton.class);
-
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(AstraeusCancelEventListener.class)
-                .in(Singleton.class);
+                .to(AstraeusCancelEventListener.class);
     }
 }

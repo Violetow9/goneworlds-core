@@ -1,9 +1,7 @@
 package com.goneworlds.core.daemon.elimination;
 
-import com.goneworlds.core.daemon.eliminated.EliminatedRepository;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -15,10 +13,7 @@ public class EliminationModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(EliminatedRepository.class)
-                .in(Singleton.class);
-        bind(EliminationService.class)
-                .in(Singleton.class);
+        bind(EliminationService.class);
 
         Multibinder.newSetBinder(
                 binder(),
@@ -27,12 +22,10 @@ public class EliminationModule extends AbstractModule {
 
         Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class)
                 .addBinding()
-                .to(EliminationListener.class)
-                .in(Singleton.class);
+                .to(EliminationListener.class);
 
         Multibinder.newSetBinder(binder(), EliminationObserver.class)
                 .addBinding()
-                .to(AstraeusTeamEliminationObserver.class)
-                .in(Singleton.class);
+                .to(AstraeusTeamEliminationObserver.class);
     }
 }

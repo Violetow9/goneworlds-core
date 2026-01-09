@@ -29,13 +29,11 @@ public class BorderModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(BorderShrinkCountdownTask.class)
-                .in(Singleton.class);
+        bind(BorderShrinkCountdownTask.class);
 
         Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class)
                 .addBinding()
-                .to(MessageBorderShrinkListener.class)
-                .in(Singleton.class);
+                .to(MessageBorderShrinkListener.class);
     }
 
     @Provides

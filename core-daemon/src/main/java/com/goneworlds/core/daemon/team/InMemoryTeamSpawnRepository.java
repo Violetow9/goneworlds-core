@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.team;
 
+import com.google.inject.Singleton;
 import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 
@@ -11,6 +12,7 @@ import java.util.Optional;
  * Created by Violetow9 on 6/24/24
  */
 
+@Singleton
 public class InMemoryTeamSpawnRepository implements TeamSpawnRepository {
     private final Map<String, Location> spawns = new HashMap<>();
 

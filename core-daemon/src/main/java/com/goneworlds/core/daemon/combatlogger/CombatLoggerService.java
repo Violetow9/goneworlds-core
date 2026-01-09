@@ -2,12 +2,14 @@ package com.goneworlds.core.daemon.combatlogger;
 
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by Violetow9 on 15/02/2025
  */
 
+@Singleton
 public class CombatLoggerService {
     private final CombatLoggerConfig combatLoggerConfig;
     private final CombatLoggerRepository combatLoggerRepository;

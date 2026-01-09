@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.eliminated;
 
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -11,6 +12,7 @@ import java.util.UUID;
  * Created by Violetow9 on 31/01/2025
  */
 
+@Singleton
 public class EliminatedService {
     private final EliminatedRepository eliminatedRepository;
 

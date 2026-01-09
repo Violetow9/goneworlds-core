@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.spectator;
 
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -9,6 +10,7 @@ import java.util.*;
  * Created by Violetow9 on 10/24/24
  */
 
+@Singleton
 public class SpectatorRepository {
     private final Map<UUID, GamePlayer> spectatorToTarget = new HashMap<>();
 

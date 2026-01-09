@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.phase.idling;
 
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.EventHandler;
@@ -18,6 +19,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
  * Created by Violetow9 on 22/08/2024
  */
 
+@Singleton
 public class IdlingPreventionListener implements Listener {
     private static final Component KICK_MESSAGE = Component.text("The server is currently idling. Please try again later.", NamedTextColor.RED);
 

@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.phase.ending;
 
+import com.google.inject.Singleton;
 import io.papermc.paper.event.player.PlayerPickItemEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,6 +17,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
  * Created by Violetow9 on 04/09/2024
  */
 
+@Singleton
 public class EndingPreventionListener implements Listener {
 
     @EventHandler

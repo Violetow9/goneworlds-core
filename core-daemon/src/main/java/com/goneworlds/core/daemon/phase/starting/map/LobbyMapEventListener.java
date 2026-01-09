@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.phase.starting.map;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
  * Created by Violetow9 on 17/01/2025
  */
 
+@Singleton
 public class LobbyMapEventListener implements Listener {
     private final LobbyMap lobbyMap;
 

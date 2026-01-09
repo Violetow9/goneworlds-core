@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.border;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Server;
@@ -16,6 +17,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 5/27/25
  */
 
+@Singleton
 public class MessageBorderShrinkListener implements Listener {
     private final Server server;
     private final Component borderPrefix;

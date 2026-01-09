@@ -9,6 +9,7 @@ import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -25,6 +26,7 @@ import java.util.List;
  * Created by Violetow9 on 1/29/25
  */
 
+@Singleton
 public class EliminationListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(EliminationListener.class);
 

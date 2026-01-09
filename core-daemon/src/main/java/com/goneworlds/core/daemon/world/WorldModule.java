@@ -1,7 +1,6 @@
 package com.goneworlds.core.daemon.world;
 
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
 
@@ -15,7 +14,6 @@ public class WorldModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(WorldEventListener.class)
-                .in(Singleton.class);
+                .to(WorldEventListener.class);
     }
 }

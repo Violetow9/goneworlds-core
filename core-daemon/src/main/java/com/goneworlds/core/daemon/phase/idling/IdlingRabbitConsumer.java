@@ -12,6 +12,7 @@ import com.goneworlds.core.daemon.team.TeamRepository;
 import com.goneworlds.proto.astraeus.game.GameCreationFailedMessage;
 import com.goneworlds.proto.game.CreationMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +23,7 @@ import java.util.List;
  * Created by Violetow9 on 01/12/2024
  */
 
+@Singleton
 public class IdlingRabbitConsumer implements RabbitMessageConsumer {
     private static final Logger LOGGER = LoggerFactory.getLogger(IdlingRabbitConsumer.class);
 

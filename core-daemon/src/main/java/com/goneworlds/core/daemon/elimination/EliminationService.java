@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.dropout.PickaxeDropOutFilter;
 import com.goneworlds.core.daemon.eliminated.Eliminated;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
@@ -16,6 +17,7 @@ import java.util.Set;
  * Created by Violetow9 on 02/11/2024
  */
 
+@Singleton
 public class EliminationService {
     private final Plugin plugin;
     private final DropOutService dropOutService;

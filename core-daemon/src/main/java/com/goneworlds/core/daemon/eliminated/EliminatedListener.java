@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.eliminated;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
@@ -16,6 +17,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
  * Created by Violetow9 on 04/01/2025
  */
 
+@Singleton
 public class EliminatedListener implements Listener {
     private final EliminatedService eliminatedService;
 

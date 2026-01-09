@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -20,6 +21,7 @@ import java.util.*;
  * Created by Violetow9 on 10/24/24
  */
 
+@Singleton
 public class SpectatorService {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpectatorService.class);
 
