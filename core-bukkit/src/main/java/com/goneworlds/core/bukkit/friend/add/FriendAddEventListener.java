@@ -6,6 +6,7 @@ import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.astraeus.player.friend.FriendAddRequest;
 import com.goneworlds.proto.astraeus.player.friend.FriendServiceGrpc;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeUnit;
  * Created by Violetow9 on 18/09/2025
  */
 
+@Singleton
 public class FriendAddEventListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendAddEventListener.class);
 

@@ -2,7 +2,6 @@ package com.goneworlds.core.bukkit.friend.add;
 
 import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
 import com.google.inject.AbstractModule;
-import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.event.Listener;
@@ -17,12 +16,10 @@ public class FriendAddModule extends AbstractModule {
     protected void configure() {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
-                .to(FriendAddEventListener.class)
-                .in(Singleton.class);
+                .to(FriendAddEventListener.class);
 
         MapBinder.newMapBinder(binder(), String.class, FriendCommandExecutor.class)
                 .addBinding("add")
-                .to(FriendAddCommandExecutor.class)
-                .in(Singleton.class);
+                .to(FriendAddCommandExecutor.class);
     }
 }

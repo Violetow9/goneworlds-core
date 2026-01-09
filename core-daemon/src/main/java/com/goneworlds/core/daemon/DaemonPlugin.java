@@ -12,6 +12,6 @@ public class DaemonPlugin extends CoreBukkitPlugin {
 
     @Override
     public @NotNull Module getPluginModule() {
-        return new DaemonModule(this);
+        return new DaemonProductionModule(this);
     }
 }

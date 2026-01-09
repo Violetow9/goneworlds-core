@@ -40,7 +40,7 @@ public class HermesPlugin {
 
     @Subscribe
     public void onStart(ProxyInitializeEvent event) {
-        Module module = new HermesModule(
+        Module module = new HermesProductionModule(
                 this,
                 this.server
         );

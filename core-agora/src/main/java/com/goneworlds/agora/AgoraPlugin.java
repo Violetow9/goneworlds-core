@@ -12,6 +12,6 @@ public class AgoraPlugin extends CoreBukkitPlugin {
 
     @Override
     public @NotNull Module getPluginModule() {
-        return new AgoraModule(this);
+        return new AgoraProductionModule(this);
     }
 }

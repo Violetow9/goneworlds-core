@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.chat;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -10,6 +11,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 11/01/2025
  */
 
+@Singleton
 public class ChatEventListener implements Listener {
     private final ChatService chatService;
 

@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
-import com.goneworlds.core.bukkit.CoreBukkitModule;
+import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
@@ -24,13 +24,13 @@ import org.bukkit.plugin.Plugin;
  */
 
 @RequiredArgsConstructor
-public class DaemonModule extends AbstractModule {
+public class DaemonCommonModule extends AbstractModule {
     private final Plugin plugin;
 
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreBukkitModule(this.plugin));
+        install(new CoreBukkitCommonModule(this.plugin));
 
         // Game Modules
         install(new PhaseModule());

@@ -6,6 +6,7 @@ import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.server.ServerId;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -20,6 +21,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 11/01/2025
  */
 
+@Singleton
 public class ChatService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ChatService.class);
 

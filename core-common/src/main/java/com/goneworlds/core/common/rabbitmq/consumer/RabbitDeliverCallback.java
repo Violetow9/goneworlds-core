@@ -45,6 +45,8 @@ public class RabbitDeliverCallback implements DeliverCallback {
             return;
         }
 
+        LOGGER.info("Processing message with headers: {}", headers);
+
         String messageType = headers.get(MESSAGE_TYPE_KEY).toString();
 
         IncomingMessage incomingMessage = IncomingMessage.of(message.getProperties().getAppId(), messageType, message.getBody());

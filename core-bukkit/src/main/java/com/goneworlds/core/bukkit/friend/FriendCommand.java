@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.friend;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
@@ -15,6 +16,7 @@ import java.util.Map;
  * Created by Violetow9 on 1/14/25
  */
 
+@Singleton
 public class FriendCommand extends Command {
     private final Map<String, FriendCommandExecutor> friendCommandExecutorMap;
 

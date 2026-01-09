@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.command;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.command.Command;
 import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
@@ -13,6 +14,7 @@ import java.util.Set;
  * Created by Violetow9 (Paquito) on 01/04/2024
  */
 
+@Singleton
 public class RegisterCommandsPostLoadTask implements PostLoadTask {
     private static final Logger LOGGER = LoggerFactory.getLogger(RegisterCommandsPostLoadTask.class);
 

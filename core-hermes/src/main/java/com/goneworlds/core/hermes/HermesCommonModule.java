@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
  */
 
 @RequiredArgsConstructor
-public class HermesModule extends AbstractModule {
+public class HermesCommonModule extends AbstractModule {
     private final HermesPlugin plugin;
     private final ProxyServer proxyServer;
 

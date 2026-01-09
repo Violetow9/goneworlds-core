@@ -1,0 +1,11 @@
+services:
+  game:
+    image: harbor.goneworlds.dev/goneworlds/daemon-base:${GAME_IMAGE_TAG:-dev}
+    ports:
+      - "25565:25565"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+    tty: true
+    stdin_open: true

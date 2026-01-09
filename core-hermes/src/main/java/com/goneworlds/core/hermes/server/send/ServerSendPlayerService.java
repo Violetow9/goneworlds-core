@@ -39,7 +39,11 @@ public class ServerSendPlayerService {
             player.createConnectionRequest(registeredServer)
                     .connect()
                     .orTimeout(60, TimeUnit.SECONDS)
-                    .thenAccept(result -> {
+                    .whenCompleteAsync((result, throwable) -> {
+                        if (throwable != null) {
+                            LOGGER.error("Error sending player {} to server {}", playerId, serverId, throwable);
+                            return;
+                        }
                         switch (result.getStatus()) {
                             case SUCCESS -> LOGGER.info("Successfully sent player {} to server {}", playerId, serverId);
                             case CONNECTION_IN_PROGRESS ->
@@ -51,10 +55,6 @@ public class ServerSendPlayerService {
                             case SERVER_DISCONNECTED ->
                                     LOGGER.warn("Server {} disconnected while sending player {}", serverId, playerId);
                         }
-                    })
-                    .exceptionally(throwable -> {
-                        LOGGER.error("Failed to send player {} to server {}", playerId, serverId, throwable);
-                        return null;
                     });
         }
     }
