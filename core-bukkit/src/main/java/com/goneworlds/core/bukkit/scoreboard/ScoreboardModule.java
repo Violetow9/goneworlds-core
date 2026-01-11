@@ -35,6 +35,6 @@ public class ScoreboardModule extends AbstractModule {
     @Provides
     @Singleton
     public org.bukkit.scoreboard.Scoreboard provideScoreboard(Plugin plugin) {
-        return plugin.getServer().getScoreboardManager().getNewScoreboard();
+        return plugin.getServer().getScoreboardManager().getMainScoreboard();
     }
 }
