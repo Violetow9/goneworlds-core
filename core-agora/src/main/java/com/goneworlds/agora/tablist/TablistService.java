@@ -37,13 +37,13 @@ public class TablistService {
             team = createOrUpdateTeam(tablistRole);
         }
 
-        team.addEntry(playerProfile.name().displayName());
+        team.addEntry(playerProfile.name().realName());
     }
 
     public void removePlayer(@NotNull PlayerProfile playerProfile) {
         Team currentTeam = this.scoreboard.getEntryTeam(playerProfile.name().displayName());
         if (currentTeam != null) {
-            currentTeam.removeEntry(playerProfile.name().displayName());
+            currentTeam.removeEntry(playerProfile.name().realName());
         }
     }
 

@@ -33,7 +33,7 @@ public class TablistEventListener implements Listener {
         this.tablistService.addPlayer(playerProfile);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         PlayerProfile playerProfile = this.playerProfileRepository.getById(player.getUniqueId()).orElseThrow();
