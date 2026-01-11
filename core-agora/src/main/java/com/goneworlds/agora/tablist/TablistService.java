@@ -55,7 +55,7 @@ public class TablistService {
             team = this.scoreboard.registerNewTeam(teamName);
         }
 
-        team.prefix(tablistRole.prefix());
+        team.prefix(tablistRole.prefix().appendSpace());
         team.color(asNamedTextColor(tablistRole.color()));
         team.setOption(Team.Option.NAME_TAG_VISIBILITY, Team.OptionStatus.ALWAYS);
 
