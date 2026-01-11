@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.proto.astraeus.game.SendPlayersToGameServerMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.List;
 
@@ -13,6 +14,7 @@ import java.util.List;
  * Created by Violetow9 on 5/27/25
  */
 
+@Singleton
 public class AstraeusWaitingPhaseObserver implements PhaseObserver {
     private final String serverId;
     private final AstraeusRabbitPublisher rabbitPublisher;

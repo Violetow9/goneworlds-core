@@ -1,11 +1,9 @@
 package com.goneworlds.core.daemon.phase.idling;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
-import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
-import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
@@ -16,15 +14,11 @@ import java.util.Set;
  * Created by Violetow9 on 21/05/2025
  */
 
-public class IdlingModule extends AbstractModule {
+public class IdlingCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
         bind(IdlingPreventionListener.class);
-
-        MapBinder.newMapBinder(binder(), String.class, RabbitMessageConsumer.class)
-                .addBinding("game_creation")
-                .to(IdlingRabbitConsumer.class);
     }
 
     @ProvidesIntoSet
@@ -43,8 +37,8 @@ public class IdlingModule extends AbstractModule {
     @ProvidesIntoMap
     @PhaseKey(Phase.IDLING)
     public PhaseObserver provideIdlingPhaseObserver(
-            @IdlingBinding Set<PhaseObserver> endingPhaseObservers
+            @IdlingBinding Set<PhaseObserver> idlingPhaseObservers
     ) {
-        return new CompositePhaseObserver(endingPhaseObservers);
+        return new CompositePhaseObserver(idlingPhaseObservers);
     }
 }

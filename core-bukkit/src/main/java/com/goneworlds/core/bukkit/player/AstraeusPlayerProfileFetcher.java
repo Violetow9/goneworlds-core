@@ -7,7 +7,6 @@ import com.goneworlds.proto.player.PlayerServiceGrpc;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -41,13 +40,11 @@ public class AstraeusPlayerProfileFetcher implements PlayerProfileFetcher {
                     profile.getName().getRealName(),
                     profile.getName().getDisplayName()
             );
-            PlayerProfilePunishments punishments = new PlayerProfilePunishments(List.of());
-            PlayerProfileRole role = new PlayerProfileRole(Role.PLAYER);
+            Role role = Role.fromSlug(profile.getRole()).orElse(Role.PLAYER);
 
             return new PlayerProfile(
                     playerId,
                     name,
-                    punishments,
                     role
             );
         });

@@ -57,6 +57,7 @@ public class ReviveProgressionTask implements Runnable {
             GamePlayerPosition position = this.gamePlayerPositionProvider.getPosition(initiator).orElse(null);
             if (position == null) {
                 LOGGER.warn("Could not find valid position for player {}", initiator.name());
+                continue;
             }
 
             Player player = this.playerAdapter.fromUuid(initiator.id()).orElse(null);
@@ -73,7 +74,7 @@ public class ReviveProgressionTask implements Runnable {
                     LOGGER.info("Revive entry for {} has expired", initiator.id());
                     this.reviveEntryRepository.remove(initiator.id());
                 }
-                return;
+                continue;
             }
 
             reviveEntry.progression().status(ReviveProgressionStatus.INCREMENTING);

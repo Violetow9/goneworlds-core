@@ -18,8 +18,7 @@ public class TerminatedModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(TerminatedPreventionListener.class)
-                .in(Singleton.class);
+        bind(TerminatedPreventionListener.class);
     }
 
     @ProvidesIntoSet
@@ -37,9 +36,9 @@ public class TerminatedModule extends AbstractModule {
 
     @ProvidesIntoMap
     @PhaseKey(Phase.TERMINATED)
-    public PhaseObserver provideIdlingPhaseObserver(
-            @TerminatedBinding Set<PhaseObserver> endingPhaseObservers
+    public PhaseObserver provideTerminatedPhaseObserver(
+            @TerminatedBinding Set<PhaseObserver> terminatedPhaseObservers
     ) {
-        return new CompositePhaseObserver(endingPhaseObservers);
+        return new CompositePhaseObserver(terminatedPhaseObservers);
     }
 }

@@ -1,11 +1,13 @@
 package com.goneworlds.core.daemon.phase;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by Violetow9 on 12/01/2025
  */
 
+@Singleton
 public class PhaseMapper {
 
     public @NotNull com.goneworlds.proto.astraeus.game.Phase toProto(@NotNull Phase phase) {

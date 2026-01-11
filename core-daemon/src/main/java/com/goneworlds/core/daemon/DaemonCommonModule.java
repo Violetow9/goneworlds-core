@@ -13,7 +13,7 @@ import com.goneworlds.core.daemon.dropout.DropOutModule;
 import com.goneworlds.core.daemon.eliminated.EliminatedModule;
 import com.goneworlds.core.daemon.elimination.EliminationModule;
 import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
-import com.goneworlds.core.daemon.phase.PhaseModule;
+import com.goneworlds.core.daemon.phase.PhaseCommonModule;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
@@ -59,7 +59,7 @@ public class DaemonCommonModule extends AbstractModule {
         install(new ReviveModule());
         install(new SpectatorModule());
         install(new GracePeriodModule());
-        install(new PhaseModule());
+        install(new PhaseCommonModule());
         install(new ScoreboardModule());
         install(new DaemonRabbitModule());
         install(new CancelCommonModule());

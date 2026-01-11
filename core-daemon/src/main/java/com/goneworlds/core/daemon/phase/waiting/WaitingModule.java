@@ -33,15 +33,13 @@ public class WaitingModule extends AbstractModule {
         install(new WaitingTeleportationModule());
         install(new WaitingPlayerModule());
 
-        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(binder(), PhaseObserver.class, WaitingBinding.class);
-        phaseObserverMultibinder
-                .addBinding()
-                .to(WaitingScoreboardObserver.class)
-                .in(Singleton.class);
-        phaseObserverMultibinder
-                .addBinding()
-                .to(AstraeusWaitingPhaseObserver.class)
-                .in(Singleton.class);
+        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(
+                binder(),
+                PhaseObserver.class,
+                WaitingBinding.class
+        );
+        phaseObserverMultibinder.addBinding().to(WaitingScoreboardObserver.class);
+        phaseObserverMultibinder.addBinding().to(AstraeusWaitingPhaseObserver.class);
     }
 
     @Provides
@@ -86,9 +84,9 @@ public class WaitingModule extends AbstractModule {
 
     @ProvidesIntoMap
     @PhaseKey(Phase.WAITING)
-    public PhaseObserver provideIdlingPhaseObserver(
-            @WaitingBinding Set<PhaseObserver> endingPhaseObservers
+    public PhaseObserver provideWaitingPhaseObserver(
+            @WaitingBinding Set<PhaseObserver> waitingPhaseObservers
     ) {
-        return new CompositePhaseObserver(endingPhaseObservers);
+        return new CompositePhaseObserver(waitingPhaseObservers);
     }
 }

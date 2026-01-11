@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase.waiting.player;
 import com.goneworlds.core.daemon.phase.waiting.teleportation.WaitingTeleportationService;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import io.papermc.paper.entity.LookAnchor;
 import io.papermc.paper.math.Position;
 import org.bukkit.GameMode;
@@ -20,6 +21,7 @@ import org.bukkit.scoreboard.Scoreboard;
  * Created by Violetow9 on 12/06/2025
  */
 
+@Singleton
 public class WaitingPlayerJoinListener implements Listener {
     private final Plugin plugin;
     private final WaitingTeleportationService waitingTeleportationService;

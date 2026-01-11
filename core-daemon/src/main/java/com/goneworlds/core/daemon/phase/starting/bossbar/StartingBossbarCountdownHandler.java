@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase.starting.bossbar;
 import com.goneworlds.core.daemon.phase.starting.StartingBinding;
 import com.goneworlds.core.daemon.phase.starting.countdown.StartingCountdownHandler;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.NamespacedKey;
 import org.bukkit.boss.BossBar;
 import org.bukkit.plugin.Plugin;
@@ -11,6 +12,7 @@ import org.bukkit.plugin.Plugin;
  * Created by Violetow9 on 4/29/25
  */
 
+@Singleton
 public class StartingBossbarCountdownHandler implements StartingCountdownHandler {
     private final Plugin plugin;
     private final BossBar bossBar;

@@ -10,10 +10,13 @@ import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 
+import com.google.inject.Singleton;
+
 /**
  * Created by Violetow9 on 14/07/2024
  */
 
+@Singleton
 public class WaitingPreventionListener implements Listener {
 
     @EventHandler

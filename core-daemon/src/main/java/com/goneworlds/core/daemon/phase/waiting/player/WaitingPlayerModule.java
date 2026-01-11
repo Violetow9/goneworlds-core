@@ -24,14 +24,9 @@ public class WaitingPlayerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(WaitingPlayerCheckTask.class)
-                .in(Singleton.class);
-
-        bind(WaitingPlayerLoginListener.class)
-                .in(Singleton.class);
-
-        bind(WaitingPlayerJoinListener.class)
-                .in(Singleton.class);
+        bind(WaitingPlayerCheckTask.class);
+        bind(WaitingPlayerLoginListener.class);
+        bind(WaitingPlayerJoinListener.class);
     }
 
     @Provides

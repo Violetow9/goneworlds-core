@@ -9,6 +9,7 @@ import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.team.TeamSpawnRepository;
 import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.Location;
 import org.bukkit.World;
 
@@ -18,6 +19,8 @@ import java.util.Random;
  * Created by Violetow9 on 5/27/25
  */
 
+
+@Singleton
 public class TeamSpawnStartingPhaseObserver implements PhaseObserver {
     private static final Random RANDOM = new Random();
 

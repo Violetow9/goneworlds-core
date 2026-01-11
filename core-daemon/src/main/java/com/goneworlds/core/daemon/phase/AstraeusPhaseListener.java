@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase;
 import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.proto.astraeus.game.UpdateMessage;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -10,6 +11,7 @@ import org.bukkit.event.Listener;
  * Created by Violetow9 on 29/05/2025
  */
 
+@Singleton
 public class AstraeusPhaseListener implements Listener {
     private final AstraeusRabbitPublisher rabbitPublisher;
     private final PhaseMapper phaseMapper;

@@ -33,8 +33,7 @@ public class EndingPhaseObserver implements PhaseObserver {
     public void onStart() {
         for (Team team : this.teamService.getTeams()) {
             for (GamePlayer gamePlayer : team.players().online()) {
-                Player bukkitPlayer = this.playerAdapter.fromUuid(gamePlayer.id())
-                        .orElse(null);
+                Player bukkitPlayer = this.playerAdapter.fromUuid(gamePlayer.id()).orElse(null);
                 if (bukkitPlayer == null || !bukkitPlayer.isConnected()) {
                     continue;
                 }

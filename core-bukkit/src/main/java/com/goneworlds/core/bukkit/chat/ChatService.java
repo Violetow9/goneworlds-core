@@ -7,15 +7,12 @@ import com.goneworlds.core.common.server.ServerId;
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Set;
-
-import static net.kyori.adventure.text.Component.text;
 
 /**
  * Created by Violetow9 on 11/01/2025
@@ -58,13 +55,13 @@ public class ChatService {
         Chat chat = new Chat(this.serverId, profile, message);
 
         this.taskService.newSyncTask(() -> {
-            if (profile.punishments().isMuted()) {
-                player.sendMessage(text(
-                        "You are muted and cannot send messages.",
-                        NamedTextColor.RED)
-                );
-                return;
-            }
+//            if (profile.punishments().isMuted()) {
+//                player.sendMessage(text(
+//                        "You are muted and cannot send messages.",
+//                        NamedTextColor.RED)
+//                );
+//                return;
+//            }
 
             this.chatObservers.forEach(chatObserver -> chatObserver.onChat(chat));
         }).execute();

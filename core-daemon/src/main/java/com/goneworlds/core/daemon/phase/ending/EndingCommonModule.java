@@ -23,12 +23,12 @@ import java.util.Set;
  * Created by Violetow9 on 23/06/2024
  */
 
-public class EndingModule extends AbstractModule {
+public class EndingCommonModule extends AbstractModule {
 
     @Override
     protected void configure() {
         bind(EndingPreventionListener.class);
-        bind(SendToHubEndingCountdownTask.class);
+        bind(EndingLobbyTeleportationTask.class);
 
         Multibinder.newSetBinder(binder(), PhaseObserver.class, EndingBinding.class)
                 .addBinding()
@@ -52,7 +52,7 @@ public class EndingModule extends AbstractModule {
     public PhaseObserver provideEndingPhaseObserver(
             TaskService taskService,
             EndingConfig endingConfig,
-            SendToHubEndingCountdownTask endingGameTask
+            EndingLobbyTeleportationTask endingGameTask
     ) {
         Timer timer = taskService.newTimer(
                 endingGameTask,

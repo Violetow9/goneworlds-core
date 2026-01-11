@@ -22,17 +22,13 @@ public class StartingBossbarModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        Multibinder
-                .newSetBinder(binder(), StartingCountdownHandler.class)
+        Multibinder.newSetBinder(binder(), StartingCountdownHandler.class)
                 .addBinding()
-                .to(StartingBossbarCountdownHandler.class)
-                .in(Singleton.class);
+                .to(StartingBossbarCountdownHandler.class);
 
-        Multibinder
-                .newSetBinder(binder(), PhaseObserver.class, StartingBinding.class)
+        Multibinder.newSetBinder(binder(), PhaseObserver.class, StartingBinding.class)
                 .addBinding()
-                .to(StartingBossbarPhaseObserver.class)
-                .in(Singleton.class);
+                .to(StartingBossbarPhaseObserver.class);
     }
 
     @Provides

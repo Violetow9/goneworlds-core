@@ -11,10 +11,13 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
+import com.google.inject.Singleton;
+
 /**
  * Created by Violetow9 on 14/07/2024
  */
 
+@Singleton
 public class StartingPreventionListener implements Listener {
 
     @EventHandler

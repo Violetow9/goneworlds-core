@@ -63,10 +63,10 @@ public class RunningModule extends AbstractModule {
 
     @ProvidesIntoMap
     @PhaseKey(Phase.RUNNING)
-    public PhaseObserver provideIdlingPhaseObserver(
-            @RunningBinding Set<PhaseObserver> endingPhaseObservers
+    public PhaseObserver provideRunningPhaseObserver(
+            @RunningBinding Set<PhaseObserver> runningPhaseObservers
     ) {
-        return new CompositePhaseObserver(endingPhaseObservers);
+        return new CompositePhaseObserver(runningPhaseObservers);
     }
 }
 

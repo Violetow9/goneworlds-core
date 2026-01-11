@@ -8,6 +8,7 @@ import com.goneworlds.core.daemon.phase.PhaseService;
 import com.goneworlds.core.daemon.phase.waiting.WaitingConfig;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.plugin.Plugin;
@@ -18,6 +19,7 @@ import org.slf4j.LoggerFactory;
  * Created by Violetow9 on 1/20/25
  */
 
+@Singleton
 public class WaitingPlayerCheckTask implements CountdownTask {
     private static final Logger LOGGER = LoggerFactory.getLogger(WaitingPlayerCheckTask.class);
 

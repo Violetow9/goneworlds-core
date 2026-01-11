@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.phase.waiting.teleportation;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -9,6 +10,7 @@ import java.util.UUID;
  * Created by Violetow9 on 4/29/25
  */
 
+@Singleton
 public class WaitingTeleportationService {
     private final WaitingTeleportationRepository waitingTeleportationRepository;
     private final WaitingTeleporter waitingTeleporter;

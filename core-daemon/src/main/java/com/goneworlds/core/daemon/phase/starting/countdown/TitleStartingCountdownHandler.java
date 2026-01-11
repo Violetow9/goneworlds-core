@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.phase.starting.countdown;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
@@ -13,6 +14,7 @@ import java.time.Duration;
  * Created by Violetow9 on 28/04/2025
  */
 
+@Singleton
 public class TitleStartingCountdownHandler implements StartingCountdownHandler {
     private final Server server;
 

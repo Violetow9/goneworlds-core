@@ -9,6 +9,7 @@ import com.goneworlds.core.daemon.phase.starting.StartingConfig;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.Set;
 
@@ -16,6 +17,7 @@ import java.util.Set;
  * Created by Violetow9 on 4/29/25
  */
 
+@Singleton
 public class StartingCountdownTask implements CountdownTask {
     private final CancelService cancelService;
     private final PhaseService phaseService;

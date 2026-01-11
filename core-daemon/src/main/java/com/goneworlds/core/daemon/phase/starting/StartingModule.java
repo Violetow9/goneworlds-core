@@ -40,20 +40,14 @@ public class StartingModule extends AbstractModule {
                 binder(),
                 StartingCountdownHandler.class
         );
-        startingCountdownHandlerMultibinder.addBinding()
-                .to(StartingBossbarCountdownHandler.class)
-                .in(Singleton.class);
-        startingCountdownHandlerMultibinder.addBinding()
-                .to(TitleStartingCountdownHandler.class)
-                .in(Singleton.class);
+        startingCountdownHandlerMultibinder.addBinding().to(StartingBossbarCountdownHandler.class);
+        startingCountdownHandlerMultibinder.addBinding().to(TitleStartingCountdownHandler.class);
 
-        bind(StartingCountdownTask.class)
-                .in(Singleton.class);
+        bind(StartingCountdownTask.class);
 
         Multibinder.newSetBinder(binder(), PhaseObserver.class, StartingBinding.class)
                 .addBinding()
-                .to(TeamSpawnStartingPhaseObserver.class)
-                .in(Singleton.class);
+                .to(TeamSpawnStartingPhaseObserver.class);
     }
 
     @Provides
@@ -98,10 +92,10 @@ public class StartingModule extends AbstractModule {
 
     @ProvidesIntoMap
     @PhaseKey(Phase.STARTING)
-    public PhaseObserver provideIdlingPhaseObserver(
-            @StartingBinding Set<PhaseObserver> endingPhaseObservers
+    public PhaseObserver provideStartingPhaseObserver(
+            @StartingBinding Set<PhaseObserver> startingPhaseObservers
     ) {
-        return new CompositePhaseObserver(endingPhaseObservers);
+        return new CompositePhaseObserver(startingPhaseObservers);
     }
 }
 

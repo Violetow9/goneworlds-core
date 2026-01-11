@@ -5,12 +5,14 @@ import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.scoreboard.Scoreboard;
 
 /**
  * Created by Violetow9 on 6/19/25
  */
 
+@Singleton
 public class WaitingScoreboardObserver implements PhaseObserver {
     private final TeamService teamService;
     private final Scoreboard scoreboard;

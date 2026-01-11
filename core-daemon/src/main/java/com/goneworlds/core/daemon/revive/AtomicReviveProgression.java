@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.revive;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Created by Violetow9 on 2/6/25
@@ -10,16 +11,16 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class AtomicReviveProgression implements ReviveProgression {
     private final AtomicInteger value = new AtomicInteger(0);
-    private ReviveProgressionStatus status = ReviveProgressionStatus.IDLE;
+    private final AtomicReference<ReviveProgressionStatus> status = new AtomicReference<>(ReviveProgressionStatus.IDLE);
 
     @Override
     public void status(@NotNull ReviveProgressionStatus status) {
-        this.status = status;
+        this.status.set(status);
     }
 
     @Override
     public @NotNull ReviveProgressionStatus status() {
-        return this.status;
+        return this.status.get();
     }
 
     @Override

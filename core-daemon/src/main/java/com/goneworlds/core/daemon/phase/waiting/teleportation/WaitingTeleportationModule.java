@@ -17,19 +17,15 @@ public class WaitingTeleportationModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(WaitingTeleportationRepository.class)
-                .in(Singleton.class);
-        bind(WaitingTeleportationService.class)
-                .in(Singleton.class);
+        bind(WaitingTeleportationRepository.class);
+        bind(WaitingTeleportationService.class);
 
         Multibinder<Listener> listenerMultibinder = Multibinder.newSetBinder(
                 binder(),
                 Listener.class,
                 WaitingBinding.class
         );
-        listenerMultibinder.addBinding()
-                .to(WaitingTeleportationListener.class)
-                .in(Singleton.class);
+        listenerMultibinder.addBinding().to(WaitingTeleportationListener.class);
     }
 
     @Provides

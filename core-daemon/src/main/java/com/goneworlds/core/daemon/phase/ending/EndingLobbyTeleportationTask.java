@@ -1,14 +1,15 @@
 package com.goneworlds.core.daemon.phase.ending;
 
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
-import com.goneworlds.core.common.rabbitmq.publisher.AstraeusRabbitPublisher;
 import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseService;
-import com.goneworlds.proto.astraeus.game.SendPlayersToLobbyServerMessage;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
+
+import java.util.stream.Collectors;
 
 import static net.kyori.adventure.text.Component.text;
 
@@ -17,19 +18,19 @@ import static net.kyori.adventure.text.Component.text;
  */
 
 @Singleton
-public class SendToHubEndingCountdownTask implements CountdownTask {
+public class EndingLobbyTeleportationTask implements CountdownTask {
     private final Plugin plugin;
-    private final AstraeusRabbitPublisher rabbitPublisher;
     private final PhaseService phaseService;
+    private final EndingLobbyTeleporter endingLobbyTeleporter;
 
     @Inject
-    public SendToHubEndingCountdownTask(
+    public EndingLobbyTeleportationTask(
             Plugin plugin,
-            AstraeusRabbitPublisher rabbitPublisher,
-            PhaseService phaseService
+            PhaseService phaseService,
+            EndingLobbyTeleporter endingLobbyTeleporter
     ) {
         this.plugin = plugin;
-        this.rabbitPublisher = rabbitPublisher;
+        this.endingLobbyTeleporter = endingLobbyTeleporter;
         this.phaseService = phaseService;
     }
 
@@ -45,18 +46,10 @@ public class SendToHubEndingCountdownTask implements CountdownTask {
 
     @Override
     public void complete() {
-        SendPlayersToLobbyServerMessage sendPlayersToLobbyServerMessage = SendPlayersToLobbyServerMessage
-                .newBuilder()
-                .addAllPlayerIds(this.plugin.getServer().getOnlinePlayers()
-                        .stream()
-                        .map(player -> player.getUniqueId().toString())
-                        .toList())
-                .build();
-        this.rabbitPublisher.publishMessage(
-                "",
-                "send_players_to_lobby_server",
-                sendPlayersToLobbyServerMessage.toByteArray()
-        );
+        this.endingLobbyTeleporter.teleportPlayersToLobby(this.plugin.getServer().getOnlinePlayers()
+                .stream()
+                .map(Entity::getUniqueId)
+                .collect(Collectors.toSet()));
         this.phaseService.changePhase(Phase.TERMINATED);
     }
 }

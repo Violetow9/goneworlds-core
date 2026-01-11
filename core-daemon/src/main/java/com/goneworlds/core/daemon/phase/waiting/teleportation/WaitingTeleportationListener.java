@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.phase.waiting.teleportation;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -11,6 +12,7 @@ import org.slf4j.LoggerFactory;
  * Created by Violetow9 on 4/29/25
  */
 
+@Singleton
 public class WaitingTeleportationListener implements Listener {
     private static final Logger LOGGER = LoggerFactory.getLogger(WaitingTeleportationListener.class);
 

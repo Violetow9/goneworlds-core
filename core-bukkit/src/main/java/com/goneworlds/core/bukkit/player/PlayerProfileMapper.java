@@ -4,7 +4,6 @@ import com.goneworlds.core.bukkit.role.Role;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -22,12 +21,12 @@ public class PlayerProfileMapper {
     public @NotNull PlayerProfile fromProto(@NotNull com.goneworlds.proto.player.PlayerProfile proto) {
         UUID id = UUID.fromString(proto.getId());
         PlayerProfileName name = this.playerProfileNameMapper.fromProto(proto.getName());
+        Role role = Role.fromSlug(proto.getRole()).orElse(Role.PLAYER);
 
         return new PlayerProfile(
                 id,
                 name,
-                new PlayerProfilePunishments(List.of()),
-                new PlayerProfileRole(Role.PLAYER)
+                role
         );
     }
 
