@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.player;
 
-import com.goneworlds.core.bukkit.role.Role;
 import com.google.inject.Inject;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,11 +21,13 @@ public class PlayerProfileMapper {
         UUID id = UUID.fromString(proto.getId());
         PlayerProfileName name = this.playerProfileNameMapper.fromProto(proto.getName());
         Role role = Role.fromSlug(proto.getRole()).orElse(Role.PLAYER);
+        Rank rank = Rank.fromSlug(proto.getRank()).orElse(Rank.NONE);
 
         return new PlayerProfile(
                 id,
                 name,
-                role
+                role,
+                rank
         );
     }
 

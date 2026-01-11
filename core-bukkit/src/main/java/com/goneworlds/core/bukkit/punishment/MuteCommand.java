@@ -2,7 +2,7 @@ package com.goneworlds.core.bukkit.punishment;
 
 import com.goneworlds.core.bukkit.player.PlayerProfile;
 import com.goneworlds.core.bukkit.player.PlayerProfileRepository;
-import com.goneworlds.core.bukkit.role.Role;
+import com.goneworlds.core.bukkit.player.Role;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -48,7 +48,7 @@ public class MuteCommand extends Command {
             return new IllegalStateException("Failed to fetch PlayerProfile");
         });
 
-        if (profile.role().isLessThan(Role.MODERATOR)) {
+        if (profile.role().isLessThan(Role.MOD)) {
             player.sendMessage(text("You do not have permission to use this command.", NamedTextColor.RED));
             return true;
         }

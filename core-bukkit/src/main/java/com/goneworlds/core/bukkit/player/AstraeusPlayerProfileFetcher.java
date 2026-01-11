@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.player;
 
-import com.goneworlds.core.bukkit.role.Role;
 import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.player.GetByIdRequest;
 import com.goneworlds.proto.player.PlayerServiceGrpc;
@@ -41,11 +40,13 @@ public class AstraeusPlayerProfileFetcher implements PlayerProfileFetcher {
                     profile.getName().getDisplayName()
             );
             Role role = Role.fromSlug(profile.getRole()).orElse(Role.PLAYER);
+            Rank rank = Rank.fromSlug(profile.getRank()).orElse(Rank.NONE);
 
             return new PlayerProfile(
                     playerId,
                     name,
-                    role
+                    role,
+                    rank
             );
         });
     }

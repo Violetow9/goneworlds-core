@@ -1,4 +1,4 @@
-package com.goneworlds.core.bukkit.role;
+package com.goneworlds.core.bukkit.player;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +18,9 @@ import java.util.Optional;
 @Getter
 public enum Role {
     PLAYER("player", "Player", NamedTextColor.WHITE),
-    MODERATOR("moderator", "Moderator", NamedTextColor.DARK_AQUA),
-    ADMINISTRATOR("administrator", "Admin", NamedTextColor.RED),
+    BUILDER("builder", "Builder", NamedTextColor.GREEN),
+    MOD("moderator", "Moderator", NamedTextColor.DARK_AQUA),
+    ADMIN("administrator", "Admin", NamedTextColor.RED),
     OWNER("owner", "Owner", NamedTextColor.DARK_RED);
 
     private final String slug;

@@ -1,6 +1,5 @@
 package com.goneworlds.core.bukkit.player;
 
-import com.goneworlds.core.bukkit.role.Role;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -13,7 +12,8 @@ import java.util.UUID;
 public record PlayerProfile(
         @NotNull UUID id,
         @NotNull PlayerProfileName name,
-        @NotNull Role role
+        @NotNull Role role,
+        @NotNull Rank rank
 ) {
 
     @Override

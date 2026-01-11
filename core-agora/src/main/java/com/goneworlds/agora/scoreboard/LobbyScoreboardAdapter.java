@@ -2,6 +2,7 @@ package com.goneworlds.agora.scoreboard;
 
 import com.goneworlds.agora.LobbyName;
 import com.goneworlds.agora.global.GlobalPlayerCounter;
+import com.goneworlds.agora.tablist.TablistRole;
 import com.goneworlds.core.bukkit.player.PlayerProfile;
 import com.goneworlds.core.bukkit.player.PlayerProfileRepository;
 import com.goneworlds.core.bukkit.scoreboard.Scoreboard;
@@ -44,9 +45,9 @@ public class LobbyScoreboardAdapter implements ScoreboardAdapter {
         scoreboard.title(text("GONEWORLDS", NamedTextColor.GOLD, TextDecoration.BOLD));
         scoreboard.lines(List.of(
                 Component.empty(),
-                text("Role:", NamedTextColor.GREEN)
+                text("Rank:", NamedTextColor.GREEN)
                         .appendSpace()
-                        .append(playerProfile.role().coloredDisplayName()),
+                        .append(TablistRole.resolve(playerProfile.role(), playerProfile.rank()).prefix()),
                 text("Coins:", NamedTextColor.GREEN)
                         .appendSpace()
                         .append(text("1000", NamedTextColor.WHITE)),

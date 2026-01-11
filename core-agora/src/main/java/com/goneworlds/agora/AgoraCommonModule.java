@@ -12,6 +12,7 @@ import com.goneworlds.agora.rabbit.LobbyRabbitModule;
 import com.goneworlds.agora.scoreboard.LobbyScoreboardModule;
 import com.goneworlds.agora.server.LobbyServerModule;
 import com.goneworlds.agora.spawn.LobbySpawnModule;
+import com.goneworlds.agora.tablist.TablistModule;
 import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -42,6 +43,7 @@ public class AgoraCommonModule extends AbstractModule {
         install(new LobbySelectorModule());
         install(new HeroModule());
         install(new MatchFoundModule());
+        install(new TablistModule());
         install(new LobbyScoreboardModule());
         install(new AgoraChatModule());
         install(new HeroSelectionModule());
