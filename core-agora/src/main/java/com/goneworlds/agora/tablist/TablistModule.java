@@ -3,6 +3,7 @@ package com.goneworlds.agora.tablist;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.google.inject.AbstractModule;
 import com.google.inject.multibindings.Multibinder;
+import org.bukkit.command.Command;
 import org.bukkit.event.Listener;
 
 /**
@@ -22,5 +23,9 @@ public class TablistModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
                 .to(TablistEventListener.class);
+
+        Multibinder.newSetBinder(binder(), Command.class)
+                .addBinding()
+                .to(TablistCommand.class);
     }
 }
