@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.jetbrains.annotations.NotNull;
 
 import static net.kyori.adventure.text.Component.text;
@@ -73,7 +74,7 @@ public enum TablistRole {
     }
 
     public @NotNull Component prefix() {
-        return text(this.displayTag, this.color);
+        return text(this.displayTag, this.color, TextDecoration.BOLD);
     }
 
     public @NotNull String teamName() {
