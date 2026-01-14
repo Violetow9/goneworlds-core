@@ -1,0 +1,20 @@
+meta {
+  name: delete all
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{HOST}}
+  method: /astraeus.server.game.GameService/DeleteAll
+  body: grpc
+  auth: inherit
+  methodType: unary
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {}
+  '''
+}

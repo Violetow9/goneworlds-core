@@ -19,7 +19,7 @@ import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
 import com.goneworlds.core.daemon.resource.ResourceModule;
 import com.goneworlds.core.daemon.revive.ReviveModule;
-import com.goneworlds.core.daemon.scoreboard.ScoreboardModule;
+import com.goneworlds.core.daemon.scoreboard.DaemonScoreboardModule;
 import com.goneworlds.core.daemon.spectator.SpectatorModule;
 import com.goneworlds.core.daemon.team.TeamModule;
 import com.goneworlds.core.daemon.win.WinModule;
@@ -60,7 +60,7 @@ public class DaemonCommonModule extends AbstractModule {
         install(new SpectatorModule());
         install(new GracePeriodModule());
         install(new PhaseCommonModule());
-        install(new ScoreboardModule());
+        install(new DaemonScoreboardModule());
         install(new DaemonRabbitModule());
         install(new CancelCommonModule());
 

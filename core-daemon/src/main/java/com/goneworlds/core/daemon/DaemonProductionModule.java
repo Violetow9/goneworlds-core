@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon;
 
 import com.goneworlds.core.bukkit.CoreBukkitProductionModule;
 import com.goneworlds.core.daemon.cancel.CancelProductionModule;
+import com.goneworlds.core.daemon.phase.PhaseProductionModule;
 import com.google.inject.AbstractModule;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.plugin.Plugin;
@@ -21,5 +22,6 @@ public class DaemonProductionModule extends AbstractModule {
         install(new DaemonCommonModule(this.plugin));
 
         install(new CancelProductionModule());
+        install(new PhaseProductionModule());
     }
 }
