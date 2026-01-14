@@ -26,8 +26,18 @@ public class RandomResourceDropStrategy implements ResourceDropStrategy {
 
         for (ResourceDrop drop : resourceDrops) {
             ResourceDropRate dropRate = drop.dropRate();
-            int randomRateValue = this.random.nextInt(dropRate.minRate(), dropRate.maxRate());
-            output.put(drop.itemStack(), randomRateValue);
+            int randomRateValue;
+            if (dropRate.minRate() >= dropRate.maxRate()) {
+                // When min >= max, use min value (handles min == max case)
+                randomRateValue = dropRate.minRate();
+            } else {
+                // maxRate + 1 to make it inclusive (nextInt bound is exclusive)
+                randomRateValue = this.random.nextInt(dropRate.minRate(), dropRate.maxRate() + 1);
+            }
+
+            if (randomRateValue > 0) {
+                output.put(drop.itemStack(), randomRateValue);
+            }
         }
 
         return new ResourceDropOutput(output);

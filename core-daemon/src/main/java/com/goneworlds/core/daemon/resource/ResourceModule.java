@@ -18,8 +18,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Random;
@@ -48,9 +48,9 @@ public class ResourceModule extends AbstractModule {
                 Listener.class,
                 RunningBinding.class
         );
-//        listenerMultibinder.addBinding()
-//                .to(ResourceDropListener.class)
-//                .in(Singleton.class);
+        listenerMultibinder.addBinding()
+                .to(ResourceDropListener.class)
+                .in(Singleton.class);
         listenerMultibinder.addBinding()
                 .to(ResourceBreakAnimationListener.class)
                 .in(Singleton.class);
@@ -63,18 +63,13 @@ public class ResourceModule extends AbstractModule {
     public ResourceGenerationConfig provideResourceGenerationConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) {
+    ) throws IOException {
         File configFile = new File(plugin.getDataFolder(), "resource.json");
-        FileReader fileReader;
-        try {
-            fileReader = new FileReader(configFile);
-        } catch (FileNotFoundException e) {
-            LOGGER.error("Could not find file: {}", configFile.getAbsolutePath());
-            throw new IllegalArgumentException("Could not find file: " + configFile.getAbsolutePath());
+        try (FileReader fileReader = new FileReader(configFile)) {
+            ResourceGenerationConfig config = gsonSerializationService.fromReader(fileReader, ResourceGenerationConfig.class);
+            LOGGER.info("Loaded resource generation config: {}", config);
+            return config;
         }
-        ResourceGenerationConfig config = gsonSerializationService.fromReader(fileReader, ResourceGenerationConfig.class);
-        LOGGER.info("Loaded resource generation config: {}", config);
-        return config;
     }
 
     @Provides

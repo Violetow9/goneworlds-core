@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerAnimationType;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.Map;
 import java.util.UUID;
@@ -20,12 +21,35 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ResourceBreakAnimationListener implements Listener {
     private final ResourceBreakAnimationService resourceBreakAnimationService;
+    private final ResourceGeneration resourceGeneration;
+    private final ResourcePositionMapper resourcePositionMapper;
+    private final ResourceDropService resourceDropService;
 
     private final Map<Location, ResourceBreakAnimationTask> tasks = new ConcurrentHashMap<>();
 
     @Inject
-    public ResourceBreakAnimationListener(ResourceBreakAnimationService resourceBreakAnimationService) {
+    public ResourceBreakAnimationListener(
+            ResourceBreakAnimationService resourceBreakAnimationService,
+            ResourceGeneration resourceGeneration,
+            ResourcePositionMapper resourcePositionMapper,
+            ResourceDropService resourceDropService
+    ) {
         this.resourceBreakAnimationService = resourceBreakAnimationService;
+        this.resourceGeneration = resourceGeneration;
+        this.resourcePositionMapper = resourcePositionMapper;
+        this.resourceDropService = resourceDropService;
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        this.resourceBreakAnimationService.clearPlayer(playerId);
+    }
+
+    private boolean isResourceBlock(Block block) {
+        ResourcePosition resourcePosition = this.resourcePositionMapper.fromLocation(block.getLocation());
+        ResourceType resourceType = this.resourceGeneration.resources().get(resourcePosition);
+        return resourceType != null && this.resourceDropService.isDropableResource(block.getType());
     }
 
     /*
@@ -58,29 +82,38 @@ public class ResourceBreakAnimationListener implements Listener {
 
     @EventHandler
     public void onMine(PlayerAnimationEvent e) {
-        UUID uuid = e.getPlayer().getUniqueId();
         Player player = e.getPlayer();
         if (!e.getAnimationType().equals(PlayerAnimationType.ARM_SWING)) {
             return;
         }
 
-        // get the block the player is looking at.
-        // you may notice that 3 sometimes isn't enough, you might want to increase this to 4.
-        Block block = player.getTargetBlockExact(3, FluidCollisionMode.NEVER);
+        // Get the block the player is looking at
+        Block block = player.getTargetBlockExact(4, FluidCollisionMode.NEVER);
         if (block == null || block.getType().isAir()) {
             return;
         }
-        this.resourceBreakAnimationService.updateAndNextPhase(player); // update the mining phase.
 
-        // send the block stage before updating mining. This will attempt to prevent placing blocks making destruction animations.
+        // Only process resource blocks
+        if (!isResourceBlock(block)) {
+            return;
+        }
+
+        // Check if player can proceed to next mining phase (cooldown check)
+        if (!this.resourceBreakAnimationService.updateAndNextPhase(player)) {
+            return;
+        }
+
+        // Get current block stage and send damage packet
         int blockStage = this.resourceBreakAnimationService.getBlockStage(block.getLocation());
-        this.resourceBreakAnimationService.sendBlockDamage(player, block.getLocation(), blockStage); // send the block damage packet
-        blockStage = ((blockStage + 1) % 10); // increment the block stage, if it's already 10, set it back to 0.
-        this.resourceBreakAnimationService.setBlockStage(block.getLocation(), blockStage);
+        this.resourceBreakAnimationService.sendBlockDamage(player, block.getLocation(), blockStage);
 
-        if (blockStage == 0) {
-            this.resourceBreakAnimationService.removeBlockStage(block.getLocation()); // remove the block stage
-            block.breakNaturally(player.getInventory().getItemInMainHand()); // break the block
+        // Increment the block stage, if it reaches 10, break the block
+        blockStage++;
+        if (blockStage >= 10) {
+            this.resourceBreakAnimationService.removeBlockStage(block.getLocation());
+            block.breakNaturally(player.getInventory().getItemInMainHand());
+        } else {
+            this.resourceBreakAnimationService.setBlockStage(block.getLocation(), blockStage);
         }
     }
 }

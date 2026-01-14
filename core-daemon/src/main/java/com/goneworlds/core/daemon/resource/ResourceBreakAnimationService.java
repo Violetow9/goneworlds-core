@@ -7,19 +7,25 @@ import com.comphenix.protocol.wrappers.BlockPosition;
 import com.google.inject.Inject;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Service managing block break animation state and player mining cooldowns.
+ */
 
 /**
  * Created by Violetow9 on 11/5/25
  */
 
 public class ResourceBreakAnimationService {
-    private final HashMap<UUID, Long> nextPhase = new HashMap<>();
-    private final HashMap<Location, Integer> blockStages = new HashMap<>();
+    private static final long PHASE_COOLDOWN_MS = 400;
+
+    private final Map<UUID, Long> nextPhase = new ConcurrentHashMap<>();
+    private final Map<String, Integer> blockStages = new ConcurrentHashMap<>();
 
     private final ProtocolManager protocolManager;
 
@@ -28,61 +34,63 @@ public class ResourceBreakAnimationService {
         this.protocolManager = protocolManager;
     }
 
-    public long getNextPhase(Player player) {
-        return this.nextPhase.get(player.getUniqueId());
+    public long getNextPhase(@NotNull Player player) {
+        return this.nextPhase.getOrDefault(player.getUniqueId(), 0L);
     }
 
-    public boolean updatePhaseCooldown(Player player) {
-        List<UUID> toRemove = new ArrayList<>();
-        this.nextPhase.forEach((uuid, phase) -> {
-            if (phase <= System.currentTimeMillis()) {
-                toRemove.add(uuid);
-            }
-        });
+    public boolean updatePhaseCooldown(@NotNull Player player) {
+        long currentTime = System.currentTimeMillis();
 
-        toRemove.forEach(this.nextPhase::remove);
+        // Clean up expired entries
+        this.nextPhase.entrySet().removeIf(entry -> entry.getValue() <= currentTime);
+
         if (this.nextPhase.containsKey(player.getUniqueId())) {
             return false;
         }
+
         nextPhase(player);
         return true;
     }
 
-    public void nextPhase(Player player) {
+    public void nextPhase(@NotNull Player player) {
         this.nextPhase.put(
                 player.getUniqueId(),
-                System.currentTimeMillis() + 400
+                System.currentTimeMillis() + PHASE_COOLDOWN_MS
         );
     }
 
-    public boolean updateAndNextPhase(Player player) {
-        if (updatePhaseCooldown(player)) {
-            nextPhase(player);
-            return true;
-        }
-        return false;
+    public boolean updateAndNextPhase(@NotNull Player player) {
+        // updatePhaseCooldown already calls nextPhase when returning true
+        return updatePhaseCooldown(player);
     }
 
-    public int getBlockStage(Location loc) {
-        return blockStages.getOrDefault(loc, 0);
+    private @NotNull String toBlockKey(@NotNull Location loc) {
+        return loc.getBlockX() + ":" + loc.getBlockY() + ":" + loc.getBlockZ();
     }
 
-    public void setBlockStage(Location loc, int stage) {
-        blockStages.remove(loc);
-        blockStages.put(loc, stage);
+    public int getBlockStage(@NotNull Location loc) {
+        return this.blockStages.getOrDefault(toBlockKey(loc), 0);
     }
 
-    public void removeBlockStage(Location loc) {
-        blockStages.remove(loc);
+    public void setBlockStage(@NotNull Location loc, int stage) {
+        this.blockStages.put(toBlockKey(loc), stage);
     }
 
-    public void sendBlockDamage(Player player, Location location, float progress) {
+    public void removeBlockStage(@NotNull Location loc) {
+        this.blockStages.remove(toBlockKey(loc));
+    }
+
+    public void sendBlockDamage(@NotNull Player player, @NotNull Location location, int stage) {
         int locationId = location.getBlockX() + location.getBlockY() + location.getBlockZ();
         PacketContainer packet = this.protocolManager.createPacket(PacketType.Play.Server.BLOCK_BREAK_ANIMATION);
         // set entity ID to the location so the block break animation doesn't break (this is why we need packets).
         packet.getIntegers().write(0, locationId);
         packet.getBlockPositionModifier().write(0, new BlockPosition(location.toVector()));
-        packet.getIntegers().write(1, getBlockStage(location));
+        packet.getIntegers().write(1, stage);
         this.protocolManager.sendServerPacket(player, packet);
+    }
+
+    public void clearPlayer(@NotNull UUID playerId) {
+        this.nextPhase.remove(playerId);
     }
 }

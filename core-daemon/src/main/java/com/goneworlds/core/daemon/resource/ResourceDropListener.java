@@ -8,18 +8,19 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 27/01/2025
  */
 
 public class ResourceDropListener implements Listener {
-    private final Map<UUID, Integer> miningProgress = new HashMap<>();
-    private final Map<UUID, Block> miningBlocks = new HashMap<>();
+    private final Map<UUID, Integer> miningProgress = new ConcurrentHashMap<>();
+    private final Map<UUID, Block> miningBlocks = new ConcurrentHashMap<>();
 
     private final ResourceGeneration resourceGeneration;
     private final ResourcePositionMapper resourcePositionMapper;
@@ -34,6 +35,13 @@ public class ResourceDropListener implements Listener {
         this.resourceGeneration = resourceGeneration;
         this.resourcePositionMapper = resourcePositionMapper;
         this.resourceDropService = resourceDropService;
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        this.miningProgress.remove(playerId);
+        this.miningBlocks.remove(playerId);
     }
 
 //    @EventHandler
