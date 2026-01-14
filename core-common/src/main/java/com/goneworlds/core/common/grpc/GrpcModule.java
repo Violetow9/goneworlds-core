@@ -1,10 +1,8 @@
 package com.goneworlds.core.common.grpc;
 
-import com.goneworlds.core.common.shutdownhook.ShutdownHook;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
-import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 
 import java.util.concurrent.ExecutorService;
@@ -22,9 +20,9 @@ public class GrpcModule extends AbstractModule {
         bind(GrpcFactory.class);
         bind(GrpcService.class);
 
-        Multibinder.newSetBinder(binder(), ShutdownHook.class)
-                .addBinding()
-                .to(GrpcShutdownHook.class);
+//        Multibinder.newSetBinder(binder(), ShutdownHook.class)
+//                .addBinding()
+//                .to(GrpcShutdownHook.class);
     }
 
     @Provides
