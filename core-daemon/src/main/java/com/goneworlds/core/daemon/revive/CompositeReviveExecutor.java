@@ -1,6 +1,5 @@
 package com.goneworlds.core.daemon.revive;
 
-import com.goneworlds.core.daemon.player.GamePlayer;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,9 +14,9 @@ public class CompositeReviveExecutor implements ReviveExecutor {
     private final List<ReviveExecutor> reviveExecutors;
 
     @Override
-    public void revive(@NotNull GamePlayer executor, @NotNull GamePlayer target) {
+    public void revive(@NotNull ReviveEntry reviveEntry) {
         for (ReviveExecutor reviveExecutor : this.reviveExecutors) {
-            reviveExecutor.revive(executor, target);
+            reviveExecutor.revive(reviveEntry);
         }
     }
 }

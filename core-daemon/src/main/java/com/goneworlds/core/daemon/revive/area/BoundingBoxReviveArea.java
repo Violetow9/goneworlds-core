@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.revive.area;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.BoundingBox;
@@ -26,5 +27,15 @@ public class BoundingBoxReviveArea implements ReviveArea {
                 .map(Entity::getUniqueId)
                 .filter(scanner::shouldScan)
                 .collect(Collectors.toSet()));
+    }
+
+    @Override
+    public @NotNull World getWorld() {
+        return this.world;
+    }
+
+    @Override
+    public @NotNull Location getCenter() {
+        return this.boundingBox.getCenter().toLocation(this.world);
     }
 }

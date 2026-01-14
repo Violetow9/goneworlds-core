@@ -1,6 +1,5 @@
 package com.goneworlds.core.daemon.revive;
 
-import com.goneworlds.core.daemon.player.GamePlayer;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -8,5 +7,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface ReviveExecutor {
-    void revive(@NotNull GamePlayer executor, @NotNull GamePlayer target);
+    void revive(@NotNull ReviveEntry reviveEntry);
 }

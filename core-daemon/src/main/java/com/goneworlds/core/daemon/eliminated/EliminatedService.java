@@ -35,4 +35,9 @@ public class EliminatedService {
         Preconditions.checkNotNull(eliminated);
         this.eliminatedRepository.add(eliminated);
     }
+
+    public void revive(@NotNull UUID playerId) {
+        Preconditions.checkNotNull(playerId);
+        this.eliminatedRepository.remove(playerId);
+    }
 }

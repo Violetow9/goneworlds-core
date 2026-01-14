@@ -11,7 +11,7 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 4/3/25
@@ -28,7 +28,7 @@ public class ReviveAreaScanModule extends AbstractModule {
     @Provides
     @Singleton
     public ReviveAreaScanRepository provideReviveAreaScanRepository() {
-        return new InMemoryReviveAreaScanRepository(new HashMap<>());
+        return new InMemoryReviveAreaScanRepository(new ConcurrentHashMap<>());
     }
 
     @ProvidesIntoSet

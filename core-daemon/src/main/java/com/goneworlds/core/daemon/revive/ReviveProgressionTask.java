@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
+import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.position.GamePlayerPosition;
 import com.goneworlds.core.daemon.player.position.GamePlayerPositionProvider;
@@ -28,6 +29,8 @@ public class ReviveProgressionTask implements Runnable {
     private final ReviveEntryRepository reviveEntryRepository;
     private final ReviveEligibilityChecker reviveEligibilityChecker;
     private final ReviveAreaScanner reviveAreaScanner;
+    private final EliminatedService eliminatedService;
+    private final RevivedPlayerRepository revivedPlayerRepository;
 
     @Inject
     public ReviveProgressionTask(
@@ -36,7 +39,9 @@ public class ReviveProgressionTask implements Runnable {
             ReviveConfig reviveConfig,
             ReviveEntryRepository reviveEntryRepository,
             ReviveEligibilityChecker reviveEligibilityChecker,
-            ReviveAreaScanner reviveAreaScanner
+            ReviveAreaScanner reviveAreaScanner,
+            EliminatedService eliminatedService,
+            RevivedPlayerRepository revivedPlayerRepository
     ) {
         this.playerAdapter = playerAdapter;
         this.gamePlayerPositionProvider = gamePlayerPositionProvider;
@@ -44,6 +49,8 @@ public class ReviveProgressionTask implements Runnable {
         this.reviveEntryRepository = reviveEntryRepository;
         this.reviveEligibilityChecker = reviveEligibilityChecker;
         this.reviveAreaScanner = reviveAreaScanner;
+        this.eliminatedService = eliminatedService;
+        this.revivedPlayerRepository = revivedPlayerRepository;
     }
 
     @Override
@@ -81,9 +88,13 @@ public class ReviveProgressionTask implements Runnable {
             boolean shouldRevive = reviveEntry.progression().incrementAndGet() == this.reviveConfig.requiredTicksToRevive();
             if (shouldRevive) {
                 ReviveExecutor reviveExecutor = new CompositeReviveExecutor(List.of(
-                        new PrepareTargetReviveExecutor(this.playerAdapter)
+                        new PrepareTargetReviveExecutor(this.playerAdapter, this.eliminatedService),
+                        new HealTargetReviveExecutor(this.playerAdapter),
+                        new EquipTargetReviveExecutor(this.playerAdapter),
+                        new TeleportTargetReviveExecutor(this.playerAdapter, this.revivedPlayerRepository),
+                        new EffectTargetReviveExecutor(this.playerAdapter)
                 ));
-                reviveExecutor.revive(reviveEntry.initiator(), reviveEntry.target());
+                reviveExecutor.revive(reviveEntry);
                 this.reviveEntryRepository.remove(initiator.id());
             }
         }

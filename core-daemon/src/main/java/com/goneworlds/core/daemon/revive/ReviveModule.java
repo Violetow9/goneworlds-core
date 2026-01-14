@@ -1,8 +1,12 @@
 package com.goneworlds.core.daemon.revive;
 
+import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
+import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaModule;
 import com.goneworlds.core.daemon.revive.display.ReviveDisplayModule;
 import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityChecker;
@@ -12,11 +16,12 @@ import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
+import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -29,6 +34,8 @@ public class ReviveModule extends AbstractModule {
     protected void configure() {
         install(new ReviveAreaModule());
         install(new ReviveDisplayModule());
+
+        bind(RevivedPlayerRepository.class).in(Singleton.class);
     }
 
     @Provides
@@ -36,10 +43,11 @@ public class ReviveModule extends AbstractModule {
     public ReviveConfig provideReviveConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder(), "revive.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, ReviveConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, ReviveConfig.class);
+        }
     }
 
     @Provides
@@ -52,5 +60,18 @@ public class ReviveModule extends AbstractModule {
                 new OnlineReviveEligibilityChecker(playerAdapter),
                 new AliveReviveEligibilityChecker(eliminatedService)
         ));
+    }
+
+    @ProvidesIntoSet
+    @Singleton
+    @RunningBinding
+    public PhaseObserver provideReviveFallDamageListener(
+            ListenerRegistrationService listenerRegistrationService,
+            ReviveFallDamageListener reviveFallDamageListener
+    ) {
+        return new PhaseListenerObserver(
+                listenerRegistrationService,
+                List.of(reviveFallDamageListener)
+        );
     }
 }

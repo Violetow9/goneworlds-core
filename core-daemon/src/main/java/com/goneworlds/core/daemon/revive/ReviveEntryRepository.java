@@ -3,13 +3,14 @@ package com.goneworlds.core.daemon.revive;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 2/5/25
  */
 
 public class ReviveEntryRepository {
-    private final Map<UUID, ReviveEntry> entryMap = new HashMap<>();
+    private final Map<UUID, ReviveEntry> entryMap = new ConcurrentHashMap<>();
 
     public @NotNull Optional<ReviveEntry> getByPlayerId(@NotNull UUID playerId) {
         return Optional.ofNullable(this.entryMap.get(playerId));

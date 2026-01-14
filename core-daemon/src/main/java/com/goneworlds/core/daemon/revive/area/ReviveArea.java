@@ -2,6 +2,8 @@ package com.goneworlds.core.daemon.revive.area;
 
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -10,4 +12,8 @@ import org.jetbrains.annotations.NotNull;
 
 public interface ReviveArea {
     @NotNull ReviveAreaScanResult scan(@NotNull ReviveAreaScanner scanner);
+
+    @NotNull World getWorld();
+
+    @NotNull Location getCenter();
 }

@@ -3,10 +3,10 @@ package com.goneworlds.core.daemon.eliminated;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 03/01/2025
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 @Singleton
 public class EliminatedRepository {
-    private final Map<UUID, Eliminated> eliminatedMap = new HashMap<>();
+    private final Map<UUID, Eliminated> eliminatedMap = new ConcurrentHashMap<>();
 
     public void add(@NotNull Eliminated eliminated) {
         this.eliminatedMap.put(eliminated.playerId(), eliminated);

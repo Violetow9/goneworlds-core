@@ -41,6 +41,9 @@ public class ReviveAreaScanTask implements Runnable {
             ReviveAreaScanResult previousScanResult = this.reviveAreaScanRepository.getByArea(reviveArea).orElse(null);
             ReviveAreaScanResult newScanResult = reviveArea.scan(this.reviveAreaScanner);
 
+            // Persist the new scan result
+            this.reviveAreaScanRepository.put(reviveArea, newScanResult);
+
             if (previousScanResult == null) {
                 for (UUID playerId : newScanResult) {
                     for (ReviveAreaEnterObserver reviveAreaEnterObserver : this.reviveAreaEnterObservers) {

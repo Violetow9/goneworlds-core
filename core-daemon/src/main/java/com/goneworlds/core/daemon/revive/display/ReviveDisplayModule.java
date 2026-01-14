@@ -12,10 +12,10 @@ import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.util.HashMap;
+import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 2/20/25
@@ -35,16 +35,17 @@ public class ReviveDisplayModule extends AbstractModule {
     public ReviveDisplayConfig provideReviveDisplayConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder() + "/revive", "display.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, ReviveDisplayConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, ReviveDisplayConfig.class);
+        }
     }
 
     @Provides
     @Singleton
     public ReviveDisplayRepository provideReviveDisplayRepository() {
-        return new ReviveDisplayRepository(new HashMap<>());
+        return new ReviveDisplayRepository(new ConcurrentHashMap<>());
     }
 
     @ProvidesIntoSet

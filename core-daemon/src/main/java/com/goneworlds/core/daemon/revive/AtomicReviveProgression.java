@@ -30,7 +30,7 @@ public class AtomicReviveProgression implements ReviveProgression {
 
     @Override
     public void decrement() {
-        this.value.decrementAndGet();
+        this.value.updateAndGet(current -> Math.max(0, current - 1));
     }
 
     @Override
@@ -40,7 +40,7 @@ public class AtomicReviveProgression implements ReviveProgression {
 
     @Override
     public int decrementAndGet() {
-        return this.value.decrementAndGet();
+        return this.value.updateAndGet(current -> Math.max(0, current - 1));
     }
 
     @Override

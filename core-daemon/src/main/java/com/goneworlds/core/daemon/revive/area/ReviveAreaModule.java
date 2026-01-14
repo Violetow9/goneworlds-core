@@ -11,8 +11,8 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.BoundingBox;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -33,10 +33,11 @@ public class ReviveAreaModule extends AbstractModule {
     public ReviveAreaConfig provideReviveAreaConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder() + File.separator + "revive", "area.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, ReviveAreaConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, ReviveAreaConfig.class);
+        }
     }
 
     @Provides
