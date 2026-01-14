@@ -11,6 +11,8 @@ import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaModule;
+import com.goneworlds.core.daemon.revive.area.scan.AlivePlayerReviveAreaScanner;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import com.goneworlds.core.daemon.revive.display.ReviveDisplayModule;
 import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.CompositeReviveEligibilityChecker;
@@ -40,6 +42,8 @@ public class ReviveModule extends AbstractModule {
 
         bind(ReviveProgressionTask.class);
         bind(RevivedPlayerRepository.class).in(Singleton.class);
+
+        bind(ReviveAreaScanner.class).to(AlivePlayerReviveAreaScanner.class);
     }
 
     @Provides

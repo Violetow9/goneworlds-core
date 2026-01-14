@@ -1,7 +1,8 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -10,9 +11,14 @@ import java.util.UUID;
  * Created by Violetow9 on 4/4/25
  */
 
-@RequiredArgsConstructor
+@Singleton
 public class AlivePlayerReviveAreaScanner implements ReviveAreaScanner {
     private final EliminatedService eliminatedService;
+
+    @Inject
+    public AlivePlayerReviveAreaScanner(EliminatedService eliminatedService) {
+        this.eliminatedService = eliminatedService;
+    }
 
     @Override
     public boolean shouldScan(@NotNull UUID entityId) {
