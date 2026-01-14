@@ -38,8 +38,8 @@ public class GrpcFactory {
         }
 
         String serviceConfig = createServiceConfig(clientConfig);
-        @SuppressWarnings("rawtypes")
-        Map serviceConfigMap = this.serializationService.fromString(serviceConfig, Map.class);
+
+        Map<String, ?> serviceConfigMap = this.serializationService.fromString(serviceConfig, Map.class);
 
         //noinspection unchecked
         channelBuilder.defaultServiceConfig(serviceConfigMap);
@@ -57,7 +57,7 @@ public class GrpcFactory {
                         {
                           "loadBalancingConfig": [
                             {
-                              %s: {}
+                              "%s": {}
                             }
                           ],
                           "methodConfig": [

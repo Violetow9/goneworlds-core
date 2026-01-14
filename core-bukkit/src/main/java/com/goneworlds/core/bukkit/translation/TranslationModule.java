@@ -6,6 +6,8 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import io.grpc.Channel;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Created by Violetow9 on 12/24/24
  */
@@ -44,6 +46,7 @@ public class TranslationModule extends AbstractModule {
     public MessageServiceGrpc.MessageServiceBlockingStub provideMessageServiceGrpc(
             Channel channel
     ) {
-        return MessageServiceGrpc.newBlockingStub(channel);
+        return MessageServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(30, TimeUnit.SECONDS);
     }
 }

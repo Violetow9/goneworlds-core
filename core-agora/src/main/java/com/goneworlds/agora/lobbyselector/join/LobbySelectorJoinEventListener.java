@@ -74,6 +74,8 @@ public class LobbySelectorJoinEventListener implements Listener {
                 .setServerId(entry.getServerId())
                 .build();
 
+        LobbySelectorServiceGrpc.LobbySelectorServiceFutureStub stub;
+
         this.grpcService.run(() -> this.blockingStub.lobbySelectorJoin(request))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {

@@ -17,6 +17,7 @@ import io.grpc.Channel;
 
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by Violetow9 on 06/01/2025
@@ -61,7 +62,8 @@ public class HeroSelectionModule extends AbstractModule {
     public HeroSelectionServiceGrpc.HeroSelectionServiceBlockingStub provideHeroSelectionServiceBlockingStub(
             Channel channel
     ) {
-        return HeroSelectionServiceGrpc.newBlockingStub(channel);
+        return HeroSelectionServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(30, TimeUnit.SECONDS);
     }
 
     @Provides

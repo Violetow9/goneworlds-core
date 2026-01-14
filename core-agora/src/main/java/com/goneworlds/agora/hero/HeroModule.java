@@ -8,6 +8,8 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Created by Violetow9 on 06/01/2025
  */
@@ -33,6 +35,7 @@ public class HeroModule extends AbstractModule {
     @Provides
     @Singleton
     public HeroServiceGrpc.HeroServiceBlockingStub provideHeroServiceBlockingStub(Channel channel) {
-        return HeroServiceGrpc.newBlockingStub(channel);
+        return HeroServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(30, TimeUnit.SECONDS);
     }
 }

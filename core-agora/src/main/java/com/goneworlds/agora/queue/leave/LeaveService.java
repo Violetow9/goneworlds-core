@@ -74,6 +74,7 @@ public class LeaveService {
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
+                    this.interactionLocker.unlock(player);
                     if (throwable != null) {
                         LOGGER.warn(
                                 "An error occurred while leaving the queue for player: {}",

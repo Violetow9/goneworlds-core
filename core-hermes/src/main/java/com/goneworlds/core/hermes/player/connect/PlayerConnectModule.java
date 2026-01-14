@@ -8,6 +8,8 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Created by Violetow9 on 12/24/24
  */
@@ -30,6 +32,7 @@ public class PlayerConnectModule extends AbstractModule {
     public PlayerServiceGrpc.PlayerServiceBlockingStub providePlayerServiceBlockingStub(
             Channel channel
     ) {
-        return PlayerServiceGrpc.newBlockingStub(channel);
+        return PlayerServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(30, TimeUnit.SECONDS);
     }
 }
