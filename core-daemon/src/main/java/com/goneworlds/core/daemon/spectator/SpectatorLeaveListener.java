@@ -14,18 +14,16 @@ import java.util.UUID;
 
 @Singleton
 public class SpectatorLeaveListener implements Listener {
-    private final SpectatorRepository spectatorRepository;
+    private final SpectatorService spectatorService;
 
     @Inject
-    public SpectatorLeaveListener(SpectatorRepository spectatorRepository) {
-        this.spectatorRepository = spectatorRepository;
+    public SpectatorLeaveListener(SpectatorService spectatorService) {
+        this.spectatorService = spectatorService;
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID playerId = event.getPlayer().getUniqueId();
-        if (this.spectatorRepository.exists(playerId)) {
-            this.spectatorRepository.remove(playerId);
-        }
+        this.spectatorService.removeSpectator(playerId);
     }
 }
