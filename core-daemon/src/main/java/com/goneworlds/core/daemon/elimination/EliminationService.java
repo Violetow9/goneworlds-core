@@ -38,8 +38,6 @@ public class EliminationService {
     }
 
     public void eliminate(@NotNull Elimination elimination) {
-        elimination.eliminationExecutor().execute();
-
         this.dropOutService.dropOut(
                 elimination.dropOut(),
                 new CompositeDropOutFilter(List.of(
@@ -53,6 +51,8 @@ public class EliminationService {
                 elimination.reason()
         );
         this.eliminatedService.saveEliminated(eliminated);
+
+        elimination.eliminationExecutor().execute();
 
         for (EliminationObserver eliminationObserver : this.eliminationObservers) {
             eliminationObserver.onElimination(elimination);

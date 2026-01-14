@@ -20,11 +20,11 @@ public class SpectatorLeaveHotbarButtonAdapter implements HotbarButtonAdapter {
 
     public SpectatorLeaveHotbarButtonAdapter() {
         this.itemStack = ItemStack.of(Material.BAMBOO_DOOR);
-        this.itemStack.editMeta(itemMeta -> {
-            itemMeta.customName(Component.text("Return to lobby", NamedTextColor.RED)
-                    .appendSpace()
-                    .append(Component.text("(Right-Click)", NamedTextColor.GRAY)));
-        });
+        this.itemStack.editMeta(itemMeta ->
+                itemMeta.customName(Component.text("Return to lobby", NamedTextColor.RED)
+                        .appendSpace()
+                        .append(Component.text("(Right-Click)", NamedTextColor.GRAY)))
+        );
     }
 
     @Override

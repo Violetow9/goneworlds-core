@@ -26,11 +26,11 @@ public class SpectatorTargetChangeHotbarButtonAdapter implements HotbarButtonAda
     public SpectatorTargetChangeHotbarButtonAdapter(SpectatorService spectatorService) {
         this.spectatorService = spectatorService;
         this.item = ItemStack.of(Material.CLOCK);
-        this.item.editMeta(itemMeta -> {
-            itemMeta.customName(text("Change target", NamedTextColor.GREEN)
-                    .appendSpace()
-                    .append(text("(Right click)", NamedTextColor.GRAY)));
-        });
+        this.item.editMeta(itemMeta ->
+                itemMeta.customName(text("Change target", NamedTextColor.GREEN)
+                        .appendSpace()
+                        .append(text("(Right click)", NamedTextColor.GRAY)))
+        );
     }
 
     @Override

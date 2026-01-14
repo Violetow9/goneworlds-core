@@ -9,6 +9,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.UUID;
@@ -53,6 +56,30 @@ public class SpectatorPreventionListener implements Listener {
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onDrop(PlayerDropItemEvent event) {
+        UUID playerId = event.getPlayer().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onClick(InventoryClickEvent event) {
+        UUID playerId = event.getWhoClicked().getUniqueId();
+        if (this.spectatorRepository.exists(playerId)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onPickup(PlayerAttemptPickupItemEvent event) {
         UUID playerId = event.getPlayer().getUniqueId();
         if (this.spectatorRepository.exists(playerId)) {
             event.setCancelled(true);

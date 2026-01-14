@@ -38,8 +38,7 @@ public class NotifySpectatorsTargetLeaveListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        Collection<UUID> spectators = this.spectatorRepository
-                .getSpectatorsByTarget(player.getUniqueId());
+        Collection<UUID> spectators = this.spectatorRepository.getSpectatorsByTarget(player.getUniqueId());
         if (spectators.isEmpty()) {
             return;
         }
