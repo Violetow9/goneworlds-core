@@ -19,6 +19,7 @@ public class IdlingCommonModule extends AbstractModule {
     @Override
     protected void configure() {
         bind(IdlingPreventionListener.class);
+        bind(GameCreationEventListener.class);
     }
 
     @ProvidesIntoSet
@@ -26,11 +27,12 @@ public class IdlingCommonModule extends AbstractModule {
     @IdlingBinding
     public PhaseObserver provideListenerObserver(
             ListenerRegistrationService listenerRegistrationService,
-            IdlingPreventionListener idlingPreventionListener
+            IdlingPreventionListener idlingPreventionListener,
+            GameCreationEventListener gameCreationEventListener
     ) {
         return new PhaseListenerObserver(
                 listenerRegistrationService,
-                List.of(idlingPreventionListener)
+                List.of(idlingPreventionListener, gameCreationEventListener)
         );
     }
 

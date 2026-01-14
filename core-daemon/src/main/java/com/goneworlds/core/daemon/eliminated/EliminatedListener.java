@@ -2,8 +2,6 @@ package com.goneworlds.core.daemon.eliminated;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -64,7 +62,6 @@ public class EliminatedListener implements Listener {
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
         if (this.eliminatedService.isEliminated(event.getEntity().getUniqueId())) {
-            Bukkit.broadcast(Component.text("Eliminated player " + event.getEntity().getName() + " tried to take damage"));
             event.setCancelled(true);
         }
     }

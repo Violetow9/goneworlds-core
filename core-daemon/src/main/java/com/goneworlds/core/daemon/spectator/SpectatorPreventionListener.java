@@ -2,8 +2,6 @@ package com.goneworlds.core.daemon.spectator;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -33,7 +31,6 @@ public class SpectatorPreventionListener implements Listener {
     public void onDamage(EntityDamageEvent event) {
         UUID playerId = event.getEntity().getUniqueId();
         if (this.spectatorRepository.exists(playerId)) {
-            Bukkit.broadcast(Component.text("Spectator " + playerId + " tried to take damage"));
             event.setCancelled(true);
         }
     }
