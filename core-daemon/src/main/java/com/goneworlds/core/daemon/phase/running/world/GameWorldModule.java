@@ -75,7 +75,7 @@ public class GameWorldModule extends AbstractModule {
         world.setGameRule(GameRules.SPAWN_WANDERING_TRADERS, false);
         world.setGameRule(GameRules.SPAWN_PHANTOMS, false);
         world.setGameRule(GameRules.SHOW_ADVANCEMENT_MESSAGES, false);
-        world.setGameRule(GameRules.PVP, false);
+        world.setGameRule(GameRules.PVP, true);
         world.setGameRule(GameRules.ALLOW_ENTERING_NETHER_USING_PORTALS, false);
         world.setGameRule(GameRules.BLOCK_EXPLOSION_DROP_DECAY, false);
         world.setGameRule(GameRules.LAVA_SOURCE_CONVERSION, false);
