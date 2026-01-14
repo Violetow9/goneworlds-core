@@ -28,6 +28,7 @@ public class PhaseCommonModule extends AbstractModule {
         install(new WaitingModule());
 
         bind(PhaseMapper.class);
+        bind(PhaseTransitionValidator.class);
         bind(PhaseService.class);
 
         MapBinder.newMapBinder(

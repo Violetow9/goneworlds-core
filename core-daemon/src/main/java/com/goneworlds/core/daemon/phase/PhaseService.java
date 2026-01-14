@@ -18,24 +18,50 @@ public class PhaseService {
     private static final Logger LOGGER = LoggerFactory.getLogger(PhaseService.class);
 
     private final PluginManager pluginManager;
+    private final PhaseTransitionValidator validator;
 
     private final AtomicReference<Phase> currentPhase = new AtomicReference<>();
 
     @Inject
-    public PhaseService(PluginManager pluginManager) {
+    public PhaseService(PluginManager pluginManager, PhaseTransitionValidator validator) {
         this.pluginManager = pluginManager;
+        this.validator = validator;
     }
 
     public void changePhase(@NotNull Phase newPhase) {
-        Phase oldPhase = this.currentPhase.getAndSet(newPhase);
-        if (oldPhase != null) {
-            LOGGER.info("Ending phase: {}", oldPhase);
-            this.pluginManager.callEvent(new PhaseEndEvent(oldPhase));
+        Phase oldPhase = this.currentPhase.get();
+
+        try {
+            this.validator.validateTransition(oldPhase, newPhase);
+        } catch (IllegalArgumentException e) {
+            LOGGER.error("Invalid phase transition attempted: {} -> {}", oldPhase, newPhase);
+            throw e;
         }
 
-        this.currentPhase.set(newPhase);
-        LOGGER.info("Starting phase: {}", this.currentPhase);
-        this.pluginManager.callEvent(new PhaseStartEvent(newPhase));
-        LOGGER.info("Started phase: {}", this.currentPhase);
+        if (oldPhase != null) {
+            LOGGER.info("Ending phase: {}", oldPhase);
+            try {
+                this.pluginManager.callEvent(new PhaseEndEvent(oldPhase));
+                LOGGER.info("Ended phase: {}", oldPhase);
+            } catch (Exception e) {
+                LOGGER.error("Error ending phase {}", oldPhase, e);
+                return;
+            }
+        }
+
+        Phase previous = currentPhase.getAndSet(newPhase);
+        LOGGER.info("Phase transition: {} -> {}", previous, newPhase);
+
+        LOGGER.info("Starting phase: {}", newPhase);
+        try {
+            this.pluginManager.callEvent(new PhaseStartEvent(newPhase));
+            LOGGER.info("Started phase: {}", newPhase);
+        } catch (Exception e) {
+            LOGGER.error("Error starting phase {}", newPhase, e);
+            throw new PhaseTransitionException(
+                    "Failed to start phase " + newPhase + " - system may be in inconsistent state",
+                    e
+            );
+        }
     }
 }
