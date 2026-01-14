@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.revive.area;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
+import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -24,6 +25,8 @@ public class ReviveAreaModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        install(new ReviveAreaScanModule());
+
         Multibinder.newSetBinder(binder(), ReviveAreaEnterObserver.class);
         Multibinder.newSetBinder(binder(), ReviveAreaLeaveObserver.class);
     }

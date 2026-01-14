@@ -9,6 +9,7 @@ import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,7 @@ import java.util.List;
  * Created by Violetow9 on 2/18/25
  */
 
+@Singleton
 public class ReviveProgressionTask implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReviveProgressionTask.class);
 
