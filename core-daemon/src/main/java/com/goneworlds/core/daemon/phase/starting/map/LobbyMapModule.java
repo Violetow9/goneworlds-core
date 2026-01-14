@@ -100,7 +100,6 @@ public class LobbyMapModule extends AbstractModule {
         world.setGameRule(GameRules.COMMAND_BLOCKS_WORK, false);
         world.setGameRule(GameRules.SHOW_DEATH_MESSAGES, false);
         world.setGameRule(GameRules.SPAWNER_BLOCKS_WORK, false);
-        world.setGameRule(GameRules.MAX_BLOCK_MODIFICATIONS, 0);
         world.setStorm(false);
         world.setThundering(false);
         world.setTicksPerSpawns(SpawnCategory.ANIMAL, 0);
