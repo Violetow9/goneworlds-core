@@ -13,6 +13,7 @@ public record GamePlayer(
         @NotNull UUID id,
         @NotNull String name,
         @NotNull Component coloredDisplayName,
-        @NotNull Component teamPrefixDisplayName
+        @NotNull Component teamPrefixDisplayName,
+        @NotNull String heroId
 ) {
 }

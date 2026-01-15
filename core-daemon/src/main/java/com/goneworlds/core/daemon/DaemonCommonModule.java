@@ -6,6 +6,7 @@ import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
+import com.goneworlds.core.daemon.ability.AbilityModule;
 import com.goneworlds.core.daemon.border.BorderModule;
 import com.goneworlds.core.daemon.cancel.CancelCommonModule;
 import com.goneworlds.core.daemon.combatlogger.CombatLoggerModule;
@@ -13,6 +14,8 @@ import com.goneworlds.core.daemon.dropout.DropOutModule;
 import com.goneworlds.core.daemon.eliminated.EliminatedModule;
 import com.goneworlds.core.daemon.elimination.EliminationModule;
 import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
+import com.goneworlds.core.daemon.hero.HeroModule;
+import com.goneworlds.core.daemon.kit.KitModule;
 import com.goneworlds.core.daemon.phase.PhaseCommonModule;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
@@ -63,6 +66,11 @@ public class DaemonCommonModule extends AbstractModule {
         install(new DaemonScoreboardModule());
         install(new DaemonRabbitModule());
         install(new CancelCommonModule());
+
+        // Hero/Kit/Ability Modules
+        install(new HeroModule());
+        install(new KitModule());
+        install(new AbilityModule());
 
 
         Multibinder.newSetBinder(binder(), Listener.class)

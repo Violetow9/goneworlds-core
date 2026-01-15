@@ -39,6 +39,8 @@ public class TeamMapper {
         for (CreationTeam.Member creationMember : creationTeam.getMembersList()) {
             UUID playerId = UUID.fromString(creationMember.getId());
             String playerName = creationMember.getName();
+            // TODO: Replace with creationMember.getHeroId() once proto is updated
+            String heroId = "assassin"; // Default hero until proto includes hero_id
             TextComponent coloredName = Component.text(playerName, color.textColor());
             GamePlayer gamePlayer = new GamePlayer(
                     playerId,
@@ -46,7 +48,8 @@ public class TeamMapper {
                     coloredName,
                     teamColoredName
                             .appendSpace()
-                            .append(coloredName)
+                            .append(coloredName),
+                    heroId
             );
             playerMap.put(playerId, gamePlayer);
         }
