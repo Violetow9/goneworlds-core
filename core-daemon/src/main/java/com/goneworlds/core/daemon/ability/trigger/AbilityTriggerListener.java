@@ -14,9 +14,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Singleton
 public class AbilityTriggerListener implements Listener {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AbilityTriggerListener.class);
+
     private final AbilityService abilityService;
     private final KitItemIdentityService kitItemIdentityService;
     private final CooldownService cooldownService;
@@ -46,7 +50,20 @@ public class AbilityTriggerListener implements Listener {
         if (ability == null) return;
 
         boolean sneaking = player.isSneaking();
-        if (!ability.trigger().matches(event.getAction(), sneaking)) return;
+        LOGGER.info("Player {} triggered ability {} (action: {} isRightClick: {}, isLeftClick: {}, sneaking: {})",
+                player.getName(),
+                abilityId,
+                event.getAction(),
+                event.getAction().isRightClick(),
+                event.getAction().isLeftClick(),
+                sneaking
+        );
+
+        if (!ability.trigger().matches(event.getAction(), sneaking)) {
+            return;
+        }
+
+        LOGGER.info("Player {} activated ability {}", player.getName(), abilityId);
 
         event.setCancelled(true);
 

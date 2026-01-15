@@ -1,6 +1,5 @@
 package com.goneworlds.core.hermes;
 
-import com.goneworlds.core.common.CoreCommonProductionModule;
 import com.google.inject.AbstractModule;
 import com.velocitypowered.api.proxy.ProxyServer;
 import lombok.RequiredArgsConstructor;

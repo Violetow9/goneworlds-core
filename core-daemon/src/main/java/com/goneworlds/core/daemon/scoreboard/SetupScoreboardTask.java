@@ -21,7 +21,12 @@ public class SetupScoreboardTask implements PostLoadTask {
 
     @Override
     public void run() {
-        Objective healthObjective = this.scoreboard.registerNewObjective(
+        Objective healthObjective = this.scoreboard.getObjective("health");
+        if (healthObjective != null) {
+            healthObjective.unregister();
+        }
+
+        healthObjective = this.scoreboard.registerNewObjective(
                 "health",
                 Criteria.HEALTH,
                 Component.text("❤", NamedTextColor.RED)

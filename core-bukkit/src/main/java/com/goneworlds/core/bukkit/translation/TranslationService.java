@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.translation;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.jetbrains.annotations.NotNull;
@@ -11,6 +12,7 @@ import java.util.Map;
  * Created by Violetow9 (Paquito) on 31/05/2024
  */
 
+@Singleton
 public class TranslationService {
     private final TranslationCache translationCache;
     private final Translator translator;

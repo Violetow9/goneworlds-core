@@ -6,6 +6,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 17/09/2025
  */
@@ -13,8 +15,8 @@ import org.jetbrains.annotations.NotNull;
 public record FriendAddSuccessMessage(@NotNull String targetName) implements FriendMessage {
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text("Successfully sent a friend request to", NamedTextColor.GREEN)
+        return text("Successfully sent a friend request to", NamedTextColor.GREEN)
                 .appendSpace()
-                .append(Component.text(this.targetName, NamedTextColor.YELLOW));
+                .append(text(this.targetName, NamedTextColor.YELLOW));
     }
 }

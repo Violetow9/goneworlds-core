@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.translation;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
@@ -10,6 +11,7 @@ import java.util.Map;
  * Created by Violetow9 on 10/06/2024
  */
 
+@Singleton
 public class Translator {
     private final ArgumentApplier argumentApplier;
 

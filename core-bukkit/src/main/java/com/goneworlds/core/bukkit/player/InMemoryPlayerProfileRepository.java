@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.player;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -11,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class InMemoryPlayerProfileRepository implements PlayerProfileRepository {
     private final Map<UUID, PlayerProfile> profiles = new ConcurrentHashMap<>();
 

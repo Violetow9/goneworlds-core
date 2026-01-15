@@ -5,7 +5,6 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -14,11 +13,11 @@ import org.jetbrains.annotations.NotNull;
 
 @Singleton
 public class FriendAddCommandExecutor implements FriendCommandExecutor {
-    private final PluginManager pluginManager;
+    private final FriendAddService friendAddService;
 
     @Inject
-    public FriendAddCommandExecutor(PluginManager pluginManager) {
-        this.pluginManager = pluginManager;
+    public FriendAddCommandExecutor(FriendAddService friendAddService) {
+        this.friendAddService = friendAddService;
     }
 
     @Override
@@ -28,7 +27,7 @@ public class FriendAddCommandExecutor implements FriendCommandExecutor {
             return false;
         }
         String targetName = arguments[0];
-        this.pluginManager.callEvent(new FriendAddEvent(sender, targetName));
+        this.friendAddService.addFriend(sender, targetName);
         return true;
     }
 }

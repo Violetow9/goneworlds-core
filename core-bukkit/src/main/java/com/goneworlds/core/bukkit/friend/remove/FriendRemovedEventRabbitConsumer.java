@@ -7,7 +7,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.core.FriendRemovedEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -18,17 +17,17 @@ import java.util.UUID;
 
 public class FriendRemovedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
-    private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
+    private final FriendRemoveService friendRemoveService;
 
     @Inject
     public FriendRemovedEventRabbitConsumer(
             TaskService taskService,
-            PluginManager pluginManager,
-            PlayerAdapter playerAdapter
+            PlayerAdapter playerAdapter,
+            FriendRemoveService friendRemoveService
     ) {
         this.taskService = taskService;
-        this.pluginManager = pluginManager;
+        this.friendRemoveService = friendRemoveService;
         this.playerAdapter = playerAdapter;
     }
 
@@ -46,10 +45,7 @@ public class FriendRemovedEventRabbitConsumer implements RabbitMessageConsumer {
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new com.goneworlds.core.bukkit.friend.remove.FriendRemovedEvent(
-                    player,
-                    removerName
-            ));
+            this.friendRemoveService.friendRemoved(player, removerName);
         }).execute();
     }
 }

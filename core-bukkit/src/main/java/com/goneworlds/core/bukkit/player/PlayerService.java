@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.player;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -10,6 +11,7 @@ import java.util.UUID;
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class PlayerService {
     private final PlayerProfileRepository playerProfileRepository;
 

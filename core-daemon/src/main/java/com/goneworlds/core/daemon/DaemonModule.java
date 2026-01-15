@@ -2,13 +2,15 @@ package com.goneworlds.core.daemon;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
-import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
+import com.goneworlds.core.bukkit.CoreBukkitModule;
 import com.goneworlds.core.bukkit.message.MessageBroadcaster;
 import com.goneworlds.core.bukkit.message.ServerMessageBroadcaster;
+import com.goneworlds.core.common.CoreEnvironment;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.daemon.ability.AbilityModule;
 import com.goneworlds.core.daemon.border.BorderModule;
 import com.goneworlds.core.daemon.cancel.CancelCommonModule;
+import com.goneworlds.core.daemon.cancel.CancelProductionModule;
 import com.goneworlds.core.daemon.combatlogger.CombatLoggerModule;
 import com.goneworlds.core.daemon.dropout.DropOutModule;
 import com.goneworlds.core.daemon.eliminated.EliminatedModule;
@@ -16,7 +18,7 @@ import com.goneworlds.core.daemon.elimination.EliminationModule;
 import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.hero.HeroModule;
 import com.goneworlds.core.daemon.kit.KitModule;
-import com.goneworlds.core.daemon.phase.PhaseCommonModule;
+import com.goneworlds.core.daemon.phase.PhaseModule;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
@@ -40,13 +42,14 @@ import org.bukkit.plugin.Plugin;
  */
 
 @RequiredArgsConstructor
-public class DaemonCommonModule extends AbstractModule {
+public class DaemonModule extends AbstractModule {
+    private final CoreEnvironment environment;
     private final Plugin plugin;
 
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreBukkitCommonModule(this.plugin));
+        install(new CoreBukkitModule(this.environment, this.plugin));
 
         // Game Modules
         install(new WinModule());
@@ -62,16 +65,12 @@ public class DaemonCommonModule extends AbstractModule {
         install(new ReviveModule());
         install(new SpectatorModule());
         install(new GracePeriodModule());
-        install(new PhaseCommonModule());
+        install(new PhaseModule(this.environment));
         install(new DaemonScoreboardModule());
-        install(new DaemonRabbitModule());
         install(new CancelCommonModule());
-
-        // Hero/Kit/Ability Modules
         install(new HeroModule());
         install(new KitModule());
         install(new AbilityModule());
-
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
@@ -82,6 +81,17 @@ public class DaemonCommonModule extends AbstractModule {
                 .addBinding()
                 .to(DaemonLoadTask.class)
                 .in(Singleton.class);
+
+        switch (this.environment) {
+            case PROD -> {
+                install(new DaemonRabbitModule());
+
+                install(new CancelProductionModule());
+            }
+            case DEV -> {
+                install(new CancelProductionModule());
+            }
+        }
     }
 
     @Provides

@@ -6,8 +6,8 @@ import com.goneworlds.core.common.rabbitmq.consumer.IncomingMessage;
 import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.core.FriendConnectedEvent;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -16,19 +16,20 @@ import java.util.UUID;
  * Created by Violetow9 on 18/09/2025
  */
 
+@Singleton
 public class FriendConnectedEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
-    private final PluginManager pluginManager;
     private final PlayerAdapter playerAdapter;
+    private final FriendConnectService friendConnectService;
 
     @Inject
     public FriendConnectedEventRabbitConsumer(
             TaskService taskService,
-            PluginManager pluginManager,
-            PlayerAdapter playerAdapter
+            PlayerAdapter playerAdapter,
+            FriendConnectService friendConnectService
     ) {
         this.taskService = taskService;
-        this.pluginManager = pluginManager;
+        this.friendConnectService = friendConnectService;
         this.playerAdapter = playerAdapter;
     }
 
@@ -46,7 +47,7 @@ public class FriendConnectedEventRabbitConsumer implements RabbitMessageConsumer
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            this.pluginManager.callEvent(new FriendConnectEvent(player, friendName));
+            this.friendConnectService.friendConnect(player, friendName);
         }).execute();
     }
 }

@@ -1,6 +1,6 @@
 package com.goneworlds.core.hermes;
 
-import com.goneworlds.core.common.CoreCommonModule;
+import com.goneworlds.core.common.CoreModule;
 import com.goneworlds.core.hermes.bukkitserver.BukkitServerModule;
 import com.goneworlds.core.hermes.listener.ProxyEventListenerModule;
 import com.goneworlds.core.hermes.player.PlayerModule;
@@ -24,7 +24,7 @@ public class HermesCommonModule extends AbstractModule {
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreCommonModule());
+        install(new CoreModule());
 
         // Proxy modules
         install(new BukkitServerModule());

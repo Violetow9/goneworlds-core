@@ -2,27 +2,20 @@ package com.goneworlds.core.bukkit.friend.connect;
 
 import com.goneworlds.core.bukkit.friend.FriendMessageSender;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
+import org.jetbrains.annotations.NotNull;
 
-/**
- * Created by Violetow9 on 18/09/2025
- */
-
-public class FriendConnectEventListener implements Listener {
+@Singleton
+public class FriendConnectService {
     private final FriendMessageSender friendMessageSender;
 
     @Inject
-    public FriendConnectEventListener(FriendMessageSender friendMessageSender) {
+    public FriendConnectService(FriendMessageSender friendMessageSender) {
         this.friendMessageSender = friendMessageSender;
     }
 
-    @EventHandler
-    public void onFriendConnect(FriendConnectEvent event) {
-        Player player = event.getPlayer();
-        String friendName = event.getFriendName();
-
+    public void friendConnect(@NotNull Player player, @NotNull String friendName) {
         this.friendMessageSender.sendFriendMessage(
                 player,
                 new FriendConnectMessage(friendName)

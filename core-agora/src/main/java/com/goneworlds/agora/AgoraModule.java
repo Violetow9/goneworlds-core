@@ -13,7 +13,8 @@ import com.goneworlds.agora.scoreboard.LobbyScoreboardModule;
 import com.goneworlds.agora.server.LobbyServerModule;
 import com.goneworlds.agora.spawn.LobbySpawnModule;
 import com.goneworlds.agora.tablist.TablistModule;
-import com.goneworlds.core.bukkit.CoreBukkitCommonModule;
+import com.goneworlds.core.bukkit.CoreBukkitModule;
+import com.goneworlds.core.common.CoreEnvironment;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -25,13 +26,14 @@ import org.bukkit.plugin.Plugin;
  */
 
 @RequiredArgsConstructor
-public class AgoraCommonModule extends AbstractModule {
+public class AgoraModule extends AbstractModule {
+    private final CoreEnvironment environment;
     private final Plugin plugin;
 
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreBukkitCommonModule(this.plugin));
+        install(new CoreBukkitModule(this.environment, this.plugin));
 
         // Common implementations modules
         install(new LobbyRabbitModule());

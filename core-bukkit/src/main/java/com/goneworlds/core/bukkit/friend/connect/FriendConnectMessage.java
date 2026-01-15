@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 18/09/2025
  */
@@ -17,8 +19,8 @@ public class FriendConnectMessage implements FriendMessage {
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text(this.friendName, NamedTextColor.YELLOW)
+        return text(this.friendName, NamedTextColor.YELLOW)
                 .appendSpace()
-                .append(Component.text("is now online!", NamedTextColor.GREEN));
+                .append(text("is now online!", NamedTextColor.GREEN));
     }
 }

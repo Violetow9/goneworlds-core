@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase.ending;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
+import com.goneworlds.core.common.CoreEnvironment;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
@@ -11,19 +12,26 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
+import lombok.RequiredArgsConstructor;
 import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Created by Violetow9 on 23/06/2024
  */
 
-public class EndingCommonModule extends AbstractModule {
+@RequiredArgsConstructor
+public class EndingModule extends AbstractModule {
+    private final CoreEnvironment environment;
 
     @Override
     protected void configure() {
@@ -33,6 +41,19 @@ public class EndingCommonModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), PhaseObserver.class, EndingBinding.class)
                 .addBinding()
                 .to(EndingPhaseObserver.class);
+
+        if (this.environment.isProd()) {
+            bind(EndingLobbyTeleporter.class).to(AstraeusEndingLobbyTeleporter.class);
+        } else {
+            bind(EndingLobbyTeleporter.class).toInstance(new EndingLobbyTeleporter() {
+                private static final Logger LOGGER = LoggerFactory.getLogger("LoggingEndingLobbyTeleporter");
+
+                @Override
+                public void teleportPlayersToLobby(@NotNull Set<UUID> playerIds) {
+                    LOGGER.info("Teleporting players to lobby: {}", playerIds);
+                }
+            });
+        }
     }
 
     @Provides
