@@ -13,8 +13,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 
 public class KitModule extends AbstractModule {
 
@@ -39,10 +39,11 @@ public class KitModule extends AbstractModule {
     public KitsFileConfig provideKitsFileConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder(), "kits.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, KitsFileConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, KitsFileConfig.class);
+        }
     }
 
     @Provides

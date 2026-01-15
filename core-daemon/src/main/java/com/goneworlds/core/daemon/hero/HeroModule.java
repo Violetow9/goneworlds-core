@@ -7,8 +7,8 @@ import com.google.inject.Singleton;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 
 public class HeroModule extends AbstractModule {
 
@@ -23,9 +23,10 @@ public class HeroModule extends AbstractModule {
     public HeroConfig provideHeroConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder(), "heroes.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, HeroConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, HeroConfig.class);
+        }
     }
 }

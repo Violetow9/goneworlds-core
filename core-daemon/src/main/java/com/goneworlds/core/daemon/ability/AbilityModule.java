@@ -15,8 +15,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 
 public class AbilityModule extends AbstractModule {
 
@@ -41,9 +41,10 @@ public class AbilityModule extends AbstractModule {
     public AbilityConfig provideAbilityConfig(
             Plugin plugin,
             GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
+    ) throws IOException {
         File file = new File(plugin.getDataFolder(), "abilities.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, AbilityConfig.class);
+        try (FileReader fileReader = new FileReader(file)) {
+            return gsonSerializationService.fromReader(fileReader, AbilityConfig.class);
+        }
     }
 }
