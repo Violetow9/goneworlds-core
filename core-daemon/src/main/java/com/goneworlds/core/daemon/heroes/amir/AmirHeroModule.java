@@ -20,7 +20,7 @@ public class AmirHeroModule extends AbstractModule {
 
         MapBinder.newMapBinder(binder(), Integer.class, KitItem.class, AmirHeroBinding.class)
                 .addBinding(0)
-                .toProvider(AmirHealingTotemKitItemProvider.class)
+                .toProvider(AmirTotemKitItemProvider.class)
                 .in(Singleton.class);
         MapBinder.newMapBinder(binder(), Integer.class, KitItem.class, AmirHeroBinding.class)
                 .addBinding(1)

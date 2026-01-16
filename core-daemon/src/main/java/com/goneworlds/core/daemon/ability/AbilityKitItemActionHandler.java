@@ -8,10 +8,14 @@ import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
 public class AbilityKitItemActionHandler implements KitItemActionHandler {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AbilityKitItemActionHandler.class);
+
     private final AbilityService abilityService;
     private final CooldownService cooldownService;
 
@@ -25,6 +29,8 @@ public class AbilityKitItemActionHandler implements KitItemActionHandler {
     public boolean handleAction(@NotNull KitItemActionContext context) {
         GamePlayer gamePlayer = context.gamePlayer();
         List<Ability> abilities = gamePlayer.hero().abilities().findByAction(context.action());
+
+        LOGGER.info("Player {} used action {} with {} abilities", gamePlayer.name(), context.action(), abilities.size());
 
         for (Ability ability : abilities) {
             if (this.cooldownService.isOnCooldown(gamePlayer.id(), ability.id())) {

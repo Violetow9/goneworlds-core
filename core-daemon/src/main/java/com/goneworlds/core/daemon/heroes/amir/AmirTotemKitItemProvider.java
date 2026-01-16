@@ -15,12 +15,12 @@ import org.bukkit.Material;
 import java.util.List;
 
 @Singleton
-public class AmirHealingTotemKitItemProvider implements Provider<KitItem> {
+public class AmirTotemKitItemProvider implements Provider<KitItem> {
     private final AbilityService abilityService;
     private final CooldownService cooldownService;
 
     @Inject
-    public AmirHealingTotemKitItemProvider(AbilityService abilityService, CooldownService cooldownService) {
+    public AmirTotemKitItemProvider(AbilityService abilityService, CooldownService cooldownService) {
         this.abilityService = abilityService;
         this.cooldownService = cooldownService;
     }
@@ -28,11 +28,11 @@ public class AmirHealingTotemKitItemProvider implements Provider<KitItem> {
     @Override
     public KitItem get() {
         return new KitItem(
-                "amir_healing_totem",
+                "amir_totem_of_totems",
                 new MaterialKitItemProvider(
-                        Material.PAPER,
-                        Component.text("Healing Totem", NamedTextColor.YELLOW),
-                        List.of(Component.text("A totem that heals allies nearby.", NamedTextColor.WHITE)),
+                        Material.TOTEM_OF_UNDYING,
+                        Component.text("Totem of totems", NamedTextColor.YELLOW),
+                        List.of(Component.text("A totem that totems all totems.", NamedTextColor.WHITE)),
                         true
                 ),
                 new AbilityKitItemActionHandler(this.abilityService, this.cooldownService)

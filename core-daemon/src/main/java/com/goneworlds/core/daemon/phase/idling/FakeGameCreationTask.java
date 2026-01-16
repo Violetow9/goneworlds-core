@@ -4,6 +4,8 @@ import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.hero.Hero;
+import com.goneworlds.core.daemon.hero.HeroService;
 import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseService;
 import com.goneworlds.core.daemon.player.BukkitGamePlayerEntity;
@@ -35,6 +37,7 @@ public class FakeGameCreationTask implements PostLoadTask {
     private final EliminatedService eliminatedService;
     private final TeamRepository teamRepository;
     private final PhaseService phaseService;
+    private final HeroService heroService;
 
     @Inject
     public FakeGameCreationTask(
@@ -44,7 +47,8 @@ public class FakeGameCreationTask implements PostLoadTask {
             PlayerAdapter playerAdapter,
             EliminatedService eliminatedService,
             TeamRepository teamRepository,
-            PhaseService phaseService
+            PhaseService phaseService,
+            HeroService heroService
     ) {
         this.taskService = taskService;
         this.pluginManager = pluginManager;
@@ -53,10 +57,13 @@ public class FakeGameCreationTask implements PostLoadTask {
         this.eliminatedService = eliminatedService;
         this.teamRepository = teamRepository;
         this.phaseService = phaseService;
+        this.heroService = heroService;
     }
 
     @Override
     public void run() {
+        Hero hero = this.heroService.findAll().getFirst();
+
         this.taskService.newSyncDelayedTask(() -> {
             UUID wimongatoId = UUID.fromString("6f533c61-c021-4a0b-8a70-3b93697d17f3");
 
@@ -77,7 +84,7 @@ public class FakeGameCreationTask implements PostLoadTask {
                                                     Component.text("Wimongato", NamedTextColor.RED),
                                                     Component.text("Wimongato", NamedTextColor.RED),
                                                     new BukkitGamePlayerEntity(this.playerAdapter, wimongatoId),
-                                                    null
+                                                    hero
                                             )
                                     )
                             )

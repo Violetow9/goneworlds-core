@@ -42,7 +42,7 @@ public class KitDistributionService {
 
             ItemStack item = kitItem.itemProvider().getItem();
 
-            this.kitItemIdentityService.markAsKitItem(item, kit.id());
+            this.kitItemIdentityService.markAsKitItem(item, kitItem.id());
 
             inventory.setItem(slot, item);
         }
