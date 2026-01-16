@@ -20,7 +20,7 @@ public class AmirAbilitiesProvider implements Provider<Abilities> {
                         300,
                         AbilityType.HEAL,
                         KitItemAction.LEFT_CLICK,
-                        new MythicMobsAbilityEffect("amir_healing_totem")
+                        new MythicMobsAbilityEffect("SmashAttack")
                 ),
                 new Ability(
                         "wind_totem",
@@ -29,7 +29,7 @@ public class AmirAbilitiesProvider implements Provider<Abilities> {
                         300,
                         AbilityType.UTILITY,
                         KitItemAction.RIGHT_CLICK,
-                        new MythicMobsAbilityEffect("amir_wind_totem")
+                        new MythicMobsAbilityEffect("SummonSkeletons")
                 )
         ));
     }

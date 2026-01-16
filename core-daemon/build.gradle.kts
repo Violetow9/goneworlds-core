@@ -6,6 +6,8 @@ dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
     api(project(":core-bukkit"))
+
+    compileOnly(rootProject.libs.mythic.mobs)
     compileOnly(rootProject.libs.protocolib)
 }
 
