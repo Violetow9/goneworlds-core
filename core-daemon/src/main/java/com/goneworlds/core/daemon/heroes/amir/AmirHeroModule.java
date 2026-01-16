@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.heroes.amir;
 import com.goneworlds.core.daemon.ability.Abilities;
 import com.goneworlds.core.daemon.hero.Hero;
 import com.goneworlds.core.daemon.kit.Kit;
+import com.goneworlds.core.daemon.kit.KitArmor;
 import com.goneworlds.core.daemon.kit.KitItem;
 import com.goneworlds.core.daemon.kit.PickaxeKitItemProvider;
 import com.goneworlds.core.daemon.passive.Passives;
@@ -15,6 +16,8 @@ public class AmirHeroModule extends AbstractModule {
 
     @Override
     protected void configure() {
+        MapBinder.newMapBinder(binder(), KitArmor.class, KitItem.class, AmirHeroBinding.class);
+
         MapBinder.newMapBinder(binder(), Integer.class, KitItem.class, AmirHeroBinding.class)
                 .addBinding(0)
                 .toProvider(AmirHealingTotemKitItemProvider.class)
