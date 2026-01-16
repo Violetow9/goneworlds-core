@@ -20,7 +20,7 @@ public class AmirAbilitiesProvider implements Provider<Abilities> {
                         300,
                         AbilityType.HEAL,
                         KitItemAction.LEFT_CLICK,
-                        new MythicMobsAbilityEffect("SmashAttack")
+                        new MythicMobsAbilityEffect("BOSS_Mage_Stepdash")
                 ),
                 new Ability(
                         "wind_totem",
@@ -29,7 +29,25 @@ public class AmirAbilitiesProvider implements Provider<Abilities> {
                         300,
                         AbilityType.UTILITY,
                         KitItemAction.RIGHT_CLICK,
-                        new MythicMobsAbilityEffect("SummonSkeletons")
+                        new MythicMobsAbilityEffect("Mage_Dash")
+                ),
+                new Ability(
+                        "fire_totem",
+                        "Fire Totem",
+                        "Summon a totem that increases movement speed of nearby allies",
+                        300,
+                        AbilityType.UTILITY,
+                        KitItemAction.SHIFT_LEFT_CLICK,
+                        new MythicMobsAbilityEffect("BOSS_Mage_Flinch")
+                ),
+                new Ability(
+                        "snow_totem",
+                        "Snow Totem",
+                        "Summon a totem that increases movement speed of nearby allies",
+                        300,
+                        AbilityType.UTILITY,
+                        KitItemAction.SHIFT_RIGHT_CLICK,
+                        new MythicMobsAbilityEffect("BOSS_Sorcery_Combo_DAMAGE")
                 )
         ));
     }
