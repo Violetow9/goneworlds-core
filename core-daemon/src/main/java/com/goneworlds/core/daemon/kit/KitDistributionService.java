@@ -1,7 +1,6 @@
 package com.goneworlds.core.daemon.kit;
 
 import com.goneworlds.core.daemon.hero.Hero;
-import com.goneworlds.core.daemon.hero.HeroService;
 import com.goneworlds.core.daemon.kit.identity.KitItemIdentityService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -18,18 +17,10 @@ import java.util.Map;
 public class KitDistributionService {
     private static final Logger LOGGER = LoggerFactory.getLogger(KitDistributionService.class);
 
-    private final KitService kitService;
-    private final HeroService heroService;
     private final KitItemIdentityService kitItemIdentityService;
 
     @Inject
-    public KitDistributionService(
-            KitService kitService,
-            HeroService heroService,
-            KitItemIdentityService kitItemIdentityService
-    ) {
-        this.kitService = kitService;
-        this.heroService = heroService;
+    public KitDistributionService(KitItemIdentityService kitItemIdentityService) {
         this.kitItemIdentityService = kitItemIdentityService;
     }
 
@@ -60,10 +51,13 @@ public class KitDistributionService {
     private void applyArmor(@NotNull Player player, @NotNull Kit kit) {
         PlayerInventory inventory = player.getInventory();
 
-        for (KitArmorSlot armorSlot : kit.armor()) {
-            ItemStack item = armorSlot.itemProvider().getItem();
+        for (Map.Entry<KitArmor, KitItem> entry : kit.armor().entrySet()) {
+            KitArmor armor = entry.getKey();
+            KitItem kitItem = entry.getValue();
 
-            switch (armorSlot.type()) {
+            ItemStack item = kitItem.itemProvider().getItem();
+
+            switch (armor) {
                 case HELMET -> inventory.setHelmet(item);
                 case CHESTPLATE -> inventory.setChestplate(item);
                 case LEGGINGS -> inventory.setLeggings(item);

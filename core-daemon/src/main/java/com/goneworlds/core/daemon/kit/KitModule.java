@@ -11,8 +11,6 @@ public class KitModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(KitRepository.class).to(InMemoryKitRepository.class);
-        bind(KitService.class);
         bind(KitDistributionService.class);
         bind(KitItemIdentityService.class);
 
