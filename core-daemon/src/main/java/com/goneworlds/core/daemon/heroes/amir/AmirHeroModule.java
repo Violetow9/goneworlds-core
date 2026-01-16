@@ -1,7 +1,6 @@
 package com.goneworlds.core.daemon.heroes.amir;
 
 import com.goneworlds.core.daemon.hero.Hero;
-import com.goneworlds.core.daemon.heroes.amir.abilities.AmirHealingTotemKitItemProvider;
 import com.goneworlds.core.daemon.kit.Kit;
 import com.goneworlds.core.daemon.kit.KitItem;
 import com.goneworlds.core.daemon.kit.PickaxeKitItemProvider;

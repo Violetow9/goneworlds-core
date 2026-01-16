@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir.abilities;
+package com.goneworlds.core.daemon.heroes.amir;
 
 import com.goneworlds.core.daemon.ability.AbilityKitItemActionHandler;
 import com.goneworlds.core.daemon.ability.AbilityService;
