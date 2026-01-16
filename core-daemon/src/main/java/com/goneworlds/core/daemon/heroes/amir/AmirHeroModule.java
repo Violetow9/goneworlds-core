@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.heroes.amir;
 
+import com.goneworlds.core.daemon.ability.Abilities;
 import com.goneworlds.core.daemon.hero.Hero;
 import com.goneworlds.core.daemon.kit.Kit;
 import com.goneworlds.core.daemon.kit.KitItem;
@@ -26,6 +27,11 @@ public class AmirHeroModule extends AbstractModule {
         bind(Passives.class)
                 .annotatedWith(AmirHeroBinding.class)
                 .toProvider(AmirPassivesProvider.class)
+                .in(Singleton.class);
+
+        bind(Abilities.class)
+                .annotatedWith(AmirHeroBinding.class)
+                .toProvider(AmirAbilitiesProvider.class)
                 .in(Singleton.class);
 
         bind(Kit.class)
