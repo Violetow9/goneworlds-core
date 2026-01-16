@@ -73,7 +73,7 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
                 player.setFallDistance(0);
                 player.clearActivePotionEffects();
 
-                this.kitDistributionService.distributeGameStartKit(player, gamePlayer.heroId());
+                this.kitDistributionService.distributeKit(player, gamePlayer.hero());
             }
         }
     }

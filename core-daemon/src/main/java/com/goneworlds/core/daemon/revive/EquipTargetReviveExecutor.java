@@ -30,8 +30,8 @@ public class EquipTargetReviveExecutor implements ReviveExecutor {
             return;
         }
 
-        this.kitDistributionService.distributeReviveKit(targetPlayer, target.heroId());
+        this.kitDistributionService.distributeKit(targetPlayer, target.hero());
 
-        LOGGER.info("Equipped player {} with revival kit for hero {}", target.name(), target.heroId());
+        LOGGER.info("Equipped player {} with revival kit for hero {}", target.name(), target.hero().slug());
     }
 }

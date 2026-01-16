@@ -6,6 +6,7 @@ import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseService;
+import com.goneworlds.core.daemon.player.BukkitGamePlayerEntity;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.MapTeamPlayers;
 import com.goneworlds.core.daemon.team.Team;
@@ -75,7 +76,8 @@ public class FakeGameCreationTask implements PostLoadTask {
                                                     "Wimongato",
                                                     Component.text("Wimongato", NamedTextColor.RED),
                                                     Component.text("Wimongato", NamedTextColor.RED),
-                                                    "assassin"
+                                                    new BukkitGamePlayerEntity(this.playerAdapter, wimongatoId),
+                                                    null
                                             )
                                     )
                             )

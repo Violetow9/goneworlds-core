@@ -33,69 +33,13 @@ public class KitDistributionService {
         this.kitItemIdentityService = kitItemIdentityService;
     }
 
-    public void distributeGameStartKit(@NotNull Player player, @NotNull String heroId) {
-        Hero hero = this.heroService.findById(heroId).orElse(null);
-        if (hero == null) {
-            LOGGER.warn("Hero not found for id: {}", heroId);
-            return;
-        }
-
-        Kit heroKit = this.kitService.findById(hero.kitId()).orElse(null);
-        if (heroKit == null) {
-            LOGGER.warn("Hero kit not found for id: {}", hero.kitId());
-            return;
-        }
-
-        Kit baseKit = this.kitService.getBaseKit().orElse(null);
-
+    public void distributeKit(@NotNull Player player, @NotNull Hero hero) {
         player.getInventory().clear();
 
-        // Apply hero armor
-        applyArmor(player, heroKit);
+        applyArmor(player, hero.kit());
+        applyKitItems(player, hero.kit());
 
-        // Apply base kit items (pickaxe)
-        if (baseKit != null) {
-            applyKitItems(player, baseKit);
-        }
-
-        // Apply hero-specific items
-        applyKitItems(player, heroKit);
-
-        LOGGER.info("Distributed game start kit to player {} with hero {}", player.getName(), heroId);
-    }
-
-    public void distributeReviveKit(@NotNull Player player, @NotNull String heroId) {
-        Hero hero = this.heroService.findById(heroId).orElse(null);
-        if (hero == null) {
-            LOGGER.warn("Hero not found for id: {}", heroId);
-            return;
-        }
-
-        Kit heroKit = this.kitService.findById(hero.kitId()).orElse(null);
-        if (heroKit == null) {
-            LOGGER.warn("Hero kit not found for id: {}", hero.kitId());
-            return;
-        }
-
-        Kit baseKit = this.kitService.getBaseKit().orElse(null);
-        Kit reviveKit = this.kitService.getReviveKit().orElse(null);
-
-        player.getInventory().clear();
-
-        // Apply revive armor (weaker armor)
-        if (reviveKit != null) {
-            applyArmor(player, reviveKit);
-        }
-
-        // Apply base kit items (pickaxe)
-        if (baseKit != null) {
-            applyKitItems(player, baseKit);
-        }
-
-        // Apply hero-specific items
-        applyKitItems(player, heroKit);
-
-        LOGGER.info("Distributed revive kit to player {} with hero {}", player.getName(), heroId);
+        LOGGER.info("Distributed game start kit to player {} with hero {}", player.getName(), hero.slug());
     }
 
     private void applyKitItems(@NotNull Player player, @NotNull Kit kit) {
@@ -107,17 +51,7 @@ public class KitDistributionService {
 
             ItemStack item = kitItem.itemProvider().getItem();
 
-            // Mark item with identity
-            this.kitItemIdentityService.markAsKitItem(
-                    item,
-                    kit.id() + ":" + slot,
-                    kitItem.droppable()
-            );
-
-            // Mark with ability ID if present
-            if (kitItem.abilityId() != null) {
-                this.kitItemIdentityService.markAsAbilityItem(item, kitItem.abilityId());
-            }
+            this.kitItemIdentityService.markAsKitItem(item, kit.id());
 
             inventory.setItem(slot, item);
         }

@@ -21,8 +21,7 @@ public class KitItemDropPreventionListener implements Listener {
     public void onDropItem(PlayerDropItemEvent event) {
         ItemStack item = event.getItemDrop().getItemStack();
 
-        if (this.kitItemIdentityService.isKitItem(item)
-                && !this.kitItemIdentityService.isDroppable(item)) {
+        if (this.kitItemIdentityService.isKitItem(item)) {
             event.setCancelled(true);
         }
     }

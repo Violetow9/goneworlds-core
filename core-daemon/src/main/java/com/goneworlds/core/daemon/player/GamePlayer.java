@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.player;
 
+import com.goneworlds.core.daemon.hero.Hero;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,7 @@ public record GamePlayer(
         @NotNull String name,
         @NotNull Component coloredDisplayName,
         @NotNull Component teamPrefixDisplayName,
-        @NotNull String heroId
+        @NotNull GamePlayerEntity entity,
+        @NotNull Hero hero
 ) {
 }

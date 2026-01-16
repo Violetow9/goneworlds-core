@@ -13,7 +13,7 @@ public class InMemoryCooldownRepository implements CooldownRepository {
     private final Map<String, CooldownEntry> cooldowns = new ConcurrentHashMap<>();
 
     private @NotNull String key(@NotNull UUID playerId, @NotNull String abilityId) {
-        return playerId.toString() + ":" + abilityId;
+        return playerId + ":" + abilityId;
     }
 
     @Override
@@ -38,7 +38,7 @@ public class InMemoryCooldownRepository implements CooldownRepository {
 
     @Override
     public void clearPlayer(@NotNull UUID playerId) {
-        String prefix = playerId.toString() + ":";
+        String prefix = playerId + ":";
         this.cooldowns.keySet().removeIf(key -> key.startsWith(prefix));
     }
 

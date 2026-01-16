@@ -5,7 +5,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,20 +50,18 @@ public class MaterialKitItemProvider implements KitItemProvider {
 
     @Override
     public @NotNull ItemStack getItem() {
-        ItemStack itemStack = new ItemStack(this.material);
-        ItemMeta meta = itemStack.getItemMeta();
+        ItemStack itemStack = ItemStack.of(this.material);
+        itemStack.editMeta(itemMeta -> {
+            if (this.displayName != null) {
+                itemMeta.customName(this.displayName);
+            }
 
-        if (this.displayName != null) {
-            meta.displayName(this.displayName);
-        }
+            if (this.lore != null && !this.lore.isEmpty()) {
+                itemMeta.lore(this.lore);
+            }
 
-        if (this.lore != null && !this.lore.isEmpty()) {
-            meta.lore(this.lore);
-        }
-
-        meta.setUnbreakable(this.unbreakable);
-        itemStack.setItemMeta(meta);
-
+            itemMeta.setUnbreakable(this.unbreakable);
+        });
         return itemStack;
     }
 }
