@@ -12,7 +12,7 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 
 public class AmirHeroModule extends AbstractModule {
-    public static final String HERO_ID = "amir";
+    public static final String HERO_ID = "32c3dcef-e467-4cb4-ac92-bd6c85a6ca98";
 
     @Override
     protected void configure() {
