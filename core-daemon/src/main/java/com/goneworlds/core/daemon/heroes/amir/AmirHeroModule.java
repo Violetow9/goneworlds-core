@@ -9,9 +9,9 @@ import com.goneworlds.core.daemon.passive.Passives;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
-import com.google.inject.multibindings.Multibinder;
 
 public class AmirHeroModule extends AbstractModule {
+    public static final String HERO_ID = "amir";
 
     @Override
     protected void configure() {
@@ -34,8 +34,8 @@ public class AmirHeroModule extends AbstractModule {
                 .toProvider(AmirKitProvider.class)
                 .in(Singleton.class);
 
-        Multibinder.newSetBinder(binder(), Hero.class)
-                .addBinding()
+        MapBinder.newMapBinder(binder(), String.class, Hero.class)
+                .addBinding(HERO_ID)
                 .toProvider(AmirHeroProvider.class)
                 .in(Singleton.class);
     }

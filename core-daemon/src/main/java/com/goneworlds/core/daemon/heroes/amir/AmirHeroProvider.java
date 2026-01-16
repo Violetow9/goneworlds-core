@@ -27,7 +27,7 @@ public class AmirHeroProvider implements Provider<Hero> {
     @Override
     public Hero get() {
         return new Hero(
-                "amir",
+                AmirHeroModule.HERO_ID,
                 "amir",
                 "Amir",
                 "Chaman",
