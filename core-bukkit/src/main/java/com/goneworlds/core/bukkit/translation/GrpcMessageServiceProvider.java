@@ -6,8 +6,6 @@ import com.google.inject.Provider;
 import com.google.inject.Singleton;
 import io.grpc.Channel;
 
-import java.util.concurrent.TimeUnit;
-
 @Singleton
 public class GrpcMessageServiceProvider implements Provider<MessageServiceGrpc.MessageServiceBlockingStub> {
     private final Channel channel;
@@ -19,6 +17,6 @@ public class GrpcMessageServiceProvider implements Provider<MessageServiceGrpc.M
 
     @Override
     public MessageServiceGrpc.MessageServiceBlockingStub get() {
-        return MessageServiceGrpc.newBlockingStub(channel).withDeadlineAfter(30, TimeUnit.SECONDS);
+        return MessageServiceGrpc.newBlockingStub(channel);
     }
 }

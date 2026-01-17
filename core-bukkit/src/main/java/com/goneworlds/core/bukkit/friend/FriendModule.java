@@ -16,8 +16,6 @@ import io.grpc.Channel;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.command.Command;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Created by Violetow9 on 14/09/2025
  */
@@ -48,6 +46,6 @@ public class FriendModule extends AbstractModule {
             Channel channel
     ) {
         return FriendServiceGrpc.newBlockingStub(channel)
-                .withDeadlineAfter(30, TimeUnit.SECONDS);
+                ;
     }
 }

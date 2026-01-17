@@ -17,8 +17,6 @@ import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 import org.bukkit.command.Command;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Created by Violetow9 on 1/14/25
  */
@@ -54,6 +52,6 @@ public class GroupModule extends AbstractModule {
             Channel channel
     ) {
         return GroupServiceGrpc.newBlockingStub(channel)
-                .withDeadlineAfter(30, TimeUnit.SECONDS);
+                ;
     }
 }

@@ -5,8 +5,6 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import io.grpc.Channel;
 
-import java.util.concurrent.TimeUnit;
-
 public class GrpcPlayerServiceProvider implements Provider<PlayerServiceGrpc.PlayerServiceBlockingStub> {
     private final Channel channel;
 
@@ -18,6 +16,6 @@ public class GrpcPlayerServiceProvider implements Provider<PlayerServiceGrpc.Pla
     @Override
     public PlayerServiceGrpc.PlayerServiceBlockingStub get() {
         return PlayerServiceGrpc.newBlockingStub(this.channel)
-                .withDeadlineAfter(30, TimeUnit.SECONDS);
+                ;
     }
 }

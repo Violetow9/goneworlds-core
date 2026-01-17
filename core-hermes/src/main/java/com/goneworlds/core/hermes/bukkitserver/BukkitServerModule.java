@@ -10,8 +10,6 @@ import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
 import io.grpc.Channel;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Created by Violetow9 on 12/24/24
  */
@@ -55,6 +53,6 @@ public class BukkitServerModule extends AbstractModule {
             Channel channel
     ) {
         return ProxyBukkitServiceGrpc.newBlockingStub(channel)
-                .withDeadlineAfter(30, TimeUnit.SECONDS);
+                ;
     }
 }

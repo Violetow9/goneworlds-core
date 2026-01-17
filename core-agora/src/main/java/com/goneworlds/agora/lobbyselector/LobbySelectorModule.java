@@ -14,8 +14,6 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import io.grpc.Channel;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Created by Violetow9 (Paquito) on 10/05/2024
  */
@@ -56,7 +54,7 @@ public class LobbySelectorModule extends AbstractModule {
             Channel channel
     ) {
         return LobbySelectorServiceGrpc.newBlockingStub(channel)
-                .withDeadlineAfter(30, TimeUnit.SECONDS);
+                ;
     }
 
     @Provides
