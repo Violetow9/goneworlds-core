@@ -19,9 +19,7 @@ public class MythicMobsAbilityEffect implements AbilityEffect {
 
     @Override
     public void execute(@NotNull Player player, @NotNull GamePlayer gamePlayer, @NotNull Ability ability) {
-        try (MythicBukkit mythicBukkit = MythicBukkit.inst()) {
-            mythicBukkit.getAPIHelper().castSkill(player, this.skillName);
-            LOGGER.debug("Executed MythicMobs skill {} for player {}", this.skillName, gamePlayer.name());
-        }
+        MythicBukkit.inst().getAPIHelper().castSkill(player, this.skillName);
+        LOGGER.debug("Executed MythicMobs skill {} for player {}", this.skillName, gamePlayer.name());
     }
 }

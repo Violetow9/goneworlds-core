@@ -17,19 +17,19 @@ public class AmirAbilitiesProvider implements Provider<Abilities> {
                         "healing_totem",
                         "Healing Totem",
                         "Summon a totem that heals nearby targets",
-                        300,
+                        20,
                         AbilityType.HEAL,
                         KitItemAction.LEFT_CLICK,
-                        new MythicMobsAbilityEffect("BOSS_Mage_Stepdash")
+                        new MythicMobsAbilityEffect("CryoPrison_Cast")
                 ),
                 new Ability(
                         "wind_totem",
                         "Wind Totem",
                         "Summon a totem that increases movement speed of nearby allies",
-                        300,
+                        20,
                         AbilityType.UTILITY,
                         KitItemAction.RIGHT_CLICK,
-                        new MythicMobsAbilityEffect("Mage_Dash")
+                        new MythicMobsAbilityEffect("MeteoOfDoomCross_Cast")
                 ),
                 new Ability(
                         "fire_totem",

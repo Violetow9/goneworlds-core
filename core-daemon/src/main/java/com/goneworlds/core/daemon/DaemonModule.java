@@ -19,6 +19,7 @@ import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.hero.HeroModule;
 import com.goneworlds.core.daemon.heroes.HeroesModule;
 import com.goneworlds.core.daemon.kit.KitModule;
+import com.goneworlds.core.daemon.mythicmobs.MythicMobsModule;
 import com.goneworlds.core.daemon.phase.PhaseModule;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
@@ -73,6 +74,7 @@ public class DaemonModule extends AbstractModule {
         install(new KitModule());
         install(new AbilityModule());
         install(new HeroesModule());
+        install(new MythicMobsModule());
 
         Multibinder.newSetBinder(binder(), Listener.class)
                 .addBinding()
