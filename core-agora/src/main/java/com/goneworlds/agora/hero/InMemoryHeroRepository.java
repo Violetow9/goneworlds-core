@@ -19,9 +19,9 @@ public class InMemoryHeroRepository implements HeroRepository {
     }
 
     @Override
-    public @NotNull Optional<Hero> getById(@NotNull String heroId) {
+    public @NotNull Optional<Hero> getBySlug(@NotNull String heroId) {
         return this.heroes.stream()
-                .filter(hero -> hero.id().equals(heroId))
+                .filter(hero -> hero.slug().equals(heroId))
                 .findFirst();
     }
 
@@ -32,6 +32,6 @@ public class InMemoryHeroRepository implements HeroRepository {
 
     @Override
     public void delete(@NotNull String heroId) {
-        this.heroes.removeIf(hero -> hero.id().equals(heroId));
+        this.heroes.removeIf(hero -> hero.slug().equals(heroId));
     }
 }

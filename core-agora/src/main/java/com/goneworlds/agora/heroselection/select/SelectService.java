@@ -79,7 +79,7 @@ public class SelectService {
 
         this.grpcService.run(() -> this.blockingStub.heroSelectionSelect(HeroSelectionSelectRequest.newBuilder()
                         .setPlayerId(player.getUniqueId().toString())
-                        .setHeroId(hero.id())
+                        .setHeroSlug(hero.slug())
                         .build()))
                 .orTimeout(10, TimeUnit.SECONDS)
                 .whenCompleteAsync((response, throwable) -> this.taskService.newSyncTask(() -> {
@@ -87,7 +87,7 @@ public class SelectService {
                     if (throwable != null) {
                         LOGGER.error(
                                 "Failed to select hero {} for player {}",
-                                hero.id(), player.getUniqueId(), throwable
+                                hero.slug(), player.getUniqueId(), throwable
                         );
                         return;
                     }
@@ -100,14 +100,14 @@ public class SelectService {
                         ));
                         case ERROR -> LOGGER.error(
                                 "Error selecting hero {} for player {}: {}",
-                                hero.id(),
+                                hero.slug(),
                                 player.getUniqueId(),
                                 response.getError()
                         );
                         case RESPONSE_NOT_SET -> LOGGER.error(
                                 "Received unset response when player {} tried to select hero {}",
                                 player.getUniqueId(),
-                                hero.id()
+                                hero.slug()
                         );
                     }
                 }).execute());

@@ -16,6 +16,6 @@ public class HeroMapper {
         ItemStack itemStack = new ItemStack(Material.valueOf(proto.getIcon()));
         itemStack.editMeta(itemMeta ->
                 itemMeta.customName(Component.text(proto.getName(), NamedTextColor.WHITE)));
-        return new Hero(proto.getId(), proto.getName(), itemStack);
+        return new Hero(proto.getSlug(), proto.getName(), itemStack);
     }
 }

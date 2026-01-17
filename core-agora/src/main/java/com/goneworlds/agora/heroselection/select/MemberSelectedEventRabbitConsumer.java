@@ -59,14 +59,14 @@ public class MemberSelectedEventRabbitConsumer implements RabbitMessageConsumer 
 
         UUID playerId = UUID.fromString(event.getPlayerId());
         UUID memberId = UUID.fromString(event.getMemberId());
-        String heroId = event.getHeroId();
+        String heroSlug = event.getHeroSlug();
         SelectPriority priority = this.selectPriorityMapper
                 .fromProto(event.getPriority())
                 .orElseThrow();
 
         this.taskService.newSyncTask(() -> {
             Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
-            Hero hero = this.heroRepository.getById(heroId).orElseThrow();
+            Hero hero = this.heroRepository.getBySlug(heroSlug).orElseThrow();
             HeroSelection heroSelection = this.heroSelectionRepository.getByPlayerId(playerId).orElseThrow();
             HeroSelectionMember member = heroSelection.getMemberById(memberId).orElseThrow();
 

@@ -12,7 +12,7 @@ import java.util.Optional;
 public interface HeroRepository {
     @NotNull List<Hero> getAll();
 
-    @NotNull Optional<Hero> getById(@NotNull String heroId);
+    @NotNull Optional<Hero> getBySlug(@NotNull String heroId);
 
     void save(@NotNull Hero hero);
 
