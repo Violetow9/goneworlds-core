@@ -9,7 +9,6 @@ import com.goneworlds.core.common.rabbitmq.consumer.RabbitMessageConsumer;
 import com.goneworlds.proto.heroselection.HeroSelectionMemberLeftEvent;
 import com.google.inject.Inject;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -21,20 +20,20 @@ import java.util.UUID;
 public class MemberLeftEventRabbitConsumer implements RabbitMessageConsumer {
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
-    private final PluginManager pluginManager;
     private final PlayerProfileMapper playerProfileMapper;
+    private final LeaveService leaveService;
 
     @Inject
     public MemberLeftEventRabbitConsumer(
             TaskService taskService,
             PlayerAdapter playerAdapter,
-            PluginManager pluginManager,
-            PlayerProfileMapper playerProfileMapper
+            PlayerProfileMapper playerProfileMapper,
+            LeaveService leaveService
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
-        this.pluginManager = pluginManager;
         this.playerProfileMapper = playerProfileMapper;
+        this.leaveService = leaveService;
     }
 
     @Override
@@ -52,7 +51,7 @@ public class MemberLeftEventRabbitConsumer implements RabbitMessageConsumer {
         this.taskService.newSyncTask(() -> {
             Player targetPlayer = this.playerAdapter.fromUuid(playerId).orElseThrow();
             PlayerProfile leaverProfile = this.playerProfileMapper.fromProto(memberProfile);
-            this.pluginManager.callEvent(new LeaveEvent(targetPlayer, leaverProfile));
+            this.leaveService.memberLeaveSelection(targetPlayer, leaverProfile);
         }).execute();
     }
 }
