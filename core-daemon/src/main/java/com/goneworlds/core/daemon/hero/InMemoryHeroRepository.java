@@ -18,8 +18,8 @@ public class InMemoryHeroRepository implements HeroRepository {
     }
 
     @Override
-    public @NotNull Optional<Hero> findById(@NotNull String id) {
-        return Optional.ofNullable(this.heroes.get(id));
+    public @NotNull Optional<Hero> findBySlug(@NotNull String slug) {
+        return Optional.ofNullable(this.heroes.get(slug));
     }
 
     @Override

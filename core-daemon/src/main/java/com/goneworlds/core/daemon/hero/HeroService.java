@@ -16,8 +16,8 @@ public class HeroService {
         this.heroRepository = heroRepository;
     }
 
-    public @NotNull Optional<Hero> findById(@NotNull String id) {
-        return this.heroRepository.findById(id);
+    public @NotNull Optional<Hero> findBySlug(@NotNull String id) {
+        return this.heroRepository.findBySlug(id);
     }
 
     public @NotNull List<Hero> findAll() {

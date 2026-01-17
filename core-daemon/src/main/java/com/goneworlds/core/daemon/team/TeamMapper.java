@@ -45,10 +45,10 @@ public class TeamMapper {
         for (CreationTeam.Member creationMember : creationTeam.getMembersList()) {
             UUID playerId = UUID.fromString(creationMember.getId());
             String playerName = creationMember.getName();
-            String heroId = creationMember.getSelectedHeroId();
+            String heroSlug = creationMember.getSelectedHeroSlug();
             TextComponent coloredName = Component.text(playerName, color.textColor());
 
-            Hero hero = this.heroService.findById(heroId).orElseThrow();
+            Hero hero = this.heroService.findBySlug(heroSlug).orElseThrow();
 
             GamePlayer gamePlayer = new GamePlayer(
                     playerId,
