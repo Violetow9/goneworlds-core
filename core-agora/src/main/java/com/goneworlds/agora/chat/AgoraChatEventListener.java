@@ -30,12 +30,7 @@ public class AgoraChatEventListener implements Listener {
         Chat chat = event.getChat();
         Component formattedMessage = text(chat.profile().name().displayName(), NamedTextColor.GREEN)
                 .hoverEvent(text("Cliquer pour envoyer un message privé", NamedTextColor.GRAY))
-                .clickEvent(ClickEvent.clickEvent(
-                        ClickEvent.Action.SUGGEST_COMMAND,
-                        ClickEvent.Payload.string(
-                                String.format("/msg %s ", chat.profile().name().displayName())
-                        ))
-                )
+                .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/msg %s " + chat.profile().name().displayName()))
                 .append(text(":", NamedTextColor.WHITE))
                 .appendSpace()
                 .append(text(chat.message(), NamedTextColor.WHITE));
