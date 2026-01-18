@@ -1,5 +1,6 @@
 package com.goneworlds.core.hermes;
 
+import com.goneworlds.core.common.CoreEnvironment;
 import com.goneworlds.core.common.bootstrap.CoreBootstrapException;
 import com.goneworlds.core.common.bootstrap.CoreBootstrapper;
 import com.goneworlds.core.common.bootstrap.GuiceCoreBootstrapper;
@@ -14,6 +15,8 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
+
+import java.util.Objects;
 
 /**
  * Created by Violetow9 (Paquito) on 31/03/2024
@@ -40,7 +43,12 @@ public class HermesPlugin {
 
     @Subscribe
     public void onStart(ProxyInitializeEvent event) {
-        Module module = new HermesProductionModule(
+        String pluginEnvironment = System.getenv(CoreEnvironment.ENVIRONMENT_VARIABLE);
+        Objects.requireNonNull(pluginEnvironment, "PLUGIN_ENVIRONMENT environment variable is not set");
+
+        CoreEnvironment environment = CoreEnvironment.fromString(pluginEnvironment).orElseThrow();
+        Module module = new HermesModule(
+                environment,
                 this,
                 this.server
         );

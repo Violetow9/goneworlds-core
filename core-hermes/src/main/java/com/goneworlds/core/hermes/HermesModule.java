@@ -1,5 +1,6 @@
 package com.goneworlds.core.hermes;
 
+import com.goneworlds.core.common.CoreEnvironment;
 import com.goneworlds.core.common.CoreModule;
 import com.goneworlds.core.hermes.bukkitserver.BukkitServerModule;
 import com.goneworlds.core.hermes.listener.ProxyEventListenerModule;
@@ -17,14 +18,15 @@ import lombok.RequiredArgsConstructor;
  */
 
 @RequiredArgsConstructor
-public class HermesCommonModule extends AbstractModule {
+public class HermesModule extends AbstractModule {
+    private final CoreEnvironment environment;
     private final HermesPlugin plugin;
     private final ProxyServer proxyServer;
 
     @Override
     protected void configure() {
         // Common modules
-        install(new CoreModule());
+        install(new CoreModule(this.environment));
 
         // Proxy modules
         install(new BukkitServerModule());
