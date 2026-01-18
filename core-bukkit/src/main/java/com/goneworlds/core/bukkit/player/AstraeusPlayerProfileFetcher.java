@@ -4,6 +4,7 @@ import com.goneworlds.core.common.grpc.GrpcService;
 import com.goneworlds.proto.player.GetByIdRequest;
 import com.goneworlds.proto.player.PlayerServiceGrpc;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -13,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class AstraeusPlayerProfileFetcher implements PlayerProfileFetcher {
     private final GrpcService grpcService;
     private final PlayerServiceGrpc.PlayerServiceBlockingStub blockingStub;

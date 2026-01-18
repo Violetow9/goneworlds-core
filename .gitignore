@@ -141,3 +141,7 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+# Ignore data directories
+core-agora/data/
+core-daemon/data/
+

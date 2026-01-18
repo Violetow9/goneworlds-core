@@ -2,6 +2,9 @@ package com.goneworlds.core.daemon.team;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.hero.Hero;
+import com.goneworlds.core.daemon.hero.HeroService;
+import com.goneworlds.core.daemon.player.BukkitGamePlayerEntity;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.proto.game.CreationTeam;
 import com.google.inject.Inject;
@@ -20,14 +23,17 @@ import java.util.UUID;
 public class TeamMapper {
     private final PlayerAdapter playerAdapter;
     private final EliminatedService eliminatedService;
+    private final HeroService heroService;
 
     @Inject
     public TeamMapper(
             PlayerAdapter playerAdapter,
-            EliminatedService eliminatedService
+            EliminatedService eliminatedService,
+            HeroService heroService
     ) {
         this.playerAdapter = playerAdapter;
         this.eliminatedService = eliminatedService;
+        this.heroService = heroService;
     }
 
     public @NotNull Team fromCreation(@NotNull CreationTeam creationTeam) {
@@ -39,14 +45,20 @@ public class TeamMapper {
         for (CreationTeam.Member creationMember : creationTeam.getMembersList()) {
             UUID playerId = UUID.fromString(creationMember.getId());
             String playerName = creationMember.getName();
+            String heroSlug = creationMember.getSelectedHeroSlug();
             TextComponent coloredName = Component.text(playerName, color.textColor());
+
+            Hero hero = this.heroService.findBySlug(heroSlug).orElseThrow();
+
             GamePlayer gamePlayer = new GamePlayer(
                     playerId,
                     playerName,
                     coloredName,
                     teamColoredName
                             .appendSpace()
-                            .append(coloredName)
+                            .append(coloredName),
+                    new BukkitGamePlayerEntity(this.playerAdapter, playerId),
+                    hero
             );
             playerMap.put(playerId, gamePlayer);
         }

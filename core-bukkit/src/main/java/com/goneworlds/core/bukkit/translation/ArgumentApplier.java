@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.translation;
 
+import com.google.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -10,6 +11,7 @@ import java.util.Map;
  */
 
 @RequiredArgsConstructor
+@Singleton
 public class ArgumentApplier {
     private final String argumentDelimiter;
 

@@ -1,11 +1,9 @@
 package com.goneworlds.core.daemon.border;
 
-import io.papermc.paper.util.Tick;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
-import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -23,10 +21,12 @@ public class BukkitBorder implements Border {
 
     @Override
     public void size(double size, int time, @NotNull TimeUnit unit) {
-        this.world.getWorldBorder().changeSize(size, Tick.tick().fromDuration(Duration.of(
-                time,
-                unit.toChronoUnit()))
-        );
+//        this.world.getWorldBorder().changeSize(size, Tick.tick().fromDuration(Duration.of(
+//                time,
+//                unit.toChronoUnit()))
+//        );
+
+        this.world.getWorldBorder().setSize(size, unit, time);
     }
 
     @Override

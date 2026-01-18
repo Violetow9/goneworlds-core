@@ -2,6 +2,8 @@ package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.position.GamePlayerPosition;
 import com.goneworlds.core.daemon.player.position.GamePlayerPositionProvider;
@@ -33,6 +35,8 @@ public class ReviveProgressionTask implements Runnable {
     private final ReviveAreaScanner reviveAreaScanner;
     private final EliminatedService eliminatedService;
     private final RevivedPlayerRepository revivedPlayerRepository;
+    private final KitDistributionService kitDistributionService;
+    private final PassiveService passiveService;
 
     @Inject
     public ReviveProgressionTask(
@@ -43,7 +47,9 @@ public class ReviveProgressionTask implements Runnable {
             ReviveEligibilityChecker reviveEligibilityChecker,
             ReviveAreaScanner reviveAreaScanner,
             EliminatedService eliminatedService,
-            RevivedPlayerRepository revivedPlayerRepository
+            RevivedPlayerRepository revivedPlayerRepository,
+            KitDistributionService kitDistributionService,
+            PassiveService passiveService
     ) {
         this.playerAdapter = playerAdapter;
         this.gamePlayerPositionProvider = gamePlayerPositionProvider;
@@ -53,6 +59,8 @@ public class ReviveProgressionTask implements Runnable {
         this.reviveAreaScanner = reviveAreaScanner;
         this.eliminatedService = eliminatedService;
         this.revivedPlayerRepository = revivedPlayerRepository;
+        this.kitDistributionService = kitDistributionService;
+        this.passiveService = passiveService;
     }
 
     @Override
@@ -92,7 +100,7 @@ public class ReviveProgressionTask implements Runnable {
                 ReviveExecutor reviveExecutor = new CompositeReviveExecutor(List.of(
                         new PrepareTargetReviveExecutor(this.playerAdapter, this.eliminatedService),
                         new HealTargetReviveExecutor(this.playerAdapter),
-                        new EquipTargetReviveExecutor(this.playerAdapter),
+                        new EquipTargetReviveExecutor(this.playerAdapter, this.kitDistributionService, this.passiveService),
                         new TeleportTargetReviveExecutor(this.playerAdapter, this.revivedPlayerRepository),
                         new EffectTargetReviveExecutor(this.playerAdapter)
                 ));

@@ -1,18 +1,24 @@
 package com.goneworlds.core.daemon.dropout;
 
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
+import java.util.Set;
 
 /**
  * Created by Violetow9 on 31/01/2025
  */
 
-@RequiredArgsConstructor
+@Singleton
 public class CompositeDropOutFilter implements DropOutFilter {
-    private final List<DropOutFilter> dropOutFilters;
+    private final Set<DropOutFilter> dropOutFilters;
+
+    @Inject
+    public CompositeDropOutFilter(Set<DropOutFilter> dropOutFilters) {
+        this.dropOutFilters = dropOutFilters;
+    }
 
     @Override
     public boolean shouldDropOut(@NotNull ItemStack itemStack) {

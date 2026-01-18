@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 17/09/2025
  */
@@ -17,10 +19,10 @@ public class FriendRemovedMessage implements FriendMessage {
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text("You have been removed from", NamedTextColor.RED)
+        return text("You have been removed from", NamedTextColor.RED)
                 .appendSpace()
-                .append(Component.text(this.removerName, NamedTextColor.YELLOW))
+                .append(text(this.removerName, NamedTextColor.YELLOW))
                 .appendSpace()
-                .append(Component.text("friends list.", NamedTextColor.RED));
+                .append(text("friends list.", NamedTextColor.RED));
     }
 }

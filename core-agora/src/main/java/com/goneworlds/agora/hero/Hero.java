@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 
 public record Hero(
-        @NotNull String id,
+        @NotNull String slug,
         @NotNull String name,
         @NotNull ItemStack icon
 ) {
@@ -18,11 +18,11 @@ public record Hero(
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Hero hero)) return false;
-        return Objects.equals(id, hero.id);
+        return Objects.equals(slug, hero.slug);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(slug);
     }
 }

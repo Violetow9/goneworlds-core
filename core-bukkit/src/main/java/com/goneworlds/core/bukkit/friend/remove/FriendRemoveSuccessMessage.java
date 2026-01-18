@@ -7,6 +7,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import static net.kyori.adventure.text.Component.text;
+
 /**
  * Created by Violetow9 on 17/09/2025
  */
@@ -17,10 +19,10 @@ public class FriendRemoveSuccessMessage implements FriendMessage {
 
     @Override
     public @NotNull Component getMessage(@NotNull Player player) {
-        return Component.text("Successfully removed", NamedTextColor.RED)
+        return text("Successfully removed", NamedTextColor.RED)
                 .appendSpace()
-                .append(Component.text(this.targetName, NamedTextColor.YELLOW))
+                .append(text(this.targetName, NamedTextColor.YELLOW))
                 .appendSpace()
-                .append(Component.text("from your friends list.", NamedTextColor.RED));
+                .append(text("from your friends list.", NamedTextColor.RED));
     }
 }

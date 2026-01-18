@@ -6,6 +6,7 @@ import com.goneworlds.proto.astraeus.translation.message.ListResponse;
 import com.goneworlds.proto.astraeus.translation.message.Message;
 import com.goneworlds.proto.astraeus.translation.message.MessageServiceGrpc;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
@@ -18,6 +19,7 @@ import java.util.concurrent.CompletableFuture;
  * Created by Violetow9 on 10/06/2024
  */
 
+@Singleton
 public class AstraeusTranslationRepository implements TranslationRepository {
     private final MessageServiceGrpc.MessageServiceBlockingStub messageServiceGrpc;
     private final LanguageMapper languageMapper;

@@ -1,5 +1,6 @@
 package com.goneworlds.core.bukkit.translation;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -10,6 +11,7 @@ import java.util.Optional;
  * Created by Violetow9 (Paquito) on 07/04/2024
  */
 
+@Singleton
 public class InMemoryTranslationCache implements TranslationCache {
     private final Map<String, Map<Language, String>> translations = new HashMap<>();
 

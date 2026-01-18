@@ -15,7 +15,7 @@ subprojects {
 
     repositories {
         mavenCentral()
-
+        maven(url = "https://mvn.lumine.io/repository/maven-public/")
         maven("https://git.goneworlds.dev/api/packages/zen/maven") {
             credentials(HttpHeaderCredentials::class) {
                 name = "Authorization"

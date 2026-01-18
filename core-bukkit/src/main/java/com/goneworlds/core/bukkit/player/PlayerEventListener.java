@@ -1,6 +1,7 @@
 package com.goneworlds.core.bukkit.player;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,6 +17,7 @@ import static net.kyori.adventure.text.Component.text;
  * Created by Violetow9 on 11/4/25
  */
 
+@Singleton
 public class PlayerEventListener implements Listener {
     private final PlayerProfileFetcher playerProfileFetcher;
     private final PlayerProfileRepository playerProfileRepository;

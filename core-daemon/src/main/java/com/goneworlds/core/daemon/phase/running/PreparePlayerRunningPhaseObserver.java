@@ -2,6 +2,8 @@ package com.goneworlds.core.daemon.phase.running;
 
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
+import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
@@ -11,17 +13,9 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.Objects;
 
 /**
  * Created by Violetow9 on 5/27/25
@@ -35,18 +29,24 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
     private final MenuService menuService;
     private final TeamService teamService;
     private final TeamSpawnRepository teamSpawnRepository;
+    private final KitDistributionService kitDistributionService;
+    private final PassiveService passiveService;
 
     @Inject
     public PreparePlayerRunningPhaseObserver(
             PlayerAdapter playerAdapter,
             MenuService menuService,
             TeamService teamService,
-            TeamSpawnRepository teamSpawnRepository
+            TeamSpawnRepository teamSpawnRepository,
+            KitDistributionService kitDistributionService,
+            PassiveService passiveService
     ) {
         this.playerAdapter = playerAdapter;
         this.menuService = menuService;
         this.teamService = teamService;
         this.teamSpawnRepository = teamSpawnRepository;
+        this.kitDistributionService = kitDistributionService;
+        this.passiveService = passiveService;
     }
 
     @Override
@@ -77,28 +77,8 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
                 player.setFallDistance(0);
                 player.clearActivePotionEffects();
 
-                player.getInventory().setHelmet(new ItemStack(Material.NETHERITE_HELMET));
-                player.getInventory().setChestplate(new ItemStack(Material.NETHERITE_CHESTPLATE));
-                player.getInventory().setLeggings(new ItemStack(Material.NETHERITE_LEGGINGS));
-                player.getInventory().setBoots(new ItemStack(Material.NETHERITE_BOOTS));
-
-                ItemStack itemStack = new ItemStack(Material.DIAMOND_PICKAXE);
-                ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.setUnbreakable(true);
-                itemMeta.addAttributeModifier(Attribute.BLOCK_BREAK_SPEED, new AttributeModifier(
-                        Objects.requireNonNull(NamespacedKey.fromString("custom_speed")),
-                        10,
-                        AttributeModifier.Operation.ADD_NUMBER
-                ));
-                itemStack.setItemMeta(itemMeta);
-//                ItemMeta itemMeta = itemStack.getItemMeta();
-//                AttributeModifier speedModifier = new AttributeModifier(UUID.randomUUID(), "custom_speed", -1, AttributeModifier.Operation.ADD_NUMBER);
-//                AttributeModifier damageModifier = new AttributeModifier(UUID.randomUUID(), "custom_damage", -1, AttributeModifier.Operation.ADD_NUMBER);
-//                itemMeta.addAttributeModifier(Attribute.GENERIC_ATTACK_SPEED, speedModifier);
-//                itemMeta.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, damageModifier);
-//                itemStack.setItemMeta(itemMeta);
-
-                player.getInventory().addItem(itemStack);
+                this.kitDistributionService.distributeKit(player, gamePlayer.hero());
+                this.passiveService.applyPassive(gamePlayer);
             }
         }
     }

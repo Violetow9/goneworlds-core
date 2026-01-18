@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.friend.list;
 
 import com.goneworlds.core.bukkit.friend.Friend;
 import com.goneworlds.proto.astraeus.player.friend.FriendListResponse;
+import com.google.inject.Singleton;
 import com.google.protobuf.Timestamp;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,6 +16,7 @@ import java.util.UUID;
  * Created by Violetow9 on 14/09/2025
  */
 
+@Singleton
 public class FriendListMapper {
 
     public @NotNull FriendList fromProto(@NotNull List<FriendListResponse.Success.Player> protoFriends) {

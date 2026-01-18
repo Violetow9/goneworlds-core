@@ -2,6 +2,7 @@ package com.goneworlds.core.bukkit.player;
 
 import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,7 @@ import java.util.UUID;
  * Created by Violetow9 (Paquito) on 09/03/2024
  */
 
+@Singleton
 public class PlayerAdapter {
     private final Plugin plugin;
 

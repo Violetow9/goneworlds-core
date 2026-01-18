@@ -4,7 +4,6 @@ import com.goneworlds.core.bukkit.friend.FriendCommandExecutor;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -12,11 +11,11 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public class FriendRemoveCommandExecutor implements FriendCommandExecutor {
-    private final PluginManager pluginManager;
+    private final FriendRemoveService friendRemoveService;
 
     @Inject
-    public FriendRemoveCommandExecutor(PluginManager pluginManager) {
-        this.pluginManager = pluginManager;
+    public FriendRemoveCommandExecutor(FriendRemoveService friendRemoveService) {
+        this.friendRemoveService = friendRemoveService;
     }
 
     @Override
@@ -26,7 +25,7 @@ public class FriendRemoveCommandExecutor implements FriendCommandExecutor {
             return false;
         }
         String targetName = arguments[0];
-        this.pluginManager.callEvent(new FriendRemoveEvent(sender, targetName));
+        this.friendRemoveService.removeFriend(sender, targetName);
         return true;
     }
 }
