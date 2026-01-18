@@ -1,12 +1,12 @@
 meta {
-  name: create
+  name: create one
   type: grpc
   seq: 2
 }
 
 grpc {
   url: {{HOST}}
-  method: /astraeus.server.lobby.LobbyService/Create
+  method: /astraeus.server.proxy.ProxyService/Create
   body: grpc
   auth: inherit
   methodType: unary

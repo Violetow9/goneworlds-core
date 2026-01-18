@@ -1,0 +1,20 @@
+meta {
+  name: create one
+  type: grpc
+  seq: 2
+}
+
+grpc {
+  url: {{HOST}}
+  method: /astraeus.server.lobby.LobbyService/Create
+  body: grpc
+  auth: inherit
+  methodType: unary
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {}
+  '''
+}
