@@ -4,8 +4,8 @@ import com.goneworlds.core.bukkit.scheduler.CountdownTask;
 import com.goneworlds.core.daemon.cancel.CancelReason;
 import com.goneworlds.core.daemon.cancel.CancelService;
 import com.goneworlds.core.daemon.phase.Phase;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseService;
-import com.goneworlds.core.daemon.phase.starting.StartingConfig;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
@@ -22,7 +22,7 @@ public class StartingCountdownTask implements CountdownTask {
     private final CancelService cancelService;
     private final PhaseService phaseService;
     private final TeamService teamService;
-    private final StartingConfig startingConfig;
+    private final PhaseConfig phaseConfig;
     private final Set<StartingCountdownHandler> startingCountdownHandlers;
 
     @Inject
@@ -30,13 +30,13 @@ public class StartingCountdownTask implements CountdownTask {
             CancelService cancelService,
             PhaseService phaseService,
             TeamService teamService,
-            StartingConfig startingConfig,
+            PhaseConfig phaseConfig,
             Set<StartingCountdownHandler> startingCountdownHandlers
     ) {
         this.cancelService = cancelService;
         this.phaseService = phaseService;
         this.teamService = teamService;
-        this.startingConfig = startingConfig;
+        this.phaseConfig = phaseConfig;
         this.startingCountdownHandlers = startingCountdownHandlers;
     }
 
@@ -47,7 +47,7 @@ public class StartingCountdownTask implements CountdownTask {
             onlinePlayers += team.players().alive().online().count();
         }
 
-        if (onlinePlayers < this.startingConfig.requiredPlayersToStart()) {
+        if (onlinePlayers < this.phaseConfig.starting().requiredPlayersToStart()) {
             this.cancelService.cancelGame(CancelReason.NOT_ENOUGH_PLAYERS);
             return;
         }

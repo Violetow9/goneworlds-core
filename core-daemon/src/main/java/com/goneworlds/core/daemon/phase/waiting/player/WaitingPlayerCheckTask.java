@@ -4,8 +4,8 @@ import com.goneworlds.core.bukkit.scheduler.CountdownTask;
 import com.goneworlds.core.daemon.cancel.CancelReason;
 import com.goneworlds.core.daemon.cancel.CancelService;
 import com.goneworlds.core.daemon.phase.Phase;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseService;
-import com.goneworlds.core.daemon.phase.waiting.WaitingConfig;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -27,7 +27,7 @@ public class WaitingPlayerCheckTask implements CountdownTask {
     private final CancelService cancelService;
     private final PhaseService phaseService;
     private final TeamService teamService;
-    private final WaitingConfig waitingConfig;
+    private final PhaseConfig phaseConfig;
 
     @Inject
     public WaitingPlayerCheckTask(
@@ -35,13 +35,13 @@ public class WaitingPlayerCheckTask implements CountdownTask {
             CancelService cancelService,
             PhaseService phaseService,
             TeamService teamService,
-            WaitingConfig waitingConfig
+            PhaseConfig phaseConfig
     ) {
         this.plugin = plugin;
         this.cancelService = cancelService;
         this.phaseService = phaseService;
         this.teamService = teamService;
-        this.waitingConfig = waitingConfig;
+        this.phaseConfig = phaseConfig;
     }
 
     @Override
@@ -85,7 +85,7 @@ public class WaitingPlayerCheckTask implements CountdownTask {
         int onlinePercentage = onlinePlayers * 100 / totalPlayers;
         LOGGER.info("Online players: {}/{}, {}% online", onlinePlayers, totalPlayers, onlinePercentage);
 
-        if (onlinePercentage < this.waitingConfig.minPlayerPercentageToStart()) {
+        if (onlinePercentage < this.phaseConfig.waiting().minPlayerPercentageToStart()) {
             this.cancelService.cancelGame(CancelReason.NOT_ENOUGH_PLAYERS);
             return;
         }

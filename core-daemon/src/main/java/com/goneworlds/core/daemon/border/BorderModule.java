@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.border;
 
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
@@ -15,11 +15,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.World;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 
 /**
  * Created by Violetow9 on 13/07/2024
@@ -45,18 +40,6 @@ public class BorderModule extends AbstractModule {
 
     @Provides
     @Singleton
-    public BorderConfig provideBorderConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File configFolder = plugin.getDataFolder();
-        File configFile = new File(configFolder, "border.json");
-        FileReader fileReader = new FileReader(configFile);
-        return gsonSerializationService.fromReader(fileReader, BorderConfig.class);
-    }
-
-    @Provides
-    @Singleton
     public Border provideBorder(@GameWorldBinding World world) {
         return new BukkitBorder(world);
     }
@@ -66,15 +49,15 @@ public class BorderModule extends AbstractModule {
     @RunningBinding
     public PhaseObserver provideBorderPhaseObserver(
             TaskService taskService,
-            BorderConfig borderConfig,
+            PhaseConfig phaseConfig,
             Border border,
             BorderShrinkCountdownTask borderShrinkCountdownTask
     ) {
         Timer timer = taskService.newTimer(
                 borderShrinkCountdownTask,
                 20,
-                borderConfig.secondsBeforeStartShrinking()
+                phaseConfig.running().border().secondsBeforeStartShrinking()
         );
-        return new BorderPhaseObserver(borderConfig, border, timer);
+        return new BorderPhaseObserver(phaseConfig, border, timer);
     }
 }

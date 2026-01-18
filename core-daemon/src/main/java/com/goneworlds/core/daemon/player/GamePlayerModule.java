@@ -13,10 +13,8 @@ public class GamePlayerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(GamePlayerFactory.class)
-                .in(Singleton.class);
-        bind(GamePlayerService.class)
-                .in(Singleton.class);
+        bind(GamePlayerPrepareService.class);
+        bind(GamePlayerService.class);
 
         bind(GamePlayerPositionProvider.class)
                 .to(BukkitGamePlayerPositionProvider.class)

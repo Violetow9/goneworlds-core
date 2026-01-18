@@ -2,21 +2,15 @@ package com.goneworlds.core.daemon.combatlogger;
 
 import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 
 /**
  * Created by Violetow9 on 1/29/25
@@ -49,28 +43,17 @@ public class CombatLoggerModule extends AbstractModule {
         listenerMultibinder.addBinding().to(CombatLoggerDeathListener.class);
     }
 
-    @Provides
-    @Singleton
-    public CombatLoggerConfig provideCombatTagConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File file = new File(plugin.getDataFolder(), "combattag.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, CombatLoggerConfig.class);
-    }
-
     @ProvidesIntoSet
     @Singleton
     @RunningBinding
     public PhaseObserver provideCombatTagGamePhaseObserver(
             TaskService taskService,
-            CombatLoggerConfig combatLoggerConfig,
+            PhaseConfig phaseConfig,
             CombatLoggerDurationCheckerTask combatLoggerDurationCheckerTask
     ) {
         RepeatingTask task = taskService.newRepeatingTask(
                 combatLoggerDurationCheckerTask,
-                combatLoggerConfig.tagDurationCheckIntervalInSeconds()
+                phaseConfig.running().combatLogger().tagDurationCheckIntervalInSeconds()
         );
         return new RepeatingTaskPhaseObserver(task);
     }

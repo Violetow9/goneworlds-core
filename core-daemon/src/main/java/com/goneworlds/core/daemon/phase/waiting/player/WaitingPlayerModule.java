@@ -3,11 +3,11 @@ package com.goneworlds.core.daemon.phase.waiting.player;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.TimerPhaseObserver;
 import com.goneworlds.core.daemon.phase.waiting.WaitingBinding;
-import com.goneworlds.core.daemon.phase.waiting.WaitingConfig;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -35,12 +35,12 @@ public class WaitingPlayerModule extends AbstractModule {
     public Timer provideWaitingCountdownTimer(
             TaskService taskService,
             WaitingPlayerCheckTask waitingPlayerCheckTask,
-            WaitingConfig waitingConfig
+            PhaseConfig phaseConfig
     ) {
         return taskService.newTimer(
                 waitingPlayerCheckTask,
                 20,
-                waitingConfig.maxWaitTimeInSeconds()
+                phaseConfig.waiting().maxWaitTimeInSeconds()
         );
     }
 

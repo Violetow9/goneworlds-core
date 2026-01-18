@@ -1,19 +1,16 @@
 package com.goneworlds.core.daemon.phase.running;
 
-import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.kit.KitDistributionService;
-import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.player.GamePlayerPrepareService;
+import com.goneworlds.core.daemon.player.GamePlayerPrepareStrategy;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.goneworlds.core.daemon.team.TeamSpawnRepository;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,27 +23,24 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
     private static final Logger LOGGER = LoggerFactory.getLogger(PreparePlayerRunningPhaseObserver.class);
 
     private final PlayerAdapter playerAdapter;
-    private final MenuService menuService;
+    private final GamePlayerPrepareService gamePlayerPrepareService;
+    private final GamePlayerPrepareStrategy gamePlayerPrepareStrategy;
     private final TeamService teamService;
     private final TeamSpawnRepository teamSpawnRepository;
-    private final KitDistributionService kitDistributionService;
-    private final PassiveService passiveService;
 
     @Inject
     public PreparePlayerRunningPhaseObserver(
             PlayerAdapter playerAdapter,
-            MenuService menuService,
+            GamePlayerPrepareService gamePlayerPrepareService,
+            @RunningBinding GamePlayerPrepareStrategy gamePlayerPrepareStrategy,
             TeamService teamService,
-            TeamSpawnRepository teamSpawnRepository,
-            KitDistributionService kitDistributionService,
-            PassiveService passiveService
+            TeamSpawnRepository teamSpawnRepository
     ) {
         this.playerAdapter = playerAdapter;
-        this.menuService = menuService;
+        this.gamePlayerPrepareService = gamePlayerPrepareService;
+        this.gamePlayerPrepareStrategy = gamePlayerPrepareStrategy;
         this.teamService = teamService;
         this.teamSpawnRepository = teamSpawnRepository;
-        this.kitDistributionService = kitDistributionService;
-        this.passiveService = passiveService;
     }
 
     @Override
@@ -61,24 +55,7 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
             }
 
             for (GamePlayer gamePlayer : team.players().online()) {
-                Player player = this.playerAdapter.fromUuid(gamePlayer.id()).orElse(null);
-                if (player == null) {
-                    LOGGER.warn("Player not found for team player {}", gamePlayer);
-                    continue;
-                }
-
-                this.menuService.closeMenu(player);
-
-                player.setVelocity(player.getVelocity().zero());
-                player.setWalkSpeed(0.2f);
-                player.teleportAsync(spawnLocation);
-                player.setGameMode(GameMode.SURVIVAL);
-                player.setCollidable(false);
-                player.setFallDistance(0);
-                player.clearActivePotionEffects();
-
-                this.kitDistributionService.distributeKit(player, gamePlayer.hero());
-                this.passiveService.applyPassive(gamePlayer);
+                this.gamePlayerPrepareService.preparePlayer(gamePlayer, this.gamePlayerPrepareStrategy);
             }
         }
     }

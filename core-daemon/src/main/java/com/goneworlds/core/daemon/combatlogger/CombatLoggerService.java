@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.combatlogger;
 
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -11,17 +12,17 @@ import org.jetbrains.annotations.NotNull;
 
 @Singleton
 public class CombatLoggerService {
-    private final CombatLoggerConfig combatLoggerConfig;
+    private final PhaseConfig phaseConfig;
     private final CombatLoggerRepository combatLoggerRepository;
     private final CombatLoggerEntityFactory combatLoggerEntityFactory;
 
     @Inject
     public CombatLoggerService(
-            CombatLoggerConfig combatLoggerConfig,
+            PhaseConfig phaseConfig,
             CombatLoggerRepository combatLoggerRepository,
             CombatLoggerEntityFactory combatLoggerEntityFactory
     ) {
-        this.combatLoggerConfig = combatLoggerConfig;
+        this.phaseConfig = phaseConfig;
         this.combatLoggerRepository = combatLoggerRepository;
         this.combatLoggerEntityFactory = combatLoggerEntityFactory;
     }
@@ -38,7 +39,7 @@ public class CombatLoggerService {
                 gamePlayer,
                 combatLoggerData,
                 combatLoggerEntity,
-                System.currentTimeMillis() + (this.combatLoggerConfig.tagDurationInSeconds() * 1000)
+                System.currentTimeMillis() + (this.phaseConfig.running().combatLogger().tagDurationInSeconds() * 1000L)
         );
         this.combatLoggerRepository.add(gamePlayer.id(), combatLogger);
     }

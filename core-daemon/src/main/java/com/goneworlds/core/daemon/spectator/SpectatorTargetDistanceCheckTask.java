@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.spectator;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
@@ -31,19 +32,19 @@ public class SpectatorTargetDistanceCheckTask implements Runnable {
 
     private final TaskService taskService;
     private final PlayerAdapter playerAdapter;
-    private final SpectatorConfig spectatorConfig;
+    private final PhaseConfig phaseConfig;
     private final SpectatorRepository spectatorRepository;
 
     @Inject
     public SpectatorTargetDistanceCheckTask(
             TaskService taskService,
             PlayerAdapter playerAdapter,
-            SpectatorConfig spectatorConfig,
+            PhaseConfig phaseConfig,
             SpectatorRepository spectatorRepository
     ) {
         this.taskService = taskService;
         this.playerAdapter = playerAdapter;
-        this.spectatorConfig = spectatorConfig;
+        this.phaseConfig = phaseConfig;
         this.spectatorRepository = spectatorRepository;
     }
 
@@ -109,7 +110,7 @@ public class SpectatorTargetDistanceCheckTask implements Runnable {
                 // Calculate distance (thread-safe operation)
                 double distance = data.spectatorLocation.distance(data.targetLocation);
 
-                if (distance > this.spectatorConfig.maxTargetDistance()) {
+                if (distance > this.phaseConfig.running().spectator().maxTargetDistance()) {
                     this.taskService.newSyncTask(() -> {
                         Player spectator = this.playerAdapter.fromUuid(spectatorId).orElse(null);
                         if (spectator != null && spectator.isConnected()) {

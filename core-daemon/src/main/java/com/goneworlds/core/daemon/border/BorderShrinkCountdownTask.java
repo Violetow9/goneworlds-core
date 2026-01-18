@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.border;
 
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.bukkit.plugin.Plugin;
@@ -17,19 +18,19 @@ public class BorderShrinkCountdownTask implements CountdownTask {
     private final Plugin plugin;
     private final TaskService taskService;
     private final Border border;
-    private final BorderConfig borderConfig;
+    private final PhaseConfig phaseConfig;
 
     @Inject
     public BorderShrinkCountdownTask(
             Plugin plugin,
             TaskService taskService,
             Border border,
-            BorderConfig borderConfig
+            PhaseConfig phaseConfig
     ) {
         this.plugin = plugin;
         this.taskService = taskService;
         this.border = border;
-        this.borderConfig = borderConfig;
+        this.phaseConfig = phaseConfig;
     }
 
     @Override
@@ -42,8 +43,8 @@ public class BorderShrinkCountdownTask implements CountdownTask {
         this.taskService.newSyncTask(() -> {
             this.plugin.getServer().getPluginManager().callEvent(new BorderShrinkStartEvent());
             this.border.size(
-                    this.borderConfig.endingSize(),
-                    this.borderConfig.secondsToFullyShrink(),
+                    this.phaseConfig.running().border().endingSize(),
+                    this.phaseConfig.running().border().secondsToFullyShrink(),
                     TimeUnit.SECONDS
             );
         }).execute();

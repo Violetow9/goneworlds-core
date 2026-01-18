@@ -3,7 +3,6 @@ package com.goneworlds.core.daemon.phase.starting;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarCountdownHandler;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarModule;
@@ -12,16 +11,11 @@ import com.goneworlds.core.daemon.phase.starting.countdown.StartingCountdownTask
 import com.goneworlds.core.daemon.phase.starting.countdown.TitleStartingCountdownHandler;
 import com.goneworlds.core.daemon.phase.starting.map.LobbyMapModule;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
-import org.bukkit.plugin.Plugin;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.List;
 import java.util.Set;
 
@@ -50,29 +44,18 @@ public class StartingModule extends AbstractModule {
                 .to(TeamSpawnStartingPhaseObserver.class);
     }
 
-    @Provides
-    @Singleton
-    public StartingConfig provideStartingPhaseConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File file = new File(plugin.getDataFolder(), "starting_phase.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, StartingConfig.class);
-    }
-
     @ProvidesIntoSet
     @Singleton
     @StartingBinding
     public PhaseObserver provideTimerObserver(
             TaskService taskService,
-            StartingConfig startingConfig,
+            PhaseConfig phaseConfig,
             StartingCountdownTask startingCountdownTask
     ) {
         Timer timer = taskService.newTimer(
                 startingCountdownTask,
                 20,
-                startingConfig.secondsBeforeStart()
+                phaseConfig.starting().secondsBeforeStart()
         );
         return new TimerPhaseObserver(timer);
     }

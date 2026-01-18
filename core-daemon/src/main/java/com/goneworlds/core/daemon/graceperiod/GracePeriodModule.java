@@ -2,10 +2,10 @@ package com.goneworlds.core.daemon.graceperiod;
 
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.TimerPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.phase.running.RunningConfig;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
@@ -32,13 +32,13 @@ public class GracePeriodModule extends AbstractModule {
     @RunningBinding
     public PhaseObserver provideGracePeriodTimerPhaseObserver(
             TaskService taskService,
-            RunningConfig runningConfig,
+            PhaseConfig phaseConfig,
             GracePeriodCountdownTask gracePeriodCountdownTask
     ) {
         Timer timer = taskService.newTimer(
                 gracePeriodCountdownTask,
                 20,
-                runningConfig.secondsBeforePvP()
+                phaseConfig.running().secondsBeforePvP()
         );
         return new TimerPhaseObserver(timer);
     }

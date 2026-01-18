@@ -1,20 +1,15 @@
 package com.goneworlds.core.daemon.phase.running;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
+import com.goneworlds.core.daemon.player.GamePlayerPrepareStrategy;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.Set;
 
@@ -29,23 +24,15 @@ public class RunningModule extends AbstractModule {
         Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(
                 binder(), PhaseObserver.class, RunningBinding.class
         );
+        bind(GamePlayerPrepareStrategy.class)
+                .annotatedWith(RunningBinding.class)
+                .to(RunningPlayerPrepareStrategy.class);
         phaseObserverMultibinder
                 .addBinding()
                 .to(BroadcastMessageRunningPhaseObserver.class);
         phaseObserverMultibinder
                 .addBinding()
                 .to(PreparePlayerRunningPhaseObserver.class);
-    }
-
-    @Provides
-    @Singleton
-    public RunningConfig provideRunningPhaseConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File file = new File(plugin.getDataFolder(), "running_phase.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, RunningConfig.class);
     }
 
     @ProvidesIntoSet

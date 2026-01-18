@@ -3,22 +3,16 @@ package com.goneworlds.core.daemon.phase.waiting;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerCheckTask;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerModule;
 import com.goneworlds.core.daemon.phase.waiting.teleportation.WaitingTeleportationModule;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
-import org.bukkit.plugin.Plugin;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.List;
 import java.util.Set;
 
@@ -42,17 +36,6 @@ public class WaitingModule extends AbstractModule {
         phaseObserverMultibinder.addBinding().to(AstraeusWaitingPhaseObserver.class);
     }
 
-    @Provides
-    @Singleton
-    public WaitingConfig provideWaitingPhaseConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File file = new File(plugin.getDataFolder(), "waiting_phase.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, WaitingConfig.class);
-    }
-
     @ProvidesIntoSet
     @Singleton
     @WaitingBinding
@@ -71,13 +54,13 @@ public class WaitingModule extends AbstractModule {
     @WaitingBinding
     public PhaseObserver provideWaitingPhaseTimer(
             TaskService taskService,
-            WaitingConfig waitingConfig,
+            PhaseConfig phaseConfig,
             WaitingPlayerCheckTask waitingPlayerCheckTask
     ) {
         Timer timer = taskService.newTimer(
                 waitingPlayerCheckTask,
                 20,
-                waitingConfig.maxWaitTimeInSeconds()
+                phaseConfig.waiting().maxWaitTimeInSeconds()
         );
         return new TimerPhaseObserver(timer);
     }

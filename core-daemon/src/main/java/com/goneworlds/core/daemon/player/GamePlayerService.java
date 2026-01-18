@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.player;
 import com.goneworlds.core.daemon.team.Team;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -12,6 +13,7 @@ import java.util.UUID;
  * Created by Violetow9 on 5/27/25
  */
 
+@Singleton
 public class GamePlayerService {
     private final TeamService teamService;
 

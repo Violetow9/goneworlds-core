@@ -4,23 +4,17 @@ import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
 import com.goneworlds.core.common.CoreEnvironment;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.phase.*;
 import com.google.inject.AbstractModule;
-import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoMap;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -56,29 +50,18 @@ public class EndingModule extends AbstractModule {
         }
     }
 
-    @Provides
-    @Singleton
-    public EndingConfig provideEndingConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws FileNotFoundException {
-        File file = new File(plugin.getDataFolder(), "ending_phase.json");
-        FileReader fileReader = new FileReader(file);
-        return gsonSerializationService.fromReader(fileReader, EndingConfig.class);
-    }
-
     @ProvidesIntoSet
     @Singleton
     @EndingBinding
     public PhaseObserver provideEndingPhaseObserver(
             TaskService taskService,
-            EndingConfig endingConfig,
+            PhaseConfig phaseConfig,
             EndingLobbyTeleportationTask endingGameTask
     ) {
         Timer timer = taskService.newTimer(
                 endingGameTask,
                 20,
-                endingConfig.secondsBeforeTeleportationToLobbyServer()
+                phaseConfig.ending().secondsBeforeTeleportationToLobbyServer()
         );
         return new TimerPhaseObserver(timer);
     }
