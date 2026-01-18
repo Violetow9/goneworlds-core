@@ -1,6 +1,0 @@
-# core-hermes/.docker/Dockerfile.preprod-bravo
-FROM harbor-core:80/goneworlds/hermes-base:preprod-bravo
-
-ENV APP_ENV="preprod"
-
-COPY build/libs/*.jar plugins/hermes.jar
