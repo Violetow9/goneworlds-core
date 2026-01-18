@@ -4,10 +4,10 @@ import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -38,11 +38,14 @@ public class BukkitGamePlayerEntity implements GamePlayerEntity {
     @Override
     public void increaseHealth(int amount) {
         Player player = this.playerAdapter.fromUuid(this.playerId).orElseThrow();
-        double newHealth = player.getHealth() + amount;
-        double maxHealth = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
-        if (newHealth > maxHealth) {
-            newHealth = maxHealth;
+        AttributeInstance healthAttribute = player.getAttribute(Attribute.MAX_HEALTH);
+
+        if (healthAttribute == null) {
+            player.registerAttribute(Attribute.MAX_HEALTH);
+            healthAttribute = player.getAttribute(Attribute.MAX_HEALTH);
         }
-        player.setHealth(newHealth);
+        healthAttribute.setBaseValue(healthAttribute.getValue() + amount);
+
+        player.setHealth(healthAttribute.getValue());
     }
 }

@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.phase.running;
 import com.goneworlds.core.bukkit.menu.MenuService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
@@ -29,6 +30,7 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
     private final TeamService teamService;
     private final TeamSpawnRepository teamSpawnRepository;
     private final KitDistributionService kitDistributionService;
+    private final PassiveService passiveService;
 
     @Inject
     public PreparePlayerRunningPhaseObserver(
@@ -36,13 +38,15 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
             MenuService menuService,
             TeamService teamService,
             TeamSpawnRepository teamSpawnRepository,
-            KitDistributionService kitDistributionService
+            KitDistributionService kitDistributionService,
+            PassiveService passiveService
     ) {
         this.playerAdapter = playerAdapter;
         this.menuService = menuService;
         this.teamService = teamService;
         this.teamSpawnRepository = teamSpawnRepository;
         this.kitDistributionService = kitDistributionService;
+        this.passiveService = passiveService;
     }
 
     @Override
@@ -74,6 +78,7 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
                 player.clearActivePotionEffects();
 
                 this.kitDistributionService.distributeKit(player, gamePlayer.hero());
+                this.passiveService.applyPassive(gamePlayer);
             }
         }
     }

@@ -1,8 +1,6 @@
 package com.goneworlds.core.daemon.heroes.amir;
 
 import com.goneworlds.core.daemon.ability.AbilityKitItemActionHandler;
-import com.goneworlds.core.daemon.ability.AbilityService;
-import com.goneworlds.core.daemon.ability.cooldown.CooldownService;
 import com.goneworlds.core.daemon.kit.KitItem;
 import com.goneworlds.core.daemon.kit.provider.MaterialKitItemProvider;
 import com.google.inject.Inject;
@@ -16,13 +14,11 @@ import java.util.List;
 
 @Singleton
 public class AmirTotemKitItemProvider implements Provider<KitItem> {
-    private final AbilityService abilityService;
-    private final CooldownService cooldownService;
+    private final AbilityKitItemActionHandler abilityKitItemActionHandler;
 
     @Inject
-    public AmirTotemKitItemProvider(AbilityService abilityService, CooldownService cooldownService) {
-        this.abilityService = abilityService;
-        this.cooldownService = cooldownService;
+    public AmirTotemKitItemProvider(AbilityKitItemActionHandler abilityKitItemActionHandler) {
+        this.abilityKitItemActionHandler = abilityKitItemActionHandler;
     }
 
     @Override
@@ -35,7 +31,7 @@ public class AmirTotemKitItemProvider implements Provider<KitItem> {
                         List.of(Component.text("A totem that totems all totems.", NamedTextColor.WHITE)),
                         true
                 ),
-                new AbilityKitItemActionHandler(this.abilityService, this.cooldownService)
+                this.abilityKitItemActionHandler
         );
     }
 }

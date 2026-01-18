@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -19,6 +20,7 @@ public class EquipTargetReviveExecutor implements ReviveExecutor {
 
     private final PlayerAdapter playerAdapter;
     private final KitDistributionService kitDistributionService;
+    private final PassiveService passiveService;
 
     @Override
     public void revive(@NotNull ReviveEntry reviveEntry) {
@@ -31,6 +33,7 @@ public class EquipTargetReviveExecutor implements ReviveExecutor {
         }
 
         this.kitDistributionService.distributeKit(targetPlayer, target.hero());
+        this.passiveService.applyPassive(target);
 
         LOGGER.info("Equipped player {} with revival kit for hero {}", target.name(), target.hero().slug());
     }

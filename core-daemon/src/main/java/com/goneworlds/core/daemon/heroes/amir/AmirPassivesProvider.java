@@ -21,9 +21,9 @@ public class AmirPassivesProvider implements Provider<Passives> {
                 ),
                 new Passive(
                         "amir_speed_passive",
-                        "Increases Amir's movement speed by 0.5 points.",
+                        "Increases Amir's movement speed by 1.1 points.",
                         "Speed Boost",
-                        new SpeedPassiveApplier(0.5f)
+                        new SpeedPassiveApplier(1.1f)
                 )
         ));
     }

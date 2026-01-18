@@ -12,5 +12,6 @@ public class AbilityModule extends AbstractModule {
         bind(AbilityService.class);
         bind(CooldownRepository.class).to(InMemoryCooldownRepository.class);
         bind(CooldownService.class);
+        bind(AbilityKitItemActionHandler.class);
     }
 }
