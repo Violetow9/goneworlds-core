@@ -1,9 +1,7 @@
 package com.goneworlds.core.daemon.dropout;
 
-import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import org.bukkit.World;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,26 +11,25 @@ import org.jetbrains.annotations.NotNull;
 
 @Singleton
 public class DropOutService {
-    private final World world;
+    private final DropOutStrategy dropOutStrategy;
+    private final DropOutFilter dropOutFilter;
 
     @Inject
-    public DropOutService(@GameWorldBinding World world) {
-        this.world = world;
+    public DropOutService(
+            DropOutStrategy dropOutStrategy,
+            DropOutFilter dropOutFilter
+    ) {
+        this.dropOutStrategy = dropOutStrategy;
+        this.dropOutFilter = dropOutFilter;
     }
 
-    public void dropOut(
-            @NotNull DropOut dropOut,
-            @NotNull DropOutFilter dropOutFilter
-    ) {
+    public void dropOut(@NotNull DropOut dropOut) {
         for (ItemStack content : dropOut.contents()) {
             if (content == null) {
                 continue;
             }
-            if (dropOutFilter.shouldDropOut(content)) {
-                this.world.dropItemNaturally(
-                        dropOut.position().toLocation(this.world),
-                        content
-                );
+            if (this.dropOutFilter.shouldDropOut(content)) {
+                this.dropOutStrategy.dropItem(content, dropOut.position());
             }
         }
     }
