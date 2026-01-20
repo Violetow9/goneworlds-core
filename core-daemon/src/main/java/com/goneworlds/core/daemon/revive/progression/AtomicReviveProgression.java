@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.progression;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -26,16 +26,6 @@ public class AtomicReviveProgression implements ReviveProgression {
     @Override
     public int get() {
         return this.value.get();
-    }
-
-    @Override
-    public void decrement() {
-        this.value.updateAndGet(current -> Math.max(0, current - 1));
-    }
-
-    @Override
-    public void increment() {
-        this.value.incrementAndGet();
     }
 
     @Override

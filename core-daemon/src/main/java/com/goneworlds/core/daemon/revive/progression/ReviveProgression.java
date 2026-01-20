@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.progression;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -12,10 +12,6 @@ public interface ReviveProgression {
     @NotNull ReviveProgressionStatus status();
 
     int get();
-
-    void decrement();
-
-    void increment();
 
     int decrementAndGet();
 

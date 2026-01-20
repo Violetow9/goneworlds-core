@@ -1,20 +1,21 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
-import lombok.RequiredArgsConstructor;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 4/1/25
  */
 
-@RequiredArgsConstructor
+@Singleton
 public class InMemoryReviveAreaScanRepository implements ReviveAreaScanRepository {
-    private final Map<ReviveArea, ReviveAreaScanResult> scanResults;
+    private final Map<ReviveArea, ReviveAreaScanResult> scanResults = new ConcurrentHashMap<>();
 
     @Override
     public @NotNull Optional<ReviveAreaScanResult> getByArea(@NotNull ReviveArea area) {
@@ -27,7 +28,7 @@ public class InMemoryReviveAreaScanRepository implements ReviveAreaScanRepositor
     }
 
     @Override
-    public void put(@NotNull ReviveArea area, @NotNull ReviveAreaScanResult scanResult) {
+    public void save(@NotNull ReviveArea area, @NotNull ReviveAreaScanResult scanResult) {
         this.scanResults.put(area, scanResult);
     }
 

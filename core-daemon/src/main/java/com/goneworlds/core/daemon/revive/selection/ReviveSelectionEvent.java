@@ -13,24 +13,20 @@ import org.jetbrains.annotations.NotNull;
  */
 
 @RequiredArgsConstructor
+@Getter
 public class ReviveSelectionEvent extends Event {
-    private static final HandlerList HANDLERS = new HandlerList();
+    private static final HandlerList HANDLER_LIST = new HandlerList();
 
-    @Getter
     private final ReviveArea area;
-
-    @Getter
     private final GamePlayer initiator;
-
-    @Getter
     private final GamePlayer target;
 
     public static HandlerList getHandlerList() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return HANDLERS;
+        return HANDLER_LIST;
     }
 }

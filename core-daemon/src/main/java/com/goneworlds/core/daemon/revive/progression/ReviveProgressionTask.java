@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.progression;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
@@ -7,6 +7,10 @@ import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.player.position.GamePlayerPosition;
 import com.goneworlds.core.daemon.player.position.GamePlayerPositionProvider;
+import com.goneworlds.core.daemon.revive.ReviveConfig;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
+import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
+import com.goneworlds.core.daemon.revive.RevivedPlayerRepository;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
@@ -17,7 +21,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Created by Violetow9 on 2/18/25
@@ -71,6 +74,7 @@ public class ReviveProgressionTask implements Runnable {
                 this.reviveEntryRepository.remove(initiator.id());
                 continue;
             }
+
             GamePlayerPosition position = this.gamePlayerPositionProvider.getPosition(initiator).orElse(null);
             if (position == null) {
                 LOGGER.warn("Could not find valid position for player {}", initiator.name());
@@ -94,19 +98,7 @@ public class ReviveProgressionTask implements Runnable {
                 continue;
             }
 
-            reviveEntry.progression().status(ReviveProgressionStatus.INCREMENTING);
-            boolean shouldRevive = reviveEntry.progression().incrementAndGet() == this.reviveConfig.requiredTicksToRevive();
-            if (shouldRevive) {
-                ReviveExecutor reviveExecutor = new CompositeReviveExecutor(List.of(
-                        new PrepareTargetReviveExecutor(this.playerAdapter, this.eliminatedService),
-                        new HealTargetReviveExecutor(this.playerAdapter),
-                        new EquipTargetReviveExecutor(this.playerAdapter, this.kitDistributionService, this.passiveService),
-                        new TeleportTargetReviveExecutor(this.playerAdapter, this.revivedPlayerRepository),
-                        new EffectTargetReviveExecutor(this.playerAdapter)
-                ));
-                reviveExecutor.revive(reviveEntry);
-                this.reviveEntryRepository.remove(initiator.id());
-            }
+
         }
     }
 }

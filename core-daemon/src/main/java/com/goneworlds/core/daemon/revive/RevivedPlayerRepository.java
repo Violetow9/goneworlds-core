@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.revive;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -11,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Created by Violetow9
  */
 
+@Singleton
 public class RevivedPlayerRepository {
     private final Set<UUID> revivedPlayers = ConcurrentHashMap.newKeySet();
 

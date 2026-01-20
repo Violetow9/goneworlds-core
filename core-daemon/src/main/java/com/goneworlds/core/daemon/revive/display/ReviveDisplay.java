@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.revive.display;
 
+import org.bukkit.entity.Display;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -7,6 +8,7 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public record ReviveDisplay(
+        @NotNull Display entity,
         @NotNull ReviveDisplayClickHandler clickHandler,
         @NotNull ReviveDisplayRemoveHandler removeHandler
 ) {

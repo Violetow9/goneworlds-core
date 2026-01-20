@@ -11,7 +11,7 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
 
 /**
  * Created by Violetow9 on 4/3/25
@@ -21,14 +21,24 @@ public class ReviveAreaScanModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ReviveAreaScanTask.class)
-                .in(Singleton.class);
+        bind(ReviveAreaScanRepository.class).to(InMemoryReviveAreaScanRepository.class);
+        bind(ReviveAreaScanner.class);
+        bind(ReviveAreaScanService.class);
+        bind(ReviveAreaScanTask.class);
+        bind(OnlinePlayerReviveAreaScanEntityFilter.class);
+        bind(AlivePlayerReviveAreaScanEntityFilter.class);
     }
 
     @Provides
     @Singleton
-    public ReviveAreaScanRepository provideReviveAreaScanRepository() {
-        return new InMemoryReviveAreaScanRepository(new ConcurrentHashMap<>());
+    public ReviveAreaScanEntityFilter provideScanEntityFilter(
+            OnlinePlayerReviveAreaScanEntityFilter onlinePlayerReviveAreaScanEntityFilter,
+            AlivePlayerReviveAreaScanEntityFilter alivePlayerReviveAreaScanEntityFilter
+    ) {
+        return new CompositeReviveAreaScanEntityFilter(List.of(
+                onlinePlayerReviveAreaScanEntityFilter,
+                alivePlayerReviveAreaScanEntityFilter
+        ));
     }
 
     @ProvidesIntoSet

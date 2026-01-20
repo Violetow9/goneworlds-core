@@ -16,7 +16,7 @@ public interface ReviveAreaScanRepository {
 
     @NotNull Set<Map.Entry<ReviveArea, ReviveAreaScanResult>> getAll();
 
-    void put(@NotNull ReviveArea area, @NotNull ReviveAreaScanResult scanResult);
+    void save(@NotNull ReviveArea area, @NotNull ReviveAreaScanResult scanResult);
 
     void remove(@NotNull ReviveArea area);
 

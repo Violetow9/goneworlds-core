@@ -12,11 +12,11 @@ import java.util.UUID;
  */
 
 @RequiredArgsConstructor
-public class OnlinePlayerReviveAreaScanner implements ReviveAreaScanner {
+public class OnlinePlayerReviveAreaScanEntityFilter implements ReviveAreaScanEntityFilter {
     private final PlayerAdapter playerAdapter;
 
     @Override
-    public boolean shouldScan(@NotNull UUID entityId) {
+    public boolean shouldIncludeEntity(@NotNull UUID entityId) {
         Player player = this.playerAdapter.fromUuid(entityId).orElse(null);
         return player != null && player.isConnected();
     }

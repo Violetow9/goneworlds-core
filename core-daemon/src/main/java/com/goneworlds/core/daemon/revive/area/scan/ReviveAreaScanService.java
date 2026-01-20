@@ -1,31 +1,67 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
-import lombok.RequiredArgsConstructor;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaEnterObserver;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaLeaveObserver;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
-/**
- * Created by Violetow9 on 4/1/25
- */
-
-@RequiredArgsConstructor
+@Singleton
 public class ReviveAreaScanService {
-    private final ReviveAreaScanRepository reviveAreaScanRepository;
+    private final ReviveAreaScanRepository repository;
+    private final ReviveAreaScanner scanner;
+    private final Set<ReviveAreaEnterObserver> enterObservers;
+    private final Set<ReviveAreaLeaveObserver> leaveObservers;
 
-    public @NotNull ReviveAreaScanResult scan(
-            @NotNull ReviveArea area,
-            @NotNull ReviveAreaScanner scanner
+    @Inject
+    public ReviveAreaScanService(
+            ReviveAreaScanRepository repository,
+            ReviveAreaScanner scanner,
+            Set<ReviveAreaEnterObserver> enterObservers,
+            Set<ReviveAreaLeaveObserver> leaveObservers
     ) {
-        return area.scan(scanner);
+        this.repository = repository;
+        this.scanner = scanner;
+        this.enterObservers = enterObservers;
+        this.leaveObservers = leaveObservers;
     }
 
-    public void deleteScan(@NotNull ReviveArea area) {
-        this.reviveAreaScanRepository.remove(area);
-    }
+    public void scanArea(@NotNull ReviveArea area) {
+        ReviveAreaScanResult previousScanResult = this.repository.getByArea(area).orElse(null);
+        ReviveAreaScanResult newScanResult = this.scanner.scanArea(area);
 
-    public @NotNull Optional<ReviveAreaScanResult> getLastScan(@NotNull ReviveArea area) {
-        return this.reviveAreaScanRepository.getByArea(area);
+        // Persist the new scan result
+        this.repository.save(area, newScanResult);
+
+        if (previousScanResult == null) {
+            for (UUID playerId : newScanResult) {
+                for (ReviveAreaEnterObserver reviveAreaEnterObserver : this.enterObservers) {
+                    reviveAreaEnterObserver.onEnter(area, playerId);
+                }
+            }
+            return;
+        }
+
+        // Detect players who have left the area
+        for (UUID playerId : previousScanResult) {
+            if (!newScanResult.contains(playerId)) {
+                for (ReviveAreaLeaveObserver reviveAreaLeaveObserver : this.leaveObservers) {
+                    reviveAreaLeaveObserver.onLeave(area, playerId);
+                }
+            }
+        }
+
+        // Detect players who have entered the area
+        for (UUID playerId : newScanResult) {
+            if (!previousScanResult.contains(playerId)) {
+                for (ReviveAreaEnterObserver reviveAreaEnterObserver : this.enterObservers) {
+                    reviveAreaEnterObserver.onEnter(area, playerId);
+                }
+            }
+        }
     }
 }

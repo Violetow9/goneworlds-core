@@ -12,16 +12,16 @@ import java.util.UUID;
  */
 
 @Singleton
-public class AlivePlayerReviveAreaScanner implements ReviveAreaScanner {
+public class AlivePlayerReviveAreaScanEntityFilter implements ReviveAreaScanEntityFilter {
     private final EliminatedService eliminatedService;
 
     @Inject
-    public AlivePlayerReviveAreaScanner(EliminatedService eliminatedService) {
+    public AlivePlayerReviveAreaScanEntityFilter(EliminatedService eliminatedService) {
         this.eliminatedService = eliminatedService;
     }
 
     @Override
-    public boolean shouldScan(@NotNull UUID entityId) {
-        return !this.eliminatedService.isEliminated(entityId);
+    public boolean shouldIncludeEntity(@NotNull UUID entityId) {
+        return this.eliminatedService.isAlive(entityId);
     }
 }

@@ -1,7 +1,9 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.executor;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
+import com.goneworlds.core.daemon.revive.RevivedPlayerRepository;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
@@ -15,8 +17,8 @@ import org.slf4j.LoggerFactory;
  */
 
 @RequiredArgsConstructor
-public class TeleportTargetReviveExecutor implements ReviveExecutor {
-    private static final Logger LOGGER = LoggerFactory.getLogger(TeleportTargetReviveExecutor.class);
+public class TeleportTargetReviveExecution implements ReviveExecution {
+    private static final Logger LOGGER = LoggerFactory.getLogger(TeleportTargetReviveExecution.class);
     private static final int DROP_HEIGHT = 30;
 
     private final PlayerAdapter playerAdapter;
@@ -42,7 +44,7 @@ public class TeleportTargetReviveExecutor implements ReviveExecutor {
 
         // Teleport player to drop location
         targetPlayer.teleportAsync(dropLocation).thenAccept(success -> {
-            if (success) {
+            if (Boolean.TRUE.equals(success)) {
                 // Reset fall distance and velocity after teleport
                 targetPlayer.setFallDistance(0);
                 targetPlayer.setVelocity(targetPlayer.getVelocity().zero());

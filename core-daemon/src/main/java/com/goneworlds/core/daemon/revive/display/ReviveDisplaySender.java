@@ -10,6 +10,8 @@ import java.util.UUID;
  */
 
 public interface ReviveDisplaySender {
-    @NotNull ReviveDisplayEntry sendDisplay(@NotNull ReviveArea area,
-                                            @NotNull UUID playerId);
+    @NotNull ReviveDisplayEntry sendDisplay(
+            @NotNull ReviveArea area,
+            @NotNull UUID playerId
+    );
 }

@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
+import com.goneworlds.core.daemon.revive.progression.ReviveProgression;
 import org.jetbrains.annotations.NotNull;
 
 /**

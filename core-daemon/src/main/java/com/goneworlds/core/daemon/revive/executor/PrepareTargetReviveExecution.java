@@ -1,8 +1,9 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.executor;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -16,8 +17,8 @@ import org.slf4j.LoggerFactory;
  */
 
 @RequiredArgsConstructor
-public class PrepareTargetReviveExecutor implements ReviveExecutor {
-    private static final Logger LOGGER = LoggerFactory.getLogger(PrepareTargetReviveExecutor.class);
+public class PrepareTargetReviveExecution implements ReviveExecution {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PrepareTargetReviveExecution.class);
 
     private final PlayerAdapter playerAdapter;
     private final EliminatedService eliminatedService;

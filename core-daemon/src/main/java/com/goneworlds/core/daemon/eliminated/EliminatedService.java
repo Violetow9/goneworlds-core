@@ -26,6 +26,11 @@ public class EliminatedService {
         return this.eliminatedRepository.contains(playerId);
     }
 
+    public boolean isAlive(@NotNull UUID playerId) {
+        Preconditions.checkNotNull(playerId);
+        return !this.eliminatedRepository.contains(playerId);
+    }
+
     public @NotNull Optional<Eliminated> getEliminated(@NotNull UUID playerId) {
         Preconditions.checkNotNull(playerId);
         return this.eliminatedRepository.get(playerId);

@@ -9,12 +9,10 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import org.bukkit.World;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.util.BoundingBox;
 
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -27,6 +25,8 @@ public class ReviveAreaModule extends AbstractModule {
     protected void configure() {
         install(new ReviveAreaScanModule());
 
+        bind(ReviveAreaFactory.class);
+        
         Multibinder.newSetBinder(binder(), ReviveAreaEnterObserver.class);
         Multibinder.newSetBinder(binder(), ReviveAreaLeaveObserver.class);
     }
@@ -47,18 +47,12 @@ public class ReviveAreaModule extends AbstractModule {
     @Singleton
     public ReviveAreas provideReviveAreas(
             @GameWorldBinding World world,
-            ReviveAreaConfig reviveAreaConfig
+            ReviveAreaConfig reviveAreaConfig,
+            ReviveAreaFactory reviveAreaFactory
     ) {
-        List<ReviveArea> areaList = reviveAreaConfig.areas().stream()
-                .map(areaConfig -> new BoundingBoxReviveArea(
-                        world,
-                        BoundingBox.of(
-                                areaConfig.lowerBound().toLocation(world),
-                                areaConfig.upperBound().toLocation(world)
-                        )
-                ))
-                .collect(Collectors.toList());
-        return new ReviveAreas(areaList);
+        return new ReviveAreas(reviveAreaConfig.areas().stream()
+                .map(areaConfig -> reviveAreaFactory.createReviveArea(world, areaConfig))
+                .collect(Collectors.toList()));
 
     }
 }

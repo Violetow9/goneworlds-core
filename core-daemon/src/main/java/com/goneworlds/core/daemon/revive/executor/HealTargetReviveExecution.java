@@ -1,7 +1,8 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.executor;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
@@ -17,8 +18,8 @@ import java.util.Objects;
  */
 
 @RequiredArgsConstructor
-public class HealTargetReviveExecutor implements ReviveExecutor {
-    private static final Logger LOGGER = LoggerFactory.getLogger(HealTargetReviveExecutor.class);
+public class HealTargetReviveExecution implements ReviveExecution {
+    private static final Logger LOGGER = LoggerFactory.getLogger(HealTargetReviveExecution.class);
 
     private final PlayerAdapter playerAdapter;
 

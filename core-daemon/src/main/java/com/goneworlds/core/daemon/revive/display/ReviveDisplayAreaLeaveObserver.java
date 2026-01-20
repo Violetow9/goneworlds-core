@@ -3,6 +3,7 @@ package com.goneworlds.core.daemon.revive.display;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaLeaveObserver;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -11,6 +12,7 @@ import java.util.UUID;
  * Created by Violetow9 on 2/25/25
  */
 
+@Singleton
 public class ReviveDisplayAreaLeaveObserver implements ReviveAreaLeaveObserver {
     private final ReviveDisplayRepository reviveDisplayRepository;
 

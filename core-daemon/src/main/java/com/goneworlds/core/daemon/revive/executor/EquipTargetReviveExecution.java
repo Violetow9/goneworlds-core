@@ -1,9 +1,10 @@
-package com.goneworlds.core.daemon.revive;
+package com.goneworlds.core.daemon.revive.executor;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.kit.KitDistributionService;
 import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -15,8 +16,8 @@ import org.slf4j.LoggerFactory;
  */
 
 @RequiredArgsConstructor
-public class EquipTargetReviveExecutor implements ReviveExecutor {
-    private static final Logger LOGGER = LoggerFactory.getLogger(EquipTargetReviveExecutor.class);
+public class EquipTargetReviveExecution implements ReviveExecution {
+    private static final Logger LOGGER = LoggerFactory.getLogger(EquipTargetReviveExecution.class);
 
     private final PlayerAdapter playerAdapter;
     private final KitDistributionService kitDistributionService;

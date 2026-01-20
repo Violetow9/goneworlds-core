@@ -6,18 +6,21 @@ import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
+import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaModule;
-import com.goneworlds.core.daemon.revive.area.scan.AlivePlayerReviveAreaScanner;
-import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
 import com.goneworlds.core.daemon.revive.display.ReviveDisplayModule;
 import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.CompositeReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.OnlineReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
+import com.goneworlds.core.daemon.revive.executor.*;
+import com.goneworlds.core.daemon.revive.progression.ReviveProgressionModule;
+import com.goneworlds.core.daemon.revive.progression.ReviveProgressionTask;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -39,11 +42,10 @@ public class ReviveModule extends AbstractModule {
     protected void configure() {
         install(new ReviveAreaModule());
         install(new ReviveDisplayModule());
+        install(new ReviveProgressionModule());
 
         bind(ReviveProgressionTask.class);
-        bind(RevivedPlayerRepository.class).in(Singleton.class);
-
-        bind(ReviveAreaScanner.class).to(AlivePlayerReviveAreaScanner.class);
+        bind(RevivedPlayerRepository.class);
     }
 
     @Provides
@@ -67,6 +69,25 @@ public class ReviveModule extends AbstractModule {
         return new CompositeReviveEligibilityChecker(List.of(
                 new OnlineReviveEligibilityChecker(playerAdapter),
                 new AliveReviveEligibilityChecker(eliminatedService)
+        ));
+    }
+
+    @Provides
+    @Singleton
+    public ReviveExecution provideReviveExecutor(
+            PlayerAdapter playerAdapter,
+            EliminatedService eliminatedService,
+            KitDistributionService kitDistributionService,
+            PassiveService passiveService,
+            RevivedPlayerRepository revivedPlayerRepository,
+            ReviveService reviveService
+    ) {
+        return new CompositeReviveExecution(List.of(
+                new PrepareTargetReviveExecution(playerAdapter, eliminatedService),
+                new HealTargetReviveExecution(playerAdapter),
+                new EquipTargetReviveExecution(playerAdapter, kitDistributionService, passiveService),
+                new TeleportTargetReviveExecution(playerAdapter, revivedPlayerRepository),
+                new EffectTargetReviveExecution(playerAdapter)
         ));
     }
 
