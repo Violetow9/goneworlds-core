@@ -22,10 +22,11 @@ public class ReviveAreaScanner {
     }
 
     public @NotNull ReviveAreaScanResult scanArea(@NotNull ReviveArea area) {
-        return new ReviveAreaScanResult(area.world().getNearbyEntities(area.boundingBox())
+        return new ReviveAreaScanResult(area.world().getNearbyEntities(
+                        area.boundingBox(),
+                        entity -> this.entityFilter.shouldIncludeEntity(entity.getUniqueId()))
                 .stream()
                 .map(Entity::getUniqueId)
-                .filter(this.entityFilter::shouldIncludeEntity)
                 .collect(Collectors.toSet()));
     }
 }

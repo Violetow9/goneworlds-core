@@ -18,8 +18,6 @@ import java.util.UUID;
 public class ReviveDisplayAreaEnterObserver implements ReviveAreaEnterObserver {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReviveDisplayAreaEnterObserver.class);
 
-    private final ReviveDisplaySender reviveDisplaySender;
-    private final ReviveDisplayRepository reviveDisplayRepository;
 
     @Inject
     public ReviveDisplayAreaEnterObserver(
@@ -32,11 +30,6 @@ public class ReviveDisplayAreaEnterObserver implements ReviveAreaEnterObserver {
 
     @Override
     public void onEnter(@NotNull ReviveArea area, @NotNull UUID playerId) {
-        try {
-            ReviveDisplayEntry displayEntry = this.reviveDisplaySender.sendDisplay(area, playerId);
-            this.reviveDisplayRepository.save(playerId, displayEntry);
-        } catch (IllegalStateException e) {
-            LOGGER.warn("Could not send revive display for player {}: {}", playerId, e.getMessage());
-        }
+
     }
 }

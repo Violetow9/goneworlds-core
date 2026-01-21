@@ -8,29 +8,40 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Set;
+
 @Singleton
 public class ReviveProgressionService {
     private final ReviveConfig reviveConfig;
     private final ReviveEntryRepository reviveEntryRepository;
     private final ReviveService reviveService;
+    private final Set<ReviveProgressionObserver> progressionObservers;
 
     @Inject
     public ReviveProgressionService(
             ReviveConfig reviveConfig,
             ReviveEntryRepository reviveEntryRepository,
-            ReviveService reviveService
+            ReviveService reviveService,
+            Set<ReviveProgressionObserver> progressionObservers
     ) {
         this.reviveConfig = reviveConfig;
         this.reviveEntryRepository = reviveEntryRepository;
         this.reviveService = reviveService;
+        this.progressionObservers = progressionObservers;
     }
 
     public void stopProgression(@NotNull ReviveEntry entry) {
         this.reviveEntryRepository.remove(entry.initiator().id());
     }
 
-    public void checkProgression(@NotNull ReviveEntry reviveEntry) {
-        boolean shouldRevive = reviveEntry.progression().incrementAndGet() == this.reviveConfig.requiredTicksToRevive();
+    public void handleProgression(@NotNull ReviveEntry reviveEntry) {
+        int newProgressionValue = reviveEntry.progression().incrementAndGet();
+
+        for (ReviveProgressionObserver observer : this.progressionObservers) {
+            observer.onProgressionUpdated(reviveEntry);
+        }
+
+        boolean shouldRevive = newProgressionValue == this.reviveConfig.requiredTicksToRevive();
         if (!shouldRevive) {
             return;
         }

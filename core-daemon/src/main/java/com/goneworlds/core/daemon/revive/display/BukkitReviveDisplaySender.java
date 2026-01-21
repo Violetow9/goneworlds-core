@@ -62,10 +62,7 @@ public class BukkitReviveDisplaySender implements ReviveDisplaySender {
     }
 
     @Override
-    public @NotNull ReviveDisplayEntry sendDisplay(
-            @NotNull ReviveArea area,
-            @NotNull UUID playerId
-    ) {
+    public @NotNull ReviveDisplayEntry sendDisplay(@NotNull ReviveArea area, @NotNull UUID playerId) {
         Player player = this.playerAdapter.fromUuid(playerId).orElseThrow();
         Team team = this.teamService.findTeamByPlayerId(playerId).orElseThrow();
         GamePlayer gamePlayer = team.players().player(playerId).orElseThrow();
@@ -74,6 +71,7 @@ public class BukkitReviveDisplaySender implements ReviveDisplaySender {
         List<GamePlayer> targets = team.players().except(Set.of(playerId)).dead().online().toList();
 
         Location location = player.getEyeLocation();
+
         TextDisplay reviveTextDisplay = location.getWorld().spawn(location, TextDisplay.class, textDisplay -> {
             textDisplay.text(targets.isEmpty() ?
                     Component.text("All of your teammates are alive!", NamedTextColor.GREEN) :
@@ -87,8 +85,6 @@ public class BukkitReviveDisplaySender implements ReviveDisplaySender {
             textDisplay.setBrightness(new Display.Brightness(Brightness.FULL_BRIGHT.block(), Brightness.FULL_BRIGHT.sky()));
             textDisplay.setGravity(false);
         });
-
-        player.showEntity(this.plugin, reviveTextDisplay);
 
         displays.put(reviveTextDisplay.getUniqueId(), new ReviveDisplay(
                 reviveTextDisplay,
@@ -126,8 +122,6 @@ public class BukkitReviveDisplaySender implements ReviveDisplaySender {
                         target.id().toString()
                 );
             });
-
-            player.showEntity(this.plugin, reviveTextDisplay);
 
             ReviveDisplayRemoveHandler removeHandler = new BukkitReviveDisplayRemoveHandler(reviveItemDisplay);
             ReviveDisplayClickHandler clickHandler = new ReviveDisplaySelectionClickHandler(

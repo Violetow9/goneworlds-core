@@ -6,6 +6,6 @@ import org.jetbrains.annotations.NotNull;
 public class ReviveDisplayService {
 
     public void showReviveDisplay(@NotNull GamePlayer gamePlayer) {
-        
+
     }
 }

@@ -23,17 +23,6 @@ public class ReviveDisplayAreaLeaveObserver implements ReviveAreaLeaveObserver {
 
     @Override
     public void onLeave(@NotNull ReviveArea area, @NotNull UUID playerId) {
-        ReviveDisplayEntry reviveDisplayEntry = this.reviveDisplayRepository
-                .findByPlayerId(playerId)
-                .orElse(null);
-        if (reviveDisplayEntry == null) {
-            return;
-        }
 
-        for (ReviveDisplay display : reviveDisplayEntry.displays().values()) {
-            display.removeHandler().handleRemove();
-        }
-
-        this.reviveDisplayRepository.remove(playerId);
     }
 }
