@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.eligibility;
 
-import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -8,5 +8,5 @@ import org.jetbrains.annotations.NotNull;
  */
 
 public interface ReviveEligibilityChecker {
-    boolean canRevive(@NotNull GamePlayer gamePlayer);
+    boolean canRevive(@NotNull ReviveEntry entry);
 }

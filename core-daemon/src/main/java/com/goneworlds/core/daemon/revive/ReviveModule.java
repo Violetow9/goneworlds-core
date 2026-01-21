@@ -18,7 +18,7 @@ import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityCheck
 import com.goneworlds.core.daemon.revive.eligibility.CompositeReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.OnlineReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
-import com.goneworlds.core.daemon.revive.executor.*;
+import com.goneworlds.core.daemon.revive.execution.*;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionModule;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionTask;
 import com.google.inject.AbstractModule;
@@ -74,7 +74,7 @@ public class ReviveModule extends AbstractModule {
 
     @Provides
     @Singleton
-    public ReviveExecution provideReviveExecutor(
+    public ReviveExecution provideReviveExecution(
             PlayerAdapter playerAdapter,
             EliminatedService eliminatedService,
             KitDistributionService kitDistributionService,

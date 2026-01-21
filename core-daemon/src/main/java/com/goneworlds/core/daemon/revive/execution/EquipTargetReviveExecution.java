@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.revive.executor;
+package com.goneworlds.core.daemon.revive.execution;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
 import com.goneworlds.core.daemon.kit.KitDistributionService;

@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive;
 
-import com.goneworlds.core.daemon.revive.executor.ReviveExecution;
+import com.goneworlds.core.daemon.revive.execution.ReviveExecution;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;

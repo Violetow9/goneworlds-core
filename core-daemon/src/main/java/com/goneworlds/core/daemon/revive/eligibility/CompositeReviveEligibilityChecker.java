@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.eligibility;
 
-import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.revive.ReviveEntry;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,9 +15,9 @@ public class CompositeReviveEligibilityChecker implements ReviveEligibilityCheck
     private final List<ReviveEligibilityChecker> reviveEligibilityCheckers;
 
     @Override
-    public boolean canRevive(@NotNull GamePlayer gamePlayer) {
+    public boolean canRevive(@NotNull ReviveEntry entry) {
         for (ReviveEligibilityChecker reviveEligibilityChecker : this.reviveEligibilityCheckers) {
-            if (!reviveEligibilityChecker.canRevive(gamePlayer)) {
+            if (!reviveEligibilityChecker.canRevive(entry)) {
                 return false;
             }
         }

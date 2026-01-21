@@ -1,22 +1,11 @@
 package com.goneworlds.core.daemon.revive.progression;
 
-import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.daemon.eliminated.EliminatedService;
-import com.goneworlds.core.daemon.kit.KitDistributionService;
-import com.goneworlds.core.daemon.passive.PassiveService;
-import com.goneworlds.core.daemon.player.GamePlayer;
-import com.goneworlds.core.daemon.player.position.GamePlayerPosition;
-import com.goneworlds.core.daemon.player.position.GamePlayerPositionProvider;
 import com.goneworlds.core.daemon.revive.ReviveConfig;
 import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
-import com.goneworlds.core.daemon.revive.RevivedPlayerRepository;
-import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanResult;
-import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanner;
+import com.goneworlds.core.daemon.revive.ReviveService;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
-import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,75 +19,39 @@ import java.util.ArrayList;
 public class ReviveProgressionTask implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReviveProgressionTask.class);
 
-    private final PlayerAdapter playerAdapter;
-    private final GamePlayerPositionProvider gamePlayerPositionProvider;
     private final ReviveConfig reviveConfig;
     private final ReviveEntryRepository reviveEntryRepository;
     private final ReviveEligibilityChecker reviveEligibilityChecker;
-    private final ReviveAreaScanner reviveAreaScanner;
-    private final EliminatedService eliminatedService;
-    private final RevivedPlayerRepository revivedPlayerRepository;
-    private final KitDistributionService kitDistributionService;
-    private final PassiveService passiveService;
+    private final ReviveService reviveService;
+    private final ReviveProgressionService reviveProgressionService;
 
-    @Inject
     public ReviveProgressionTask(
-            PlayerAdapter playerAdapter,
-            GamePlayerPositionProvider gamePlayerPositionProvider,
             ReviveConfig reviveConfig,
             ReviveEntryRepository reviveEntryRepository,
             ReviveEligibilityChecker reviveEligibilityChecker,
-            ReviveAreaScanner reviveAreaScanner,
-            EliminatedService eliminatedService,
-            RevivedPlayerRepository revivedPlayerRepository,
-            KitDistributionService kitDistributionService,
-            PassiveService passiveService
+            ReviveService reviveService,
+            ReviveProgressionService reviveProgressionService
     ) {
-        this.playerAdapter = playerAdapter;
-        this.gamePlayerPositionProvider = gamePlayerPositionProvider;
         this.reviveConfig = reviveConfig;
         this.reviveEntryRepository = reviveEntryRepository;
         this.reviveEligibilityChecker = reviveEligibilityChecker;
-        this.reviveAreaScanner = reviveAreaScanner;
-        this.eliminatedService = eliminatedService;
-        this.revivedPlayerRepository = revivedPlayerRepository;
-        this.kitDistributionService = kitDistributionService;
-        this.passiveService = passiveService;
+        this.reviveService = reviveService;
+        this.reviveProgressionService = reviveProgressionService;
     }
 
     @Override
     public void run() {
         for (ReviveEntry reviveEntry : new ArrayList<>(this.reviveEntryRepository.getAll())) {
-            GamePlayer initiator = reviveEntry.initiator();
-            if (!this.reviveEligibilityChecker.canRevive(initiator)) {
-                this.reviveEntryRepository.remove(initiator.id());
+            if (!this.reviveEligibilityChecker.canRevive(reviveEntry)) {
+                LOGGER.info("Revive entry {} is no longer eligible", reviveEntry);
+                this.reviveProgressionService.stopProgression(reviveEntry);
                 continue;
             }
 
-            GamePlayerPosition position = this.gamePlayerPositionProvider.getPosition(initiator).orElse(null);
-            if (position == null) {
-                LOGGER.warn("Could not find valid position for player {}", initiator.name());
-                continue;
+            if (reviveEntry.progression().incrementAndGet() == this.reviveConfig.requiredTicksToRevive()) {
+                LOGGER.info("Revive progression of entry {} is over, trying to revive", reviveEntry);
+                this.reviveService.revive(reviveEntry);
             }
-
-            Player player = this.playerAdapter.fromUuid(initiator.id()).orElse(null);
-            if (player == null) {
-                this.reviveEntryRepository.remove(initiator.id());
-                continue;
-            }
-
-            ReviveAreaScanResult scanResult = reviveEntry.area().scan(this.reviveAreaScanner);
-            if (!scanResult.contains(player.getUniqueId())) {
-                reviveEntry.progression().status(ReviveProgressionStatus.DECREMENTING);
-
-                if (reviveEntry.progression().decrementAndGet() == 0) {
-                    LOGGER.info("Revive entry for {} has expired", initiator.id());
-                    this.reviveEntryRepository.remove(initiator.id());
-                }
-                continue;
-            }
-
-
         }
     }
 }

@@ -15,4 +15,11 @@ public record ReviveEntry(
         @NotNull GamePlayer target,
         @NotNull ReviveProgression progression
 ) {
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof ReviveEntry entry &&
+                entry.initiator.id().equals(this.initiator.id()) &&
+                entry.target.id().equals(this.target.id());
+    }
 }
