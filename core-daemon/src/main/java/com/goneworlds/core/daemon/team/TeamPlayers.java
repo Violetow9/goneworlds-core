@@ -39,6 +39,9 @@ public interface TeamPlayers extends Iterable<GamePlayer> {
 
     @NotNull
     TeamPlayers except(@NotNull Set<UUID> playerIds);
+    
+    @NotNull
+    TeamPlayers except(@NotNull UUID playerId);
 
     @NotNull
     TeamPlayers match(@NotNull Predicate<GamePlayer> predicate);

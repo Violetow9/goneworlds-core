@@ -29,19 +29,22 @@ public class ReviveDisplayDetectionListener implements Listener {
         Player player = event.getPlayer();
         Entity entity = event.getRightClicked();
 
-        ReviveDisplayEntry reviveDisplayEntry = this.reviveDisplayRepository
+        ReviveDisplayEntry entry = this.reviveDisplayRepository
                 .findByPlayerId(player.getUniqueId())
                 .orElse(null);
-        if (reviveDisplayEntry == null) {
+        if (entry == null) {
             return;
         }
 
-        ReviveDisplay reviveDisplay = reviveDisplayEntry.displays().get(entity.getUniqueId());
-        if (reviveDisplay == null) {
+        ReviveDisplay display = entry.teammateDisplays().values().stream()
+                .filter(reviveDisplay -> reviveDisplay.entity().getUniqueId().equals(entity.getUniqueId()))
+                .findFirst()
+                .orElse(null);
+        if (display == null) {
             return;
         }
 
         event.setCancelled(true);
-        this.reviveDisplayClickService.clickOnDisplay(player, reviveDisplay);
+        this.reviveDisplayClickService.clickOnDisplay(entry, display);
     }
 }

@@ -4,6 +4,7 @@ import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
+import com.goneworlds.core.daemon.revive.progression.ReviveProgression;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -24,7 +25,7 @@ public class ReviveDisplaySelectionClickHandler implements ReviveDisplayClickHan
                 this.area,
                 initiator,
                 this.target,
-                new AtomicReviveProgression()
+                new ReviveProgression()
         );
 
         this.reviveEntryRepository.save(initiator.id(), reviveEntry);

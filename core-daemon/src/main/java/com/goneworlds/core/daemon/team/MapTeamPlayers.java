@@ -144,6 +144,21 @@ public class MapTeamPlayers implements TeamPlayers {
     }
 
     @Override
+    public @NotNull TeamPlayers except(@NotNull UUID playerId) {
+        return new MapTeamPlayers(
+                this.playerAdapter,
+                this.eliminatedService,
+                this.leaderId,
+                this.players.entrySet().stream()
+                        .filter(entry -> !entry.getKey().equals(playerId))
+                        .collect(Collectors.toMap(
+                                Map.Entry::getKey,
+                                Map.Entry::getValue)
+                        )
+        );
+    }
+
+    @Override
     public @NotNull TeamPlayers match(@NotNull Predicate<GamePlayer> predicate) {
         Map<UUID, GamePlayer> filteredPlayers = this.players.entrySet().stream()
                 .filter(entry -> predicate.test(entry.getValue()))

@@ -7,6 +7,4 @@ public interface ReviveAreaObserver {
     void onEnter(@NotNull ReviveArea area, @NotNull GamePlayer gamePlayer);
 
     void onLeave(@NotNull ReviveArea area, @NotNull GamePlayer gamePlayer);
-
-    void onStay(@NotNull ReviveArea area, @NotNull GamePlayer gamePlayer);
 }

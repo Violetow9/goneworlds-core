@@ -1,8 +1,15 @@
 package com.goneworlds.core.daemon.revive.progression;
 
-import com.goneworlds.core.daemon.revive.area.ReviveAreaLeaveObserver;
+import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
+import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.phase.PhaseObserver;
+import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
+import com.goneworlds.core.daemon.phase.running.RunningBinding;
+import com.goneworlds.core.daemon.revive.ReviveConfig;
 import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
+import com.google.inject.multibindings.ProvidesIntoSet;
 
 public class ReviveProgressionModule extends AbstractModule {
 
@@ -18,5 +25,20 @@ public class ReviveProgressionModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), ReviveProgressionObserver.class)
                 .addBinding()
                 .to(SendMessageReviveProgressionObserver.class);
+    }
+
+    @ProvidesIntoSet
+    @Singleton
+    @RunningBinding
+    public PhaseObserver provideReviveProgressionTask(
+            TaskService taskService,
+            ReviveConfig reviveConfig,
+            ReviveProgressionTask reviveProgressionTask
+    ) {
+        RepeatingTask task = taskService.newAsyncRepeatingTask(
+                reviveProgressionTask,
+                reviveConfig.tickInterval()
+        );
+        return new RepeatingTaskPhaseObserver(task);
     }
 }

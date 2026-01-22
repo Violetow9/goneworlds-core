@@ -2,15 +2,12 @@ package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
-import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.kit.KitDistributionService;
 import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
-import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaModule;
 import com.goneworlds.core.daemon.revive.display.ReviveDisplayModule;
@@ -102,20 +99,5 @@ public class ReviveModule extends AbstractModule {
                 listenerRegistrationService,
                 List.of(reviveFallDamageListener)
         );
-    }
-
-    @ProvidesIntoSet
-    @Singleton
-    @RunningBinding
-    public PhaseObserver provideReviveProgressionTask(
-            TaskService taskService,
-            ReviveConfig reviveConfig,
-            ReviveProgressionTask reviveProgressionTask
-    ) {
-        RepeatingTask task = taskService.newRepeatingTask(
-                reviveProgressionTask,
-                reviveConfig.tickInterval()
-        );
-        return new RepeatingTaskPhaseObserver(task);
     }
 }

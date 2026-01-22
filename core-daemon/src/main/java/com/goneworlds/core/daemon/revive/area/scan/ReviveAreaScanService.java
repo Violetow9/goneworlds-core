@@ -1,8 +1,6 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
-import com.goneworlds.core.daemon.revive.area.ReviveAreaEnterObserver;
-import com.goneworlds.core.daemon.revive.area.ReviveAreaLeaveObserver;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;

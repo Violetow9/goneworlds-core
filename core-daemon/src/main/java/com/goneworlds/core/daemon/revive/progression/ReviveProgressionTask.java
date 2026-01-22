@@ -1,5 +1,6 @@
 package com.goneworlds.core.daemon.revive.progression;
 
+import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
@@ -17,15 +18,18 @@ import java.util.ArrayList;
 public class ReviveProgressionTask implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReviveProgressionTask.class);
 
+    private final TaskService taskService;
     private final ReviveEntryRepository reviveEntryRepository;
     private final ReviveEligibilityChecker reviveEligibilityChecker;
     private final ReviveProgressionService reviveProgressionService;
 
     public ReviveProgressionTask(
+            TaskService taskService,
             ReviveEntryRepository reviveEntryRepository,
             ReviveEligibilityChecker reviveEligibilityChecker,
             ReviveProgressionService reviveProgressionService
     ) {
+        this.taskService = taskService;
         this.reviveEntryRepository = reviveEntryRepository;
         this.reviveEligibilityChecker = reviveEligibilityChecker;
         this.reviveProgressionService = reviveProgressionService;
@@ -33,15 +37,17 @@ public class ReviveProgressionTask implements Runnable {
 
     @Override
     public void run() {
-        for (ReviveEntry reviveEntry : new ArrayList<>(this.reviveEntryRepository.getAll())) {
-            if (!this.reviveEligibilityChecker.canRevive(reviveEntry)) {
-                LOGGER.info("Revive entry {} is no longer eligible", reviveEntry);
-                this.reviveProgressionService.stopProgression(reviveEntry);
-                continue;
-            }
+        this.taskService.newSyncTask(() -> {
+            for (ReviveEntry reviveEntry : new ArrayList<>(this.reviveEntryRepository.getAll())) {
+                if (!this.reviveEligibilityChecker.canRevive(reviveEntry)) {
+                    LOGGER.info("Revive entry {} is no longer eligible", reviveEntry);
+                    this.reviveProgressionService.stopProgression(reviveEntry);
+                    continue;
+                }
 
-            LOGGER.info("Handling progression for revive entry {}", reviveEntry);
-            this.reviveProgressionService.handleProgression(reviveEntry);
-        }
+                LOGGER.info("Handling progression for revive entry {}", reviveEntry);
+                this.reviveProgressionService.handleProgression(reviveEntry);
+            }
+        }).execute();
     }
 }
