@@ -29,7 +29,6 @@ import com.goneworlds.core.daemon.revive.ReviveModule;
 import com.goneworlds.core.daemon.scoreboard.DaemonScoreboardModule;
 import com.goneworlds.core.daemon.spectator.SpectatorModule;
 import com.goneworlds.core.daemon.team.TeamModule;
-import com.goneworlds.core.daemon.win.WinModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -54,7 +53,7 @@ public class DaemonModule extends AbstractModule {
         install(new CoreBukkitModule(this.environment, this.plugin));
 
         // Game Modules
-        install(new WinModule());
+        //install(new WinModule());
         install(new DropOutModule());
         install(new EliminatedModule());
         install(new EliminationModule());

@@ -1,14 +1,19 @@
 package com.goneworlds.core.daemon.revive;
 
+import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Created by Violetow9 on 2/5/25
  */
 
+@Singleton
 public class ReviveEntryRepository {
     private final Map<UUID, ReviveEntry> entryMap = new ConcurrentHashMap<>();
 

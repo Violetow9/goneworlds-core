@@ -38,10 +38,7 @@ public class GameWorldModule extends AbstractModule {
     @Provides
     @Singleton
     @GameWorldBinding
-    public World world(
-            Plugin plugin,
-            GameWorldConfig gameWorldConfig
-    ) {
+    public World world(Plugin plugin, GameWorldConfig gameWorldConfig) {
         WorldCreator worldCreator = new WorldCreator(gameWorldConfig.worldName());
         World world;
         try {

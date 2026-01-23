@@ -1,6 +1,9 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
+import com.goneworlds.core.daemon.player.GamePlayer;
+import com.goneworlds.core.daemon.player.GamePlayerService;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaObserver;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
@@ -12,20 +15,20 @@ import java.util.UUID;
 public class ReviveAreaScanService {
     private final ReviveAreaScanRepository repository;
     private final ReviveAreaScanner scanner;
-    private final Set<ReviveAreaEnterObserver> enterObservers;
-    private final Set<ReviveAreaLeaveObserver> leaveObservers;
+    private final GamePlayerService gamePlayerService;
+    private final Set<ReviveAreaObserver> observers;
 
     @Inject
     public ReviveAreaScanService(
             ReviveAreaScanRepository repository,
             ReviveAreaScanner scanner,
-            Set<ReviveAreaEnterObserver> enterObservers,
-            Set<ReviveAreaLeaveObserver> leaveObservers
+            GamePlayerService gamePlayerService,
+            Set<ReviveAreaObserver> observers
     ) {
         this.repository = repository;
         this.scanner = scanner;
-        this.enterObservers = enterObservers;
-        this.leaveObservers = leaveObservers;
+        this.gamePlayerService = gamePlayerService;
+        this.observers = observers;
     }
 
     public void scanArea(@NotNull ReviveArea area) {
@@ -37,8 +40,12 @@ public class ReviveAreaScanService {
 
         if (previousScanResult == null) {
             for (UUID playerId : newScanResult) {
-                for (ReviveAreaEnterObserver reviveAreaEnterObserver : this.enterObservers) {
-                    reviveAreaEnterObserver.onEnter(area, playerId);
+                GamePlayer gamePlayer = this.gamePlayerService.getById(playerId).orElse(null);
+                if (gamePlayer == null) {
+                    continue;
+                }
+                for (ReviveAreaObserver observer : this.observers) {
+                    observer.onEnter(area, gamePlayer);
                 }
             }
             return;
@@ -47,8 +54,12 @@ public class ReviveAreaScanService {
         // Detect players who have left the area
         for (UUID playerId : previousScanResult) {
             if (!newScanResult.contains(playerId)) {
-                for (ReviveAreaLeaveObserver reviveAreaLeaveObserver : this.leaveObservers) {
-                    reviveAreaLeaveObserver.onLeave(area, playerId);
+                GamePlayer gamePlayer = this.gamePlayerService.getById(playerId).orElse(null);
+                if (gamePlayer == null) {
+                    continue;
+                }
+                for (ReviveAreaObserver observer : this.observers) {
+                    observer.onLeave(area, gamePlayer);
                 }
             }
         }
@@ -56,8 +67,12 @@ public class ReviveAreaScanService {
         // Detect players who have entered the area
         for (UUID playerId : newScanResult) {
             if (!previousScanResult.contains(playerId)) {
-                for (ReviveAreaEnterObserver reviveAreaEnterObserver : this.enterObservers) {
-                    reviveAreaEnterObserver.onEnter(area, playerId);
+                GamePlayer gamePlayer = this.gamePlayerService.getById(playerId).orElse(null);
+                if (gamePlayer == null) {
+                    continue;
+                }
+                for (ReviveAreaObserver observer : this.observers) {
+                    observer.onEnter(area, gamePlayer);
                 }
             }
         }

@@ -2,9 +2,14 @@ package com.goneworlds.core.daemon.revive.display;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
+import com.goneworlds.core.daemon.elimination.EliminationObserver;
 import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
+import com.goneworlds.core.daemon.revive.ReviveObserver;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaObserver;
+import com.goneworlds.core.daemon.revive.menu.ReviveMenuEliminationObserver;
+import com.goneworlds.core.daemon.revive.progression.ReviveProgressionObserver;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -17,24 +22,29 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Created by Violetow9 on 2/20/25
- */
-
 public class ReviveDisplayModule extends AbstractModule {
 
     @Override
     protected void configure() {
         bind(ReviveDisplayRepository.class);
+        bind(ReviveDisplayService.class);
         bind(ReviveDisplaySender.class).to(BukkitReviveDisplaySender.class);
 
-        Multibinder.newSetBinder(binder(), ReviveAreaEnterObserver.class)
+        Multibinder.newSetBinder(binder(), ReviveAreaObserver.class)
                 .addBinding()
-                .to(ReviveDisplayAreaEnterObserver.class);
+                .to(ReviveDisplayAreaObserver.class);
 
-        Multibinder.newSetBinder(binder(), ReviveAreaLeaveObserver.class)
+        Multibinder.newSetBinder(binder(), EliminationObserver.class)
                 .addBinding()
-                .to(ReviveDisplayAreaLeaveObserver.class);
+                .to(ReviveMenuEliminationObserver.class);
+
+        Multibinder.newSetBinder(binder(), ReviveObserver.class)
+                .addBinding()
+                .to(ReviveDisplayReviveObserver.class);
+
+        Multibinder.newSetBinder(binder(), ReviveProgressionObserver.class)
+                .addBinding()
+                .to(ReviveDisplayProgressionObserver.class);
     }
 
     @Provides

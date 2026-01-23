@@ -28,7 +28,7 @@ import java.util.UUID;
  */
 
 public class FakeGameCreationTask implements PostLoadTask {
-    private static final int DELAY_SECONDS = 15;
+    private static final int DELAY_SECONDS = 5;
 
     private final TaskService taskService;
     private final PluginManager pluginManager;
@@ -66,6 +66,7 @@ public class FakeGameCreationTask implements PostLoadTask {
 
         this.taskService.newSyncDelayedTask(() -> {
             UUID wimongatoId = UUID.fromString("6f533c61-c021-4a0b-8a70-3b93697d17f3");
+            UUID wimagateeId = UUID.fromString("9787e53f-f95c-4ecd-93d4-fd1dfb3c3c23");
 
             this.teamRepository.saveAll(List.of(
                     new Team(
@@ -84,6 +85,15 @@ public class FakeGameCreationTask implements PostLoadTask {
                                                     Component.text("Wimongato", NamedTextColor.RED),
                                                     Component.text("Wimongato", NamedTextColor.RED),
                                                     new BukkitGamePlayerEntity(this.playerAdapter, wimongatoId),
+                                                    hero
+                                            ),
+                                            wimagateeId,
+                                            new GamePlayer(
+                                                    wimagateeId,
+                                                    "Wimagatee",
+                                                    Component.text("Wimagatee", NamedTextColor.RED),
+                                                    Component.text("Wimagatee", NamedTextColor.RED),
+                                                    new BukkitGamePlayerEntity(this.playerAdapter, wimagateeId),
                                                     hero
                                             )
                                     )

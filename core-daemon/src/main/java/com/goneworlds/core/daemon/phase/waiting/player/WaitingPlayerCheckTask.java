@@ -9,11 +9,12 @@ import com.goneworlds.core.daemon.phase.PhaseService;
 import com.goneworlds.core.daemon.team.TeamService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import static net.kyori.adventure.text.Component.text;
 
 /**
  * Created by Violetow9 on 1/20/25
@@ -63,12 +64,11 @@ public class WaitingPlayerCheckTask implements CountdownTask {
             return;
         }
 
-        this.plugin.getServer().sendActionBar(
-                Component.text("Waiting for", NamedTextColor.WHITE)
-                        .appendSpace()
-                        .append(Component.text(missingPlayers, NamedTextColor.GREEN))
-                        .appendSpace()
-                        .append(Component.text("more players to join", NamedTextColor.WHITE))
+        this.plugin.getServer().sendActionBar(text("Waiting for", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(text(missingPlayers, NamedTextColor.GREEN))
+                .appendSpace()
+                .append(text("more players to join", NamedTextColor.WHITE))
         );
     }
 
@@ -90,12 +90,11 @@ public class WaitingPlayerCheckTask implements CountdownTask {
             return;
         }
 
-        this.plugin.getServer().sendActionBar(
-                Component.text("Game starting with", NamedTextColor.WHITE)
-                        .appendSpace()
-                        .append(Component.text(onlinePercentage, NamedTextColor.GREEN))
-                        .appendSpace()
-                        .append(Component.text("players", NamedTextColor.WHITE))
+        this.plugin.getServer().sendActionBar(text("Game starting with", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(text(onlinePercentage, NamedTextColor.GREEN))
+                .appendSpace()
+                .append(text("players", NamedTextColor.WHITE))
         );
 
         this.phaseService.changePhase(Phase.STARTING);

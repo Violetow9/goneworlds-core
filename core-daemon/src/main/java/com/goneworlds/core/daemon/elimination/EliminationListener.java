@@ -80,6 +80,7 @@ public class EliminationListener implements Listener {
         if (!(causingEntity instanceof Player killer)) {
             this.eliminationService.eliminate(new Elimination(
                     victimGamePlayer,
+                    victimTeam,
                     EliminationReason.ENVIRONMENT,
                     new DropOut(
                             WorldPosition.fromLocation(victim.getLocation()),
@@ -109,6 +110,7 @@ public class EliminationListener implements Listener {
 
         this.eliminationService.eliminate(new Elimination(
                 victimGamePlayer,
+                victimTeam,
                 EliminationReason.PLAYER,
                 new DropOut(
                         WorldPosition.fromLocation(victim.getLocation()),

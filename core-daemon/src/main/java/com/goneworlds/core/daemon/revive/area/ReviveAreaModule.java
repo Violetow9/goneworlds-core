@@ -15,10 +15,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.stream.Collectors;
 
-/**
- * Created by Violetow9 on 2/18/25
- */
-
 public class ReviveAreaModule extends AbstractModule {
 
     @Override
@@ -26,9 +22,8 @@ public class ReviveAreaModule extends AbstractModule {
         install(new ReviveAreaScanModule());
 
         bind(ReviveAreaFactory.class);
-        
-        Multibinder.newSetBinder(binder(), ReviveAreaEnterObserver.class);
-        Multibinder.newSetBinder(binder(), ReviveAreaLeaveObserver.class);
+
+        Multibinder.newSetBinder(binder(), ReviveAreaObserver.class);
     }
 
     @Provides

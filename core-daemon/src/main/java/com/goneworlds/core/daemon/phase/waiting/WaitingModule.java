@@ -7,6 +7,7 @@ import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerCheckTask;
 import com.goneworlds.core.daemon.phase.waiting.player.WaitingPlayerModule;
 import com.goneworlds.core.daemon.phase.waiting.teleportation.WaitingTeleportationModule;
+import com.goneworlds.core.daemon.player.GamePlayerPrepareStrategy;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
@@ -34,6 +35,10 @@ public class WaitingModule extends AbstractModule {
         );
         phaseObserverMultibinder.addBinding().to(WaitingScoreboardObserver.class);
         phaseObserverMultibinder.addBinding().to(AstraeusWaitingPhaseObserver.class);
+
+        bind(GamePlayerPrepareStrategy.class)
+                .annotatedWith(WaitingBinding.class)
+                .to(WaitingPlayerPrepareStrategy.class);
     }
 
     @ProvidesIntoSet

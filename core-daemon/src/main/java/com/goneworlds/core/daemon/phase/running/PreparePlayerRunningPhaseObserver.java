@@ -11,6 +11,7 @@ import com.goneworlds.core.daemon.team.TeamSpawnRepository;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,15 +47,15 @@ public class PreparePlayerRunningPhaseObserver implements PhaseObserver {
     @Override
     public void onStart() {
         for (Team team : this.teamService.getTeams().alive()) {
-            Location spawnLocation = this.teamSpawnRepository
-                    .spawn(team.id())
-                    .orElse(null);
+            Location spawnLocation = this.teamSpawnRepository.spawn(team.id()).orElse(null);
             if (spawnLocation == null) {
                 LOGGER.warn("Spawn location not found for team {}", team);
                 continue;
             }
 
             for (GamePlayer gamePlayer : team.players().online()) {
+                Player player = this.playerAdapter.fromUuid(gamePlayer.id()).orElseThrow();
+                player.teleportAsync(spawnLocation);
                 this.gamePlayerPrepareService.preparePlayer(gamePlayer, this.gamePlayerPrepareStrategy);
             }
         }

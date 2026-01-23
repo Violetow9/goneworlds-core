@@ -10,17 +10,19 @@ import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaModule;
-import com.goneworlds.core.daemon.revive.display.ReviveDisplayModule;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaObserver;
 import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.CompositeReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.OnlineReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.execution.*;
+import com.goneworlds.core.daemon.revive.menu.ReviveMenuAreaObserver;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionModule;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionTask;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
+import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.plugin.Plugin;
 
@@ -38,11 +40,15 @@ public class ReviveModule extends AbstractModule {
     @Override
     protected void configure() {
         install(new ReviveAreaModule());
-        install(new ReviveDisplayModule());
+        //install(new ReviveDisplayModule());
         install(new ReviveProgressionModule());
 
         bind(ReviveProgressionTask.class);
         bind(RevivedPlayerRepository.class);
+
+        Multibinder.newSetBinder(binder(), ReviveAreaObserver.class)
+                .addBinding()
+                .to(ReviveMenuAreaObserver.class);
     }
 
     @Provides
@@ -76,8 +82,7 @@ public class ReviveModule extends AbstractModule {
             EliminatedService eliminatedService,
             KitDistributionService kitDistributionService,
             PassiveService passiveService,
-            RevivedPlayerRepository revivedPlayerRepository,
-            ReviveService reviveService
+            RevivedPlayerRepository revivedPlayerRepository
     ) {
         return new CompositeReviveExecution(List.of(
                 new PrepareTargetReviveExecution(playerAdapter, eliminatedService),
