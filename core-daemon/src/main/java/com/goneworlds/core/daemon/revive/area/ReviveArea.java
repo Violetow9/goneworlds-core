@@ -11,7 +11,8 @@ import org.jetbrains.annotations.NotNull;
 
 public record ReviveArea(
         @NotNull World world,
-        @NotNull BoundingBox boundingBox
+        @NotNull BoundingBox boundingBox,
+        @NotNull Location entitySpawnLocation
 ) {
 
     public @NotNull Location getCenter() {

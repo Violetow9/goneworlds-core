@@ -2,7 +2,7 @@ package com.goneworlds.core.daemon.graceperiod;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
-import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
+import com.goneworlds.core.daemon.map.game.GameWorldBinding;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;

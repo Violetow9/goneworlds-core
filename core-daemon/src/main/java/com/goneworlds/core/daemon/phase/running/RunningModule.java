@@ -27,12 +27,13 @@ public class RunningModule extends AbstractModule {
         bind(GamePlayerPrepareStrategy.class)
                 .annotatedWith(RunningBinding.class)
                 .to(RunningPlayerPrepareStrategy.class);
-        phaseObserverMultibinder
+        phaseObserverMultibinder.addBinding().to(BroadcastMessageRunningPhaseObserver.class);
+        phaseObserverMultibinder.addBinding().to(PreparePlayerRunningPhaseObserver.class);
+        phaseObserverMultibinder.addBinding().to(UnloadWorldStartingPhaseObserver.class);
+
+        Multibinder.newSetBinder(binder(), Listener.class, RunningBinding.class)
                 .addBinding()
-                .to(BroadcastMessageRunningPhaseObserver.class);
-        phaseObserverMultibinder
-                .addBinding()
-                .to(PreparePlayerRunningPhaseObserver.class);
+                .to(RunningPreventionListener.class);
     }
 
     @ProvidesIntoSet

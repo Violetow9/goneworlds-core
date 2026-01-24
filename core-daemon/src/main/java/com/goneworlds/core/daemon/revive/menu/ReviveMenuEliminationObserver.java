@@ -8,6 +8,7 @@ import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.team.Team;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,11 +40,17 @@ public class ReviveMenuEliminationObserver implements EliminationObserver {
         GamePlayer eliminated = elimination.player();
         Team team = elimination.team();
 
+        // Clear menu if eliminated player had one open
         ReviveMenuEntry menuEntry = this.reviveMenuEntryRepository.getEntry(eliminated.id()).orElse(null);
-        if (menuEntry == null) {
-            return;
+        if (menuEntry != null) {
+            this.reviveMenuEntryRepository.remove(eliminated.id());
+            Player player = this.playerAdapter.fromUuid(eliminated.id()).orElse(null);
+            if (player != null) {
+                this.menuService.closeMenu(player);
+            }
         }
 
-        this.reviveMenuEntryRepository.remove(eliminated.id());
+        // Add eliminated player to teammates' open menus
+        this.reviveMenuService.addTeammateToOpenMenus(eliminated, team);
     }
 }

@@ -9,8 +9,7 @@ import com.goneworlds.core.common.CoreEnvironment;
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.daemon.ability.AbilityModule;
 import com.goneworlds.core.daemon.border.BorderModule;
-import com.goneworlds.core.daemon.cancel.CancelCommonModule;
-import com.goneworlds.core.daemon.cancel.CancelProductionModule;
+import com.goneworlds.core.daemon.cancel.CancelModule;
 import com.goneworlds.core.daemon.combatlogger.CombatLoggerModule;
 import com.goneworlds.core.daemon.dropout.DropOutModule;
 import com.goneworlds.core.daemon.eliminated.EliminatedModule;
@@ -19,9 +18,9 @@ import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.hero.HeroModule;
 import com.goneworlds.core.daemon.heroes.HeroesModule;
 import com.goneworlds.core.daemon.kit.KitModule;
+import com.goneworlds.core.daemon.map.game.GameWorldModule;
 import com.goneworlds.core.daemon.mythicmobs.MythicMobsModule;
 import com.goneworlds.core.daemon.phase.PhaseModule;
-import com.goneworlds.core.daemon.phase.running.world.GameWorldModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
 import com.goneworlds.core.daemon.rabbit.DaemonRabbitModule;
 import com.goneworlds.core.daemon.resource.ResourceModule;
@@ -68,7 +67,7 @@ public class DaemonModule extends AbstractModule {
         install(new GracePeriodModule());
         install(new PhaseModule(this.environment));
         install(new DaemonScoreboardModule());
-        install(new CancelCommonModule());
+        install(new CancelModule(this.environment));
         install(new HeroModule());
         install(new KitModule());
         install(new AbilityModule());
@@ -88,11 +87,9 @@ public class DaemonModule extends AbstractModule {
         switch (this.environment) {
             case PROD -> {
                 install(new DaemonRabbitModule());
-
-                install(new CancelProductionModule());
             }
             case DEV -> {
-                install(new CancelProductionModule());
+
             }
         }
     }

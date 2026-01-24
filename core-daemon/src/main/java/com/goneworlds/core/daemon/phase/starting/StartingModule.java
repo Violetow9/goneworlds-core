@@ -3,13 +3,13 @@ package com.goneworlds.core.daemon.phase.starting;
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
 import com.goneworlds.core.bukkit.scheduler.Timer;
+import com.goneworlds.core.daemon.map.lobby.LobbyMapModule;
 import com.goneworlds.core.daemon.phase.*;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarCountdownHandler;
 import com.goneworlds.core.daemon.phase.starting.bossbar.StartingBossbarModule;
 import com.goneworlds.core.daemon.phase.starting.countdown.StartingCountdownHandler;
 import com.goneworlds.core.daemon.phase.starting.countdown.StartingCountdownTask;
 import com.goneworlds.core.daemon.phase.starting.countdown.TitleStartingCountdownHandler;
-import com.goneworlds.core.daemon.phase.starting.map.LobbyMapModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
@@ -39,9 +39,8 @@ public class StartingModule extends AbstractModule {
 
         bind(StartingCountdownTask.class);
 
-        Multibinder.newSetBinder(binder(), PhaseObserver.class, StartingBinding.class)
-                .addBinding()
-                .to(TeamSpawnStartingPhaseObserver.class);
+        Multibinder<PhaseObserver> phaseObserverMultibinder = Multibinder.newSetBinder(binder(), PhaseObserver.class, StartingBinding.class);
+        phaseObserverMultibinder.addBinding().to(TeamSpawnStartingPhaseObserver.class);
     }
 
     @ProvidesIntoSet

@@ -15,7 +15,9 @@ public record ReviveAreaConfig(
 ) {
     public record AreaConfig(
             @NotNull WorldPosition lowerBound,
-            @NotNull WorldPosition upperBound
+            @NotNull WorldPosition upperBound,
+            @NotNull WorldPosition entitySpawnPoint,
+            float entityYaw
     ) {
     }
 }

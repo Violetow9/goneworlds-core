@@ -2,10 +2,15 @@ package com.goneworlds.core.daemon.border;
 
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.map.game.GameMap;
+import com.goneworlds.core.daemon.map.game.GameMapCity;
 import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import org.bukkit.World;
 import org.bukkit.plugin.Plugin;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
@@ -15,22 +20,27 @@ import java.util.concurrent.TimeUnit;
 
 @Singleton
 public class BorderShrinkCountdownTask implements CountdownTask {
+    private static final Logger LOGGER = LoggerFactory.getLogger(BorderShrinkCountdownTask.class);
+
     private final Plugin plugin;
     private final TaskService taskService;
-    private final Border border;
     private final PhaseConfig phaseConfig;
+    private final GameMap gameMap;
+    private final GameMapCity borderCenterCity;
 
     @Inject
     public BorderShrinkCountdownTask(
             Plugin plugin,
             TaskService taskService,
-            Border border,
-            PhaseConfig phaseConfig
+            PhaseConfig phaseConfig,
+            GameMap gameMap,
+            @BorderBinding GameMapCity borderCenterCity
     ) {
         this.plugin = plugin;
         this.taskService = taskService;
-        this.border = border;
+        this.gameMap = gameMap;
         this.phaseConfig = phaseConfig;
+        this.borderCenterCity = borderCenterCity;
     }
 
     @Override
@@ -42,10 +52,16 @@ public class BorderShrinkCountdownTask implements CountdownTask {
     public void complete() {
         this.taskService.newSyncTask(() -> {
             this.plugin.getServer().getPluginManager().callEvent(new BorderShrinkStartEvent());
-            this.border.size(
-                    this.phaseConfig.running().border().endingSize(),
-                    this.phaseConfig.running().border().secondsToFullyShrink(),
-                    TimeUnit.SECONDS
+            World world = this.plugin.getServer().getWorld(this.gameMap.worldName());
+            if (world == null) {
+                LOGGER.error("Game world {} not found for border shrink", this.gameMap.worldName());
+                return;
+            }
+            double targetSize = this.borderCenterCity.radius() * 2;
+            world.getWorldBorder().setSize(
+                    targetSize,
+                    TimeUnit.SECONDS,
+                    this.phaseConfig.running().border().secondsToFullyShrink()
             );
         }).execute();
     }

@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.phase.waiting.player;
 
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
-import com.goneworlds.core.daemon.cancel.CancelReason;
+import com.goneworlds.core.daemon.cancel.CancelCause;
 import com.goneworlds.core.daemon.cancel.CancelService;
 import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseConfig;
@@ -86,7 +86,7 @@ public class WaitingPlayerCheckTask implements CountdownTask {
         LOGGER.info("Online players: {}/{}, {}% online", onlinePlayers, totalPlayers, onlinePercentage);
 
         if (onlinePercentage < this.phaseConfig.waiting().minPlayerPercentageToStart()) {
-            this.cancelService.cancelGame(CancelReason.NOT_ENOUGH_PLAYERS);
+            this.cancelService.cancelGame(CancelCause.NOT_ENOUGH_PLAYERS);
             return;
         }
 

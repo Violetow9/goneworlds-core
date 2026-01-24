@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.revive.area;
 
 import com.goneworlds.core.common.serialization.GsonSerializationService;
-import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
+import com.goneworlds.core.daemon.map.game.GameWorldBinding;
 import com.goneworlds.core.daemon.revive.area.scan.ReviveAreaScanModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;

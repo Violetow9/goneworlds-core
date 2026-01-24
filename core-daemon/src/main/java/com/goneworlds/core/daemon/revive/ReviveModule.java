@@ -15,8 +15,10 @@ import com.goneworlds.core.daemon.revive.eligibility.AliveReviveEligibilityCheck
 import com.goneworlds.core.daemon.revive.eligibility.CompositeReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.OnlineReviveEligibilityChecker;
 import com.goneworlds.core.daemon.revive.eligibility.ReviveEligibilityChecker;
+import com.goneworlds.core.daemon.revive.entity.ReviveEntityModule;
 import com.goneworlds.core.daemon.revive.execution.*;
 import com.goneworlds.core.daemon.revive.menu.ReviveMenuAreaObserver;
+import com.goneworlds.core.daemon.revive.menu.ReviveMenuReviveObserver;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionModule;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionTask;
 import com.google.inject.AbstractModule;
@@ -40,6 +42,7 @@ public class ReviveModule extends AbstractModule {
     @Override
     protected void configure() {
         install(new ReviveAreaModule());
+        install(new ReviveEntityModule());
         //install(new ReviveDisplayModule());
         install(new ReviveProgressionModule());
 
@@ -49,6 +52,10 @@ public class ReviveModule extends AbstractModule {
         Multibinder.newSetBinder(binder(), ReviveAreaObserver.class)
                 .addBinding()
                 .to(ReviveMenuAreaObserver.class);
+
+        Multibinder.newSetBinder(binder(), ReviveObserver.class)
+                .addBinding()
+                .to(ReviveMenuReviveObserver.class);
     }
 
     @Provides

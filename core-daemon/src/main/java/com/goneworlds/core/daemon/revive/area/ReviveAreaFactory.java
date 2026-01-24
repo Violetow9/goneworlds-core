@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.revive.area;
 
 import com.google.inject.Singleton;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,8 @@ public class ReviveAreaFactory {
                 config.lowerBound().toLocation(world),
                 config.upperBound().toLocation(world)
         );
-        return new ReviveArea(world, boundingBox);
+        Location entitySpawnLocation = config.entitySpawnPoint().toLocation(world);
+        entitySpawnLocation.setYaw(config.entityYaw());
+        return new ReviveArea(world, boundingBox, entitySpawnLocation);
     }
 }

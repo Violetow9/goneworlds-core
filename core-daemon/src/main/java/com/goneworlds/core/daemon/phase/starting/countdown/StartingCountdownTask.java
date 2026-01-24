@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.phase.starting.countdown;
 
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
-import com.goneworlds.core.daemon.cancel.CancelReason;
+import com.goneworlds.core.daemon.cancel.CancelCause;
 import com.goneworlds.core.daemon.cancel.CancelService;
 import com.goneworlds.core.daemon.phase.Phase;
 import com.goneworlds.core.daemon.phase.PhaseConfig;
@@ -48,7 +48,7 @@ public class StartingCountdownTask implements CountdownTask {
         }
 
         if (onlinePlayers < this.phaseConfig.starting().requiredPlayersToStart()) {
-            this.cancelService.cancelGame(CancelReason.NOT_ENOUGH_PLAYERS);
+            this.cancelService.cancelGame(CancelCause.NOT_ENOUGH_PLAYERS);
             return;
         }
 

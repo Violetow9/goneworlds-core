@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.dropout;
 
-import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
+import com.goneworlds.core.daemon.map.game.GameWorldBinding;
 import com.goneworlds.core.daemon.world.WorldPosition;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;

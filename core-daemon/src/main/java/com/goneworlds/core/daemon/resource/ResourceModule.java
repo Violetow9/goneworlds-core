@@ -2,8 +2,8 @@ package com.goneworlds.core.daemon.resource;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
+import com.goneworlds.core.daemon.map.game.GameWorldBinding;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.phase.running.world.GameWorldBinding;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
