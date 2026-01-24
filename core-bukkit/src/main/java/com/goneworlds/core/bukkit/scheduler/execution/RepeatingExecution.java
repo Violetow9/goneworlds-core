@@ -12,10 +12,10 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public class RepeatingExecution implements ExecutionStrategy {
     private final Plugin plugin;
-    private final int delay;
+    private final int delayInMillis;
 
     @Override
     public int execute(@NotNull Runnable runnable) {
-        return this.plugin.getServer().getScheduler().runTaskTimer(this.plugin, runnable, 0L, this.delay).getTaskId();
+        return this.plugin.getServer().getScheduler().runTaskTimer(this.plugin, runnable, 0L, this.delayInMillis).getTaskId();
     }
 }

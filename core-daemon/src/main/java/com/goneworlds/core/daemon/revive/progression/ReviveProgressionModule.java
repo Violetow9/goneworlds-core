@@ -2,10 +2,10 @@ package com.goneworlds.core.daemon.revive.progression;
 
 import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.revive.ReviveConfig;
 import com.goneworlds.core.daemon.revive.area.ReviveAreaObserver;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
@@ -33,12 +33,12 @@ public class ReviveProgressionModule extends AbstractModule {
     @RunningBinding
     public PhaseObserver provideReviveProgressionTask(
             TaskService taskService,
-            ReviveConfig reviveConfig,
+            PhaseConfig phaseConfig,
             ReviveProgressionTask reviveProgressionTask
     ) {
         RepeatingTask task = taskService.newRepeatingTask(
                 reviveProgressionTask,
-                reviveConfig.tickInterval()
+                phaseConfig.running().revive().tickInterval()
         );
         return new RepeatingTaskPhaseObserver(task);
     }

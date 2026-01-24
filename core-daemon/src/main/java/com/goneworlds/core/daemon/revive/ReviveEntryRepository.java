@@ -9,10 +9,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Created by Violetow9 on 2/5/25
- */
-
 @Singleton
 public class ReviveEntryRepository {
     private final Map<UUID, ReviveEntry> entryMap = new ConcurrentHashMap<>();

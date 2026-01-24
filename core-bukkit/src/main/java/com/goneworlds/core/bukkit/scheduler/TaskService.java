@@ -15,9 +15,9 @@ public interface TaskService {
 
     @NotNull Task newAsyncDelayedTask(@NotNull Runnable runnable, int delay);
 
-    @NotNull RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int period);
+    @NotNull RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int periodInMillis);
 
-    @NotNull RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int period);
+    @NotNull RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int periodInMillis);
 
     @NotNull Timer newTimer(@NotNull CountdownTask countdownTask, int interval, int timesToRun);
 

@@ -1,21 +1,16 @@
 package com.goneworlds.core.daemon.revive.area;
 
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.util.BoundingBox;
+import com.goneworlds.core.daemon.world.WorldBounds;
+import com.goneworlds.core.daemon.world.WorldPosition;
+import com.goneworlds.core.daemon.world.WorldSpawnPoint;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Created by Violetow9 on 2/5/25
- */
-
 public record ReviveArea(
-        @NotNull World world,
-        @NotNull BoundingBox boundingBox,
-        @NotNull Location entitySpawnLocation
+        @NotNull WorldBounds bounds,
+        @NotNull WorldSpawnPoint entitySpawnPoint
 ) {
 
-    public @NotNull Location getCenter() {
-        return this.boundingBox.getCenter().toLocation(this.world);
+    public @NotNull WorldPosition getCenter() {
+        return this.bounds.getCenter();
     }
 }

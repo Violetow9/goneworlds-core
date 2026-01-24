@@ -1,7 +1,7 @@
 package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
-import com.goneworlds.core.daemon.revive.area.ReviveAreas;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaRepository;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
@@ -11,19 +11,19 @@ import com.google.inject.Singleton;
 
 @Singleton
 public class ReviveAreaScanTask implements Runnable {
-    private final ReviveAreaScanService scanService;
-    private final ReviveAreas areas;
+    private final ReviveAreaScanService reviveAreaScanService;
+    private final ReviveAreaRepository reviveAreaRepository;
 
     @Inject
-    public ReviveAreaScanTask(ReviveAreaScanService scanService, ReviveAreas areas) {
-        this.scanService = scanService;
-        this.areas = areas;
+    public ReviveAreaScanTask(ReviveAreaScanService reviveAreaScanService, ReviveAreaRepository reviveAreaRepository) {
+        this.reviveAreaScanService = reviveAreaScanService;
+        this.reviveAreaRepository = reviveAreaRepository;
     }
 
     @Override
     public void run() {
-        for (ReviveArea area : this.areas) {
-            this.scanService.scanArea(area);
+        for (ReviveArea area : this.reviveAreaRepository.getAll()) {
+            this.reviveAreaScanService.scanArea(area);
         }
     }
 }

@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.revive.progression;
 
-import com.goneworlds.core.daemon.revive.ReviveConfig;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.goneworlds.core.daemon.revive.ReviveEntryRepository;
 import com.goneworlds.core.daemon.revive.ReviveService;
@@ -12,19 +12,19 @@ import java.util.Set;
 
 @Singleton
 public class ReviveProgressionService {
-    private final ReviveConfig reviveConfig;
+    private final PhaseConfig phaseConfig;
     private final ReviveEntryRepository reviveEntryRepository;
     private final ReviveService reviveService;
     private final Set<ReviveProgressionObserver> progressionObservers;
 
     @Inject
     public ReviveProgressionService(
-            ReviveConfig reviveConfig,
+            PhaseConfig phaseConfig,
             ReviveEntryRepository reviveEntryRepository,
             ReviveService reviveService,
             Set<ReviveProgressionObserver> progressionObservers
     ) {
-        this.reviveConfig = reviveConfig;
+        this.phaseConfig = phaseConfig;
         this.reviveEntryRepository = reviveEntryRepository;
         this.reviveService = reviveService;
         this.progressionObservers = progressionObservers;
@@ -41,7 +41,7 @@ public class ReviveProgressionService {
             observer.onProgressionUpdated(reviveEntry);
         }
 
-        boolean shouldRevive = newProgressionValue == this.reviveConfig.requiredTicksToRevive();
+        boolean shouldRevive = newProgressionValue == this.phaseConfig.running().revive().requiredTicksToRevive();
         if (!shouldRevive) {
             return;
         }

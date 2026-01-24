@@ -1,27 +1,27 @@
 package com.goneworlds.core.daemon.revive.entity;
 
 import com.goneworlds.core.daemon.phase.PhaseObserver;
-import com.goneworlds.core.daemon.revive.area.ReviveAreas;
+import com.goneworlds.core.daemon.revive.area.ReviveAreaRepository;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 @Singleton
 public class ReviveEntityPhaseObserver implements PhaseObserver {
     private final ReviveEntityService reviveEntityService;
-    private final ReviveAreas reviveAreas;
+    private final ReviveAreaRepository reviveAreaRepository;
 
     @Inject
     public ReviveEntityPhaseObserver(
             ReviveEntityService reviveEntityService,
-            ReviveAreas reviveAreas
+            ReviveAreaRepository reviveAreaRepository
     ) {
         this.reviveEntityService = reviveEntityService;
-        this.reviveAreas = reviveAreas;
+        this.reviveAreaRepository = reviveAreaRepository;
     }
 
     @Override
     public void onStart() {
-        this.reviveEntityService.spawnAll(this.reviveAreas);
+        this.reviveEntityService.spawnAll(this.reviveAreaRepository);
     }
 
     @Override

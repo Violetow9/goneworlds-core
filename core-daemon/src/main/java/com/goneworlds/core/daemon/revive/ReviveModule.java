@@ -2,9 +2,9 @@ package com.goneworlds.core.daemon.revive;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
-import com.goneworlds.core.common.serialization.GsonSerializationService;
 import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.goneworlds.core.daemon.kit.KitDistributionService;
+import com.goneworlds.core.daemon.map.game.GameMap;
 import com.goneworlds.core.daemon.passive.PassiveService;
 import com.goneworlds.core.daemon.phase.PhaseListenerObserver;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
@@ -28,9 +28,6 @@ import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.plugin.Plugin;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.List;
 
 /**
@@ -60,18 +57,6 @@ public class ReviveModule extends AbstractModule {
 
     @Provides
     @Singleton
-    public ReviveConfig provideReviveConfig(
-            Plugin plugin,
-            GsonSerializationService gsonSerializationService
-    ) throws IOException {
-        File file = new File(plugin.getDataFolder(), "revive.json");
-        try (FileReader fileReader = new FileReader(file)) {
-            return gsonSerializationService.fromReader(fileReader, ReviveConfig.class);
-        }
-    }
-
-    @Provides
-    @Singleton
     public ReviveEligibilityChecker provideReviveEligibilityChecker(
             PlayerAdapter playerAdapter,
             EliminatedService eliminatedService
@@ -85,7 +70,9 @@ public class ReviveModule extends AbstractModule {
     @Provides
     @Singleton
     public ReviveExecution provideReviveExecution(
+            Plugin plugin,
             PlayerAdapter playerAdapter,
+            GameMap gameMap,
             EliminatedService eliminatedService,
             KitDistributionService kitDistributionService,
             PassiveService passiveService,
@@ -95,7 +82,7 @@ public class ReviveModule extends AbstractModule {
                 new PrepareTargetReviveExecution(playerAdapter, eliminatedService),
                 new HealTargetReviveExecution(playerAdapter),
                 new EquipTargetReviveExecution(playerAdapter, kitDistributionService, passiveService),
-                new TeleportTargetReviveExecution(playerAdapter, revivedPlayerRepository),
+                new TeleportTargetReviveExecution(plugin, playerAdapter, gameMap, revivedPlayerRepository),
                 new EffectTargetReviveExecution(playerAdapter)
         ));
     }

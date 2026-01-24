@@ -1,13 +1,16 @@
 package com.goneworlds.core.daemon.revive.execution;
 
 import com.goneworlds.core.bukkit.player.PlayerAdapter;
+import com.goneworlds.core.daemon.map.game.GameMap;
 import com.goneworlds.core.daemon.player.GamePlayer;
 import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.goneworlds.core.daemon.revive.RevivedPlayerRepository;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,7 +24,9 @@ public class TeleportTargetReviveExecution implements ReviveExecution {
     private static final Logger LOGGER = LoggerFactory.getLogger(TeleportTargetReviveExecution.class);
     private static final int DROP_HEIGHT = 30;
 
+    private final Plugin plugin;
     private final PlayerAdapter playerAdapter;
+    private final GameMap gameMap;
     private final RevivedPlayerRepository revivedPlayerRepository;
 
     @Override
@@ -36,7 +41,12 @@ public class TeleportTargetReviveExecution implements ReviveExecution {
         }
 
         // Get the center of the revive area and add height for drop
-        Location dropLocation = area.getCenter().clone();
+        World world = this.plugin.getServer().getWorld(this.gameMap.worldName());
+        if (world == null) {
+            LOGGER.error("World {} not found, cannot teleport player {}", this.gameMap.worldName(), target.name());
+            return;
+        }
+        Location dropLocation = area.getCenter().toLocation(world);
         dropLocation.setY(dropLocation.getY() + DROP_HEIGHT);
 
         // Track player for fall damage protection

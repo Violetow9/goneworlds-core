@@ -12,6 +12,20 @@ public record WorldBounds(double minX, double minZ, double maxX, double maxZ) {
         return new WorldBounds(minX, minZ, maxX, maxZ);
     }
 
+    public @NotNull WorldPosition getCenter() {
+        double centerX = (minX + maxX) / 2.0;
+        double centerZ = (minZ + maxZ) / 2.0;
+        return new WorldPosition((int) centerX, 0, (int) centerZ);
+    }
+
+    public @NotNull WorldPosition getTopCorner() {
+        return new WorldPosition((int) minX, 0, (int) minZ);
+    }
+
+    public @NotNull WorldPosition getBottomCorner() {
+        return new WorldPosition((int) maxX, 0, (int) maxZ);
+    }
+
     public double maxDistanceFrom(double x, double z) {
         double toWest = x - minX;
         double toEast = maxX - x;

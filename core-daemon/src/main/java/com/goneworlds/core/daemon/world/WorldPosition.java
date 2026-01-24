@@ -2,6 +2,7 @@ package com.goneworlds.core.daemon.world;
 
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -20,5 +21,9 @@ public record WorldPosition(
 
     public @NotNull Location toLocation(@NotNull World world) {
         return new Location(world, this.x, this.y, this.z);
+    }
+
+    public @NotNull Vector toVector() {
+        return new Vector(this.x, this.y, this.z);
     }
 }

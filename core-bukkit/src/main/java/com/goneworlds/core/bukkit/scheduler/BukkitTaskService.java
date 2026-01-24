@@ -46,19 +46,19 @@ public class BukkitTaskService implements TaskService {
     }
 
     @Override
-    public @NotNull RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int period) {
+    public @NotNull RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int periodInMillis) {
         return new AbstractRepeatingTask(new BukkitSchedulerTask(
                 this.plugin,
-                new RepeatingExecution(this.plugin, period),
+                new RepeatingExecution(this.plugin, periodInMillis),
                 new RepeatingRunnable(runnable)
         ));
     }
 
     @Override
-    public @NotNull RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int period) {
+    public @NotNull RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int periodInMillis) {
         return new AbstractRepeatingTask(new BukkitSchedulerTask(
                 this.plugin,
-                new AsyncRepeatingExecution(this.plugin, period),
+                new AsyncRepeatingExecution(this.plugin, periodInMillis),
                 new RepeatingRunnable(runnable)
         ));
     }

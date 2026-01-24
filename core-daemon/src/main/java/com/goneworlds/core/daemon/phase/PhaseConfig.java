@@ -30,7 +30,8 @@ public record PhaseConfig(
             int secondsBeforePvP,
             @NotNull Border border,
             @NotNull CombatLogger combatLogger,
-            @NotNull Spectator spectator
+            @NotNull Spectator spectator,
+            @NotNull Revive revive
     ) {
 
         public record Border(
@@ -52,6 +53,25 @@ public record PhaseConfig(
                 int targetDistanceCheckerTickInterval,
                 int maxTargetDistance
         ) {
+        }
+
+        public record Revive(
+                int tickInterval,
+                int requiredTicksToRevive,
+                @NotNull Entity entity,
+                @NotNull Area area
+        ) {
+            public record Entity(
+                    int customModelData,
+                    @NotNull String itemMaterial
+            ) {
+            }
+
+            public record Area(
+                    int checkIntervalInMillis,
+                    double radius
+            ) {
+            }
         }
     }
 

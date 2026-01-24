@@ -2,10 +2,10 @@ package com.goneworlds.core.daemon.revive.area.scan;
 
 import com.goneworlds.core.bukkit.scheduler.RepeatingTask;
 import com.goneworlds.core.bukkit.scheduler.TaskService;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.RepeatingTaskPhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
-import com.goneworlds.core.daemon.revive.area.ReviveAreaConfig;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -46,12 +46,12 @@ public class ReviveAreaScanModule extends AbstractModule {
     @RunningBinding
     public PhaseObserver provideReviveAreaScanTaskGamePhaseHandler(
             TaskService taskService,
-            ReviveAreaConfig reviveAreaConfig,
+            PhaseConfig phaseConfig,
             ReviveAreaScanTask reviveAreaCheckTask
     ) {
         RepeatingTask task = taskService.newRepeatingTask(
                 reviveAreaCheckTask,
-                reviveAreaConfig.checkIntervalInMillis()
+                phaseConfig.running().revive().area().checkIntervalInMillis()
         );
         return new RepeatingTaskPhaseObserver(task);
     }

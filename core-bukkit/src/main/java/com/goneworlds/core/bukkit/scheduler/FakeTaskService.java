@@ -37,7 +37,7 @@ public class FakeTaskService implements TaskService {
 
     @NotNull
     @Override
-    public RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int period) {
+    public RepeatingTask newRepeatingTask(@NotNull Runnable runnable, int periodInMillis) {
         return new AbstractRepeatingTask(new SchedulerTask() {
             @Override
             public int getTaskId() {
@@ -58,8 +58,8 @@ public class FakeTaskService implements TaskService {
 
     @NotNull
     @Override
-    public RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int period) {
-        return newRepeatingTask(runnable, period);
+    public RepeatingTask newAsyncRepeatingTask(@NotNull Runnable runnable, int periodInMillis) {
+        return newRepeatingTask(runnable, periodInMillis);
     }
 
     @NotNull
