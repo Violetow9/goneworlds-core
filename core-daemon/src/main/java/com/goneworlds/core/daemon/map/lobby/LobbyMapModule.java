@@ -50,8 +50,8 @@ public class LobbyMapModule extends AbstractModule {
     @Singleton
     @LobbyMapBinding
     public World lobbyWorld(Plugin plugin, LobbyMap lobbyMap) {
-        WorldCreator startingWorldCreator = new WorldCreator(lobbyMap.worldName());
-        World world = plugin.getServer().createWorld(startingWorldCreator);
+        WorldCreator worldCreator = new WorldCreator(lobbyMap.worldName());
+        World world = plugin.getServer().createWorld(worldCreator);
         if (world == null) {
             throw new IllegalStateException("Could not create world " + lobbyMap.worldName());
         }

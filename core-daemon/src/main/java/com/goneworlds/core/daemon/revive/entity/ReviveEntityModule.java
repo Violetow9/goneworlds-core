@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
 import com.google.inject.AbstractModule;
 import com.google.inject.Singleton;
+import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
 import java.util.List;
@@ -17,13 +18,10 @@ public class ReviveEntityModule extends AbstractModule {
         bind(ReviveEntitySpawner.class).to(ArmorStandReviveEntitySpawner.class);
         bind(ReviveEntityRepository.class);
         bind(ReviveEntityService.class);
-    }
 
-    @ProvidesIntoSet
-    @Singleton
-    @RunningBinding
-    public PhaseObserver provideReviveEntityPhaseObserver(ReviveEntityPhaseObserver reviveEntityPhaseObserver) {
-        return reviveEntityPhaseObserver;
+        Multibinder.newSetBinder(binder(), PhaseObserver.class, RunningBinding.class)
+                .addBinding()
+                .to(ReviveEntityPhaseObserver.class);
     }
 
     @ProvidesIntoSet

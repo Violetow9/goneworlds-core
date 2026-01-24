@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.phase.running;
 
-import com.goneworlds.core.daemon.map.lobby.LobbyMapBinding;
+import com.goneworlds.core.daemon.map.game.GameMap;
 import com.goneworlds.core.daemon.phase.PhaseObserver;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -14,12 +14,12 @@ public class UnloadWorldStartingPhaseObserver implements PhaseObserver {
     private static final Logger LOGGER = LoggerFactory.getLogger(UnloadWorldStartingPhaseObserver.class);
 
     private final Plugin plugin;
-    private final World world;
+    private final GameMap gameMap;
 
     @Inject
-    public UnloadWorldStartingPhaseObserver(Plugin plugin, @LobbyMapBinding World world) {
+    public UnloadWorldStartingPhaseObserver(Plugin plugin, GameMap gameMap) {
         this.plugin = plugin;
-        this.world = world;
+        this.gameMap = gameMap;
     }
 
     @Override
@@ -37,8 +37,13 @@ public class UnloadWorldStartingPhaseObserver implements PhaseObserver {
                 Thread.currentThread().interrupt();
             }
         }
-        LOGGER.info("Unloading world {}", this.world.getName());
-        this.plugin.getServer().unloadWorld(this.world, false);
-        LOGGER.info("Unloaded World {}", this.world.getName());
+        LOGGER.info("Unloading world {}", this.gameMap.worldName());
+        World world = this.plugin.getServer().getWorld(this.gameMap.worldName());
+        if (world == null) {
+            LOGGER.warn("World {} not found, cannot unload", this.gameMap.worldName());
+            return;
+        }
+        this.plugin.getServer().unloadWorld(world, false);
+        LOGGER.info("Unloaded World {}", this.gameMap.worldName());
     }
 }
