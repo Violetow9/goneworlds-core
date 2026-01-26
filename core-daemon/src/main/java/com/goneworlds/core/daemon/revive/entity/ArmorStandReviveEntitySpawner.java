@@ -51,16 +51,16 @@ public class ArmorStandReviveEntitySpawner implements ReviveEntitySpawner {
 
     private void configureArmorStand(@NotNull ArmorStand armorStand) {
         armorStand.setInvisible(false);
-        armorStand.setMarker(true);
+        armorStand.setMarker(false);
+        armorStand.setSmall(true);
         armorStand.setInvulnerable(true);
         armorStand.setGravity(false);
+        armorStand.setInvisible(true);
         armorStand.setBasePlate(false);
         armorStand.setPersistent(true);
         armorStand.setCanTick(false);
         armorStand.setCanMove(false);
         armorStand.setCustomNameVisible(true);
-        armorStand.setVisible(true);
-        armorStand.setVisibleByDefault(true);
         armorStand.customName(Component.text("L'ange de la ressurection", NamedTextColor.LIGHT_PURPLE));
     }
 

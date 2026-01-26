@@ -29,11 +29,12 @@ public class ReviveEntityModule extends AbstractModule {
     @RunningBinding
     public PhaseObserver provideReviveEntityInteractListenerObserver(
             ListenerRegistrationService listenerRegistrationService,
-            ReviveEntityInteractListener reviveEntityInteractListener
+            ReviveEntityInteractListener reviveEntityInteractListener,
+            ReviveEntityPreventionListener reviveEntityPreventionListener
     ) {
         return new PhaseListenerObserver(
                 listenerRegistrationService,
-                List.of(reviveEntityInteractListener)
+                List.of(reviveEntityInteractListener, reviveEntityPreventionListener)
         );
     }
 }

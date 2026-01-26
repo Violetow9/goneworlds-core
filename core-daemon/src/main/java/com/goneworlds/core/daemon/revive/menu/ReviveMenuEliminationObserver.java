@@ -43,9 +43,11 @@ public class ReviveMenuEliminationObserver implements EliminationObserver {
         // Clear menu if eliminated player had one open
         ReviveMenuEntry menuEntry = this.reviveMenuEntryRepository.getEntry(eliminated.id()).orElse(null);
         if (menuEntry != null) {
+            LOGGER.info("Closing revive menu for eliminated player {}", eliminated.id());
             this.reviveMenuEntryRepository.remove(eliminated.id());
             Player player = this.playerAdapter.fromUuid(eliminated.id()).orElse(null);
             if (player != null) {
+                LOGGER.info("Closing revive menu for eliminated player {} (Bukkit Player found)", eliminated.id());
                 this.menuService.closeMenu(player);
             }
         }

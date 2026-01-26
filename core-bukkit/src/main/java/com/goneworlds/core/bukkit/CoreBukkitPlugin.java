@@ -8,6 +8,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.logging.Level;
+
 /**
  * Created by Violetow9 on 21/05/2025
  */
@@ -20,6 +22,8 @@ public abstract class CoreBukkitPlugin extends JavaPlugin {
         this.bootstrapper = new LoggingCoreBootstrapper(
                 new GuiceCoreBootstrapper(this.getPluginModule())
         );
+
+        getLogger().setLevel(Level.ALL);
 
         try {
             this.bootstrapper.start();

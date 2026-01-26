@@ -6,6 +6,8 @@ import com.goneworlds.core.daemon.eliminated.EliminatedService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Set;
 
@@ -15,6 +17,8 @@ import java.util.Set;
 
 @Singleton
 public class EliminationService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(EliminationService.class);
+
     private final DropOutService dropOutService;
     private final EliminatedService eliminatedService;
     private final Set<EliminationObserver> eliminationObservers;
@@ -31,6 +35,7 @@ public class EliminationService {
     }
 
     public void eliminate(@NotNull Elimination elimination) {
+        LOGGER.info("Eliminating player {} for reason {}", elimination.player().id(), elimination.reason());
         this.dropOutService.dropOut(elimination.dropOut());
 
         Eliminated eliminated = new Eliminated(
@@ -43,6 +48,7 @@ public class EliminationService {
         elimination.eliminationExecutor().execute();
 
         for (EliminationObserver eliminationObserver : this.eliminationObservers) {
+            LOGGER.info("Notifying elimination observer {} for player {}", eliminationObserver.getClass().getSimpleName(), elimination.player().id());
             eliminationObserver.onElimination(elimination);
         }
     }
