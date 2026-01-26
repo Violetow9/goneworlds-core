@@ -32,6 +32,10 @@ public class ReviveProgressionService {
 
     public void stopProgression(@NotNull ReviveEntry entry) {
         this.reviveEntryRepository.remove(entry.initiator().id());
+
+        for (ReviveProgressionObserver observer : this.progressionObservers) {
+            observer.onProgressionStopped(entry);
+        }
     }
 
     public void handleProgression(@NotNull ReviveEntry reviveEntry) {

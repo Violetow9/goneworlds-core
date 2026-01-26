@@ -19,7 +19,8 @@ public class ReviveAreaModule extends AbstractModule {
     protected void configure() {
         install(new ReviveAreaScanModule());
 
-        Multibinder.newSetBinder(binder(), ReviveAreaObserver.class);
+        Multibinder<ReviveAreaObserver> reviveAreaObserverMultibinder = Multibinder.newSetBinder(binder(), ReviveAreaObserver.class);
+        reviveAreaObserverMultibinder.addBinding().to(SendMessageReviveAreaObserver.class);
     }
 
     @Provides

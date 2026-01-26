@@ -36,8 +36,8 @@ public class ReviveAreaScanner {
         }
 
         BoundingBox boundingBox = BoundingBox.of(
-                area.bounds().getBottomCorner().toVector(),
-                area.bounds().getTopCorner().toVector()
+                area.bounds().min().toVector(),
+                area.bounds().max().toVector()
         );
 
         return new ReviveAreaScanResult(world.getNearbyEntities(

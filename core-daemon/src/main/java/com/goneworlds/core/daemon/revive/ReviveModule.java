@@ -19,6 +19,7 @@ import com.goneworlds.core.daemon.revive.execution.*;
 import com.goneworlds.core.daemon.revive.menu.ReviveMenuModule;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionModule;
 import com.goneworlds.core.daemon.revive.progression.ReviveProgressionTask;
+import com.goneworlds.core.daemon.revive.visual.ReviveVisualModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -38,6 +39,7 @@ public class ReviveModule extends AbstractModule {
         install(new ReviveAreaModule());
         install(new ReviveEntityModule());
         install(new ReviveMenuModule());
+        install(new ReviveVisualModule());
         //install(new ReviveDisplayModule());
         install(new ReviveProgressionModule());
 

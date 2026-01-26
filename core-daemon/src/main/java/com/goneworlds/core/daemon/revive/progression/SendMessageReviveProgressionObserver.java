@@ -6,6 +6,7 @@ import com.goneworlds.core.daemon.revive.ReviveEntry;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
 import org.bukkit.entity.Player;
@@ -35,7 +36,9 @@ public class SendMessageReviveProgressionObserver implements ReviveProgressionOb
                 .appendSpace()
                 .append(text(reviveEntry.target().name(), NamedTextColor.GREEN))
                 .appendSpace()
-                .append(text("(" + ticksLeft + "s)", NamedTextColor.YELLOW)));
+                .append(text("(" + ticksLeft + "s)", NamedTextColor.YELLOW))
+                .appendNewline()
+                .append(text("DO NOT LEAVE THE REVIVE AREA", NamedTextColor.RED, TextDecoration.BOLD)));
 
         Player targetPlayer = this.playerAdapter.fromUuid(reviveEntry.target().id()).orElseThrow();
 
@@ -48,5 +51,15 @@ public class SendMessageReviveProgressionObserver implements ReviveProgressionOb
                 Duration.ofSeconds(1),
                 Duration.ofMillis(100)
         ));
+    }
+
+    @Override
+    public void onProgressionStopped(@NotNull ReviveEntry entry) {
+        Player player = this.playerAdapter.fromUuid(entry.initiator().id()).orElseThrow();
+        player.sendActionBar(text("Revive cancelled.", NamedTextColor.RED));
+
+        Player targetPlayer = this.playerAdapter.fromUuid(entry.target().id()).orElseThrow();
+        targetPlayer.sendTitlePart(TitlePart.TITLE, text("Revive cancelled.", NamedTextColor.RED));
+        targetPlayer.sendTitlePart(TitlePart.SUBTITLE, text("", NamedTextColor.YELLOW));
     }
 }

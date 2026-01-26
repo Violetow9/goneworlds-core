@@ -26,15 +26,15 @@ public class ShiftSpawnRandomizer implements SpawnRandomizer {
         int rawX = position.x() + shiftX;
         int rawZ = position.z() + shiftZ;
 
-        int x = (int) Math.clamp(
+        int x = Math.clamp(
                 rawX,
-                this.world.bounds().minX() + this.edgeFactor,
-                this.world.bounds().maxX() - this.edgeFactor
+                this.world.bounds().min().x() + this.edgeFactor,
+                this.world.bounds().max().x() - this.edgeFactor
         );
-        int z = (int) Math.clamp(
+        int z = Math.clamp(
                 rawZ,
-                this.world.bounds().minZ() + this.edgeFactor,
-                this.world.bounds().maxZ() - this.edgeFactor
+                this.world.bounds().min().z() + this.edgeFactor,
+                this.world.bounds().max().z() - this.edgeFactor
         );
 
         return new WorldPosition(x, position.y(), z);
