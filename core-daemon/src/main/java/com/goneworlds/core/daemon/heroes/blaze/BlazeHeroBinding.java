@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir;
+package com.goneworlds.core.daemon.heroes.blaze;
 
 import com.google.inject.BindingAnnotation;
 
@@ -8,5 +8,5 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 @BindingAnnotation
 @Retention(RUNTIME)
-public @interface AmirHeroBinding {
+public @interface BlazeHeroBinding {
 }

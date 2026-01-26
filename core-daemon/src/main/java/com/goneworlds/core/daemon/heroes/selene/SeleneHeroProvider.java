@@ -11,14 +11,17 @@ import com.google.inject.Provider;
 public class SeleneHeroProvider implements Provider<Hero> {
     private final Kit kit;
     private final Abilities abilities;
+    private final Passives passives;
 
     @Inject
     public SeleneHeroProvider(
             @SeleneHeroBinding Kit kit,
-            @SeleneHeroBinding Abilities abilities
+            @SeleneHeroBinding Abilities abilities,
+            @SeleneHeroBinding Passives passives
     ) {
         this.kit = kit;
         this.abilities = abilities;
+        this.passives = passives;
     }
 
     @Override
@@ -32,7 +35,7 @@ public class SeleneHeroProvider implements Provider<Hero> {
                 HeroType.TANK,
                 this.kit,
                 this.abilities,
-                Passives.empty()
+                this.passives
         );
     }
 }

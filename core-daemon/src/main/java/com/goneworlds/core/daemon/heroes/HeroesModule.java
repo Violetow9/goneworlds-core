@@ -1,6 +1,6 @@
 package com.goneworlds.core.daemon.heroes;
 
-import com.goneworlds.core.daemon.heroes.amir.AmirHeroModule;
+import com.goneworlds.core.daemon.heroes.blaze.BlazeHeroModule;
 import com.goneworlds.core.daemon.heroes.brim.BrimHeroModule;
 import com.goneworlds.core.daemon.heroes.mirabelle.MirabelleHeroModule;
 import com.goneworlds.core.daemon.heroes.niamh.NiamhHeroModule;
@@ -12,7 +12,7 @@ public class HeroesModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        install(new AmirHeroModule());
+        install(new BlazeHeroModule());
         install(new BrimHeroModule());
         install(new MirabelleHeroModule());
         install(new NiamhHeroModule());

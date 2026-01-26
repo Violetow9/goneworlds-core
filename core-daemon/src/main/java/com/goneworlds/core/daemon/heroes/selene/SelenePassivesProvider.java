@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir;
+package com.goneworlds.core.daemon.heroes.selene;
 
 import com.goneworlds.core.daemon.passive.Passive;
 import com.goneworlds.core.daemon.passive.Passives;
@@ -8,14 +8,14 @@ import com.google.inject.Provider;
 
 import java.util.List;
 
-public class AmirPassivesProvider implements Provider<Passives> {
+public class SelenePassivesProvider implements Provider<Passives> {
 
     @Override
     public Passives get() {
         return new Passives(List.of(
                 new Passive(
-                        "amir_health_passive",
-                        "Increases Amir's health by 3 points.",
+                        "selene_stats_increase_by_assist",
+                        "Increases Selene's stats by 20% for each assist she makes.",
                         "Health Boost",
                         new HealthPassiveApplier(3)
                 ),

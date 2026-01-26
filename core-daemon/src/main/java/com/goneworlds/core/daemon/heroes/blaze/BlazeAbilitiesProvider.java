@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir;
+package com.goneworlds.core.daemon.heroes.blaze;
 
 import com.goneworlds.core.daemon.ability.Abilities;
 import com.goneworlds.core.daemon.ability.Ability;
@@ -9,7 +9,7 @@ import com.google.inject.Provider;
 
 import java.util.List;
 
-public class AmirAbilitiesProvider implements Provider<Abilities> {
+public class BlazeAbilitiesProvider implements Provider<Abilities> {
     @Override
     public Abilities get() {
         return new Abilities(List.of(

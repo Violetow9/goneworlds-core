@@ -19,7 +19,7 @@ public class SeleneAbilitiesProvider implements Provider<Abilities> {
                         "Summon a holy shield in front of you, lunge at the target location and push away enemies, stunning them.",
                         20,
                         AbilityType.MOVEMENT,
-                        KitItemAction.SHIFT_LEFT_CLICK,
+                        KitItemAction.LEFT_CLICK,
                         new MythicMobsAbilityEffect("Selene_UnbreakableWill_Cast")
                 ),
                 new Ability(
@@ -37,17 +37,8 @@ public class SeleneAbilitiesProvider implements Provider<Abilities> {
                         "Do a wide circle slash around you, pulling in nearby enemies. You summon your holy wings, leap back, and slam your hammer into the ground, setting enemies airborne. If the hit enemy is marked, it leaves behind a healing aura.",
                         20,
                         AbilityType.CONTROL,
-                        KitItemAction.SHIFT_RIGHT_CLICK,
+                        KitItemAction.SHIFT_LEFT_CLICK,
                         new MythicMobsAbilityEffect("Selene_LastStand_Cast")
-                ),
-                new Ability(
-                        "bound_seal",
-                        "Bound Seal",
-                        "Bind an enemy with chains, and summon a holy spear that pierces and marks an enemy.",
-                        20,
-                        AbilityType.CONTROL,
-                        KitItemAction.LEFT_CLICK,
-                        new MythicMobsAbilityEffect("Selene_BoundSeal_Cast")
                 )
         ));
     }

@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir;
+package com.goneworlds.core.daemon.heroes.blaze;
 
 import com.goneworlds.core.daemon.ability.Abilities;
 import com.goneworlds.core.daemon.hero.Hero;
@@ -8,16 +8,16 @@ import com.goneworlds.core.daemon.passive.Passives;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 
-public class AmirHeroProvider implements Provider<Hero> {
+public class BlazeHeroProvider implements Provider<Hero> {
     private final Kit kit;
     private final Abilities abilities;
     private final Passives passives;
 
     @Inject
-    public AmirHeroProvider(
-            @AmirHeroBinding Kit kit,
-            @AmirHeroBinding Abilities abilities,
-            @AmirHeroBinding Passives passives
+    public BlazeHeroProvider(
+            @BlazeHeroBinding Kit kit,
+            @BlazeHeroBinding Abilities abilities,
+            @BlazeHeroBinding Passives passives
     ) {
         this.kit = kit;
         this.abilities = abilities;
@@ -27,7 +27,7 @@ public class AmirHeroProvider implements Provider<Hero> {
     @Override
     public Hero get() {
         return new Hero(
-                AmirHeroModule.HERO_ID,
+                BlazeHeroModule.HERO_ID,
                 "amir",
                 "Amir",
                 "Chaman",

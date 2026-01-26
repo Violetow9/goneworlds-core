@@ -1,4 +1,4 @@
-package com.goneworlds.core.daemon.heroes.amir;
+package com.goneworlds.core.daemon.heroes.blaze;
 
 import com.goneworlds.core.daemon.ability.AbilityKitItemActionHandler;
 import com.goneworlds.core.daemon.kit.KitItem;
@@ -13,11 +13,11 @@ import org.bukkit.Material;
 import java.util.List;
 
 @Singleton
-public class AmirTotemKitItemProvider implements Provider<KitItem> {
+public class BlazeTotemKitItemProvider implements Provider<KitItem> {
     private final AbilityKitItemActionHandler abilityKitItemActionHandler;
 
     @Inject
-    public AmirTotemKitItemProvider(AbilityKitItemActionHandler abilityKitItemActionHandler) {
+    public BlazeTotemKitItemProvider(AbilityKitItemActionHandler abilityKitItemActionHandler) {
         this.abilityKitItemActionHandler = abilityKitItemActionHandler;
     }
 
