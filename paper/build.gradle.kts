@@ -5,6 +5,6 @@ plugins {
 dependencies {
     paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
 
-    api(project(":core-common"))
+    api(project(":common"))
     api(rootProject.libs.fastboard)
 }

@@ -3,7 +3,7 @@ repositories {
 }
 
 dependencies {
-    implementation(project(":core-common"))
+    implementation(project(":common"))
 
     compileOnly(rootProject.libs.velocity.api)
     annotationProcessor(libs.velocity.api)

@@ -1,0 +1,18 @@
+{
+  "Group": "com.goneworlds",
+  "Name": "Daemon",
+  "Version": "1.0.0",
+  "Description": "A battle royale game mode",
+  "Authors": [
+    {
+      "Name": "Violetow9",
+      "Email": "violetow9@gmail.com"
+    }
+  ],
+  "Main": "com.goneworlds.daemon.hytale.HytaleDaemonPlugin",
+  "ServerVersion": ">=0.1.0",
+  "Dependencies": {
+    "Hytale:CorePlugin": ">=1.0.0"
+  },
+  "IncludesAssetPack": true
+}

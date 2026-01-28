@@ -4,9 +4,9 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import org.jspecify.annotations.NonNull;
 
-public class HytalePlugin extends JavaPlugin {
+public class HytaleDaemonPlugin extends JavaPlugin {
 
-    public HytalePlugin(@NonNull JavaPluginInit init) {
+    public HytaleDaemonPlugin(@NonNull JavaPluginInit init) {
         super(init);
     }
 

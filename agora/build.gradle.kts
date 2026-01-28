@@ -1,15 +1,26 @@
+plugins {
+    id("io.papermc.paperweight.userdev")
+}
+
 dependencies {
-    api(project(":core-common"))
-    implementation(files("libs/HytaleServer.jar"))
+    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
+    api(project(":paper"))
 }
 
 tasks.shadowJar {
-    archiveFileName.set("core-daemon.jar")
+    archiveFileName.set("core-agora.jar")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
-    relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
-    relocate("com.github.benmanes.caffeine.cache", "com.goneworlds.lib.caffeine")
+
+    dependencies {
+        exclude(dependency("com.comphenix.protocol:ProtocolLib"))
+        exclude(dependency("io.lumine:Mythic-Dist"))
+    }
+
+    manifest {
+        attributes["paperweight-mappings-namespace"] = "mojang"
+    }
 }
 
 tasks.register("shadowJarDev") {
@@ -23,3 +34,4 @@ tasks.register("shadowJarDev") {
         }
     }
 }
+

@@ -1,14 +1,6 @@
-plugins {
-    id("io.papermc.paperweight.userdev")
-}
-
 dependencies {
-    paperweight.paperDevBundle(rootProject.libs.versions.paperspigot)
-
-    api(project(":core-bukkit"))
-
-    compileOnly(rootProject.libs.mythic.mobs)
-    compileOnly(rootProject.libs.protocolib)
+    api(project(":common"))
+    implementation(files("libs/HytaleServer.jar"))
 }
 
 tasks.shadowJar {
@@ -18,15 +10,6 @@ tasks.shadowJar {
     relocate("com.google.protobuf", "com.goneworlds.lib.protobuf")
     relocate("com.rabbitmq", "com.goneworlds.lib.rabbitmq")
     relocate("com.github.benmanes.caffeine.cache", "com.goneworlds.lib.caffeine")
-    relocate("fr.mrmicky.fastboard", "com.goneworlds.lib.fastboard")
-
-    dependencies {
-        exclude(dependency("com.comphenix.protocol:ProtocolLib"))
-    }
-
-    manifest {
-        attributes["paperweight-mappings-namespace"] = "mojang"
-    }
 }
 
 tasks.register("shadowJarDev") {
