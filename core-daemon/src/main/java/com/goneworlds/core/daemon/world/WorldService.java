@@ -21,10 +21,7 @@ public class WorldService {
     public @NotNull World loadOrCreateWorld(@NotNull WorldType type, @NotNull WorldConfigurator configurator) {
         World world = this.plugin.getServer().getWorld(type.getWorldName());
         if (world == null) {
-            WorldCreator worldCreator = new WorldCreator(type.getWorldName())
-                    .environment(World.Environment.CUSTOM)
-                    .generateStructures(false)
-                    .type(org.bukkit.WorldType.FLAT);
+            WorldCreator worldCreator = new WorldCreator(type.getWorldName());
             world = this.plugin.getServer().createWorld(worldCreator);
             configurator.configureWorld(Objects.requireNonNull(world));
         }
