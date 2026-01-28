@@ -2,15 +2,14 @@ package com.goneworlds.core.daemon.resource;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
 import com.goneworlds.core.common.serialization.GsonSerializationService;
-import com.goneworlds.core.daemon.map.game.GameWorldBinding;
 import com.goneworlds.core.daemon.phase.running.RunningBinding;
+import com.goneworlds.core.daemon.world.WorldService;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -151,9 +150,9 @@ public class ResourceModule extends AbstractModule {
     @ProvidesIntoSet
     @Singleton
     public PostLoadTask provideResourceDropTask(
-            @GameWorldBinding World world,
+            WorldService worldService,
             ResourceGeneration resourceGeneration
     ) {
-        return new ResourceGenerateTask(world, resourceGeneration);
+        return new ResourceGenerateTask(worldService, resourceGeneration);
     }
 }

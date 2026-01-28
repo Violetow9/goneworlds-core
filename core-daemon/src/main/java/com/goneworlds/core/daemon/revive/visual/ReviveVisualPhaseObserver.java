@@ -23,7 +23,7 @@ public class ReviveVisualPhaseObserver implements PhaseObserver {
         if (world == null) {
             throw new IllegalStateException("World not found: " + this.gameMap.worldName());
         }
-        areaVisualService.initialize(world, areaRepository);
+        areaVisualService.initialize(areaRepository);
     }
 
     @Override

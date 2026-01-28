@@ -2,7 +2,8 @@ package com.goneworlds.core.daemon.graceperiod;
 
 import com.goneworlds.core.bukkit.listener.ListenerRegistrationService;
 import com.goneworlds.core.bukkit.scheduler.CountdownTask;
-import com.goneworlds.core.daemon.map.game.GameWorldBinding;
+import com.goneworlds.core.daemon.world.WorldService;
+import com.goneworlds.core.daemon.world.WorldType;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import net.kyori.adventure.text.Component;
@@ -26,19 +27,19 @@ public class GracePeriodCountdownTask implements CountdownTask {
 
     private final Plugin plugin;
     private final ListenerRegistrationService listenerRegistrationService;
-    private final World world;
+    private final WorldService worldService;
     private final GracePeriodListener gracePeriodListener;
 
     @Inject
     public GracePeriodCountdownTask(
             Plugin plugin,
             ListenerRegistrationService listenerRegistrationService,
-            @GameWorldBinding World world,
+            WorldService worldService,
             GracePeriodListener gracePeriodListener
     ) {
         this.plugin = plugin;
         this.listenerRegistrationService = listenerRegistrationService;
-        this.world = world;
+        this.worldService = worldService;
         this.gracePeriodListener = gracePeriodListener;
     }
 
@@ -76,6 +77,7 @@ public class GracePeriodCountdownTask implements CountdownTask {
                         .appendSpace()
                         .append(text("ended!", NamedTextColor.RED))
         );
-        //this.world.setGameRule(GameRule.PVP, true);
+        World world = this.worldService.getWorld(WorldType.GAME);
+        world.setPVP(true);
     }
 }

@@ -4,6 +4,8 @@ package com.goneworlds.core.daemon.revive.visual.area;
 import com.goneworlds.core.daemon.revive.area.ReviveArea;
 import com.goneworlds.core.daemon.world.WorldBounds;
 import com.goneworlds.core.daemon.world.WorldPosition;
+import com.goneworlds.core.daemon.world.WorldService;
+import com.goneworlds.core.daemon.world.WorldType;
 import org.bukkit.*;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -16,7 +18,7 @@ public class ReviveAreaVisualEffect {
 
     private final Plugin plugin;
     private final ReviveArea area;
-    private final World world;
+    private final WorldService worldService;
     private final ReviveAreaVisualConfig config;
 
     // Cached bounds values
@@ -38,12 +40,12 @@ public class ReviveAreaVisualEffect {
     public ReviveAreaVisualEffect(
             @NotNull Plugin plugin,
             @NotNull ReviveArea area,
-            @NotNull World world,
+            @NotNull WorldService worldService,
             @NotNull ReviveAreaVisualConfig config
     ) {
         this.plugin = plugin;
         this.area = area;
-        this.world = world;
+        this.worldService = worldService;
         this.config = config;
 
         // Cache bounds values for performance
@@ -293,6 +295,7 @@ public class ReviveAreaVisualEffect {
     }
 
     private void renderEnergyPillars(float progress) {
+        World world = this.worldService.getWorld(WorldType.GAME);
         double pillarMaxY = minY + (height * progress);
 
         for (double[] corner : getCorners()) {
@@ -318,6 +321,7 @@ public class ReviveAreaVisualEffect {
     private void renderCentralBeam(float progress) {
         if (progress < 0.1f) return;
 
+        World world = this.worldService.getWorld(WorldType.GAME);
         double beamMaxY = minY + (height * progress);
 
         for (double y = minY; y <= beamMaxY; y += 0.3) {
@@ -340,6 +344,8 @@ public class ReviveAreaVisualEffect {
         double y = minY + 0.05;
         double radius = Math.min(width, depth) * 0.35;
         int runeCount = 6;
+
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         for (int i = 0; i < runeCount; i++) {
             float runeAngle = (float) (i * Math.PI * 2 / runeCount) + animationTick * 0.3f;
@@ -402,6 +408,8 @@ public class ReviveAreaVisualEffect {
     private void playProgressSound(float progress) {
         float threshold = (float) (Math.floor(progress * 5) / 5.0);
 
+        World world = this.worldService.getWorld(WorldType.GAME);
+
         if (threshold > lastSoundProgress && threshold > 0) {
             lastSoundProgress = threshold;
             float pitch = 0.8f + (threshold * 0.4f);
@@ -420,6 +428,7 @@ public class ReviveAreaVisualEffect {
     private void playReviveStartEffect() {
         lastSoundProgress = 0f;
         Location center = getCenterLocation();
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         world.playSound(center, Sound.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.2f);
         world.playSound(center, Sound.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 0.8f, 0.8f);
@@ -436,6 +445,8 @@ public class ReviveAreaVisualEffect {
 
         final double[] radius = {0};
         final int[] ticks = {0};
+
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         plugin.getServer().getScheduler().runTaskTimer(plugin, task -> {
             if (ticks[0]++ > 10 || radius[0] > maxRadius) {
@@ -465,6 +476,7 @@ public class ReviveAreaVisualEffect {
 
     private void playReviveCompleteEffect() {
         Location center = getCenterLocation();
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         world.playSound(center, Sound.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.0f);
         world.playSound(center, Sound.ENTITY_PLAYER_LEVELUP, SoundCategory.PLAYERS, 1.0f, 1.2f);
@@ -481,6 +493,8 @@ public class ReviveAreaVisualEffect {
         final double[] spiralHeight = {0};
         final float[] spiralAngle = {0};
         final int[] ticks = {0};
+
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         plugin.getServer().getScheduler().runTaskTimer(plugin, task -> {
             if (ticks[0]++ > 30) {
@@ -527,6 +541,7 @@ public class ReviveAreaVisualEffect {
     private void playReviveCancelEffect() {
         lastSoundProgress = 0f;
         Location center = getCenterLocation();
+        World world = this.worldService.getWorld(WorldType.GAME);
 
         world.playSound(center, Sound.BLOCK_BEACON_DEACTIVATE, SoundCategory.PLAYERS, 1.0f, 0.8f);
         world.playSound(center, Sound.ENTITY_ITEM_BREAK, SoundCategory.PLAYERS, 0.5f, 0.5f);
@@ -548,6 +563,7 @@ public class ReviveAreaVisualEffect {
     // ========== Utility ==========
 
     private void spawnDust(double x, double y, double z, Particle.DustOptions dust) {
+        World world = this.worldService.getWorld(WorldType.GAME);
         world.spawnParticle(Particle.DUST, x, y, z, 1, 0, 0, 0, 0, dust);
     }
 
@@ -561,6 +577,7 @@ public class ReviveAreaVisualEffect {
     }
 
     private Location getCenterLocation() {
+        World world = this.worldService.getWorld(WorldType.GAME);
         return new Location(world, centerX, centerY, centerZ);
     }
 
