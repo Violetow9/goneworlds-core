@@ -1,6 +1,7 @@
 package com.goneworlds.core.daemon.resource;
 
 import com.goneworlds.core.common.postloadtask.PostLoadTask;
+import com.goneworlds.core.daemon.world.GameWorldConfigurator;
 import com.goneworlds.core.daemon.world.WorldService;
 import com.goneworlds.core.daemon.world.WorldType;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ public class ResourceGenerateTask implements PostLoadTask {
 
     @Override
     public void run() {
-        World world = this.worldService.getWorld(WorldType.GAME);
+        World world = this.worldService.loadOrCreateWorld(WorldType.GAME, new GameWorldConfigurator());
 
         for (Map.Entry<ResourcePosition, ResourceType> entry : this.resourceGeneration.resources().entrySet()) {
             ResourcePosition position = entry.getKey();
