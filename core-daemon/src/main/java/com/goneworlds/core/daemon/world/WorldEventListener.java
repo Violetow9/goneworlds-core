@@ -10,10 +10,6 @@ import org.bukkit.event.weather.WeatherChangeEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.event.world.TimeSkipEvent;
 
-/**
- * Created by Violetow9 on 14/01/2025
- */
-
 @Singleton
 public class WorldEventListener implements Listener {
 

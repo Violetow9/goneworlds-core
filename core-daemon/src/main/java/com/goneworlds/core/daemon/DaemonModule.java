@@ -18,7 +18,7 @@ import com.goneworlds.core.daemon.graceperiod.GracePeriodModule;
 import com.goneworlds.core.daemon.hero.HeroModule;
 import com.goneworlds.core.daemon.heroes.HeroesModule;
 import com.goneworlds.core.daemon.kit.KitModule;
-import com.goneworlds.core.daemon.map.game.GameWorldModule;
+import com.goneworlds.core.daemon.map.game.GameMapModule;
 import com.goneworlds.core.daemon.mythicmobs.MythicMobsModule;
 import com.goneworlds.core.daemon.phase.PhaseModule;
 import com.goneworlds.core.daemon.player.GamePlayerModule;
@@ -57,7 +57,7 @@ public class DaemonModule extends AbstractModule {
         install(new EliminatedModule());
         install(new EliminationModule());
         install(new TeamModule());
-        install(new GameWorldModule());
+        install(new GameMapModule());
         install(new BorderModule());
         install(new CombatLoggerModule());
         install(new GamePlayerModule());

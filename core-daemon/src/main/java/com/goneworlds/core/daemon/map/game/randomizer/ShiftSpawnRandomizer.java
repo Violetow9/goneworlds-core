@@ -13,7 +13,7 @@ import java.util.Random;
 
 @RequiredArgsConstructor
 public class ShiftSpawnRandomizer implements SpawnRandomizer {
-    private final GameMap world;
+    private final GameMap gameMap;
     private final Random random;
     private final int shiftFactor;
     private final int edgeFactor;
@@ -28,13 +28,13 @@ public class ShiftSpawnRandomizer implements SpawnRandomizer {
 
         int x = Math.clamp(
                 rawX,
-                this.world.bounds().min().x() + this.edgeFactor,
-                this.world.bounds().max().x() - this.edgeFactor
+                this.gameMap.bounds().min().x() + this.edgeFactor,
+                this.gameMap.bounds().max().x() - this.edgeFactor
         );
         int z = Math.clamp(
                 rawZ,
-                this.world.bounds().min().z() + this.edgeFactor,
-                this.world.bounds().max().z() - this.edgeFactor
+                this.gameMap.bounds().min().z() + this.edgeFactor,
+                this.gameMap.bounds().max().z() - this.edgeFactor
         );
 
         return new WorldPosition(x, position.y(), z);

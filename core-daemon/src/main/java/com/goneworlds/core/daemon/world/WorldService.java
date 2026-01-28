@@ -1,25 +1,25 @@
 package com.goneworlds.core.daemon.world;
 
-import org.bukkit.Bukkit;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import org.bukkit.World;
+import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
+@Singleton
 public class WorldService {
+    private final Plugin plugin;
+
+    @Inject
+    public WorldService(Plugin plugin) {
+        this.plugin = plugin;
+    }
 
     public @NotNull World getWorld(@NotNull WorldType type) {
-        World world = Bukkit.getWorld(type.getWorldName());
+        World world = this.plugin.getServer().getWorld(type.getWorldName());
         if (world == null) {
             throw new IllegalStateException("World not loaded: " + type);
         }
         return world;
     }
-
-    public @NotNull World getLobbyWorld() {
-        return getWorld(WorldType.LOBBY);
-    }
-
-    public @NotNull World getGameWorld() {
-        return getWorld(WorldType.GAME);
-    }
-
 }
