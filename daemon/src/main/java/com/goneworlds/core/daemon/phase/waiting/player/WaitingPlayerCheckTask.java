@@ -1,0 +1,102 @@
+package com.goneworlds.core.daemon.phase.waiting.player;
+
+import com.goneworlds.core.bukkit.scheduler.CountdownTask;
+import com.goneworlds.core.daemon.cancel.CancelCause;
+import com.goneworlds.core.daemon.cancel.CancelService;
+import com.goneworlds.core.daemon.phase.Phase;
+import com.goneworlds.core.daemon.phase.PhaseConfig;
+import com.goneworlds.core.daemon.phase.PhaseService;
+import com.goneworlds.core.daemon.team.TeamService;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.plugin.Plugin;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import static net.kyori.adventure.text.Component.text;
+
+/**
+ * Created by Violetow9 on 1/20/25
+ */
+
+@Singleton
+public class WaitingPlayerCheckTask implements CountdownTask {
+    private static final Logger LOGGER = LoggerFactory.getLogger(WaitingPlayerCheckTask.class);
+
+    private final Plugin plugin;
+    private final CancelService cancelService;
+    private final PhaseService phaseService;
+    private final TeamService teamService;
+    private final PhaseConfig phaseConfig;
+
+    @Inject
+    public WaitingPlayerCheckTask(
+            Plugin plugin,
+            CancelService cancelService,
+            PhaseService phaseService,
+            TeamService teamService,
+            PhaseConfig phaseConfig
+    ) {
+        this.plugin = plugin;
+        this.cancelService = cancelService;
+        this.phaseService = phaseService;
+        this.teamService = teamService;
+        this.phaseConfig = phaseConfig;
+    }
+
+    @Override
+    public void onTick(int tick) {
+        int onlinePlayers = this.teamService.getTeams().toList().stream()
+                .mapToInt(team -> team.players().online().count())
+                .sum();
+
+        int totalPlayers = this.teamService.getTeams().toList().stream()
+                .mapToInt(team -> team.players().count())
+                .sum();
+
+        int missingPlayers = totalPlayers - onlinePlayers;
+
+        LOGGER.info("Online players: {}/{}, {} missing", onlinePlayers, totalPlayers, missingPlayers);
+
+        if (missingPlayers == 0) {
+            this.phaseService.changePhase(Phase.STARTING);
+            return;
+        }
+
+        this.plugin.getServer().sendActionBar(text("Waiting for", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(text(missingPlayers, NamedTextColor.GREEN))
+                .appendSpace()
+                .append(text("more players to join", NamedTextColor.WHITE))
+        );
+    }
+
+    @Override
+    public void complete() {
+        int onlinePlayers = this.teamService.getTeams().toList().stream()
+                .mapToInt(team -> team.players().online().count())
+                .sum();
+
+        int totalPlayers = this.teamService.getTeams().toList().stream()
+                .mapToInt(team -> team.players().count())
+                .sum();
+
+        int onlinePercentage = onlinePlayers * 100 / totalPlayers;
+        LOGGER.info("Online players: {}/{}, {}% online", onlinePlayers, totalPlayers, onlinePercentage);
+
+        if (onlinePercentage < this.phaseConfig.waiting().minPlayerPercentageToStart()) {
+            this.cancelService.cancelGame(CancelCause.NOT_ENOUGH_PLAYERS);
+            return;
+        }
+
+        this.plugin.getServer().sendActionBar(text("Game starting with", NamedTextColor.WHITE)
+                .appendSpace()
+                .append(text(onlinePercentage, NamedTextColor.GREEN))
+                .appendSpace()
+                .append(text("players", NamedTextColor.WHITE))
+        );
+
+        this.phaseService.changePhase(Phase.STARTING);
+    }
+}

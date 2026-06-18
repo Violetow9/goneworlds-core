@@ -1,0 +1,12 @@
+package com.goneworlds.core.daemon.revive.eligibility;
+
+import com.goneworlds.core.daemon.revive.ReviveEntry;
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * Created by Violetow9 on 2/10/25
+ */
+
+public interface ReviveEligibilityChecker {
+    boolean canRevive(@NotNull ReviveEntry entry);
+}
